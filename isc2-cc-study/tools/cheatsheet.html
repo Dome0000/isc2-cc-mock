@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cheat Sheet สรุปเนื้อหา ISC2 CC 1–2 หน้า พิมพ์ได้ — ตัวเลขสำคัญ ตารางเปรียบเทียบ mnemonic">
+<title>Cheat Sheet (พิมพ์ได้) — ISC2 CC Study</title>
+<script>
+try {
+  var t = localStorage.getItem('isc2cc.v1.theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+} catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.cheatsheet-cols { columns: 1; }
+@media (min-width: 900px) { .cheatsheet-cols { columns: 2; column-gap: 1.5rem; } }
+.cheatsheet-cols > section { break-inside: avoid; margin-bottom: .75rem; }
+.cheatsheet-cols h2 { font-size: .95rem; margin: .25rem 0 .35rem; border-bottom: 2px solid var(--brand-soft); padding-bottom: .2rem; }
+.cheatsheet-cols table { font-size: .78rem; }
+.cheatsheet-cols p, .cheatsheet-cols li { font-size: .82rem; }
+@media print { .cheatsheet-cols { columns: 2; } .cheatsheet-cols h2 { font-size: 11pt; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">CC</span> ISC2 CC Study</a>
+  <span class="spacer"></span>
+  <button class="icon-btn" data-search-open aria-expanded="false" aria-label="ค้นหาทั่วเว็บ (Ctrl+K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span class="theme-label" aria-hidden="true">ค้นหา (Ctrl+K)</span>
+  </button>
+  <button class="icon-btn" onclick="window.print()" aria-label="พิมพ์หน้านี้">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2m-12-1h12v5H6v-5Z"/></svg>
+    <span class="theme-label">พิมพ์ (Ctrl+P)</span>
+  </button>
+  <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดมืด/สว่าง">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <span class="theme-label">โหมดมืด</span>
+  </button>
+</header>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั่วเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="พิมพ์คำที่จะค้นหา… (Esc เพื่อปิด)" aria-label="ค้นหาทั่วเว็บ" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<main id="main" style="max-width:1100px;margin:0 auto;padding:1rem">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">หน้าแรก</a> › <span aria-current="page">Cheat Sheet</span></nav>
+  <h1>CC Cheat Sheet <span class="badge">1–2 หน้า · พิมพ์ได้</span></h1>
+  <p class="lead">ตัวเลขและตารางเปรียบเทียบที่ต้องจำ — พิมพ์ทบทวนก่อนวันสอบ (Ctrl+P)</p>
+
+  <div class="cheatsheet-cols">
+
+    <section id="search-cheatsheet-1" class="content-block">
+      <h2>ข้อสอบ CC ที่ควรรู้</h2>
+      <table><tbody>
+        <tr><td>CAT</td><td>2 ชม. · 100–125 ข้อ · ผ่าน 700/1000</td></tr>
+        <tr><td>Domains</td><td>D1 24% · D2 17.3% · D3 20% · D4 21.3% · D5 17.3%</td></tr>
+        <tr><td>Retake</td><td>30 → 60 → 90 วัน · สูงสุด 4 ครั้ง/12 เดือน</td></tr>
+        <tr><td>Accred.</td><td>ANAB ISO/IEC 17024</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="search-cheatsheet-2" class="content-block">
+      <h2>CIA Triad</h2>
+      <ul>
+        <li><strong>C</strong>onfidentiality — ลับ: encryption, ACL, data classification</li>
+        <li><strong>I</strong>ntegrity — แท้: hash, checksum, digital signature</li>
+        <li><strong>A</strong>vailability — ถึง: redundancy, backup, DDoS scrubbing</li>
+      </ul>
+      <p><em>Mnemonic: “ลับ–แท้–ถึง”</em></p>
+    </section>
+
+    <section id="search-cheatsheet-3" class="content-block">
+      <h2>Ports ที่ต้องจำ</h2>
+      <table><tbody>
+        <tr><td>20/21 FTP</td><td>22 SSH</td><td>23 Telnet</td><td>25 SMTP</td></tr>
+        <tr><td>53 DNS</td><td>67/68 DHCP</td><td>80 HTTP</td><td>110 POP3</td></tr>
+        <tr><td>123 NTP</td><td>143 IMAP</td><td>161 SNMP</td><td>389 LDAP</td></tr>
+        <tr><td>443 HTTPS</td><td>445 SMB</td><td>3389 RDP</td><td>3306 MySQL</td></tr>
+      </tbody></table>
+      <p><em>Mnemonic: “SSH 22, HTTPS 443, RDP 3389 — จำสามตัวนี้ก่อน”</em></p>
+    </section>
+
+    <section id="search-cheatsheet-4" class="content-block">
+      <h2>Risk = Likelihood × Impact</h2>
+      <ul><li><strong>Inherent</strong> risk = ก่อนควบคุม · <strong>Residual</strong> = หลังควบคุม</li>
+      <li>Treatment: <strong>Avoid · Transfer (insurance/outsource) · Mitigate · Accept</strong></li>
+      <li><strong>Risk appetite</strong> = ระดับที่องค์กรยอมรับได้ · <strong>tolerance</strong> = ขอบเขตเบี่ยงเบนที่ทนได้</li>
+      <li>Quantitative: <strong>ALE = SLE × ARO</strong></li></ul>
+    </section>
+
+    <section id="search-cheatsheet-5" class="content-block">
+      <h2>Controls — 3 ประเภท × 6 แบบ</h2>
+      <table><thead><tr><th></th><th>Technical</th><th>Administrative</th><th>Physical</th></tr></thead><tbody>
+        <tr><td>ตัวอย่าง</td><td>Firewall, ACL, EDR</td><td>Policy, training, background check</td><td>Lock, badge, fence, CCTV</td></tr>
+      </tbody></table>
+      <p>ประเภทการทำงาน: <strong>Preventive · Detective · Corrective · Deterrent · Compensating</strong></p>
+    </section>
+
+    <section id="search-cheatsheet-6" class="content-block">
+      <h2>DAC vs MAC vs RBAC vs ABAC</h2>
+      <table><thead><tr><th>Model</th><th>ใครตัดสิน</th><th>เด่น</th></tr></thead><tbody>
+        <tr><td>DAC</td><td>เจ้าของข้อมูล</td><td>ยืดหยุ่น ควบคุมยากเมื่อ scale</td></tr>
+        <tr><td>MAC</td><td>ระบบ (labels)</td><td>เข้มงวด ใช้กับข่าวกรอง/ทหาร</td></tr>
+        <tr><td>RBAC</td><td>ตามบทบาท</td><td>มาตรฐานองค์กรธุรกิจ</td></tr>
+        <tr><td>ABAC</td><td>ตาม attribute</td><td>ละเอียดสุด (user/resource/env)</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="search-cheatsheet-7" class="content-block">
+      <h2>BC / DR — RTO vs RPO vs MTD</h2>
+      <ul>
+        <li><strong>RPO</strong> — ยอมรับข้อมูลหายได้แค่ไหนย้อนหลัง (กู้ข้อมูลถึงจุดไหน) → กำหนดความถี่ backup</li>
+        <li><strong>RTO</strong> — ต้องกู้ระบบกลับภายในเวลากี่ชั่วโมง → กำหนดความเร็วของแผน DR</li>
+        <li><strong>MTD</strong> — เกินเวลานี้ธุรกิจตาย</li>
+        <li><strong>3-2-1 backup</strong>: 3 สำเนา · 2 สื่อ · 1 offsite/immutable</li>
+        <li>Alternate sites: <strong>Hot &gt; Warm &gt; Cold</strong> (เร็ว ↔ ถูก)</li>
+      </ul>
+    </section>
+
+    <section id="search-cheatsheet-8" class="content-block">
+      <h2>Crypto สรุปสั้น</h2>
+      <table><thead><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr></thead><tbody>
+        <tr><td>Key</td><td>กุญแจเดียวกัน (AES)</td><td>คู่กุญแจ (RSA/ECC)</td></tr>
+        <tr><td>เร็ว</td><td>เร็วมาก</td><td>ช้า → ใช้แลกคีย์/เซ็นเท่านั้น</td></tr>
+        <tr><td>ปัญหา</td><td>แจกจ่ายคีย์ยังไง</td><td>scale ยาก</td></tr>
+      </tbody></table>
+      <p><strong>Hashing</strong> (SHA-256) = ทางเดียว ใช้ตรวจ integrity/เก็บ password (+ salt) · <strong>Digital signature</strong> = sign ด้วย private → verify ด้วย public ⇒ integrity + non-repudiation · <strong>Quantum-resistant</strong> เพราะ Shor's algorithm ทำลาย RSA/ECC</p>
+    </section>
+
+    <section id="search-cheatsheet-9" class="content-block">
+      <h2>OSI 7 layers</h2>
+      <p><em>Mnemonic: “Please Do Not Throw Sausage Pizza Away”</em> — Physical · Data Link · Network · Transport · Session · Presentation · Application</p>
+      <p>PDU: bits → frames → packets → segments → data</p>
+    </section>
+
+    <section id="search-cheatsheet-10" class="content-block">
+      <h2>Cloud — 5 characteristics</h2>
+      <ol><li>On-demand self-service</li><li>Broad network access</li><li>Resource pooling</li><li>Rapid elasticity</li><li>Measured service</li></ol>
+      <p><strong>IaaS</strong> คุม OS ขึ้นเอง · <strong>PaaS</strong> คุมแค่แอพ · <strong>SaaS</strong> ใช้แอพเลย — ยิ่งขึ้น cloud มาก provider ยิ่งรับผิดชอบมาก แต่ “ข้อมูลของคุณยังเป็นของคุณเสมอ”</p>
+    </section>
+
+    <section id="search-cheatsheet-11" class="content-block">
+      <h2>Incident Response</h2>
+      <ol><li>Preparation</li><li>Detection &amp; Analysis</li><li>Containment</li><li>Eradication</li><li>Recovery</li><li>Lessons Learned</li></ol>
+      <p><em>Life safety มาก่อนทุกอย่าง — แล้วค่อย containment → eradication → recovery</em></p>
+    </section>
+
+    <section id="search-cheatsheet-12" class="content-block">
+      <h2>ISC2 Code of Ethics (ย่อ)</h2>
+      <ol><li>Protect society, public trust, infrastructure</li><li>Act honorably, honestly, justly, legally</li><li>Provide diligent and competent service</li><li>Advance and protect the profession</li></ol>
+      <p>Due care = ทำสิ่งที่คนสมเหตุสมผลทำ · Due diligence = ตรวจทาน/บำรุงรักษาต่อเนื่อง</p>
+    </section>
+
+    <section id="search-cheatsheet-13" class="content-block">
+      <h2>AI ใน outline 2026</h2>
+      <ul><li>D1: AI กระทบ CIA/non-repudiation</li><li>D2: model drift = ความเสี่ยง BC/DR</li><li>D3: AI bots/service accounts ต้อง least privilege + impossible-travel MFA</li><li>D4: แยก segmentation ของ AI dev env · shared responsibility ของ AI workloads</li><li>D5: AI ใน SIEM/triage · data handling ของ public AI · AI assets ใน lifecycle · red/blue/purple team</li></ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="disclaimer-footer">
+  <p><strong>Disclaimer:</strong> สรุปย่อเพื่อทบทวน ไม่ใช่เอกสารทางการของ ISC2 และไม่รับประกันผลสอบ · ISC2 CC® เป็นเครื่องหมายการค้าของ ISC2, Inc. · ตรวจสอบ outline ล่าสุดที่ isc2.org</p>
+</footer>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

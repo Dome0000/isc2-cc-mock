@@ -1,0 +1,4747 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISC2 CC Mock Exam Simulator</title>
+  <style>
+/* ==========================================================================
+   CSS Reset & Custom Properties
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-family: 'Noto Sans Thai', 'Sarabun', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+}
+
+:root, html[data-theme="light"] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-muted: #f1f5f9;
+  --bg-subtle: #e2e8f0;
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --accent: #0284c7;
+  --accent-light: #e0f2fe;
+  --success: #15803d;
+  --success-hover: #166534;
+  --success-light: #dcfce7;
+  --success-border: #86efac;
+  --warning: #b45309;
+  --warning-light: #fef3c7;
+  --warning-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-light: #fee2e2;
+  --danger-border: #fca5a5;
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.18), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+html[data-theme="dark"] {
+  --bg-page: #090d16;
+  --bg-surface: #111827;
+  --bg-surface-elevated: #1f2937;
+  --bg-muted: #1a2234;
+  --bg-subtle: #2d3748;
+  --border-color: #374151;
+  --border-subtle: #1f2937;
+  --text-primary: #f9fafb;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-light: #1e3a8a33;
+  --primary-border: #1d4ed8;
+  --accent: #38bdf8;
+  --accent-light: #0369a133;
+  --success: #22c55e;
+  --success-hover: #16a34a;
+  --success-light: #14532d33;
+  --success-border: #15803d;
+  --warning: #f59e0b;
+  --warning-light: #78350f33;
+  --warning-border: #b45309;
+  --danger: #ef4444;
+  --danger-light: #7f1d1d33;
+  --danger-border: #b91c1c;
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+  --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.6);
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Header */
+.app-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.brand-badge {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Pills & Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.pill-neutral {
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.pill-primary {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+
+.pill-success {
+  background: var(--success-light);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.pill-warning {
+  background: var(--warning-light);
+  color: var(--warning);
+  border-color: var(--warning-border);
+}
+
+.pill-danger {
+  background: var(--danger-light);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-subtle);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #ffffff;
+  border-color: var(--success);
+}
+.btn-success:hover:not(:disabled) {
+  background: var(--success-hover);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--danger);
+}
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--bg-muted);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.05rem;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.btn-icon:hover {
+  background: var(--bg-subtle);
+}
+
+/* Views */
+.app-view {
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .grid-2, .grid-3, .grid-5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Stats */
+.stat-box {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  background: var(--bg-muted);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.dropzone-icon {
+  font-size: 2.5rem;
+}
+
+.dropzone-text {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.dropzone-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Inputs */
+textarea.input-text, input.input-text, select.input-text {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: var(--transition-fast);
+}
+
+textarea.input-text:focus, input.input-text:focus, select.input-text:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* Alerts */
+.alert-box {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.alert-danger {
+  background: var(--danger-light);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+}
+
+.alert-warning {
+  background: var(--warning-light);
+  border: 1px solid var(--warning-border);
+  color: var(--warning);
+}
+
+.alert-success {
+  background: var(--success-light);
+  border: 1px solid var(--success-border);
+  color: var(--success);
+}
+
+.alert-info {
+  background: var(--accent-light);
+  border: 1px solid var(--border-color);
+  color: var(--accent);
+}
+
+/* Switch & Checkbox */
+.switch-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  padding: 0.6rem 0;
+  user-select: none;
+}
+
+.switch-text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.switch-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.switch-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+}
+
+input:checked + .toggle-switch {
+  background: var(--primary);
+}
+
+input:checked + .toggle-switch::after {
+  transform: translateX(20px);
+}
+
+/* Mode Selection Cards */
+.mode-card {
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg-surface);
+}
+
+.mode-card:hover {
+  border-color: var(--primary-border);
+  background: var(--primary-light);
+}
+
+.mode-card.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.mode-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mode-card-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+/* Options */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.option-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  user-select: none;
+}
+
+.option-card:hover {
+  border-color: var(--primary-border);
+  background: var(--bg-muted);
+}
+
+.option-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.option-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+
+.option-card.selected .option-badge {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.option-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.option-text {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.option-sub-exp {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.option-card.is-correct {
+  border-color: var(--success) !important;
+  background: var(--success-light) !important;
+}
+
+.option-card.is-correct .option-badge {
+  background: var(--success) !important;
+  color: #ffffff !important;
+  border-color: var(--success) !important;
+}
+
+.option-card.is-incorrect {
+  border-color: var(--danger) !important;
+  background: var(--danger-light) !important;
+}
+
+.option-card.is-incorrect .option-badge {
+  background: var(--danger) !important;
+  color: #ffffff !important;
+  border-color: var(--danger) !important;
+}
+
+/* Exam Layout */
+.exam-layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .exam-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.question-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.question-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.question-stem {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Navigator */
+.nav-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.nav-btn {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-fast);
+}
+
+.nav-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.nav-btn.answered {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.nav-btn.current {
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
+  font-weight: 800;
+  border-color: var(--accent);
+}
+
+.nav-btn.flagged::after {
+  content: "🚩";
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  font-size: 0.7rem;
+}
+
+/* Clock */
+.clock-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease;
+}
+
+.clock-warning {
+  background: var(--warning-light) !important;
+  border-color: var(--warning-border) !important;
+  color: var(--warning) !important;
+}
+
+.clock-critical {
+  background: var(--danger-light) !important;
+  border-color: var(--danger-border) !important;
+  color: var(--danger) !important;
+  animation: pulse-danger 1s infinite alternate;
+}
+
+@keyframes pulse-danger {
+  from { opacity: 1; }
+  to { opacity: 0.6; }
+}
+
+/* Progress */
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-dialog {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  max-width: 540px;
+  width: 100%;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 280px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  pointer-events: auto;
+  animation: slide-in 0.25s ease-out;
+}
+
+@keyframes slide-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Domain Bars in Results */
+.domain-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.domain-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.domain-bar-track {
+  height: 10px;
+  background: var(--bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.domain-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* History Table */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.history-table th, .history-table td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-table th {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Footer */
+.app-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Print CSS */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .app-header, .app-footer, .no-print, .toast-container, .modal-backdrop {
+    display: none !important;
+  }
+  .card, .question-box {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+  </style>
+</head>
+<body>
+  <div id="ariaLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <a href="javascript:void(0)" class="brand-wrapper" id="brandBtn" title="กลับหน้าแรก">
+        <div class="brand-icon">CC</div>
+        <div class="brand-info">
+          <div class="brand-title">ISC2 CC Mock Exam Simulator</div>
+          <div class="brand-badge">Certified in Cybersecurity Practice Platform</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div id="headerPoolBadge" class="pill pill-neutral" title="จำนวนข้อสอบใน Pool ปัจจุบัน">
+          <span>📚 Pool:</span> <strong id="headerPoolCount">0</strong> ข้อ
+        </div>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="สลับธีม สว่าง/มืด" title="สลับธีม">
+          <span id="themeIcon">🌓</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="app-container">
+    
+    <!-- 1. VIEW POOL & IMPORT -->
+    <section id="viewPool" class="app-view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h1 class="card-title">คลังข้อสอบ (Question Pool)</h1>
+            <p class="card-desc">นำเข้าไฟล์ข้อสอบ JSON จากเครื่องคุณ เพื่อจำลองการสอบแบบจับเวลาและฝึกฝน</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button id="btnLoadSample" class="btn btn-outline btn-sm">⚡ โหลดชุดตัวอย่าง (15 ข้อ)</button>
+            <button id="btnClearPool" class="btn btn-outline btn-sm" style="color:var(--danger)">🗑️ ล้าง Pool</button>
+            <button id="btnProceedSetup" class="btn btn-primary" disabled>ไปตั้งค่าการสอบ ➔</button>
+          </div>
+        </div>
+
+        <!-- Pool Summary Dashboard -->
+        <div class="grid-5" style="margin-top:0.75rem;">
+          <div class="stat-box">
+            <span class="stat-value" id="statTotalQ">0</span>
+            <span class="stat-label">จำนวนข้อทั้งหมด</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statDomainsCount">0/5</span>
+            <span class="stat-label">โดเมนที่ครอบคลุม</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statSetsCount">0</span>
+            <span class="stat-label">ชุดข้อสอบ (Sets)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statDupesCount" style="color:var(--text-muted)">0</span>
+            <span class="stat-label">ข้อซ้ำที่ข้าม</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statErrorsCount" style="color:var(--danger)">0</span>
+            <span class="stat-label">ข้อที่ Error ที่ข้าม</span>
+          </div>
+        </div>
+
+        <!-- Domain & Difficulty breakdown chips -->
+        <div style="margin-top:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
+          <div style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">การกระจายตามโดเมนใน Pool:</div>
+          <div id="poolDomainBadges" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <!-- populated by JS -->
+          </div>
+          <div style="font-size:0.85rem; font-weight:600; color:var(--text-secondary); margin-top:0.25rem;">ระดับความยาก:</div>
+          <div id="poolDifficultyBadges" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem; display:flex; align-items:center; gap:0.75rem;">
+          <label class="switch-label" style="padding:0;">
+            <input type="checkbox" id="savePoolToggle" checked class="sr-only">
+            <div class="toggle-switch"></div>
+            <div class="switch-text-group">
+              <span class="switch-title" style="font-size:0.88rem;">จำ Question Pool ไว้ในอุปกรณ์นี้ (localStorage)</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Import Section -->
+      <div class="card">
+        <h2 class="card-title">นำเข้าไฟล์ข้อสอบ (Import JSON)</h2>
+        <p class="card-desc">รองรับไฟล์ JSON แบบเดี่ยวและหลายไฟล์พร้อมกัน ทั้งรูปแบบ {meta, questions[]} หรือ [questions...]</p>
+
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon">📥</div>
+          <div class="dropzone-text">ลากและวางไฟล์ JSON ข้อสอบที่นี่</div>
+          <div class="dropzone-hint">หรือคลิกปุ่มด้านล่างเพื่อเลือกไฟล์จากคอมพิวเตอร์ของคุณ</div>
+          <input type="file" id="fileInput" multiple accept=".json" style="display:none;">
+          <button type="button" id="btnBrowseFiles" class="btn btn-secondary btn-sm" style="margin-top:0.5rem;">📁 เลือกไฟล์ JSON...</button>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <details id="pasteDetails">
+            <summary style="cursor:pointer; font-size:0.9rem; font-weight:600; color:var(--primary); user-select:none;">
+              หรือวางข้อความ JSON โดยตรง (Paste JSON Text)
+            </summary>
+            <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.75rem;">
+              <textarea id="pasteJsonInput" class="input-text" rows="5" placeholder='วางโค้ด JSON เช่น {"meta": {...}, "questions": [...]} ที่นี่...'></textarea>
+              <button id="btnImportPasted" class="btn btn-secondary btn-sm" style="align-self:flex-start;">นำเข้าจากข้อความ</button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Import Error Box (if any) -->
+        <div id="importErrorsContainer" class="alert-box alert-danger hidden" style="margin-top:1.25rem;">
+          <div style="font-weight:700;">⚠️ พบข้อผิดพลาดระหว่างการนำเข้าข้อสอบ:</div>
+          <ul id="importErrorsList" style="padding-left:1.25rem; font-size:0.85rem; max-height:200px; overflow-y:auto;"></ul>
+        </div>
+      </div>
+
+      <!-- Past Exam History Card -->
+      <div class="card" id="historyCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <h2 class="card-title" style="margin-bottom:0;">ประวัติการสอบล่าสุด</h2>
+          <button id="btnClearHistory" class="btn btn-outline btn-sm">ล้างประวัติ</button>
+        </div>
+        <div class="table-responsive">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>วันที่ / เวลา</th>
+                <th>โหมด</th>
+                <th>จำนวนข้อ</th>
+                <th>คะแนน</th>
+                <th>ผลการสอบ</th>
+                <th>เวลาที่ใช้</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="6" style="text-align:center; color:var(--text-muted); padding:1.5rem;">ยังไม่มีประวัติการสอบ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VIEW SETUP (Exam Settings) -->
+    <section id="viewSetup" class="app-view hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <h1 class="card-title">ตั้งค่าการสอบ (Exam Setup)</h1>
+            <p class="card-desc">เลือกโหมด กรองโดเมน และกำหนดเงื่อนไขการสอบตามต้องการ</p>
+          </div>
+          <button id="btnBackToPool" class="btn btn-outline btn-sm">← กลับหน้าคลังข้อสอบ</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          
+          <!-- Mode Choice -->
+          <div>
+            <div style="font-weight:700; font-size:1rem; margin-bottom:0.6rem;">1. เลือกโหมดการทำข้อสอบ:</div>
+            <div class="grid-2">
+              <div class="mode-card active" id="modeCardExam" data-mode="exam">
+                <div class="mode-card-header">
+                  <span class="mode-card-title">🎯 Exam Mode (โหมดสอบเสมือนจริง)</span>
+                  <span class="pill pill-primary">จับเวลา</span>
+                </div>
+                <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.45;">
+                  ไม่เฉลยคำตอบระหว่างทำข้อสอบ จำลองบรรยากาศห้องสอบจริง แสดงสรุปผลและเฉลยละเอียดหลังจากส่งข้อสอบแล้วเท่านั้น
+                </p>
+              </div>
+
+              <div class="mode-card" id="modeCardPractice" data-mode="practice">
+                <div class="mode-card-header">
+                  <span class="mode-card-title">💡 Practice Mode (โหมดฝึกฝน)</span>
+                  <span class="pill pill-success">เฉลยทันที</span>
+                </div>
+                <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.45;">
+                  สามารถกดปุ่ม "ตรวจคำตอบ" ได้ทันทีรายข้อ พร้อมแสดงคำอธิบายภาษาไทยและเทคนิคการจำ เหมาะสำหรับการทบทวนเนื้อหา
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Count -->
+          <div>
+            <div style="font-weight:700; font-size:1rem; margin-bottom:0.6rem;">2. จำนวนข้อสอบ:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm q-count-btn" data-count="all">ทั้งหมดที่มี (<span id="setupTotalPoolCount">0</span> ข้อ)</button>
+              <button type="button" class="btn btn-outline btn-sm q-count-btn" data-count="25">25 ข้อ</button>
+              <button type="button" class="btn btn-outline btn-sm q-count-btn" data-count="50">50 ข้อ</button>
+              <button type="button" class="btn btn-outline btn-sm q-count-btn" data-count="100">100 ข้อ</button>
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span style="font-size:0.88rem; color:var(--text-muted);">หรือกำหนดเอง:</span>
+                <input type="number" id="inputCustomCount" min="1" class="input-text" style="width:90px;" placeholder="จำนวน">
+                <span style="font-size:0.88rem; color:var(--text-muted);">ข้อ</span>
+              </div>
+            </div>
+            <div id="qCountNotice" class="alert-box alert-warning hidden" style="margin-top:0.6rem;"></div>
+          </div>
+
+          <!-- Domain Filters -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <div style="font-weight:700; font-size:1rem;">3. กรองโดเมนที่ต้องการสอบ:</div>
+              <div style="display:flex; gap:0.5rem;">
+                <button type="button" id="btnSelectAllDomains" class="btn btn-outline btn-sm" style="font-size:0.75rem;">เลือกทั้งหมด</button>
+                <button type="button" id="btnDeselectAllDomains" class="btn btn-outline btn-sm" style="font-size:0.75rem;">ล้าง</button>
+              </div>
+            </div>
+            <div id="setupDomainCheckboxes" style="display:flex; flex-direction:column; gap:0.4rem;">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <!-- Difficulty Filters -->
+          <div>
+            <div style="font-weight:700; font-size:1rem; margin-bottom:0.6rem;">4. ระดับความยาก:</div>
+            <div id="setupDifficultyCheckboxes" style="display:flex; flex-wrap:wrap; gap:1.25rem;">
+              <!-- populated by JS -->
+            </div>
+          </div>
+
+          <!-- Options & Toggles -->
+          <div>
+            <div style="font-weight:700; font-size:1rem; margin-bottom:0.6rem;">5. ตัวเลือกการสุ่มและเงื่อนไข:</div>
+            
+            <div style="display:flex; flex-direction:column; gap:0.4rem;">
+              <label class="switch-label">
+                <div class="switch-text-group">
+                  <span class="switch-title">สุ่มข้อตามสัดส่วนน้ำหนักข้อสอบจริง ISC2 CC</span>
+                  <span class="switch-subtitle">D1: 24% | D2: 17.3% | D3: 20% | D4: 21.3% | D5: 17.3% (เมื่อเลือกจำนวนข้อน้อยกว่า pool)</span>
+                </div>
+                <input type="checkbox" id="setupWeightedToggle" checked class="sr-only">
+                <div class="toggle-switch"></div>
+              </label>
+
+              <label class="switch-label">
+                <div class="switch-text-group">
+                  <span class="switch-title">สุ่มลำดับคำถาม (Shuffle Questions)</span>
+                  <span class="switch-subtitle">สลับลำดับข้อสอบแบบสุ่มทุกครั้งที่เริ่มสอบใหม่</span>
+                </div>
+                <input type="checkbox" id="setupShuffleQToggle" checked class="sr-only">
+                <div class="toggle-switch"></div>
+              </label>
+
+              <label class="switch-label">
+                <div class="switch-text-group">
+                  <span class="switch-title">สุ่มลำดับตัวเลือก (Shuffle Options)</span>
+                  <span class="switch-subtitle">สลับตำแหน่ง A/B/C/D (ยกเว้นข้อที่ระบุ lock_option_order: true)</span>
+                </div>
+                <input type="checkbox" id="setupShuffleOToggle" checked class="sr-only">
+                <div class="toggle-switch"></div>
+              </label>
+
+              <label class="switch-label">
+                <div class="switch-text-group">
+                  <span class="switch-title">ซ่อนชื่อโดเมนและหัวข้อย่อยระหว่างสอบ</span>
+                  <span class="switch-subtitle">เพื่อไม่ให้เห็นคำใบ้จากชื่อหัวข้อขณะทำข้อสอบ</span>
+                </div>
+                <input type="checkbox" id="setupHideDomainToggle" checked class="sr-only">
+                <div class="toggle-switch"></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Timer & Pass Threshold -->
+          <div class="grid-2">
+            <div class="card" style="background:var(--bg-muted); border:1px solid var(--border-subtle); padding:1.25rem;">
+              <label class="switch-label" style="padding-top:0;">
+                <div class="switch-text-group">
+                  <span class="switch-title">⏱️ เปิดตัวจับเวลา (Timer)</span>
+                  <span class="switch-subtitle">นับถอยหลังและส่งอัตโนมัติเมื่อหมดเวลา</span>
+                </div>
+                <input type="checkbox" id="setupTimerToggle" checked class="sr-only">
+                <div class="toggle-switch"></div>
+              </label>
+              
+              <div id="timerInputContainer" style="margin-top:0.75rem; display:flex; align-items:center; gap:0.5rem;">
+                <label for="setupTimerMinutes" style="font-size:0.88rem; font-weight:600;">กำหนดเวลา:</label>
+                <input type="number" id="setupTimerMinutes" min="1" class="input-text" style="width:90px;" value="18">
+                <span style="font-size:0.88rem; color:var(--text-muted);">นาที</span>
+                <span id="timerCalcHint" style="font-size:0.78rem; color:var(--text-muted);">(1.2 นาที/ข้อ)</span>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--bg-muted); border:1px solid var(--border-subtle); padding:1.25rem;">
+              <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.25rem;">🏆 เกณฑ์คะแนนผ่าน (%):</div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem;">
+                <input type="number" id="setupPassThreshold" min="1" max="100" class="input-text" style="width:90px;" value="70">
+                <span style="font-size:0.9rem; font-weight:600;">%</span>
+              </div>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.5rem; line-height:1.4;">
+                * หมายเหตุ: ข้อสอบจริงใช้ scaled score 700/1000 แบบ adaptive ค่านี้เป็นเพียงการประมาณ
+              </p>
+            </div>
+          </div>
+
+          <!-- Pre-Exam Summary Box -->
+          <div class="card" style="background:var(--primary-light); border:1px solid var(--primary-border);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <div style="font-weight:800; font-size:1.1rem; color:var(--primary);">สรุปการตั้งค่า: <span id="summaryQuestionCount">0</span> ข้อ</div>
+                <div style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.25rem;" id="summaryConfigDetails">
+                  โหมด Exam | เวลา 18 นาที | สุ่มคำถามและตัวเลือก
+                </div>
+              </div>
+              <button id="btnStartExam" class="btn btn-primary btn-lg">🚀 เริ่มทำข้อสอบ</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VIEW EXAM (Taking the Test) -->
+    <section id="viewExam" class="app-view hidden">
+      <!-- Top Exam Bar -->
+      <div class="card" style="padding:1rem 1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <span id="examModeBadge" class="pill pill-primary">Exam Mode</span>
+            <span id="examProgressText" style="font-weight:700; font-size:1rem;">ข้อ 1 / 15</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div id="examClock" class="clock-display" role="timer" aria-label="เวลาที่เหลือ">
+              <span>⏱️</span>
+              <span id="clockTime">00:18:00</span>
+            </div>
+            <button id="btnExamFlag" class="btn btn-outline btn-sm" title="ปักธงทบทวน (คีย์ลัด: F)">
+              <span id="examFlagIcon">🏳️</span> <span id="examFlagText">ปักธง</span>
+            </button>
+            <button id="btnExamSubmit" class="btn btn-primary btn-sm">ส่งข้อสอบ</button>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div id="examProgressBar" class="progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Main Question & Nav Layout -->
+      <div class="exam-layout">
+        <!-- Question Box -->
+        <div class="question-box">
+          <div class="question-meta-bar">
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+              <span id="qBadgeDomain" class="pill pill-neutral">Domain 1: Security Principles</span>
+              <span id="qBadgeSubtopic" class="pill pill-neutral">CIA Triad</span>
+              <span id="qBadgeScenario" class="pill pill-warning hidden">สถานการณ์ (Scenario)</span>
+            </div>
+            <div>
+              <span id="qBadgeType" class="pill pill-primary">เลือก 1 คำตอบ</span>
+            </div>
+          </div>
+
+          <!-- Multiple choice instructions reminder -->
+          <div id="multipleSelectBanner" class="alert-box alert-info hidden" style="padding:0.6rem 0.9rem;">
+            ℹ️ ข้อนี้เป็นคำถามเลือกหลายคำตอบ: <strong>โปรดเลือก 2 คำตอบ (Select TWO.)</strong>
+          </div>
+
+          <!-- Stem -->
+          <div id="qStem" class="question-stem"></div>
+
+          <!-- Options List -->
+          <div id="qOptionsList" class="options-list">
+            <!-- populated by JS -->
+          </div>
+
+          <!-- Practice Mode Check Button & Explanation Container -->
+          <div id="practiceArea" class="hidden" style="display:flex; flex-direction:column; gap:1rem; border-top:1px solid var(--border-subtle); padding-top:1rem;">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <button id="btnPracticeCheck" class="btn btn-success">🔍 ตรวจคำตอบ</button>
+              <span id="practiceCheckStatus" style="font-weight:700; font-size:0.95rem;"></span>
+            </div>
+
+            <!-- Master Explanation Card in Practice Mode -->
+            <div id="practiceExplanationCard" class="card hidden" style="background:var(--bg-muted); border:1px solid var(--border-color); padding:1.25rem;">
+              <div style="font-weight:700; font-size:1.05rem; margin-bottom:0.6rem; color:var(--text-primary); display:flex; align-items:center; gap:0.4rem;">
+                <span>📖</span> คำอธิบายคำตอบ (Explanation)
+              </div>
+              <div id="practiceCorrectReason" style="font-size:0.95rem; line-height:1.6; margin-bottom:0.75rem;"></div>
+              
+              <div style="background:var(--bg-surface); border-radius:var(--radius-md); padding:0.85rem; border:1px solid var(--border-subtle); margin-bottom:0.5rem;">
+                <strong style="color:var(--primary); font-size:0.88rem;">💡 ประเด็นสำคัญ (Key Takeaway):</strong>
+                <p id="practiceKeyTakeaway" style="font-size:0.9rem; margin-top:0.25rem;"></p>
+              </div>
+
+              <div id="practiceExamTipContainer" class="hidden" style="background:var(--warning-light); border-radius:var(--radius-md); padding:0.85rem; border:1px solid var(--warning-border);">
+                <strong style="color:var(--warning); font-size:0.88rem;">🎯 เทคนิคการสอบ (Exam Tip):</strong>
+                <p id="practiceExamTip" style="font-size:0.9rem; margin-top:0.25rem;"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; border-top:1px solid var(--border-subtle); padding-top:1rem;">
+            <div style="display:flex; gap:0.5rem;">
+              <button id="btnExamPrev" class="btn btn-secondary">← ข้อก่อนหน้า</button>
+              <button id="btnExamClear" class="btn btn-outline" style="color:var(--text-muted)">ล้างคำตอบ</button>
+            </div>
+            <button id="btnExamNext" class="btn btn-primary">ข้อถัดไป ➔</button>
+          </div>
+
+          <!-- Shortcuts legend -->
+          <div style="font-size:0.78rem; color:var(--text-muted); text-align:center;">
+            คีย์ลัด: <strong>1-5</strong> หรือ <strong>A-E</strong> เลือกตัวเลือก | <strong>← →</strong> เปลี่ยนข้อ | <strong>F</strong> ปักธง
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside class="nav-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-weight:700; font-size:0.95rem;">📋 รายการข้อสอบ</div>
+            <span id="navAnsweredSummary" class="pill pill-neutral" style="font-size:0.75rem;">0 / 15 ตอบแล้ว</span>
+          </div>
+
+          <div class="nav-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div> ตอบแล้ว</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--bg-muted)"></div> ยังไม่ตอบ</div>
+            <div class="legend-item"><div class="legend-dot" style="border:2px solid var(--accent)"></div> ปัจจุบัน</div>
+            <div class="legend-item"><span>🚩</span> ปักธง</div>
+          </div>
+
+          <div id="examNavGrid" class="nav-grid">
+            <!-- populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. VIEW RESULTS (Exam Score & Report) -->
+    <section id="viewResult" class="app-view hidden">
+      <!-- Main Score Hero Card -->
+      <div class="card" style="text-align:center; padding:2rem 1.5rem; display:flex; flex-direction:column; align-items:center; gap:1rem;">
+        <div id="resultStatusBadge" class="pill pill-success" style="font-size:1.1rem; padding:0.4rem 1.25rem;">
+          ผ่านการสอบ (PASS)
+        </div>
+
+        <div style="font-size:3.5rem; font-weight:900; line-height:1; color:var(--text-primary); margin:0.5rem 0;" id="resultScorePct">
+          0%
+        </div>
+
+        <div style="font-size:1.1rem; font-weight:600; color:var(--text-secondary);" id="resultScoreFraction">
+          ทำถูก 0 จาก 0 ข้อ (เกณฑ์ผ่าน: 70%)
+        </div>
+
+        <div style="font-size:0.92rem; color:var(--text-muted); max-width:600px; line-height:1.5;">
+          เวลาที่ใช้ไปทั้งหมด: <strong id="resultTimeSpent">0 นาที 0 วินาที</strong>
+        </div>
+
+        <div class="alert-box alert-info" style="max-width:700px; text-align:left; font-size:0.85rem; margin-top:0.5rem;">
+          📌 <strong>กติกาการให้คะแนน:</strong> ข้อสอบประเภทเลือกหลายคำตอบ (Select TWO) ต้องตอบถูกครบทั้งหมดจึงจะได้ 1 คะแนน (All-or-Nothing)<br>
+          * หมายเหตุ: ข้อสอบจริงของ ISC2 ใช้การคิดคะแนนแบบ Computerized Adaptive Testing (CAT) Scaled Score 700/1000 ผลนี้เป็นการประมาณการเพื่อการเตรียมตัวเท่านั้น
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center; margin-top:1rem;">
+          <button id="btnResultReviewAll" class="btn btn-primary">📖 ดูเฉลยทั้งหมด</button>
+          <button id="btnResultRetakeMissed" class="btn btn-secondary">🔄 ทำเฉพาะข้อที่ผิด</button>
+          <button id="btnResultRetakeSame" class="btn btn-secondary">🔁 สอบใหม่ด้วยการตั้งค่าเดิม</button>
+          <button id="btnResultBackHome" class="btn btn-outline">🏠 กลับหน้าแรก</button>
+        </div>
+
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center; margin-top:0.5rem;">
+          <button id="btnExportJson" class="btn btn-outline btn-sm">💾 ส่งออกผลสอบ (JSON)</button>
+          <button id="btnExportCsv" class="btn btn-outline btn-sm">📊 ส่งออกผลสอบ (CSV)</button>
+          <button id="btnPrintResult" class="btn btn-outline btn-sm">🖨️ พิมพ์รายงานผล (Print)</button>
+        </div>
+      </div>
+
+      <!-- Domain Performance Breakdown -->
+      <div class="card">
+        <h2 class="card-title">ผลคะแนนแยกตามโดเมน (Domain Performance)</h2>
+        <p class="card-desc">วิเคราะห์จุดแข็งและจุดที่ต้องปรับปรุงในแต่ละโดเมนของ ISC2 CC</p>
+        <div id="domainBarsContainer" style="display:flex; flex-direction:column; gap:0.5rem;">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- Weak Subtopics Analysis -->
+      <div class="card" id="weakSubtopicsCard">
+        <h2 class="card-title">💡 หัวข้อที่ควรทบทวนเพิ่มเติม (Subtopic Focus)</h2>
+        <p class="card-desc">สรุปหัวข้อย่อยและ Concept ที่คุณตอบผิดมากที่สุดในรอบนี้</p>
+        <div id="weakSubtopicsList" style="display:flex; flex-direction:column; gap:0.6rem;">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VIEW REVIEW (Comprehensive Question Review) -->
+    <section id="viewReview" class="app-view hidden">
+      <div class="card" style="padding:1rem 1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h1 class="card-title" style="margin-bottom:0.25rem;">เฉลยข้อสอบและคำอธิบายละเอียด</h1>
+            <p class="card-desc" style="margin-bottom:0;">ทบทวนข้อสอบทุกข้อ พร้อมเหตุผลภาษาไทยและคำอธิบายรายตัวเลือก</p>
+          </div>
+          <button id="btnReviewBackResult" class="btn btn-outline btn-sm">← กลับหน้ารายงานผลสอบ</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; margin-top:1rem; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
+          <div style="font-size:0.88rem; font-weight:600; color:var(--text-secondary);">ตัวกรอง:</div>
+          <button class="btn btn-sm btn-primary review-filter-btn" data-filter="all">ทั้งหมด (<span id="revCntAll">0</span>)</button>
+          <button class="btn btn-sm btn-outline review-filter-btn" data-filter="incorrect">ตอบผิด (<span id="revCntWrong">0</span>)</button>
+          <button class="btn btn-sm btn-outline review-filter-btn" data-filter="correct">ตอบถูก (<span id="revCntRight">0</span>)</button>
+          <button class="btn btn-sm btn-outline review-filter-btn" data-filter="unanswered">ไม่ได้ตอบ (<span id="revCntUnanswered">0</span>)</button>
+          <button class="btn btn-sm btn-outline review-filter-btn" data-filter="flagged">ปักธง (<span id="revCntFlagged">0</span>)</button>
+
+          <div style="margin-left:auto; display:flex; align-items:center; gap:0.4rem;">
+            <label for="reviewDomainSelect" style="font-size:0.85rem; color:var(--text-muted);">โดเมน:</label>
+            <select id="reviewDomainSelect" class="input-text" style="padding:0.35rem 0.6rem; width:auto; font-size:0.85rem;">
+              <option value="all">ทุกโดเมน</option>
+              <option value="1">Domain 1: Security Principles</option>
+              <option value="2">Domain 2: Security Governance</option>
+              <option value="3">Domain 3: IAM Concepts</option>
+              <option value="4">Domain 4: Network & Cloud</option>
+              <option value="5">Domain 5: Security Operations</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review List Container -->
+      <div id="reviewQuestionsContainer" style="display:flex; flex-direction:column; gap:1.25rem;">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals -->
+  <!-- 1. Submit Confirmation Modal -->
+  <div id="modalSubmit" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalSubmitTitle">
+    <div class="modal-dialog">
+      <h2 id="modalSubmitTitle" class="card-title" style="margin-bottom:0;">ยืนยันการส่งข้อสอบ</h2>
+      <p style="font-size:0.92rem; color:var(--text-secondary);">
+        คุณต้องการสิ้นสุดการสอบและส่งคำตอบเพื่อตรวจผลหรือไม่?
+      </p>
+
+      <div class="grid-2">
+        <div class="stat-box">
+          <span class="stat-value" id="modalAnsCount" style="color:var(--primary)">0</span>
+          <span class="stat-label">ข้อที่ตอบแล้ว</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value" id="modalUnansCount" style="color:var(--danger)">0</span>
+          <span class="stat-label">ข้อที่ยังไม่ได้ตอบ</span>
+        </div>
+      </div>
+
+      <div id="modalUnansWarning" class="alert-box alert-warning hidden" style="font-size:0.85rem;">
+        ⚠️ คุณยังมีข้อที่ยังไม่ได้ตอบ ต้องการส่งเลยหรือไม่?
+      </div>
+
+      <div id="modalFlagWarning" class="alert-box alert-info hidden" style="font-size:0.85rem;">
+        🚩 มีข้อที่คุณปักธงทบทวนไว้จำนวน <strong id="modalFlagCount">0</strong> ข้อ
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.5rem;">
+        <button id="btnModalCancelSubmit" class="btn btn-outline">กลับไปทำต่อ</button>
+        <button id="btnModalConfirmSubmit" class="btn btn-primary">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Timeout Modal -->
+  <div id="modalTimeout" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="text-align:center;">
+      <div style="font-size:3rem;">⏰</div>
+      <h2 class="card-title" style="justify-content:center;">หมดเวลาทำข้อสอบแล้ว!</h2>
+      <p style="font-size:0.95rem; color:var(--text-secondary);">
+        ระบบได้ทำการบันทึกและส่งคำตอบของคุณโดยอัตโนมัติ
+      </p>
+      <button id="btnModalCloseTimeout" class="btn btn-primary" style="margin-top:0.75rem;">ดูผลการสอบ ➔</button>
+    </div>
+  </div>
+
+  <!-- 3. Resume Session Modal -->
+  <div id="modalResume" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div style="font-size:2.5rem; text-align:center;">📑</div>
+      <h2 class="card-title" style="justify-content:center;">พบการสอบที่ยังทำไม่เสร็จ</h2>
+      <p style="font-size:0.92rem; color:var(--text-secondary); text-align:center;">
+        คุณมีข้อสอบที่ค้างอยู่จากการใช้งานก่อนหน้า ต้องการทำต่อจากจุดเดิม หรือทิ้งเพื่อเริ่มใหม่?
+      </p>
+      <div class="stat-box" style="text-align:center;">
+        <span id="resumeSessionDetails" style="font-size:0.88rem; color:var(--text-secondary);"></span>
+      </div>
+      <div style="display:flex; justify-content:space-between; gap:0.6rem; margin-top:0.5rem;">
+        <button id="btnDiscardResume" class="btn btn-outline" style="color:var(--danger)">ทิ้งและเริ่มใหม่</button>
+        <button id="btnConfirmResume" class="btn btn-primary">ทำต่อจากที่ค้างไว้ ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Clear Pool Confirmation Modal -->
+  <div id="modalClearPool" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <h2 class="card-title" style="color:var(--danger);">ยืนยันการล้าง Question Pool?</h2>
+      <p style="font-size:0.92rem; color:var(--text-secondary);">
+        ข้อสอบทั้งหมดในคลังปัจจุบันจะถูกลบออกจากหน่วยความจำ (ไฟล์ต้นฉบับในคอมพิวเตอร์ของคุณจะไม่ได้รับผลกระทบ)
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.5rem;">
+        <button id="btnCancelClearPool" class="btn btn-outline">ยกเลิก</button>
+        <button id="btnConfirmClearPool" class="btn btn-danger">ยืนยันล้างทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>ISC2 CC Mock Exam Simulator — เครื่องมือจำลองการสอบฝึกฝนแบบออฟไลน์ 100%</div>
+      <div style="font-weight:600; color:var(--text-secondary);">
+        Unofficial practice exam. Not affiliated with or endorsed by ISC2.
+      </div>
+      <div>
+        ISC2 CC® เป็นเครื่องหมายการค้าจดทะเบียนของ International Information System Security Certification Consortium, Inc. (ISC2)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Embedded sample dataset */
+    const EMBEDDED_SAMPLE_DATA = {
+  "meta": {
+    "schema_version": "1.0",
+    "exam": "ISC2 CC Mock Exam",
+    "outline_version": "2026-09-01",
+    "set_id": "set-001",
+    "title": "ISC2 CC Mock Exam – Sample 15 Questions",
+    "created_at": "2026-11-05",
+    "question_count": 15,
+    "domain_distribution": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "focus_domains": [],
+    "disclaimer": "Unofficial practice questions. Not affiliated with or endorsed by ISC2."
+  },
+  "questions": [
+    {
+      "id": "CC-S001-D1-001",
+      "domain_id": 1,
+      "domain_name": "Security Principles",
+      "subtopic": "CIA Triad",
+      "concept_key": "cia-confidentiality-data-classification",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A hospital implements role-based permissions to ensure that medical records can only be viewed by attending physicians and nurses assigned to the patient. Which core principle of the CIA triad is being directly upheld by this measure?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "o2",
+          "text": "Integrity"
+        },
+        {
+          "id": "o3",
+          "text": "Availability"
+        },
+        {
+          "id": "o4",
+          "text": "Non-repudiation"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Confidentiality (การรักษาความลับ) มุ่งเน้นการจำกัดสิทธิ์การเข้าถึงข้อมูลให้เฉพาะบุคคลที่มีอำนาจหน้าที่เท่านั้น การป้องกันไม่ให้ผู้ไม่มีส่วนเกี่ยวข้องเข้าดูเวชระเบียนจึงเป็นการรักษาความลับโดยตรง",
+        "option_explanations": {
+          "o1": "Confidentiality มุ่งเน้นการปกป้องข้อมูลจากการเปิดเผยต่อผู้ไม่มีอำนาจ ซึ่งตรงกับมาตรการจำกัดการดูเวชระเบียน",
+          "o2": "Integrity มุ่งเน้นความถูกต้องและไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต ไม่ใช่การจำกัดสิทธิ์ในการมองเห็น",
+          "o3": "Availability มุ่งเน้นความพร้อมใช้งานของระบบและข้อมูลเมื่อผู้มีสิทธิ์ต้องการเข้าถึง",
+          "o4": "Non-repudiation คือการป้องกันการปฏิเสธความรับผิดชอบในการกระทำหรือการส่งข้อมูล"
+        },
+        "key_takeaway": "Confidentiality ป้องกันการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาต (Unauthorized disclosure)",
+        "exam_tip": "เมื่อโจทย์กล่าวถึงการจำกัดสิทธิ์การมองเห็นหรือการดูข้อมูล ให้เชื่อมโยงกับ Confidentiality ก่อนเสมอ"
+      },
+      "tags": [
+        "cia-triad",
+        "confidentiality",
+        "access-control"
+      ]
+    },
+    {
+      "id": "CC-S001-D1-002",
+      "domain_id": 1,
+      "domain_name": "Security Principles",
+      "subtopic": "CIA Triad",
+      "concept_key": "cia-integrity-hash-verification",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A financial auditor downloads monthly ledger files from a remote server and calculates a cryptographic checksum to confirm that the files have not been modified during transmission. Which component of the CIA triad does this checksum verification safeguard?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "o2",
+          "text": "Integrity"
+        },
+        {
+          "id": "o3",
+          "text": "Availability"
+        },
+        {
+          "id": "o4",
+          "text": "Accountability"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Integrity (ความถูกต้องสมบูรณ์ของข้อมูล) เป็นการรับประกันว่าข้อมูลจะไม่ถูกเปลี่ยนแปลง ดัดแปลง หรือทำลายโดยไม่ได้รับอนุญาต การตรวจสอบค่าแฮชหรือ Checksum จึงเป็นการยืนยันความถูกต้องสมบูรณ์โดยตรง",
+        "option_explanations": {
+          "o1": "Confidentiality ป้องกันการล่วงรู้ข้อมูล ซึ่งการคำนวณแฮชไม่ได้เข้ารหัสหรือซ่อนข้อมูล",
+          "o2": "Integrity ตรวจสอบและยืนยันว่าข้อมูลไม่มีการเปลี่ยนแปลงระหว่างทางตรงตามวัตถุประสงค์ของการแฮช",
+          "o3": "Availability ดูแลให้เข้าถึงระบบได้ต่อเนื่อง ไม่ได้ตรวจสอบการดัดแปลงข้อมูล",
+          "o4": "Accountability เป็นการระบุตัวผู้กระทำและตรวจสอบย้อนหลัง ไม่ใช่การตรวจสภาพความสมบูรณ์ของไฟล์"
+        },
+        "key_takeaway": "Integrity เน้นความถูกต้อง ไม่ถูกดัดแปลง (Tamper-proofing / Verification)",
+        "exam_tip": "การเปรียบเทียบค่า Checksum หรือ Hashing เป็นเครื่องมือคลาสสิกในการวัดและตรวจสอบ Integrity"
+      },
+      "tags": [
+        "cia-triad",
+        "integrity",
+        "hashing"
+      ]
+    },
+    {
+      "id": "CC-S001-D1-024",
+      "domain_id": 1,
+      "domain_name": "Security Principles",
+      "subtopic": "ISC2 Code of Ethics",
+      "concept_key": "ethics-conflict-of-interest-resolution",
+      "difficulty": "hard",
+      "question_type": "multiple",
+      "is_scenario": true,
+      "question": "A certified security professional is reviewing bids for a new corporate firewall infrastructure. The professional discovers that their sibling owns one of the competing vendor firms. According to the ISC2 Code of Ethics, which TWO actions must the professional take to resolve this situation ethically? (Select TWO.)",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Secretly review the sibling's proposal to ensure it underbids other competitors"
+        },
+        {
+          "id": "o2",
+          "text": "Promptly disclose the potential conflict of interest in writing to corporate leadership"
+        },
+        {
+          "id": "o3",
+          "text": "Order other bidders to withdraw their submissions immediately"
+        },
+        {
+          "id": "o4",
+          "text": "Recuse themselves completely from evaluating bids and the vendor selection decision"
+        },
+        {
+          "id": "o5",
+          "text": "Accept personal gifts from the sibling as long as the bid meets technical standards"
+        }
+      ],
+      "correct_answers": [
+        "o2",
+        "o4"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "ตามจรรยาบรรณของ ISC2 เมื่อมีผลประโยชน์ทับซ้อน (Conflict of Interest) เกิดขึ้น สมาชิกจะต้องเปิดเผยความสัมพันธ์อย่างโปร่งใสต่อฝ่ายบริหารหรือนายจ้างทันที (Disclose) และถอนตัวออกจากการตัดสินใจหรือการมีส่วนได้ส่วนเสียในกระบวนการคัดเลือก (Recuse) เพื่อรักษาความเป็นธรรมและความน่าเชื่อถือของวิชาชีพ",
+        "option_explanations": {
+          "o1": "การช่วยให้ญาติชนะการประมูลถือเป็นการทุจริตและละเมิดจรรยาบรรณอย่างรุนแรง",
+          "o2": "การเปิดเผยผลประโยชน์ทับซ้อนเป็นลายลักษณ์อักษรต่อฝ่ายบริหารคือขั้นตอนที่ต้องทำตามหลักจริยธรรม",
+          "o3": "การสั่งให้คู่แข่งรายอื่นถอนตัวเป็นการใช้อำนาจหน้าที่โดยมิชอบ",
+          "o4": "การถอนตัวจากการประเมินและคัดเลือกผู้ขายช่วยป้องกันข้อครหาและรักษาความโปร่งใส",
+          "o5": "การรับของขวัญจากผู้ประมูลถือเป็นการรับสินบนและขัดต่อจรรยาบรรณวิชาชีพ"
+        },
+        "key_takeaway": "การจัดการผลประโยชน์ทับซ้อน: เปิดเผยความจริง (Disclose) และถอนตัวจากการตัดสินใจ (Recuse)",
+        "exam_tip": "เมื่อพบ Conflict of interest สองสิ่งที่ถูกต้องเสมอคือ Full disclosure และ Recusal"
+      },
+      "tags": [
+        "isc2-code-of-ethics",
+        "conflict-of-interest",
+        "governance"
+      ]
+    },
+    {
+      "id": "CC-S001-D2-001",
+      "domain_id": 2,
+      "domain_name": "Security Governance",
+      "subtopic": "GRC Planning",
+      "concept_key": "grc-governance-alignment-strategic-goals",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "What is the overarching objective of information security governance within an enterprise?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Aligning cybersecurity activities and investments directly with organizational business goals"
+        },
+        {
+          "id": "o2",
+          "text": "Eliminating all technical network vulnerabilities to achieve zero operational risk"
+        },
+        {
+          "id": "o3",
+          "text": "Purchasing commercial security appliances to replace written organizational policies"
+        },
+        {
+          "id": "o4",
+          "text": "Restricting end users from utilizing cloud applications regardless of business needs"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Security Governance (การกำกับดูแลความมั่นคงปลอดภัย) มีเป้าหมายสูงสุดเพื่อประสานการรักษาความมั่นคงปลอดภัยให้สอดคล้องและสนับสนุนเป้าหมายเชิงกลยุทธ์ทางธุรกิจขององค์กรอย่างมีประสิทธิภาพ",
+        "option_explanations": {
+          "o1": "การจัดแนวทางความมั่นคงปลอดภัยให้สอดรับกับเป้าหมายทางธุรกิจคือหัวใจหลักของ Governance",
+          "o2": "การทำให้ความเสี่ยงเป็นศูนย์เป็นสิ่งที่เป็นไปไม่ได้ในทางปฏิบัติ",
+          "o3": "การซื้ออุปกรณ์เทคโนโลยีไม่สามารถทดแทนนโยบายและการกำกับดูแลได้",
+          "o4": "การห้ามใช้เทคโนโลยีโดยไม่คำนึงถึงความจำเป็นทางธุรกิจขัดต่อหลักการสนับสนุนธุรกิจ"
+        },
+        "key_takeaway": "Security Governance ต้องสนับสนุนและสอดคล้องกับวัตถุประสงค์ทางธุรกิจ (Business Alignment)",
+        "exam_tip": "ในข้อสอบ ISC2 หากมีตัวเลือกเรื่อง 'aligning security with business goals' มักเป็นตัวเลือกที่ถูกต้องเสมอ"
+      },
+      "tags": [
+        "governance",
+        "grc",
+        "business-alignment"
+      ]
+    },
+    {
+      "id": "CC-S001-D2-002",
+      "domain_id": 2,
+      "domain_name": "Security Governance",
+      "subtopic": "GRC Planning",
+      "concept_key": "grc-compliance-regulatory-vs-contractual",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A merchant processing online credit card orders must satisfy both national data privacy laws and the Payment Card Industry Data Security Standard (PCI DSS). Which term best describes compliance obligations arising from commercial agreements such as merchant acquirer contracts?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Statutory compliance"
+        },
+        {
+          "id": "o2",
+          "text": "Contractual compliance"
+        },
+        {
+          "id": "o3",
+          "text": "Common law compliance"
+        },
+        {
+          "id": "o4",
+          "text": "Administrative tort"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Contractual compliance (การปฏิบัติตามสัญญา) เกิดขึ้นจากข้อตกลงและสัญญาทางธุรกิจระหว่างคู่สัญญา เช่น ข้อตกลงรับบัตรเครดิตที่กำหนดให้ต้องปฏิบัติตามมาตรฐาน PCI DSS ซึ่งแตกต่างจาก Statutory compliance ที่เป็นกฎหมายของรัฐ",
+        "option_explanations": {
+          "o1": "Statutory compliance เป็นหน้าที่ตามกฎหมายที่ออกโดยรัฐสภาหรือฝ่ายนิติบัญญัติ",
+          "o2": "Contractual compliance เกิดจากภาระผูกพันตามสัญญาทางธุรกิจระหว่างคู่สัญญา เช่น PCI DSS",
+          "o3": "Common law เป็นกฎหมายจารีตประเพณีจากคำพิพากษาของศาล ไม่ใช่สัญญาเชิงพาณิชย์",
+          "o4": "Administrative tort คือละเมิดทางปกครอง ไม่เกี่ยวข้องกับข้อกำหนดการรับบัตร"
+        },
+        "key_takeaway": "กฎหมายจากรัฐคือ Regulatory/Statutory ส่วนมาตรฐานจากคู่ค้าหรือสมาคมบัตรคือ Contractual",
+        "exam_tip": "PCI DSS ไม่ใช่กฎหมายของรัฐโดยตรง แต่เป็นมาตรฐานข้อตกลงทางสัญญาในอุตสาหกรรมชำระเงิน"
+      },
+      "tags": [
+        "compliance",
+        "grc",
+        "pci-dss"
+      ]
+    },
+    {
+      "id": "CC-S001-D2-003",
+      "domain_id": 2,
+      "domain_name": "Security Governance",
+      "subtopic": "Policies, Standards, Procedures, Guidelines",
+      "concept_key": "governance-policy-mandatory-high-level",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "In the hierarchy of security documentation, which document is characterized as a mandatory, high-level statement that outlines executive management's intent and direction without specifying technical implementation details?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Guideline"
+        },
+        {
+          "id": "o2",
+          "text": "Procedure"
+        },
+        {
+          "id": "o3",
+          "text": "Policy"
+        },
+        {
+          "id": "o4",
+          "text": "Standard"
+        }
+      ],
+      "correct_answers": [
+        "o3"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Policy (นโยบาย) เป็นเอกสารระดับสูงสุดที่เป็นข้อบังคับ (Mandatory) กำหนดเจตนารมณ์ ทิศทาง และเป้าหมายของฝ่ายบริหารระดับสูง โดยไม่มีการลงรายละเอียดทางเทคนิคหรือขั้นตอนปฏิบัติอย่างละเอียด",
+        "option_explanations": {
+          "o1": "Guideline เป็นคำแนะนำหรือแนวทางปฏิบัติที่ไม่ได้บังคับ (Discretionary/Optional)",
+          "o2": "Procedure เป็นขั้นตอนการทำงานแบบทีละก้าว (Step-by-step)",
+          "o3": "Policy เป็นเอกสารระดับสูง มีผลบังคับใช้ และแสดงเจตนารมณ์ของฝ่ายบริหาร",
+          "o4": "Standard เป็นข้อกำหนดเชิงเทคนิคที่ระบุเกณฑ์ขั้นต่ำที่ต้องปฏิบัติอย่างสม่ำเสมอ"
+        },
+        "key_takeaway": "Policy = เอกสารระดับสูง บังคับใช้ สะท้อนเจตจำนงของฝ่ายบริหาร",
+        "exam_tip": "ลำดับเอกสาร: Policy (ภาพรวม/บังคับ) -> Standard (เกณฑ์ขั้นต่ำ/บังคับ) -> Procedure (ขั้นตอน/บังคับ) -> Guideline (คำแนะนำ/ไม่บังคับ)"
+      },
+      "tags": [
+        "policies",
+        "governance",
+        "documentation-hierarchy"
+      ]
+    },
+    {
+      "id": "CC-S001-D3-001",
+      "domain_id": 3,
+      "domain_name": "Identity and Access Management (IAM) Concepts",
+      "subtopic": "Identity Lifecycle",
+      "concept_key": "iam-lifecycle-deprovisioning-offboarding-risk",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A sales representative resigns from an organization. Three weeks later, security logs indicate that the former employee logged into the corporate CRM system from an external residential IP address. Which identity lifecycle management process failed?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Deprovisioning"
+        },
+        {
+          "id": "o2",
+          "text": "Federation"
+        },
+        {
+          "id": "o3",
+          "text": "Onboarding"
+        },
+        {
+          "id": "o4",
+          "text": "Provisioning"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Deprovisioning (การเพิกถอนสิทธิ์และการยกเลิกบัญชี) เป็นขั้นตอนสำคัญเมื่อพนักงานลาออก (Offboarding) โดยจะต้องระงับหรือลบบัญชีผู้ใช้ทันทีเพื่อป้องกันไม่ให้อดีตพนักงานกลับเข้ามาเข้าถึงข้อมูลขององค์กรได้อีก",
+        "option_explanations": {
+          "o1": "Deprovisioning คือการเพิกถอนบัญชีและสิทธิ์เข้าถึงทั้งหมดเมื่อพนักงานสิ้นสภาพการทำงาน",
+          "o2": "Federation คือการเชื่อมโยงระบบยืนยันตัวตนข้ามองค์กร ไม่ใช่กระบวนการเพิกถอนสิทธิ์พนักงาน",
+          "o3": "Onboarding คือกระบวนการรับพนักงานใหม่เข้าทำงาน",
+          "o4": "Provisioning คือการสร้างบัญชีและมอบหมายสิทธิ์เริ่มต้นให้กับผู้ใช้งาน"
+        },
+        "key_takeaway": "เมื่อพนักงานลาออก ต้องทำ Deprovisioning ทันทีเพื่อป้องกันบัญชีผีสิง (Orphaned accounts)",
+        "exam_tip": "คำว่า 'former employee still logging in' เป็นโจทย์คลาสสิกของความล้มเหลวด้าน Deprovisioning / Offboarding"
+      },
+      "tags": [
+        "iam",
+        "identity-lifecycle",
+        "deprovisioning"
+      ]
+    },
+    {
+      "id": "CC-S001-D3-002",
+      "domain_id": 3,
+      "domain_name": "Identity and Access Management (IAM) Concepts",
+      "subtopic": "Identity Lifecycle",
+      "concept_key": "iam-lifecycle-joiner-mover-leaver-privilege-creep",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "Over five years, an employee transfers between customer support, quality assurance, and internal accounting teams. During an annual audit, inspectors discover that the employee retains active administrative permissions for software tools used in all three previous roles. What term describes this accumulation of excessive access rights?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Session hijacking"
+        },
+        {
+          "id": "o2",
+          "text": "Privilege creep"
+        },
+        {
+          "id": "o3",
+          "text": "Credential stuffing"
+        },
+        {
+          "id": "o4",
+          "text": "Role exhaustion"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Privilege creep (หรือ Privilege aggregation) คือการที่ผู้ใช้งานสะสมสิทธิ์การเข้าถึงระบบมากขึ้นเรื่อย ๆ จากการย้ายแผนกหรือเปลี่ยนตำแหน่งงาน โดยที่สิทธิ์เก่าไม่ถูกเพิกถอนออกไป ทำให้มีสิทธิ์เกินความจำเป็นจริง",
+        "option_explanations": {
+          "o1": "Session hijacking คือการดักขโมยเซสชันการเชื่อมต่อของผู้ใช้",
+          "o2": "Privilege creep คือปรากฏการณ์การสะสมสิทธิ์ตกค้างจากการเปลี่ยนบทบาทหน้าที่หลายครั้ง",
+          "o3": "Credential stuffing คือการนำรหัสผ่านที่หลุดมาไปทดลองล็อกอินกับระบบอื่นอัตโนมัติ",
+          "o4": "Role exhaustion ไม่ใช่ศัพท์มาตรฐานทางด้านความมั่นคงปลอดภัย"
+        },
+        "key_takeaway": "Privilege creep เกิดขึ้นเมื่อพนักงานย้ายตำแหน่ง (Mover) แล้วไม่ลบสิทธิ์เดิมออก",
+        "exam_tip": "การแก้ปัญหา Privilege creep ทำได้โดยการทำ User Access Review เป็นประจำ และใช้ Role-Based Access Control (RBAC)"
+      },
+      "tags": [
+        "iam",
+        "privilege-creep",
+        "access-review"
+      ]
+    },
+    {
+      "id": "CC-S001-D3-020",
+      "domain_id": 3,
+      "domain_name": "Identity and Access Management (IAM) Concepts",
+      "subtopic": "Logging and Monitoring Access",
+      "concept_key": "iam-audit-privileged-account-activity-review",
+      "difficulty": "medium",
+      "question_type": "multiple",
+      "is_scenario": true,
+      "question": "A security operations team is establishing mandatory auditing procedures for all domain administrator and root accounts across enterprise cloud environments. Which TWO monitoring controls are essential to detect unauthorized privileged activity? (Select TWO.)",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Permit administrators to delete their own audit logs to preserve disk storage capacity"
+        },
+        {
+          "id": "o2",
+          "text": "Send all privileged account authentication logs to an immutable write-once centralized SIEM"
+        },
+        {
+          "id": "o3",
+          "text": "Exempt all senior executives from multi-factor authentication mandates"
+        },
+        {
+          "id": "o4",
+          "text": "Allow service accounts to operate with default manufacturer passwords"
+        },
+        {
+          "id": "o5",
+          "text": "Generate automated alerts for off-hours privilege elevation and administrative role assignment changes"
+        }
+      ],
+      "correct_answers": [
+        "o2",
+        "o5"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "ในการเฝ้าระวังบัญชีสิทธิ์สูง (Privileged accounts) ข้อมูล Log การใช้งานจะต้องถูกส่งไปยังระบบ SIEM ส่วนกลางที่ไม่สามารถแก้ไขหรือลบได้ (Immutable / Write-Once) และต้องมีการตั้งค่าแจ้งเตือนอัตโนมัติเมื่อเกิดกิจกรรมที่มีความเสี่ยงสูง เช่น การเลื่อนขั้นสิทธิ์นอกเวลาทำการ หรือการเปลี่ยนแปลงบทบาทผู้ดูแลระบบ",
+        "option_explanations": {
+          "o1": "การอนุญาตให้แอดมินลบ Log ของตัวเองเปิดโอกาสให้ผู้โจมตีทำลายหลักฐาน",
+          "o2": "การส่ง Log ไปยังศูนย์กลางที่แก้ไขไม่ได้ (Immutable SIEM) รับประกันความถูกต้องของหลักฐาน",
+          "o3": "การยกเว้นผู้บริหารจากการทำ MFA เพิ่มความเสี่ยงต่อการถูกยึดบัญชี",
+          "o4": "การใช้รหัสผ่านเริ่มต้นเป็นความผิดพลาดร้ายแรงด้านความมั่นคงปลอดภัย",
+          "o5": "การแจ้งเตือนอัตโนมัติเมื่อมีการปรับเปลี่ยนสิทธิ์หรือใช้งานนอกเวลาทำการช่วยตรวจจับพฤติกรรมผิดปกติได้ทันที"
+        },
+        "key_takeaway": "การควบคุม Privileged Accounts ต้องมี Centralized Immutable Logging และ Real-time Alerting",
+        "exam_tip": "Log สำหรับตรวจสอบสิทธิ์สูงต้องแยกเก็บต่างหากและผู้ดูแลระบบทั่วไปต้องไม่มีสิทธิ์ลบ"
+      },
+      "tags": [
+        "iam-monitoring",
+        "privileged-accounts",
+        "siem"
+      ]
+    },
+    {
+      "id": "CC-S001-D4-001",
+      "domain_id": 4,
+      "domain_name": "Networking and Cloud Security Concepts",
+      "subtopic": "OSI and TCP/IP Models",
+      "concept_key": "osi-model-data-link-mac-addressing",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "At which layer of the Open Systems Interconnection (OSI) reference model do network interface card physical Media Access Control (MAC) addresses operate to deliver frames between locally connected nodes?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Layer 2 - Data Link Layer"
+        },
+        {
+          "id": "o2",
+          "text": "Layer 3 - Network Layer"
+        },
+        {
+          "id": "o3",
+          "text": "Layer 4 - Transport Layer"
+        },
+        {
+          "id": "o4",
+          "text": "Layer 7 - Application Layer"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Layer 2 หรือ Data Link Layer ของ OSI model ทำหน้าที่ส่งเฟรมข้อมูล (Frames) ระหว่างโหนดที่เชื่อมต่อกันในเครือข่ายท้องถิ่นเดียวกันโดยใช้ที่อยู่ฮาร์ดแวร์กายภาพคือ Media Access Control (MAC) Address",
+        "option_explanations": {
+          "o1": "Data Link Layer (Layer 2) ใช้ MAC address และส่งข้อมูลในรูปของ Frames",
+          "o2": "Network Layer (Layer 3) ทำงานกับ IP address และแพ็กเก็ต (Packets)",
+          "o3": "Transport Layer (Layer 4) ดูแลการส่งข้อมูลระหว่างโฮสต์ด้วยพอร์ตและเซกเมนต์ เช่น TCP/UDP",
+          "o4": "Application Layer (Layer 7) เป็นชั้นติดต่อกับผู้ใช้และแอปพลิเคชัน เช่น HTTP/DNS"
+        },
+        "key_takeaway": "Layer 2 = Data Link Layer ทำงานกับ MAC Address และ Frames (สวิตช์ทำงานที่นี่)",
+        "exam_tip": "จำหน่วยข้อมูล (PDU): Layer 1 = Bits, Layer 2 = Frames, Layer 3 = Packets, Layer 4 = Segments"
+      },
+      "tags": [
+        "osi-model",
+        "data-link-layer",
+        "mac-address"
+      ]
+    },
+    {
+      "id": "CC-S001-D4-002",
+      "domain_id": 4,
+      "domain_name": "Networking and Cloud Security Concepts",
+      "subtopic": "OSI and TCP/IP Models",
+      "concept_key": "osi-model-transport-tcp-vs-udp-handshake",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A voice-over-IP conference application prioritizes low-latency audio transmission over guaranteed packet delivery, accepting minor packet loss to prevent audible delay. Which Transport layer protocol is selected for this real-time stream?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Transmission Control Protocol (TCP)"
+        },
+        {
+          "id": "o2",
+          "text": "User Datagram Protocol (UDP)"
+        },
+        {
+          "id": "o3",
+          "text": "Internet Control Message Protocol (ICMP)"
+        },
+        {
+          "id": "o4",
+          "text": "Address Resolution Protocol (ARP)"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "User Datagram Protocol (UDP) เป็นโปรโตคอลในระดับ Transport Layer ที่เป็น Connectionless และไม่มีการยืนยันการรับส่ง (No handshake/acknowledgment) จึงมีความเร็วสูงและ Latency ต่ำ เหมาะกับแอปพลิเคชันถ่ายทอดสดเสียงและวิดีโอ (VoIP/Streaming) ที่ยอมรับข้อมูลสูญหายได้บ้างแต่ไม่ยอมให้เกิดความล่าช้า",
+        "option_explanations": {
+          "o1": "TCP เป็น Connection-oriented ที่มีการจับมือ 3 ขั้นตอนและส่งข้อมูลซ้ำ จึงมี Latency สูงกว่า",
+          "o2": "UDP เน้นความเร็ว ไม่รอตรวจสอบความถูกต้อง เหมาะกับ VoIP และการสตรีมมิงสด",
+          "o3": "ICMP ทำงานที่ระดับ Network Layer ใช้ส่งข้อมูลสถานะการเชื่อมต่อ เช่น คำสั่ง ping",
+          "o4": "ARP ทำงานที่รอยต่อ Layer 2/3 ใช้จับคู่ IP Address กับ MAC Address"
+        },
+        "key_takeaway": "TCP = เน้นความถูกต้อง ชัวร์ ไม่หาย (Reliable) / UDP = เน้นเร็ว ไม่รอ ไม่ส่งซ้ำ (Fast/Low Latency)",
+        "exam_tip": "แอปพลิเคชันอย่าง DNS queries, VoIP, Video streaming และ Gaming มักใช้ UDP เป็นหลัก"
+      },
+      "tags": [
+        "tcp-ip",
+        "transport-layer",
+        "udp"
+      ]
+    },
+    {
+      "id": "CC-S001-D4-003",
+      "domain_id": 4,
+      "domain_name": "Networking and Cloud Security Concepts",
+      "subtopic": "Common Protocols and Ports, IPv4/IPv6",
+      "concept_key": "network-ports-https-ssh-dns-dhcp",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "Which standard network port is designated for encrypted web browser communications using Hypertext Transfer Protocol Secure (HTTPS)?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Port 22"
+        },
+        {
+          "id": "o2",
+          "text": "Port 53"
+        },
+        {
+          "id": "o3",
+          "text": "Port 443"
+        },
+        {
+          "id": "o4",
+          "text": "Port 80"
+        }
+      ],
+      "correct_answers": [
+        "o3"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Port 443 (TCP) เป็นพอร์ตมาตรฐานสากลที่กำหนดไว้สำหรับการรับส่งข้อมูลเว็บบราวเซอร์แบบเข้ารหัสผ่าน HTTPS (TLS/SSL)",
+        "option_explanations": {
+          "o1": "Port 22 เป็นพอร์ตสำหรับ Secure Shell (SSH) และ SFTP",
+          "o2": "Port 53 เป็นพอร์ตสำหรับ Domain Name System (DNS)",
+          "o3": "Port 443 คือพอร์ตมาตรฐานของ HTTPS",
+          "o4": "Port 80 เป็นพอร์ตสำหรับ HTTP แบบไม่เข้ารหัส (Cleartext)"
+        },
+        "key_takeaway": "HTTPS ทำงานบน Port 443 / HTTP ทำงานบน Port 80 / SSH ทำงานบน Port 22 / DNS ทำงานบน Port 53",
+        "exam_tip": "พอร์ตที่ต้องจำขึ้นใจสำหรับ CC: 20/21 (FTP), 22 (SSH), 23 (Telnet), 25 (SMTP), 53 (DNS), 80 (HTTP), 443 (HTTPS)"
+      },
+      "tags": [
+        "ports",
+        "protocols",
+        "https"
+      ]
+    },
+    {
+      "id": "CC-S001-D5-001",
+      "domain_id": 5,
+      "domain_name": "Security Operations and Incident Response",
+      "subtopic": "Data Lifecycle, Classification, Handling, Retention, Destruction",
+      "concept_key": "data-destruction-degaussing-magnetic-sanitization",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A decommissioning facility must permanently sanitize retired magnetic tape reels and spinning mechanical hard disk drives containing top secret telemetry data before the equipment leaves the secure area. Which physical sanitization method neutralizes magnetic domains to make data unrecoverable?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Re-formatting the partition table using a quick format command"
+        },
+        {
+          "id": "o2",
+          "text": "Moving the files to a temporary recycle folder"
+        },
+        {
+          "id": "o3",
+          "text": "Painting the drive casing with non-conductive polyurethane"
+        },
+        {
+          "id": "o4",
+          "text": "Degaussing using a certified high-intensity electromagnetic field"
+        }
+      ],
+      "correct_answers": [
+        "o4"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Degaussing (การล้างอำนาจแม่เหล็ก) คือการใช้สนามแม่เหล็กความเข้มข้นสูงเพื่อทำลายขั้วแม่เหล็กบนอุปกรณ์จัดเก็บข้อมูลประเภทแม่เหล็ก (Magnetic media เช่น ฮาร์ดดิสก์แบบจานหมุน หรือแถบแม่เหล็ก) ทำให้ข้อมูลสูญหายอย่างถาวรและไม่สามารถกู้คืนได้อีก",
+        "option_explanations": {
+          "o1": "Quick format เป็นเพียงการล้างสารบัญตารางไฟล์ ข้อมูลจริงยังคงอยู่บนจานแม่เหล็ก",
+          "o2": "การย้ายลงถังขยะไม่ได้เป็นการทำลายข้อมูลจริง สามารถกู้กลับมาได้ง่ายดาย",
+          "o3": "การทาสีเคสด้านนอกไม่มีผลต่อข้อมูลแม่เหล็กที่อยู่ภายในตัวไดรฟ์",
+          "o4": "Degaussing ใช้สนามแม่เหล็กพลังงานสูงเพื่อทำลายการจัดเรียงอนุภาคแม่เหล็กอย่างถาวร"
+        },
+        "key_takeaway": "Degaussing ใช้สำหรับสื่อแม่เหล็ก (Magnetic media) เพื่อลบข้อมูลอย่างสิ้นเชิง แต่ใช้ไม่ได้กับ SSD (Flash)",
+        "exam_tip": "สำหรับสื่อบันทึกข้อมูลแบบแม่เหล็ก การทำ Degaussing หรือการบดทำลายทางกายภาพ (Disintegration/Incineration) เป็นวิธีที่ปลอดภัยที่สุด"
+      },
+      "tags": [
+        "data-destruction",
+        "sanitization",
+        "degaussing"
+      ]
+    },
+    {
+      "id": "CC-S001-D5-002",
+      "domain_id": 5,
+      "domain_name": "Security Operations and Incident Response",
+      "subtopic": "Data Lifecycle, Classification, Handling, Retention, Destruction",
+      "concept_key": "data-handling-data-in-transit-tls-protection",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "In the data security lifecycle, what operational state describes information traversing corporate networks or the public Internet, and which cryptographic protocol is predominantly used to protect it?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Data in use, protected by CPU cache partitioning"
+        },
+        {
+          "id": "o2",
+          "text": "Data in transit, protected by Transport Layer Security (TLS)"
+        },
+        {
+          "id": "o3",
+          "text": "Data at rest, protected by optical drive burning"
+        },
+        {
+          "id": "o4",
+          "text": "Data in dormancy, protected by symmetric hash salts"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "ข้อมูลที่กำลังเดินทางข้ามเครือข่ายเรียกว่า Data in transit (หรือ Data in motion) ซึ่งมาตรการหลักในการป้องกันการดักจับและแก้ไขข้อมูลระหว่างทางคือการใช้โปรโตคอลเข้ารหัสการสื่อสารอย่าง Transport Layer Security (TLS)",
+        "option_explanations": {
+          "o1": "Data in use คือข้อมูลที่กำลังถูกประมวลผลอยู่ในหน่วยความจำแรมหรือซีพียู",
+          "o2": "Data in transit คือข้อมูลที่กำลังเคลื่อนที่ในเครือข่าย ปกป้องด้วยโปรโตคอล TLS อย่างเหมาะสม",
+          "o3": "Data at rest คือข้อมูลที่ถูกจัดเก็บบนสื่อบันทึกข้อมูล เช่น Storage/Hard drive",
+          "o4": "Data in dormancy ไม่ใช่สถานะมาตรฐานของข้อมูลในวงจรความปลอดภัย"
+        },
+        "key_takeaway": "3 สถานะของข้อมูล: Data at rest (จัดเก็บ), Data in transit (เคลื่อนที่ในเครือข่าย), Data in use (กำลังประมวลผล)",
+        "exam_tip": "Data in transit มักจับคู่กับ TLS/IPsec ส่วน Data at rest มักจับคู่กับ AES/Full Disk Encryption"
+      },
+      "tags": [
+        "data-states",
+        "data-in-transit",
+        "tls"
+      ]
+    },
+    {
+      "id": "CC-S001-D5-003",
+      "domain_id": 5,
+      "domain_name": "Security Operations and Incident Response",
+      "subtopic": "Encryption and DLP",
+      "concept_key": "crypto-asymmetric-public-private-key-exchange",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "Which cryptographic principle characterizes asymmetric encryption systems such as RSA?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A single secret key is shared across both sender and receiver for encryption and decryption"
+        },
+        {
+          "id": "o2",
+          "text": "Encrypted text can be converted back to plaintext using simple reversible bit rotation without any key"
+        },
+        {
+          "id": "o3",
+          "text": "Data is transformed into fixed-length outputs that can never be reversed under any circumstance"
+        },
+        {
+          "id": "o4",
+          "text": "Two mathematically mathematically related keys are used, where data encrypted with the public key can only be decrypted by the matching private key"
+        }
+      ],
+      "correct_answers": [
+        "o4"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Asymmetric encryption (การเข้ารหัสแบบอสมมาตร หรือ Public Key Cryptography) ใช้คู่กุญแจสองดอกที่มีความสัมพันธ์ทางคณิตศาสตร์กัน ได้แก่ Public key (กุญแจสาธารณะที่เปิดเผยได้) และ Private key (กุญแจส่วนตัวที่ต้องเก็บเป็นความลับ) โดยข้อมูลที่เข้ารหัสด้วยกุญแจสาธารณะจะสามารถถอดรหัสได้ด้วยกุญแจส่วนตัวที่เข้าคู่กันเท่านั้น",
+        "option_explanations": {
+          "o1": "การใช้กุญแจดอกเดียวร่วมกันคือหลักการของ Symmetric encryption",
+          "o2": "การหมุนบิตกลับไปมาโดยไม่มีกุญแจคือ Obfuscation หรือ Caesar cipher ซึ่งไม่ใช่ระบบเข้ารหัสที่ปลอดภัย",
+          "o3": "ผลลัพธ์ขนาดคงที่และไม่สามารถแปลงกลับได้คือนิยามของ Hashing",
+          "o4": "การใช้คู่กุญแจ Public/Private คือนิยามและหลักการพื้นฐานของ Asymmetric encryption"
+        },
+        "key_takeaway": "Symmetric = กุญแจดอกเดียว (เร็ว แต่แจกจ่ายกุญแจยาก) / Asymmetric = กุญแจคู่ Public/Private (แก้ปัญหาแจกจ่ายกุญแจ)",
+        "exam_tip": "ถ้าต้องการ Confidentiality ผู้ส่งจะเข้ารหัสด้วย Public key ของผู้รับ / ถ้าต้องการ Digital Signature ผู้ส่งจะเซ็นด้วย Private key ของตนเอง"
+      },
+      "tags": [
+        "cryptography",
+        "asymmetric-encryption",
+        "public-key"
+      ]
+    }
+  ]
+};
+
+/**
+ * ISC2 CC Mock Exam Simulator - Core Application Script
+ * Vanilla JavaScript (ES2020) - 100% Offline & File:// compatible
+ */
+
+'use strict';
+
+// ============================================================================
+// CONSTANTS & DEFINITIONS
+// ============================================================================
+const DOMAIN_NAMES = {
+  1: "Security Principles",
+  2: "Security Governance",
+  3: "Identity and Access Management (IAM) Concepts",
+  4: "Networking and Cloud Security Concepts",
+  5: "Security Operations and Incident Response"
+};
+
+const DOMAIN_WEIGHTS = {
+  1: 0.24,
+  2: 0.173,
+  3: 0.20,
+  4: 0.213,
+  5: 0.173
+};
+
+const STORAGE_KEYS = {
+  POOL: 'isc2_cc_pool',
+  POOL_REMEMBER: 'isc2_cc_remember_pool',
+  CONFIG: 'isc2_cc_config',
+  SESSION: 'isc2_cc_active_session',
+  HISTORY: 'isc2_cc_history',
+  THEME: 'isc2_cc_theme'
+};
+
+// ============================================================================
+// SAFE STORAGE (with in-memory fallback)
+// ============================================================================
+const memoryStore = {};
+const safeStorage = {
+  getItem(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return memoryStore[key] || null;
+    }
+  },
+  setItem(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      memoryStore[key] = String(value);
+    }
+  },
+  removeItem(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {
+      delete memoryStore[key];
+    }
+  }
+};
+
+// ============================================================================
+// CRYPTOGRAPHICALLY SECURE RANDOM
+// ============================================================================
+function secureRandomInt(max) {
+  if (max <= 1) return 0;
+  const array = new Uint32Array(1);
+  const maxSafe = 0xFFFFFFFF - (0xFFFFFFFF % max);
+  let val;
+  do {
+    window.crypto.getRandomValues(array);
+    val = array[0];
+  } while (val >= maxSafe);
+  return val % max;
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = secureRandomInt(i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// ============================================================================
+// SAFE DOM BUILDERS (XSS Prevention - No innerHTML for data)
+// ============================================================================
+function el(tag, attrs = {}, children = []) {
+  const element = document.createElement(tag);
+  for (const [key, val] of Object.entries(attrs)) {
+    if (key === 'className') {
+      element.className = val;
+    } else if (key === 'dataset') {
+      for (const [dKey, dVal] of Object.entries(val)) {
+        element.dataset[dKey] = dVal;
+      }
+    } else if (key.startsWith('on') && typeof val === 'function') {
+      element.addEventListener(key.slice(2).toLowerCase(), val);
+    } else if (key === 'style' && typeof val === 'object') {
+      Object.assign(element.style, val);
+    } else if (typeof val === 'boolean') {
+      if (val) element.setAttribute(key, '');
+    } else {
+      element.setAttribute(key, val);
+    }
+  }
+  for (const child of children) {
+    if (typeof child === 'string' || typeof child === 'number') {
+      element.appendChild(document.createTextNode(String(child)));
+    } else if (child instanceof Node) {
+      element.appendChild(child);
+    }
+  }
+  return element;
+}
+
+function textEl(tag, text, className = '') {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = (text !== undefined && text !== null) ? String(text) : '';
+  return element;
+}
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+
+  const toast = el('div', { className: `toast toast-${type}` });
+  const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️';
+  toast.appendChild(textEl('span', icon));
+  toast.appendChild(textEl('span', message));
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transition = 'opacity 0.3s ease';
+    setTimeout(() => {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 300);
+  }, 3500);
+}
+
+function announceAria(text) {
+  const region = document.getElementById('ariaLiveRegion');
+  if (region) {
+    region.textContent = '';
+    setTimeout(() => {
+      region.textContent = text;
+    }, 50);
+  }
+}
+
+// ============================================================================
+// APPLICATION STATE
+// ============================================================================
+const STATE = {
+  pool: [],                // Array of normalized question objects
+  poolSets: {},            // Set of set_ids -> count
+  poolDuplicatesSkipped: 0,
+  poolErrorsSkipped: 0,
+  importErrors: [],        // List of error strings
+  
+  theme: 'light',
+  currentView: 'pool',     // 'pool' | 'setup' | 'exam' | 'result' | 'review'
+
+  config: {
+    mode: 'exam',          // 'exam' | 'practice'
+    questionCountType: 'all', // 'all' | '25' | '50' | '100' | 'custom'
+    customQuestionCount: 15,
+    domains: [1, 2, 3, 4, 5],
+    difficulties: ['easy', 'medium', 'hard'],
+    weighted: true,
+    shuffleQ: true,
+    shuffleO: true,
+    timerEnabled: true,
+    timerMinutes: 18,
+    passThreshold: 70,
+    hideDomain: true
+  },
+
+  session: null,           // Active exam session
+  lastFinishedSession: null,
+
+  reviewFilter: 'all',     // 'all' | 'incorrect' | 'correct' | 'unanswered' | 'flagged'
+  reviewDomain: 'all',
+
+  history: []              // Up to 20 past attempts
+};
+window.STATE = STATE;
+
+// ============================================================================
+// SCHEMA VALIDATOR
+// ============================================================================
+function validateQuestion(q, sourceName, index) {
+  const errors = [];
+  const qLabel = (q && q.id) ? `ข้อ ${q.id}` : `ข้อลำดับที่ ${index + 1}`;
+
+  if (!q || typeof q !== 'object') {
+    return { valid: false, errors: [`${sourceName} [${qLabel}]: ข้อมูลข้อสอบต้องเป็น Object`] };
+  }
+
+  // 1. Check ID
+  if (!q.id || typeof q.id !== 'string' || !q.id.trim()) {
+    errors.push(`${sourceName} [${qLabel}]: ฟิลด์ 'id' ขาดหายไปหรือไม่ถูกต้อง`);
+  }
+
+  // 2. Check domain_id
+  const dId = Number(q.domain_id);
+  if (!dId || ![1, 2, 3, 4, 5].includes(dId)) {
+    errors.push(`${sourceName} [${qLabel}]: ฟิลด์ 'domain_id' ต้องเป็นตัวเลขระหว่าง 1 ถึง 5 (พบ: ${q.domain_id})`);
+  }
+
+  // 3. Check question stem
+  if (!q.question || typeof q.question !== 'string' || !q.question.trim()) {
+    errors.push(`${sourceName} [${qLabel}]: ฟิลด์ 'question' ขาดหายไปหรือเป็นข้อความว่าง`);
+  }
+
+  // 4. Check question_type
+  if (!['single', 'multiple'].includes(q.question_type)) {
+    errors.push(`${sourceName} [${qLabel}]: ฟิลด์ 'question_type' ต้องเป็น 'single' หรือ 'multiple' (พบ: ${q.question_type})`);
+  }
+
+  // 5. Check options
+  if (!Array.isArray(q.options) || q.options.length < 2) {
+    errors.push(`${sourceName} [${qLabel}]: ฟิลด์ 'options' ต้องเป็น Array ที่มีตัวเลือกอย่างน้อย 2 ตัวเลือก`);
+  } else {
+    const optIds = new Set();
+    q.options.forEach((opt, oIdx) => {
+      if (!opt || typeof opt !== 'object' || !opt.id || !opt.text || !String(opt.text).trim()) {
+        errors.push(`${sourceName} [${qLabel}]: ตัวเลือกลำดับที่ ${oIdx + 1} ขาด 'id' หรือ 'text'`);
+      } else {
+        optIds.add(String(opt.id));
+      }
+    });
+
+    // 6. Check correct_answers
+    if (!Array.isArray(q.correct_answers) || q.correct_answers.length === 0) {
+      errors.push(`${sourceName} [${qLabel}]: ฟิลด์ 'correct_answers' ต้องเป็น Array และมีอย่างน้อย 1 คำตอบ`);
+    } else {
+      q.correct_answers.forEach(ca => {
+        if (!optIds.has(String(ca))) {
+          errors.push(`${sourceName} [${qLabel}]: คำตอบที่ถูกต้อง '${ca}' ไม่ตรงกับ id ตัวเลือกใดเลย`);
+        }
+      });
+      if (q.question_type === 'single' && q.correct_answers.length !== 1) {
+        errors.push(`${sourceName} [${qLabel}]: คำถามประเภท 'single' ต้องมีคำตอบที่ถูกต้อง 1 ข้อ (พบ: ${q.correct_answers.length})`);
+      }
+      if (q.question_type === 'multiple' && q.correct_answers.length < 2) {
+        errors.push(`${sourceName} [${qLabel}]: คำถามประเภท 'multiple' ต้องมีคำตอบที่ถูกต้องอย่างน้อย 2 ข้อ`);
+      }
+    }
+  }
+
+  // 7. Check explanation_th
+  if (!q.explanation_th || typeof q.explanation_th !== 'object') {
+    errors.push(`${sourceName} [${qLabel}]: ฟิลด์ 'explanation_th' ขาดหายไปหรือไม่เป็น Object`);
+  } else {
+    if (!q.explanation_th.correct_reason || typeof q.explanation_th.correct_reason !== 'string') {
+      errors.push(`${sourceName} [${qLabel}]: explanation_th ขาดฟิลด์ 'correct_reason'`);
+    }
+    if (!q.explanation_th.key_takeaway || typeof q.explanation_th.key_takeaway !== 'string') {
+      errors.push(`${sourceName} [${qLabel}]: explanation_th ขาดฟิลด์ 'key_takeaway'`);
+    }
+  }
+
+  if (errors.length > 0) {
+    return { valid: false, errors };
+  }
+
+  // Normalize valid question object
+  const normalized = {
+    id: String(q.id).trim(),
+    domain_id: dId,
+    domain_name: q.domain_name || DOMAIN_NAMES[dId] || `Domain ${dId}`,
+    subtopic: q.subtopic || 'General',
+    concept_key: q.concept_key || '',
+    difficulty: ['easy', 'medium', 'hard'].includes(q.difficulty) ? q.difficulty : 'medium',
+    question_type: q.question_type,
+    is_scenario: Boolean(q.is_scenario),
+    question: String(q.question),
+    options: q.options.map(opt => ({ id: String(opt.id), text: String(opt.text) })),
+    correct_answers: q.correct_answers.map(String),
+    lock_option_order: Boolean(q.lock_option_order),
+    explanation_th: {
+      correct_reason: String(q.explanation_th.correct_reason || ''),
+      option_explanations: (q.explanation_th.option_explanations && typeof q.explanation_th.option_explanations === 'object')
+        ? q.explanation_th.option_explanations
+        : {},
+      key_takeaway: String(q.explanation_th.key_takeaway || ''),
+      exam_tip: q.explanation_th.exam_tip ? String(q.explanation_th.exam_tip) : ''
+    },
+    tags: Array.isArray(q.tags) ? q.tags : [],
+    set_id: q.set_id || (sourceName ? sourceName.replace(/\.json$/i, '') : 'default-set')
+  };
+
+  return { valid: true, question: normalized };
+}
+
+// ============================================================================
+// QUESTION POOL MANAGER
+// ============================================================================
+function importJSONText(jsonString, sourceName = 'Input') {
+  let parsed;
+  try {
+    parsed = JSON.parse(jsonString);
+  } catch (err) {
+    const errorMsg = `ไฟล์/ข้อมูล ${sourceName}: รูปแบบ JSON ไม่ถูกต้อง (Syntax Error: ${err.message})`;
+    STATE.importErrors.push(errorMsg);
+    renderImportErrors();
+    showToast(`รูปแบบ JSON ไม่ถูกต้องใน ${sourceName}`, 'error');
+    return { added: 0, duplicates: 0, errors: 1 };
+  }
+
+  let rawQuestions = [];
+  let metaSetId = null;
+
+  if (Array.isArray(parsed)) {
+    rawQuestions = parsed;
+  } else if (parsed && typeof parsed === 'object') {
+    if (Array.isArray(parsed.questions)) {
+      rawQuestions = parsed.questions;
+      if (parsed.meta && parsed.meta.set_id) {
+        metaSetId = parsed.meta.set_id;
+      }
+    } else {
+      const errorMsg = `ไฟล์ ${sourceName}: ไม่พบ Array 'questions' หรือรูปแบบที่รองรับ`;
+      STATE.importErrors.push(errorMsg);
+      renderImportErrors();
+      showToast(`ไม่พบข้อสอบใน ${sourceName}`, 'error');
+      return { added: 0, duplicates: 0, errors: 1 };
+    }
+  } else {
+    const errorMsg = `ไฟล์ ${sourceName}: โครงสร้าง JSON ต้องเป็น Object หรือ Array`;
+    STATE.importErrors.push(errorMsg);
+    renderImportErrors();
+    return { added: 0, duplicates: 0, errors: 1 };
+  }
+
+  const existingIds = new Set(STATE.pool.map(q => q.id));
+  let addedCount = 0;
+  let dupeCount = 0;
+  let errCount = 0;
+
+  rawQuestions.forEach((rawQ, idx) => {
+    if (metaSetId && rawQ && typeof rawQ === 'object' && !rawQ.set_id) {
+      rawQ.set_id = metaSetId;
+    }
+
+    const valResult = validateQuestion(rawQ, sourceName, idx);
+    if (!valResult.valid) {
+      errCount++;
+      STATE.poolErrorsSkipped++;
+      STATE.importErrors.push(...valResult.errors);
+      return;
+    }
+
+    const q = valResult.question;
+    if (existingIds.has(q.id)) {
+      dupeCount++;
+      STATE.poolDuplicatesSkipped++;
+      return;
+    }
+
+    existingIds.add(q.id);
+    STATE.pool.push(q);
+    addedCount++;
+
+    const sId = q.set_id || 'unknown-set';
+    STATE.poolSets[sId] = (STATE.poolSets[sId] || 0) + 1;
+  });
+
+  if (document.getElementById('savePoolToggle')?.checked) {
+    persistPool();
+  }
+
+  updatePoolUI();
+  renderImportErrors();
+
+  if (addedCount > 0) {
+    showToast(`นำเข้าสำเร็จ ${addedCount} ข้อ${dupeCount > 0 ? ` (ข้ามข้อซ้ำ ${dupeCount})` : ''}`, 'success');
+  } else if (dupeCount > 0 && errCount === 0) {
+    showToast(`ข้อสอบทั้งหมด (${dupeCount} ข้อ) ซ้ำกับใน Pool แล้ว`, 'warning');
+  } else {
+    showToast(`ไม่สามารถนำเข้าข้อสอบได้ พบ ${errCount} ข้อผิดพลาด`, 'error');
+  }
+
+  return { added: addedCount, duplicates: dupeCount, errors: errCount };
+}
+
+function persistPool() {
+  try {
+    safeStorage.setItem(STORAGE_KEYS.POOL, JSON.stringify(STATE.pool));
+    safeStorage.setItem(STORAGE_KEYS.POOL_REMEMBER, 'true');
+  } catch (e) {
+    console.warn('Could not persist pool to storage:', e);
+  }
+}
+
+function loadPersistedPool() {
+  const remember = safeStorage.getItem(STORAGE_KEYS.POOL_REMEMBER);
+  if (remember === 'false') {
+    const toggle = document.getElementById('savePoolToggle');
+    if (toggle) toggle.checked = false;
+    return;
+  }
+
+  const saved = safeStorage.getItem(STORAGE_KEYS.POOL);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        STATE.pool = [];
+        STATE.poolSets = {};
+        parsed.forEach(q => {
+          STATE.pool.push(q);
+          const sId = q.set_id || 'default-set';
+          STATE.poolSets[sId] = (STATE.poolSets[sId] || 0) + 1;
+        });
+        updatePoolUI();
+      }
+    } catch (e) {
+      console.warn('Failed to parse persisted pool:', e);
+    }
+  }
+}
+
+function clearPool() {
+  STATE.pool = [];
+  STATE.poolSets = {};
+  STATE.poolDuplicatesSkipped = 0;
+  STATE.poolErrorsSkipped = 0;
+  STATE.importErrors = [];
+  safeStorage.removeItem(STORAGE_KEYS.POOL);
+  updatePoolUI();
+  renderImportErrors();
+  showToast('ล้าง Question Pool เรียบร้อยแล้ว', 'info');
+}
+
+function updatePoolUI() {
+  const total = STATE.pool.length;
+  document.getElementById('headerPoolCount').textContent = total;
+  document.getElementById('statTotalQ').textContent = total;
+  document.getElementById('statDupesCount').textContent = STATE.poolDuplicatesSkipped;
+  document.getElementById('statErrorsCount').textContent = STATE.poolErrorsSkipped;
+  document.getElementById('statSetsCount').textContent = Object.keys(STATE.poolSets).length;
+
+  // Domain breakdown
+  const domainCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  const diffCounts = { easy: 0, medium: 0, hard: 0 };
+
+  STATE.pool.forEach(q => {
+    if (domainCounts[q.domain_id] !== undefined) domainCounts[q.domain_id]++;
+    if (diffCounts[q.difficulty] !== undefined) diffCounts[q.difficulty]++;
+  });
+
+  const domainsWithQuestions = Object.values(domainCounts).filter(c => c > 0).length;
+  document.getElementById('statDomainsCount').textContent = `${domainsWithQuestions}/5`;
+
+  // Domain badges
+  const domainContainer = document.getElementById('poolDomainBadges');
+  domainContainer.innerHTML = '';
+  for (let d = 1; d <= 5; d++) {
+    const badge = el('div', { className: `pill ${domainCounts[d] > 0 ? 'pill-primary' : 'pill-neutral'}` }, [
+      textEl('span', `D${d}: ${domainCounts[d]} ข้อ`)
+    ]);
+    badge.title = `${DOMAIN_NAMES[d]}: ${domainCounts[d]} ข้อ`;
+    domainContainer.appendChild(badge);
+  }
+
+  // Difficulty badges
+  const diffContainer = document.getElementById('poolDifficultyBadges');
+  diffContainer.innerHTML = '';
+  const diffLabels = { easy: 'ง่าย (Easy)', medium: 'ปานกลาง (Medium)', hard: 'ยาก (Hard)' };
+  const diffPills = { easy: 'pill-success', medium: 'pill-warning', hard: 'pill-danger' };
+  ['easy', 'medium', 'hard'].forEach(diff => {
+    const badge = el('div', { className: `pill ${diffCounts[diff] > 0 ? diffPills[diff] : 'pill-neutral'}` }, [
+      textEl('span', `${diffLabels[diff]}: ${diffCounts[diff]} ข้อ`)
+    ]);
+    diffContainer.appendChild(badge);
+  });
+
+  // Enable/disable proceed button
+  const btnProceed = document.getElementById('btnProceedSetup');
+  if (btnProceed) {
+    btnProceed.disabled = (total === 0);
+  }
+}
+
+function renderImportErrors() {
+  const container = document.getElementById('importErrorsContainer');
+  const list = document.getElementById('importErrorsList');
+  if (!container || !list) return;
+
+  if (STATE.importErrors.length === 0) {
+    container.classList.add('hidden');
+    list.innerHTML = '';
+    return;
+  }
+
+  container.classList.remove('hidden');
+  list.innerHTML = '';
+  STATE.importErrors.slice(-15).forEach(err => {
+    const li = el('li', {}, [textEl('span', err)]);
+    list.appendChild(li);
+  });
+  if (STATE.importErrors.length > 15) {
+    const li = el('li', { style: { fontStyle: 'italic', marginTop: '0.25rem' } }, [
+      textEl('span', `...และอีก ${STATE.importErrors.length - 15} ข้อผิดพลาด`)
+    ]);
+    list.appendChild(li);
+  }
+}
+
+// ============================================================================
+// WEIGHTED & RANDOM QUESTION SAMPLING
+// ============================================================================
+function selectQuestions(pool, targetCount, activeDomains, activeDifficulties, isWeighted) {
+  const eligible = pool.filter(q =>
+    activeDomains.includes(q.domain_id) &&
+    activeDifficulties.includes(q.difficulty)
+  );
+
+  if (eligible.length === 0) return [];
+  if (targetCount >= eligible.length) return eligible;
+
+  if (!isWeighted) {
+    const shuffled = shuffleArray(eligible);
+    return shuffled.slice(0, targetCount);
+  }
+
+  // Group eligible by domain
+  const byDomain = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+  eligible.forEach(q => byDomain[q.domain_id].push(q));
+
+  const availableDomains = activeDomains.filter(d => byDomain[d].length > 0);
+  if (availableDomains.length === 0) return [];
+
+  const weightSum = availableDomains.reduce((sum, d) => sum + (DOMAIN_WEIGHTS[d] || 0.2), 0);
+
+  const targets = {};
+  let allocated = 0;
+  availableDomains.forEach(d => {
+    const rawTarget = Math.round((DOMAIN_WEIGHTS[d] / weightSum) * targetCount);
+    const capped = Math.min(rawTarget, byDomain[d].length);
+    targets[d] = capped;
+    allocated += capped;
+  });
+
+  // Adjust allocated to match targetCount exactly
+  while (allocated < targetCount) {
+    const canAdd = availableDomains.filter(d => targets[d] < byDomain[d].length);
+    if (canAdd.length === 0) break;
+    canAdd.sort((a, b) => (DOMAIN_WEIGHTS[b] || 0) - (DOMAIN_WEIGHTS[a] || 0));
+    targets[canAdd[0]]++;
+    allocated++;
+  }
+  while (allocated > targetCount) {
+    const canSub = availableDomains.filter(d => targets[d] > 0);
+    if (canSub.length === 0) break;
+    canSub.sort((a, b) => (DOMAIN_WEIGHTS[a] || 0) - (DOMAIN_WEIGHTS[b] || 0));
+    targets[canSub[0]]--;
+    allocated--;
+  }
+
+  let selected = [];
+  availableDomains.forEach(d => {
+    const shuffledDomain = shuffleArray(byDomain[d]);
+    selected = selected.concat(shuffledDomain.slice(0, targets[d]));
+  });
+
+  if (selected.length < targetCount) {
+    const selectedIds = new Set(selected.map(q => q.id));
+    const remainder = shuffleArray(eligible.filter(q => !selectedIds.has(q.id)));
+    selected = selected.concat(remainder.slice(0, targetCount - selected.length));
+  }
+
+  return selected;
+}
+
+// ============================================================================
+// EXAM SESSION INITIALIZATION
+// ============================================================================
+function prepareSessionQuestions(questions, shuffleQ, shuffleO) {
+  let orderedQ = [...questions];
+  if (shuffleQ) {
+    orderedQ = shuffleArray(orderedQ);
+  }
+
+  const optionLetters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  return orderedQ.map(q => {
+    let opts = [...q.options];
+    if (shuffleO && !q.lock_option_order) {
+      opts = shuffleArray(opts);
+    }
+
+    const displayOptions = opts.map((opt, idx) => ({
+      id: String(opt.id),
+      text: String(opt.text),
+      displayLabel: optionLetters[idx] || String(idx + 1)
+    }));
+
+    return {
+      id: q.id,
+      original: q,
+      displayOptions,
+      userAnswers: [], // Array of option IDs: ['o1', 'o2']
+      isFlagged: false,
+      isChecked: false,
+      isCorrect: null
+    };
+  });
+}
+
+function evaluateQuestionScore(qItem) {
+  const correct = [...qItem.original.correct_answers].sort();
+  const user = [...qItem.userAnswers].sort();
+  if (user.length === 0) return false;
+  if (user.length !== correct.length) return false;
+  return user.every((val, idx) => val === correct[idx]);
+}
+
+// ============================================================================
+// TIMER ENGINE
+// ============================================================================
+let timerInterval = null;
+let lastAnnouncedMinutes = new Set();
+
+function startTimer() {
+  stopTimer();
+  lastAnnouncedMinutes.clear();
+  updateTimerDisplay();
+  timerInterval = setInterval(tickTimer, 250);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function tickTimer() {
+  if (!STATE.session) return;
+  const now = Date.now();
+
+  if (STATE.session.timerEnabled) {
+    const remainingMs = STATE.session.endsAt - now;
+    if (remainingMs <= 0) {
+      stopTimer();
+      onTimeExpired();
+      return;
+    }
+    updateTimerDisplay(remainingMs, true);
+  } else {
+    const elapsedMs = now - STATE.session.startedAt;
+    updateTimerDisplay(elapsedMs, false);
+  }
+}
+
+function updateTimerDisplay(timeMs, isCountdown = true) {
+  const clockEl = document.getElementById('examClock');
+  const timeTextEl = document.getElementById('clockTime');
+  if (!clockEl || !timeTextEl) return;
+
+  if (timeMs === undefined) {
+    if (STATE.session?.timerEnabled) {
+      timeMs = Math.max(0, (STATE.session.endsAt || Date.now()) - Date.now());
+      isCountdown = true;
+    } else {
+      timeMs = Date.now() - (STATE.session?.startedAt || Date.now());
+      isCountdown = false;
+    }
+  }
+
+  const totalSec = Math.floor(Math.max(0, timeMs) / 1000);
+  const hours = Math.floor(totalSec / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
+  const seconds = totalSec % 60;
+
+  const hh = String(hours).padStart(2, '0');
+  const mm = String(minutes).padStart(2, '0');
+  const ss = String(seconds).padStart(2, '0');
+
+  timeTextEl.textContent = `${hh}:${mm}:${ss}`;
+
+  if (isCountdown) {
+    const totalRemainingMinutes = totalSec / 60;
+
+    clockEl.classList.remove('clock-warning', 'clock-critical');
+
+    if (totalRemainingMinutes <= 1.0) {
+      clockEl.classList.add('clock-critical');
+      if (!lastAnnouncedMinutes.has(1)) {
+        lastAnnouncedMinutes.add(1);
+        announceAria('เหลือเวลาอีก 1 นาที ข้อสอบจะถูกส่งอัตโนมัติเมื่อหมดเวลา');
+      }
+    } else if (totalRemainingMinutes <= 5.0) {
+      clockEl.classList.add('clock-critical');
+      if (!lastAnnouncedMinutes.has(5)) {
+        lastAnnouncedMinutes.add(5);
+        announceAria('เหลือเวลาอีก 5 นาที');
+      }
+    } else if (totalRemainingMinutes <= 10.0) {
+      clockEl.classList.add('clock-warning');
+      if (!lastAnnouncedMinutes.has(10)) {
+        lastAnnouncedMinutes.add(10);
+        announceAria('เหลือเวลาอีก 10 นาที');
+      }
+    }
+  } else {
+    clockEl.classList.remove('clock-warning', 'clock-critical');
+  }
+}
+
+function onTimeExpired() {
+  const modal = document.getElementById('modalTimeout');
+  if (modal) modal.classList.remove('hidden');
+  announceAria('หมดเวลาทำข้อสอบแล้ว ระบบได้ทำการส่งข้อสอบของคุณเรียบร้อย');
+  submitExam(true);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && STATE.session) {
+    tickTimer();
+  }
+});
+
+// ============================================================================
+// AUTO-SAVE & SESSION RECOVERY
+// ============================================================================
+function saveActiveSession() {
+  if (!STATE.session) {
+    safeStorage.removeItem(STORAGE_KEYS.SESSION);
+    return;
+  }
+
+  try {
+    const serialized = {
+      id: STATE.session.id,
+      mode: STATE.session.mode,
+      currentIndex: STATE.session.currentIndex,
+      timerEnabled: STATE.session.timerEnabled,
+      endsAt: STATE.session.endsAt,
+      startedAt: STATE.session.startedAt,
+      passThreshold: STATE.session.passThreshold,
+      hideDomain: STATE.session.hideDomain,
+      config: STATE.session.config,
+      questions: STATE.session.questions.map(q => ({
+        id: q.id,
+        userAnswers: q.userAnswers,
+        isFlagged: q.isFlagged,
+        isChecked: q.isChecked,
+        isCorrect: q.isCorrect,
+        displayOptions: q.displayOptions
+      }))
+    };
+    safeStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(serialized));
+  } catch (e) {
+    console.warn('Could not auto-save session:', e);
+  }
+}
+
+function clearSavedSession() {
+  safeStorage.removeItem(STORAGE_KEYS.SESSION);
+}
+
+function checkResumeSession() {
+  const saved = safeStorage.getItem(STORAGE_KEYS.SESSION);
+  if (!saved) return;
+
+  try {
+    const sessionData = JSON.parse(saved);
+    if (!sessionData || !Array.isArray(sessionData.questions) || sessionData.questions.length === 0) {
+      clearSavedSession();
+      return;
+    }
+
+    // Verify questions still exist in pool or reconstruct from questions
+    const poolMap = new Map(STATE.pool.map(q => [q.id, q]));
+    const canResume = sessionData.questions.every(sq => poolMap.has(sq.id));
+
+    if (!canResume && STATE.pool.length > 0) {
+      clearSavedSession();
+      return;
+    }
+
+    const modal = document.getElementById('modalResume');
+    const details = document.getElementById('resumeSessionDetails');
+    if (modal && details) {
+      const answeredCount = sessionData.questions.filter(q => q.userAnswers && q.userAnswers.length > 0).length;
+      const totalQ = sessionData.questions.length;
+      const modeLabel = sessionData.mode === 'practice' ? 'Practice Mode' : 'Exam Mode';
+      details.textContent = `${modeLabel} • ทำไปแล้ว ${answeredCount}/${totalQ} ข้อ`;
+      modal.classList.remove('hidden');
+    }
+  } catch (e) {
+    clearSavedSession();
+  }
+}
+
+function restoreSession() {
+  const saved = safeStorage.getItem(STORAGE_KEYS.SESSION);
+  if (!saved) return;
+
+  try {
+    const sessionData = JSON.parse(saved);
+    const poolMap = new Map(STATE.pool.map(q => [q.id, q]));
+
+    const restoredQuestions = sessionData.questions.map(sq => {
+      const original = poolMap.get(sq.id);
+      return {
+        id: sq.id,
+        original,
+        displayOptions: sq.displayOptions || original.options.map((opt, i) => ({
+          id: opt.id,
+          text: opt.text,
+          displayLabel: ['A', 'B', 'C', 'D', 'E'][i] || String(i + 1)
+        })),
+        userAnswers: sq.userAnswers || [],
+        isFlagged: Boolean(sq.isFlagged),
+        isChecked: Boolean(sq.isChecked),
+        isCorrect: sq.isCorrect
+      };
+    });
+
+    STATE.session = {
+      id: sessionData.id,
+      mode: sessionData.mode,
+      currentIndex: sessionData.currentIndex || 0,
+      timerEnabled: Boolean(sessionData.timerEnabled),
+      endsAt: sessionData.endsAt,
+      startedAt: sessionData.startedAt || Date.now(),
+      passThreshold: sessionData.passThreshold || 70,
+      hideDomain: Boolean(sessionData.hideDomain),
+      config: sessionData.config || {},
+      questions: restoredQuestions
+    };
+
+    const modal = document.getElementById('modalResume');
+    if (modal) modal.classList.add('hidden');
+
+    showView('exam');
+    startTimer();
+    renderCurrentQuestion();
+    showToast('กู้คืนข้อสอบที่ทำค้างไว้เรียบร้อยแล้ว', 'success');
+  } catch (e) {
+    console.error('Failed to restore session:', e);
+    clearSavedSession();
+    showToast('ไม่สามารถกู้คืนข้อสอบได้', 'error');
+  }
+}
+
+// Window beforeunload warning during active exam
+window.addEventListener('beforeunload', (e) => {
+  if (STATE.session && STATE.currentView === 'exam') {
+    e.preventDefault();
+    e.returnValue = '';
+    return '';
+  }
+});
+
+// ============================================================================
+// VIEW NAVIGATION
+// ============================================================================
+function showView(viewName) {
+  STATE.currentView = viewName;
+  const views = {
+    pool: document.getElementById('viewPool'),
+    setup: document.getElementById('viewSetup'),
+    exam: document.getElementById('viewExam'),
+    result: document.getElementById('viewResult'),
+    review: document.getElementById('viewReview')
+  };
+
+  for (const [name, el] of Object.entries(views)) {
+    if (el) {
+      if (name === viewName) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (viewName === 'setup') {
+    renderSetupUI();
+  }
+}
+
+// ============================================================================
+// SETUP SCREEN & PRE-EXAM LOGIC
+// ============================================================================
+function renderSetupUI() {
+  const poolSize = STATE.pool.length;
+  document.getElementById('setupTotalPoolCount').textContent = poolSize;
+
+  // Domain checkboxes
+  const domainContainer = document.getElementById('setupDomainCheckboxes');
+  domainContainer.innerHTML = '';
+
+  const dCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  STATE.pool.forEach(q => { dCounts[q.domain_id] = (dCounts[q.domain_id] || 0) + 1; });
+
+  for (let d = 1; d <= 5; d++) {
+    const isChecked = STATE.config.domains.includes(d);
+    const count = dCounts[d] || 0;
+
+    const row = el('label', { className: 'switch-label', style: { padding: '0.4rem 0' } }, [
+      el('div', { style: { display: 'flex', alignItems: 'center', gap: '0.6rem' } }, [
+        el('input', {
+          type: 'checkbox',
+          className: 'domain-checkbox',
+          dataset: { domain: d },
+          checked: isChecked && count > 0,
+          disabled: count === 0,
+          onchange: onDomainCheckboxChange
+        }),
+        el('span', { style: { fontWeight: '600', fontSize: '0.92rem' } }, [
+          textEl('span', `Domain ${d}: ${DOMAIN_NAMES[d]}`)
+        ]),
+        el('span', { className: 'pill pill-neutral', style: { fontSize: '0.75rem' } }, [
+          textEl('span', `${count} ข้อ`)
+        ])
+      ])
+    ]);
+    domainContainer.appendChild(row);
+  }
+
+  // Difficulty checkboxes
+  const diffContainer = document.getElementById('setupDifficultyCheckboxes');
+  diffContainer.innerHTML = '';
+  const diffCounts = { easy: 0, medium: 0, hard: 0 };
+  STATE.pool.forEach(q => { diffCounts[q.difficulty] = (diffCounts[q.difficulty] || 0) + 1; });
+
+  const diffLabels = { easy: 'ง่าย (Easy)', medium: 'ปานกลาง (Medium)', hard: 'ยาก (Hard)' };
+  ['easy', 'medium', 'hard'].forEach(diff => {
+    const isChecked = STATE.config.difficulties.includes(diff);
+    const count = diffCounts[diff] || 0;
+
+    const lbl = el('label', { style: { display: 'inline-flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' } }, [
+      el('input', {
+        type: 'checkbox',
+        className: 'difficulty-checkbox',
+        dataset: { diff },
+        checked: isChecked && count > 0,
+        disabled: count === 0,
+        onchange: onDifficultyCheckboxChange
+      }),
+      textEl('span', `${diffLabels[diff]} (${count} ข้อ)`)
+    ]);
+    diffContainer.appendChild(lbl);
+  });
+
+  // Sync mode cards
+  const modeExam = document.getElementById('modeCardExam');
+  const modePractice = document.getElementById('modeCardPractice');
+  if (STATE.config.mode === 'practice') {
+    modePractice.classList.add('active');
+    modeExam.classList.remove('active');
+    document.getElementById('setupHideDomainToggle').checked = false;
+  } else {
+    modeExam.classList.add('active');
+    modePractice.classList.remove('active');
+    document.getElementById('setupHideDomainToggle').checked = true;
+  }
+
+  // Sync toggles
+  document.getElementById('setupWeightedToggle').checked = STATE.config.weighted;
+  document.getElementById('setupShuffleQToggle').checked = STATE.config.shuffleQ;
+  document.getElementById('setupShuffleOToggle').checked = STATE.config.shuffleO;
+  document.getElementById('setupTimerToggle').checked = STATE.config.timerEnabled;
+  document.getElementById('setupPassThreshold').value = STATE.config.passThreshold;
+
+  updateQuestionCountPresetButtons();
+  updateSetupSummary();
+}
+
+function onDomainCheckboxChange() {
+  const checkboxes = document.querySelectorAll('.domain-checkbox:checked');
+  STATE.config.domains = Array.from(checkboxes).map(cb => Number(cb.dataset.domain));
+  updateSetupSummary();
+}
+
+function onDifficultyCheckboxChange() {
+  const checkboxes = document.querySelectorAll('.difficulty-checkbox:checked');
+  STATE.config.difficulties = Array.from(checkboxes).map(cb => cb.dataset.diff);
+  updateSetupSummary();
+}
+
+function updateQuestionCountPresetButtons() {
+  const buttons = document.querySelectorAll('.q-count-btn');
+  buttons.forEach(btn => {
+    const countType = btn.dataset.count;
+    if (countType === STATE.config.questionCountType) {
+      btn.className = 'btn btn-primary btn-sm q-count-btn';
+    } else {
+      btn.className = 'btn btn-outline btn-sm q-count-btn';
+    }
+  });
+
+  const customInput = document.getElementById('inputCustomCount');
+  if (STATE.config.questionCountType === 'custom') {
+    customInput.value = STATE.config.customQuestionCount;
+  } else {
+    customInput.value = '';
+  }
+}
+
+function getSelectedCountTarget() {
+  const eligibleCount = STATE.pool.filter(q =>
+    STATE.config.domains.includes(q.domain_id) &&
+    STATE.config.difficulties.includes(q.difficulty)
+  ).length;
+
+  if (STATE.config.questionCountType === 'all') {
+    return eligibleCount;
+  } else if (STATE.config.questionCountType === 'custom') {
+    const val = parseInt(document.getElementById('inputCustomCount').value, 10);
+    return isNaN(val) || val <= 0 ? eligibleCount : val;
+  } else {
+    const preset = parseInt(STATE.config.questionCountType, 10);
+    return isNaN(preset) ? eligibleCount : preset;
+  }
+}
+
+function updateSetupSummary() {
+  const eligible = STATE.pool.filter(q =>
+    STATE.config.domains.includes(q.domain_id) &&
+    STATE.config.difficulties.includes(q.difficulty)
+  );
+  const eligibleCount = eligible.length;
+
+  let requested = getSelectedCountTarget();
+  const noticeBox = document.getElementById('qCountNotice');
+
+  if (eligibleCount === 0) {
+    noticeBox.classList.remove('hidden');
+    noticeBox.textContent = '⚠️ ไม่มีข้อสอบที่ตรงกับโดเมนหรือระดับความยากที่เลือก โปรดปรับตัวกรอง';
+    document.getElementById('btnStartExam').disabled = true;
+    document.getElementById('summaryQuestionCount').textContent = '0';
+    return;
+  }
+
+  document.getElementById('btnStartExam').disabled = false;
+
+  if (requested > eligibleCount) {
+    noticeBox.classList.remove('hidden');
+    noticeBox.textContent = `จำนวนข้อที่ต้องการ (${requested} ข้อ) มากกว่าจำนวนข้อที่ผ่านตัวกรอง จึงปรับเป็น ${eligibleCount} ข้อ`;
+    requested = eligibleCount;
+  } else {
+    noticeBox.classList.add('hidden');
+  }
+
+  document.getElementById('summaryQuestionCount').textContent = requested;
+
+  // Calculate recommended timer
+  const calcMins = Math.ceil(requested * 1.2);
+  const timerInput = document.getElementById('setupTimerMinutes');
+  if (!timerInput.dataset.userEdited) {
+    timerInput.value = calcMins;
+    STATE.config.timerMinutes = calcMins;
+  }
+
+  // Summary details text
+  const modeText = STATE.config.mode === 'practice' ? 'โหมด Practice' : 'โหมด Exam';
+  const timerText = document.getElementById('setupTimerToggle').checked
+    ? `เวลา ${timerInput.value} นาที`
+    : 'ไม่จับเวลา';
+  const shuffleText = (document.getElementById('setupShuffleQToggle').checked ? 'สุ่มข้อ ' : '') +
+                      (document.getElementById('setupShuffleOToggle').checked ? 'สุ่มตัวเลือก' : '');
+
+  document.getElementById('summaryConfigDetails').textContent = `${modeText} | ${timerText} | เกณฑ์ผ่าน ${document.getElementById('setupPassThreshold').value}% | ${shuffleText || 'ลำดับเดิม'}`;
+}
+
+// ============================================================================
+// START EXAM WORKFLOW
+// ============================================================================
+function startExamFromSetup(overrideQuestions = null) {
+  let questionsToUse = [];
+
+  if (overrideQuestions && overrideQuestions.length > 0) {
+    questionsToUse = overrideQuestions;
+  } else {
+    const eligibleCount = STATE.pool.filter(q =>
+      STATE.config.domains.includes(q.domain_id) &&
+      STATE.config.difficulties.includes(q.difficulty)
+    ).length;
+
+    if (eligibleCount === 0) {
+      showToast('ไม่มีข้อสอบที่ตรงกับตัวกรองที่เลือก', 'error');
+      return;
+    }
+
+    let targetCount = getSelectedCountTarget();
+    if (targetCount > eligibleCount) targetCount = eligibleCount;
+
+    const isWeighted = document.getElementById('setupWeightedToggle').checked;
+    questionsToUse = selectQuestions(
+      STATE.pool,
+      targetCount,
+      STATE.config.domains,
+      STATE.config.difficulties,
+      isWeighted
+    );
+  }
+
+  if (questionsToUse.length === 0) {
+    showToast('ไม่สามารถเลือกข้อสอบได้', 'error');
+    return;
+  }
+
+  const shuffleQ = document.getElementById('setupShuffleQToggle').checked;
+  const shuffleO = document.getElementById('setupShuffleOToggle').checked;
+  const timerEnabled = document.getElementById('setupTimerToggle').checked;
+  const timerMins = parseInt(document.getElementById('setupTimerMinutes').value, 10) || Math.ceil(questionsToUse.length * 1.2);
+  const passThreshold = parseInt(document.getElementById('setupPassThreshold').value, 10) || 70;
+  const hideDomain = document.getElementById('setupHideDomainToggle').checked;
+
+  const sessionQuestions = prepareSessionQuestions(questionsToUse, shuffleQ, shuffleO);
+  const durationMs = timerMins * 60 * 1000;
+  const now = Date.now();
+
+  STATE.session = {
+    id: `exam-${now}`,
+    mode: STATE.config.mode,
+    questions: sessionQuestions,
+    currentIndex: 0,
+    timerEnabled,
+    durationMs,
+    endsAt: timerEnabled ? (now + durationMs) : null,
+    startedAt: now,
+    passThreshold,
+    hideDomain,
+    config: { ...STATE.config }
+  };
+
+  saveActiveSession();
+  showView('exam');
+  startTimer();
+  renderCurrentQuestion();
+}
+
+// ============================================================================
+// LIVE EXAM INTERACTION
+// ============================================================================
+function renderCurrentQuestion() {
+  if (!STATE.session) return;
+  const session = STATE.session;
+  const idx = session.currentIndex;
+  const qItem = session.questions[idx];
+  const total = session.questions.length;
+  const original = qItem.original;
+
+  // Header badges & progress
+  const modeBadge = document.getElementById('examModeBadge');
+  if (session.mode === 'practice') {
+    modeBadge.textContent = 'Practice Mode';
+    modeBadge.className = 'pill pill-success';
+  } else {
+    modeBadge.textContent = 'Exam Mode';
+    modeBadge.className = 'pill pill-primary';
+  }
+
+  document.getElementById('examProgressText').textContent = `ข้อ ${idx + 1} / ${total}`;
+
+  const answeredCount = session.questions.filter(q => q.userAnswers.length > 0).length;
+  const progressPct = Math.round((answeredCount / total) * 100);
+  document.getElementById('examProgressBar').style.width = `${progressPct}%`;
+  document.getElementById('navAnsweredSummary').textContent = `${answeredCount} / ${total} ตอบแล้ว`;
+
+  // Flag button
+  const flagIcon = document.getElementById('examFlagIcon');
+  const flagText = document.getElementById('examFlagText');
+  const flagBtn = document.getElementById('btnExamFlag');
+  if (qItem.isFlagged) {
+    flagIcon.textContent = '🚩';
+    flagText.textContent = 'ปักธงแล้ว';
+    flagBtn.className = 'btn btn-warning btn-sm';
+  } else {
+    flagIcon.textContent = '🏳️';
+    flagText.textContent = 'ปักธง';
+    flagBtn.className = 'btn btn-outline btn-sm';
+  }
+
+  // Question Meta Bar
+  const badgeDomain = document.getElementById('qBadgeDomain');
+  const badgeSubtopic = document.getElementById('qBadgeSubtopic');
+  if (session.hideDomain) {
+    badgeDomain.style.display = 'none';
+    badgeSubtopic.style.display = 'none';
+  } else {
+    badgeDomain.style.display = 'inline-flex';
+    badgeSubtopic.style.display = 'inline-flex';
+    badgeDomain.textContent = `Domain ${original.domain_id}: ${original.domain_name}`;
+    badgeSubtopic.textContent = original.subtopic || '';
+  }
+
+  const badgeScenario = document.getElementById('qBadgeScenario');
+  if (original.is_scenario) {
+    badgeScenario.classList.remove('hidden');
+  } else {
+    badgeScenario.classList.add('hidden');
+  }
+
+  const badgeType = document.getElementById('qBadgeType');
+  const multiBanner = document.getElementById('multipleSelectBanner');
+  if (original.question_type === 'multiple') {
+    badgeType.textContent = 'เลือก 2 คำตอบ (Multiple)';
+    badgeType.className = 'pill pill-warning';
+    multiBanner.classList.remove('hidden');
+  } else {
+    badgeType.textContent = 'เลือก 1 คำตอบ (Single)';
+    badgeType.className = 'pill pill-primary';
+    multiBanner.classList.add('hidden');
+  }
+
+  // Stem
+  const stemEl = document.getElementById('qStem');
+  stemEl.textContent = original.question;
+
+  // Options List
+  const optionsList = document.getElementById('qOptionsList');
+  optionsList.innerHTML = '';
+
+  const isPractice = (session.mode === 'practice');
+  const isChecked = qItem.isChecked;
+
+  qItem.displayOptions.forEach((opt) => {
+    const isSelected = qItem.userAnswers.includes(opt.id);
+    const isCorrectAns = original.correct_answers.includes(opt.id);
+
+    let cardClass = 'option-card';
+    if (isSelected) cardClass += ' selected';
+
+    if (isPractice && isChecked) {
+      if (isCorrectAns) {
+        cardClass += ' is-correct';
+      } else if (isSelected && !isCorrectAns) {
+        cardClass += ' is-incorrect';
+      }
+    }
+
+    const card = el('div', {
+      className: cardClass,
+      dataset: { optId: opt.id },
+      tabIndex: (isPractice && isChecked) ? -1 : 0,
+      role: original.question_type === 'multiple' ? 'checkbox' : 'radio',
+      'aria-checked': isSelected ? 'true' : 'false',
+      onclick: () => {
+        if (isPractice && qItem.isChecked) return;
+        toggleOptionSelection(opt.id);
+      },
+      onkeydown: (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          if (isPractice && qItem.isChecked) return;
+          toggleOptionSelection(opt.id);
+        }
+      }
+    });
+
+    const badge = el('div', { className: 'option-badge' }, [
+      textEl('span', opt.displayLabel)
+    ]);
+    card.appendChild(badge);
+
+    const content = el('div', { className: 'option-content' });
+    content.appendChild(textEl('div', opt.text, 'option-text'));
+
+    // Sub-explanation in practice mode if checked
+    if (isPractice && isChecked && original.explanation_th.option_explanations) {
+      const expText = original.explanation_th.option_explanations[opt.id];
+      if (expText) {
+        const subExp = textEl('div', `• ${expText}`, 'option-sub-exp');
+        content.appendChild(subExp);
+      }
+    }
+
+    card.appendChild(content);
+    optionsList.appendChild(card);
+  });
+
+  // Practice Mode Area
+  const practiceArea = document.getElementById('practiceArea');
+  const practiceExpCard = document.getElementById('practiceExplanationCard');
+  const btnPracticeCheck = document.getElementById('btnPracticeCheck');
+  const practiceStatus = document.getElementById('practiceCheckStatus');
+
+  if (isPractice) {
+    practiceArea.classList.remove('hidden');
+
+    if (isChecked) {
+      practiceExpCard.classList.remove('hidden');
+      btnPracticeCheck.disabled = true;
+
+      const isAllRight = qItem.isCorrect;
+      practiceStatus.textContent = isAllRight ? '✓ ถูกต้อง!' : '✗ ไม่ถูกต้อง';
+      practiceStatus.style.color = isAllRight ? 'var(--success)' : 'var(--danger)';
+
+      document.getElementById('practiceCorrectReason').textContent = original.explanation_th.correct_reason || '';
+      document.getElementById('practiceKeyTakeaway').textContent = original.explanation_th.key_takeaway || '';
+
+      const tipContainer = document.getElementById('practiceExamTipContainer');
+      if (original.explanation_th.exam_tip) {
+        tipContainer.classList.remove('hidden');
+        document.getElementById('practiceExamTip').textContent = original.explanation_th.exam_tip;
+      } else {
+        tipContainer.classList.add('hidden');
+      }
+    } else {
+      practiceExpCard.classList.add('hidden');
+      practiceStatus.textContent = '';
+      btnPracticeCheck.disabled = (qItem.userAnswers.length === 0);
+    }
+  } else {
+    practiceArea.classList.add('hidden');
+  }
+
+  // Navigation Prev/Next button states
+  document.getElementById('btnExamPrev').disabled = (idx === 0);
+  const btnNext = document.getElementById('btnExamNext');
+  if (idx === total - 1) {
+    btnNext.textContent = 'ตรวจสอบ & ส่ง ➔';
+  } else {
+    btnNext.textContent = 'ข้อถัดไป ➔';
+  }
+
+  renderNavGrid();
+}
+
+function toggleOptionSelection(optId) {
+  if (!STATE.session) return;
+  const qItem = STATE.session.questions[STATE.session.currentIndex];
+  const qType = qItem.original.question_type;
+
+  if (qType === 'single') {
+    qItem.userAnswers = [optId];
+  } else {
+    const existingIdx = qItem.userAnswers.indexOf(optId);
+    if (existingIdx > -1) {
+      qItem.userAnswers.splice(existingIdx, 1);
+    } else {
+      if (qItem.userAnswers.length >= 2) {
+        showToast('ข้อนี้เลือกได้สูงสุด 2 คำตอบ (โปรดกดยกเลิกตัวเลือกเดิมก่อน)', 'warning');
+        return;
+      }
+      qItem.userAnswers.push(optId);
+    }
+  }
+
+  saveActiveSession();
+  renderCurrentQuestion();
+}
+
+function clearCurrentAnswer() {
+  if (!STATE.session) return;
+  const qItem = STATE.session.questions[STATE.session.currentIndex];
+  if (STATE.session.mode === 'practice' && qItem.isChecked) return;
+  qItem.userAnswers = [];
+  saveActiveSession();
+  renderCurrentQuestion();
+}
+
+function toggleCurrentFlag() {
+  if (!STATE.session) return;
+  const qItem = STATE.session.questions[STATE.session.currentIndex];
+  qItem.isFlagged = !qItem.isFlagged;
+  saveActiveSession();
+  renderCurrentQuestion();
+}
+
+function prevQuestion() {
+  if (!STATE.session || STATE.session.currentIndex <= 0) return;
+  STATE.session.currentIndex--;
+  saveActiveSession();
+  renderCurrentQuestion();
+}
+
+function nextQuestion() {
+  if (!STATE.session) return;
+  if (STATE.session.currentIndex < STATE.session.questions.length - 1) {
+    STATE.session.currentIndex++;
+    saveActiveSession();
+    renderCurrentQuestion();
+  } else {
+    openSubmitModal();
+  }
+}
+
+function goToQuestion(idx) {
+  if (!STATE.session || idx < 0 || idx >= STATE.session.questions.length) return;
+  STATE.session.currentIndex = idx;
+  saveActiveSession();
+  renderCurrentQuestion();
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById('examNavGrid');
+  if (!grid || !STATE.session) return;
+  grid.innerHTML = '';
+
+  STATE.session.questions.forEach((q, idx) => {
+    let btnClass = 'nav-btn';
+    if (idx === STATE.session.currentIndex) btnClass += ' current';
+    if (q.userAnswers.length > 0) btnClass += ' answered';
+    if (q.isFlagged) btnClass += ' flagged';
+
+    const btn = el('button', {
+      type: 'button',
+      className: btnClass,
+      title: `ข้อ ${idx + 1}${q.userAnswers.length > 0 ? ' (ตอบแล้ว)' : ''}${q.isFlagged ? ' (ปักธง)' : ''}`,
+      onclick: () => goToQuestion(idx)
+    }, [
+      textEl('span', String(idx + 1))
+    ]);
+
+    grid.appendChild(btn);
+  });
+}
+
+function checkPracticeAnswer() {
+  if (!STATE.session || STATE.session.mode !== 'practice') return;
+  const qItem = STATE.session.questions[STATE.session.currentIndex];
+  if (qItem.userAnswers.length === 0) return;
+
+  const isCorrect = evaluateQuestionScore(qItem);
+  qItem.isChecked = true;
+  qItem.isCorrect = isCorrect;
+
+  saveActiveSession();
+  renderCurrentQuestion();
+}
+
+// ============================================================================
+// KEYBOARD SHORTCUTS
+// ============================================================================
+window.addEventListener('keydown', (e) => {
+  if (STATE.currentView !== 'exam' || !STATE.session) return;
+
+  // Do not intercept if typing in an input or textarea
+  const activeTag = document.activeElement ? document.activeElement.tagName : '';
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
+
+  const qItem = STATE.session.questions[STATE.session.currentIndex];
+  if (!qItem) return;
+
+  // Arrow Left / Right
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevQuestion();
+    return;
+  }
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    nextQuestion();
+    return;
+  }
+
+  // F / f for Flag
+  if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault();
+    toggleCurrentFlag();
+    return;
+  }
+
+  // Options selection via 1-5 or A-E
+  const keyMap = {
+    '1': 0, '2': 1, '3': 2, '4': 3, '5': 4,
+    'a': 0, 'b': 1, 'c': 2, 'd': 3, 'e': 4,
+    'A': 0, 'B': 1, 'C': 2, 'D': 3, 'E': 4
+  };
+
+  if (e.key in keyMap) {
+    const optIndex = keyMap[e.key];
+    if (optIndex < qItem.displayOptions.length) {
+      if (STATE.session.mode === 'practice' && qItem.isChecked) return;
+      e.preventDefault();
+      toggleOptionSelection(qItem.displayOptions[optIndex].id);
+    }
+  }
+});
+
+// ============================================================================
+// SUBMIT EXAM & MODAL
+// ============================================================================
+function openSubmitModal() {
+  if (!STATE.session) return;
+  const session = STATE.session;
+  const total = session.questions.length;
+  const answered = session.questions.filter(q => q.userAnswers.length > 0).length;
+  const unanswered = total - answered;
+  const flagged = session.questions.filter(q => q.isFlagged).length;
+
+  document.getElementById('modalAnsCount').textContent = answered;
+  document.getElementById('modalUnansCount').textContent = unanswered;
+
+  const unansWarn = document.getElementById('modalUnansWarning');
+  if (unanswered > 0) {
+    unansWarn.classList.remove('hidden');
+  } else {
+    unansWarn.classList.add('hidden');
+  }
+
+  const flagWarn = document.getElementById('modalFlagWarning');
+  const flagCntEl = document.getElementById('modalFlagCount');
+  if (flagged > 0) {
+    flagWarn.classList.remove('hidden');
+    flagCntEl.textContent = flagged;
+  } else {
+    flagWarn.classList.add('hidden');
+  }
+
+  const modal = document.getElementById('modalSubmit');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function submitExam(isAutoTimeout = false) {
+  if (!STATE.session) return;
+  stopTimer();
+
+  const modal = document.getElementById('modalSubmit');
+  if (modal) modal.classList.add('hidden');
+
+  const session = STATE.session;
+  const now = Date.now();
+  const timeSpentMs = now - session.startedAt;
+
+  // Grade all questions
+  let correctTotal = 0;
+  const domainStats = {
+    1: { total: 0, correct: 0, name: DOMAIN_NAMES[1] },
+    2: { total: 0, correct: 0, name: DOMAIN_NAMES[2] },
+    3: { total: 0, correct: 0, name: DOMAIN_NAMES[3] },
+    4: { total: 0, correct: 0, name: DOMAIN_NAMES[4] },
+    5: { total: 0, correct: 0, name: DOMAIN_NAMES[5] }
+  };
+
+  const missedSubtopics = {};
+
+  session.questions.forEach(qItem => {
+    const isCorrect = evaluateQuestionScore(qItem);
+    qItem.isCorrect = isCorrect;
+
+    const dId = qItem.original.domain_id;
+    if (domainStats[dId]) {
+      domainStats[dId].total++;
+      if (isCorrect) domainStats[dId].correct++;
+    }
+
+    if (isCorrect) {
+      correctTotal++;
+    } else {
+      const topicKey = `${qItem.original.domain_name} — ${qItem.original.subtopic}`;
+      missedSubtopics[topicKey] = (missedSubtopics[topicKey] || 0) + 1;
+    }
+  });
+
+  const totalQuestions = session.questions.length;
+  const scorePct = Math.round((correctTotal / totalQuestions) * 100);
+  const passed = (scorePct >= session.passThreshold);
+
+  // Format time spent
+  const totalSec = Math.floor(timeSpentMs / 1000);
+  const minutes = Math.floor(totalSec / 60);
+  const seconds = totalSec % 60;
+  const timeSpentFormatted = `${minutes} นาที ${seconds} วินาที`;
+
+  // History entry
+  const historyItem = {
+    date: new Date().toLocaleString('th-TH'),
+    mode: session.mode,
+    total: totalQuestions,
+    correct: correctTotal,
+    percentage: scorePct,
+    passed,
+    timeSpent: timeSpentFormatted,
+    domainStats
+  };
+
+  STATE.history.unshift(historyItem);
+  if (STATE.history.length > 20) {
+    STATE.history = STATE.history.slice(0, 20);
+  }
+  try {
+    safeStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(STATE.history));
+  } catch (e) {
+    console.warn('Failed to save exam history:', e);
+  }
+
+  STATE.lastFinishedSession = session;
+  STATE.session = null;
+  clearSavedSession();
+
+  renderResultsView(historyItem, session, missedSubtopics);
+  showView('result');
+  renderHistoryTable();
+}
+
+// ============================================================================
+// RESULTS SCREEN & BREAKDOWNS
+// ============================================================================
+function renderResultsView(historyItem, session, missedSubtopics) {
+  // Pass / Fail badge
+  const statusBadge = document.getElementById('resultStatusBadge');
+  if (historyItem.passed) {
+    statusBadge.textContent = '🏆 ผ่านการสอบ (PASS)';
+    statusBadge.className = 'pill pill-success';
+    statusBadge.style.fontSize = '1.1rem';
+  } else {
+    statusBadge.textContent = '❌ ไม่ผ่านเกณฑ์ (FAIL)';
+    statusBadge.className = 'pill pill-danger';
+    statusBadge.style.fontSize = '1.1rem';
+  }
+
+  // Score
+  document.getElementById('resultScorePct').textContent = `${historyItem.percentage}%`;
+  document.getElementById('resultScoreFraction').textContent = `ทำถูก ${historyItem.correct} จาก ${historyItem.total} ข้อ (เกณฑ์ผ่าน: ${session.passThreshold}%)`;
+  document.getElementById('resultTimeSpent').textContent = historyItem.timeSpent;
+
+  // Domain Performance Bars
+  const barsContainer = document.getElementById('domainBarsContainer');
+  barsContainer.innerHTML = '';
+
+  for (let d = 1; d <= 5; d++) {
+    const stats = historyItem.domainStats[d];
+    if (!stats || stats.total === 0) continue;
+
+    const dPct = Math.round((stats.correct / stats.total) * 100);
+    const color = dPct >= 70 ? 'var(--success)' : (dPct >= 50 ? 'var(--warning)' : 'var(--danger)');
+
+    const barItem = el('div', { className: 'domain-bar-item' }, [
+      el('div', { className: 'domain-bar-header' }, [
+        textEl('span', `Domain ${d}: ${stats.name}`),
+        el('span', {}, [
+          textEl('strong', `${stats.correct}/${stats.total} ข้อ `),
+          textEl('span', `(${dPct}%)`, { style: { color } })
+        ])
+      ]),
+      el('div', { className: 'domain-bar-track' }, [
+        el('div', {
+          className: 'domain-bar-fill',
+          style: { width: `${dPct}%`, backgroundColor: color }
+        })
+      ])
+    ]);
+    barsContainer.appendChild(barItem);
+  }
+
+  // Weak Subtopics
+  const subtopicsList = document.getElementById('weakSubtopicsList');
+  subtopicsList.innerHTML = '';
+  const sortedMissed = Object.entries(missedSubtopics).sort((a, b) => b[1] - a[1]);
+
+  if (sortedMissed.length === 0) {
+    const item = el('div', { className: 'alert-box alert-success' }, [
+      textEl('span', '🎉 ยอดเยี่ยมมาก! คุณไม่มีข้อที่ตอบผิดเลยในรอบนี้')
+    ]);
+    subtopicsList.appendChild(item);
+  } else {
+    sortedMissed.forEach(([topic, count]) => {
+      const item = el('div', {
+        style: {
+          padding: '0.6rem 0.9rem',
+          background: 'var(--bg-muted)',
+          borderRadius: 'var(--radius-md)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }
+      }, [
+        textEl('span', topic, { style: { fontWeight: '600', fontSize: '0.9rem' } }),
+        el('span', { className: 'pill pill-danger' }, [
+          textEl('span', `ผิด ${count} ข้อ`)
+        ])
+      ]);
+      subtopicsList.appendChild(item);
+    });
+  }
+}
+
+function renderHistoryTable() {
+  const tbody = document.getElementById('historyTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  if (STATE.history.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:1.5rem;">ยังไม่มีประวัติการสอบ</td></tr>';
+    return;
+  }
+
+  STATE.history.forEach(item => {
+    const tr = el('tr', {}, [
+      textEl('td', item.date),
+      textEl('td', item.mode === 'practice' ? 'Practice' : 'Exam'),
+      textEl('td', `${item.total} ข้อ`),
+      textEl('td', `${item.correct}/${item.total} (${item.percentage}%)`),
+      el('td', {}, [
+        el('span', { className: `pill ${item.passed ? 'pill-success' : 'pill-danger'}` }, [
+          textEl('span', item.passed ? 'PASS' : 'FAIL')
+        ])
+      ]),
+      textEl('td', item.timeSpent)
+    ]);
+    tbody.appendChild(tr);
+  });
+}
+
+// ============================================================================
+// REVIEW SCREEN (Answers & Explanations)
+// ============================================================================
+function renderReviewView() {
+  const session = STATE.lastFinishedSession;
+  if (!session) return;
+
+  const questions = session.questions;
+
+  // Counts for filter badges
+  const total = questions.length;
+  const incorrect = questions.filter(q => !q.isCorrect).length;
+  const correct = questions.filter(q => q.isCorrect).length;
+  const unanswered = questions.filter(q => q.userAnswers.length === 0).length;
+  const flagged = questions.filter(q => q.isFlagged).length;
+
+  document.getElementById('revCntAll').textContent = total;
+  document.getElementById('revCntWrong').textContent = incorrect;
+  document.getElementById('revCntRight').textContent = correct;
+  document.getElementById('revCntUnanswered').textContent = unanswered;
+  document.getElementById('revCntFlagged').textContent = flagged;
+
+  // Filter questions
+  const filtered = questions.filter(qItem => {
+    // 1. Status Filter
+    if (STATE.reviewFilter === 'incorrect' && qItem.isCorrect) return false;
+    if (STATE.reviewFilter === 'correct' && !qItem.isCorrect) return false;
+    if (STATE.reviewFilter === 'unanswered' && qItem.userAnswers.length > 0) return false;
+    if (STATE.reviewFilter === 'flagged' && !qItem.isFlagged) return false;
+
+    // 2. Domain Filter
+    if (STATE.reviewDomain !== 'all') {
+      if (qItem.original.domain_id !== Number(STATE.reviewDomain)) return false;
+    }
+
+    return true;
+  });
+
+  const container = document.getElementById('reviewQuestionsContainer');
+  container.innerHTML = '';
+
+  if (filtered.length === 0) {
+    const emptyBox = el('div', { className: 'card', style: { textAlign: 'center', padding: '2rem' } }, [
+      textEl('div', '🔍 ไม่พบข้อสอบที่ตรงกับตัวกรองที่เลือก', { style: { fontWeight: '600', color: 'var(--text-muted)' } })
+    ]);
+    container.appendChild(emptyBox);
+    return;
+  }
+
+  filtered.forEach((qItem, fIdx) => {
+    const original = qItem.original;
+    const isCorrect = qItem.isCorrect;
+    const origIndex = session.questions.indexOf(qItem) + 1;
+
+    const card = el('div', { className: 'question-box' });
+
+    // Header bar
+    const metaBar = el('div', { className: 'question-meta-bar' });
+    const metaLeft = el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' } }, [
+      el('span', { className: 'pill pill-primary' }, [textEl('span', `ข้อที่ ${origIndex}`)]),
+      el('span', { className: 'pill pill-neutral' }, [textEl('span', `ID: ${original.id}`)]),
+      el('span', { className: 'pill pill-neutral' }, [textEl('span', `Domain ${original.domain_id}: ${original.domain_name}`)]),
+      el('span', { className: 'pill pill-neutral' }, [textEl('span', original.subtopic)])
+    ]);
+    if (original.is_scenario) {
+      metaLeft.appendChild(el('span', { className: 'pill pill-warning' }, [textEl('span', 'Scenario')]));
+    }
+
+    const metaRight = el('div', {}, [
+      el('span', {
+        className: `pill ${isCorrect ? 'pill-success' : 'pill-danger'}`,
+        style: { fontSize: '0.85rem' }
+      }, [
+        textEl('span', isCorrect ? '✓ ตอบถูก' : (qItem.userAnswers.length === 0 ? '– ไม่ได้ตอบ' : '✗ ตอบผิด'))
+      ])
+    ]);
+    if (qItem.isFlagged) {
+      metaRight.appendChild(el('span', { className: 'pill pill-warning', style: { marginLeft: '0.3rem' } }, [
+        textEl('span', '🚩 ปักธง')
+      ]));
+    }
+
+    metaBar.appendChild(metaLeft);
+    metaBar.appendChild(metaRight);
+    card.appendChild(metaBar);
+
+    // Stem
+    card.appendChild(textEl('div', original.question, 'question-stem'));
+
+    // Options as seen by user during test
+    const optsContainer = el('div', { className: 'options-list' });
+    qItem.displayOptions.forEach(opt => {
+      const isUserChoice = qItem.userAnswers.includes(opt.id);
+      const isRightChoice = original.correct_answers.includes(opt.id);
+
+      let optClass = 'option-card';
+      if (isRightChoice) {
+        optClass += ' is-correct';
+      } else if (isUserChoice && !isRightChoice) {
+        optClass += ' is-incorrect';
+      }
+
+      const optCard = el('div', { className: optClass });
+      const badge = el('div', { className: 'option-badge' }, [textEl('span', opt.displayLabel)]);
+      optCard.appendChild(badge);
+
+      const content = el('div', { className: 'option-content' });
+      const textRow = el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' } }, [
+        textEl('span', opt.text, 'option-text')
+      ]);
+
+      if (isRightChoice) {
+        textRow.appendChild(el('span', { className: 'pill pill-success', style: { fontSize: '0.72rem' } }, [
+          textEl('span', '✓ คำตอบที่ถูกต้อง')
+        ]));
+      } else if (isUserChoice) {
+        textRow.appendChild(el('span', { className: 'pill pill-danger', style: { fontSize: '0.72rem' } }, [
+          textEl('span', '✗ คำตอบของคุณ')
+        ]));
+      }
+      content.appendChild(textRow);
+
+      // Option explanation underneath
+      if (original.explanation_th.option_explanations && original.explanation_th.option_explanations[opt.id]) {
+        const subExp = textEl('div', `• ${original.explanation_th.option_explanations[opt.id]}`, 'option-sub-exp');
+        content.appendChild(subExp);
+      }
+
+      optCard.appendChild(content);
+      optsContainer.appendChild(optCard);
+    });
+    card.appendChild(optsContainer);
+
+    // Master Explanation Box
+    const expBox = el('div', {
+      className: 'card',
+      style: { background: 'var(--bg-muted)', border: '1px solid var(--border-color)', padding: '1.25rem', marginTop: '0.5rem' }
+    });
+
+    const expTitle = el('div', { style: { fontWeight: '700', fontSize: '1rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' } }, [
+      textEl('span', '📖 เหตุผลของคำตอบที่ถูกต้อง:')
+    ]);
+    expBox.appendChild(expTitle);
+    expBox.appendChild(textEl('div', original.explanation_th.correct_reason, { style: { fontSize: '0.94rem', lineHeight: '1.6', marginBottom: '0.75rem' } }));
+
+    // Key takeaway
+    if (original.explanation_th.key_takeaway) {
+      const takeBox = el('div', {
+        style: { background: 'var(--bg-surface)', padding: '0.75rem 0.9rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)', marginBottom: '0.5rem' }
+      }, [
+        el('div', { style: { fontWeight: '700', color: 'var(--primary)', fontSize: '0.85rem' } }, [textEl('span', '💡 ประเด็นสำคัญ (Key Takeaway):')]),
+        textEl('p', original.explanation_th.key_takeaway, { style: { fontSize: '0.88rem', marginTop: '0.2rem' } })
+      ]);
+      expBox.appendChild(takeBox);
+    }
+
+    // Exam tip
+    if (original.explanation_th.exam_tip) {
+      const tipBox = el('div', {
+        style: { background: 'var(--warning-light)', padding: '0.75rem 0.9rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--warning-border)' }
+      }, [
+        el('div', { style: { fontWeight: '700', color: 'var(--warning)', fontSize: '0.85rem' } }, [textEl('span', '🎯 เทคนิคการสอบ (Exam Tip):')]),
+        textEl('p', original.explanation_th.exam_tip, { style: { fontSize: '0.88rem', marginTop: '0.2rem' } })
+      ]);
+      expBox.appendChild(tipBox);
+    }
+
+    card.appendChild(expBox);
+    container.appendChild(card);
+  });
+}
+
+// ============================================================================
+// EXPORT RESULTS (JSON & CSV) & PRINT
+// ============================================================================
+function exportResultsJSON() {
+  const session = STATE.lastFinishedSession;
+  if (!session) return;
+
+  const exportData = {
+    exportDate: new Date().toISOString(),
+    exam: "ISC2 CC Mock Exam",
+    mode: session.mode,
+    totalQuestions: session.questions.length,
+    passThreshold: session.passThreshold,
+    timeStarted: session.startedAt,
+    results: session.questions.map(q => ({
+      id: q.id,
+      domain_id: q.original.domain_id,
+      domain_name: q.original.domain_name,
+      subtopic: q.original.subtopic,
+      difficulty: q.original.difficulty,
+      question_type: q.original.question_type,
+      question: q.original.question,
+      userAnswers: q.userAnswers,
+      correctAnswers: q.original.correct_answers,
+      isCorrect: q.isCorrect,
+      isFlagged: q.isFlagged
+    }))
+  };
+
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
+  const dlAnchor = el('a', {
+    href: dataStr,
+    download: `isc2-cc-exam-result-${Date.now()}.json`
+  });
+  document.body.appendChild(dlAnchor);
+  dlAnchor.click();
+  document.body.removeChild(dlAnchor);
+  showToast('ส่งออกไฟล์ JSON เรียบร้อยแล้ว', 'success');
+}
+
+function exportResultsCSV() {
+  const session = STATE.lastFinishedSession;
+  if (!session) return;
+
+  const headers = [
+    "Question ID",
+    "Domain ID",
+    "Domain Name",
+    "Subtopic",
+    "Difficulty",
+    "Type",
+    "User Answer",
+    "Correct Answer",
+    "Is Correct",
+    "Flagged"
+  ];
+
+  const escapeCSV = (field) => {
+    const str = String(field !== undefined && field !== null ? field : '');
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  };
+
+  const rows = [headers.map(escapeCSV).join(',')];
+
+  session.questions.forEach(q => {
+    const row = [
+      q.id,
+      q.original.domain_id,
+      q.original.domain_name,
+      q.original.subtopic,
+      q.original.difficulty,
+      q.original.question_type,
+      q.userAnswers.join('; '),
+      q.original.correct_answers.join('; '),
+      q.isCorrect ? 'PASS' : 'FAIL',
+      q.isFlagged ? 'YES' : 'NO'
+    ];
+    rows.push(row.map(escapeCSV).join(','));
+  });
+
+  // Prepend UTF-8 BOM (\uFEFF) so Excel opens Thai characters cleanly
+  const csvContent = "\uFEFF" + rows.join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const dlAnchor = el('a', {
+    href: url,
+    download: `isc2-cc-exam-result-${Date.now()}.csv`
+  });
+  document.body.appendChild(dlAnchor);
+  dlAnchor.click();
+  document.body.removeChild(dlAnchor);
+  URL.revokeObjectURL(url);
+  showToast('ส่งออกไฟล์ CSV เรียบร้อยแล้ว', 'success');
+}
+
+// ============================================================================
+// RETAKE LOGIC
+// ============================================================================
+function retakeMissedQuestions() {
+  const session = STATE.lastFinishedSession;
+  if (!session) return;
+
+  const missedOriginals = session.questions
+    .filter(q => !q.isCorrect)
+    .map(q => q.original);
+
+  if (missedOriginals.length === 0) {
+    showToast('ยินดีด้วย! คุณตอบถูกทุกข้อ ไม่มีข้อผิดให้สอบซ้ำ', 'success');
+    return;
+  }
+
+  showToast(`เริ่มสอบซ้ำเฉพาะข้อที่ผิด (${missedOriginals.length} ข้อ)`, 'info');
+  startExamFromSetup(missedOriginals);
+}
+
+function retakeSameExam() {
+  const session = STATE.lastFinishedSession;
+  if (!session) return;
+
+  const originals = session.questions.map(q => q.original);
+  showToast(`เริ่มสอบใหม่ด้วยชุดคำถามเดิม (${originals.length} ข้อ)`, 'info');
+  startExamFromSetup(originals);
+}
+
+// ============================================================================
+// THEME & INITIALIZATION
+// ============================================================================
+function initTheme() {
+  const saved = safeStorage.getItem(STORAGE_KEYS.THEME);
+  if (saved === 'dark' || saved === 'light') {
+    STATE.theme = saved;
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    STATE.theme = 'dark';
+  } else {
+    STATE.theme = 'light';
+  }
+  applyTheme();
+
+  document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+    STATE.theme = (STATE.theme === 'dark' ? 'light' : 'dark');
+    safeStorage.setItem(STORAGE_KEYS.THEME, STATE.theme);
+    applyTheme();
+  });
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', STATE.theme);
+  const icon = document.getElementById('themeIcon');
+  if (icon) {
+    icon.textContent = STATE.theme === 'dark' ? '☀️' : '🌙';
+  }
+}
+
+function initEventHandlers() {
+  // Brand click
+  document.getElementById('brandBtn')?.addEventListener('click', () => {
+    if (STATE.session) {
+      if (!confirm('คุณกำลังอยู่ในระหว่างการสอบ ต้องการออกจากการสอบหรือไม่?')) return;
+      stopTimer();
+      STATE.session = null;
+      clearSavedSession();
+    }
+    showView('pool');
+  });
+
+  // Load sample data button
+  document.getElementById('btnLoadSample')?.addEventListener('click', () => {
+    if (typeof EMBEDDED_SAMPLE_DATA !== 'undefined') {
+      importJSONText(JSON.stringify(EMBEDDED_SAMPLE_DATA), 'sample-set.json');
+    }
+  });
+
+  // Clear pool
+  document.getElementById('btnClearPool')?.addEventListener('click', () => {
+    document.getElementById('modalClearPool')?.classList.remove('hidden');
+  });
+  document.getElementById('btnConfirmClearPool')?.addEventListener('click', () => {
+    document.getElementById('modalClearPool')?.classList.add('hidden');
+    clearPool();
+  });
+  document.getElementById('btnCancelClearPool')?.addEventListener('click', () => {
+    document.getElementById('modalClearPool')?.classList.add('hidden');
+  });
+
+  // Proceed to setup
+  document.getElementById('btnProceedSetup')?.addEventListener('click', () => {
+    if (STATE.pool.length === 0) return;
+    showView('setup');
+  });
+  document.getElementById('btnBackToPool')?.addEventListener('click', () => {
+    showView('pool');
+  });
+
+  // Dropzone & File Input
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const btnBrowse = document.getElementById('btnBrowseFiles');
+
+  btnBrowse?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+  dropzone?.addEventListener('click', () => fileInput.click());
+
+  dropzone?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+  dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer && e.dataTransfer.files) {
+      handleFiles(e.dataTransfer.files);
+    }
+  });
+
+  fileInput?.addEventListener('change', (e) => {
+    if (e.target.files) {
+      handleFiles(e.target.files);
+      fileInput.value = '';
+    }
+  });
+
+  // Paste JSON
+  document.getElementById('btnImportPasted')?.addEventListener('click', () => {
+    const text = document.getElementById('pasteJsonInput')?.value.trim();
+    if (!text) {
+      showToast('กรุณาวางข้อความ JSON ก่อนกดนำเข้า', 'warning');
+      return;
+    }
+    importJSONText(text, 'ข้อความ JSON');
+    document.getElementById('pasteJsonInput').value = '';
+  });
+
+  // History Clear
+  document.getElementById('btnClearHistory')?.addEventListener('click', () => {
+    if (confirm('คุณต้องการล้างประวัติการสอบทั้งหมดหรือไม่?')) {
+      STATE.history = [];
+      safeStorage.removeItem(STORAGE_KEYS.HISTORY);
+      renderHistoryTable();
+      showToast('ล้างประวัติการสอบเรียบร้อยแล้ว', 'info');
+    }
+  });
+
+  // Mode Selection
+  document.getElementById('modeCardExam')?.addEventListener('click', () => {
+    STATE.config.mode = 'exam';
+    document.getElementById('modeCardExam').classList.add('active');
+    document.getElementById('modeCardPractice').classList.remove('active');
+    document.getElementById('setupHideDomainToggle').checked = true;
+    updateSetupSummary();
+  });
+  document.getElementById('modeCardPractice')?.addEventListener('click', () => {
+    STATE.config.mode = 'practice';
+    document.getElementById('modeCardPractice').classList.add('active');
+    document.getElementById('modeCardExam').classList.remove('active');
+    document.getElementById('setupHideDomainToggle').checked = false;
+    updateSetupSummary();
+  });
+
+  // Question Count presets
+  document.querySelectorAll('.q-count-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      STATE.config.questionCountType = btn.dataset.count;
+      updateQuestionCountPresetButtons();
+      updateSetupSummary();
+    });
+  });
+
+  document.getElementById('inputCustomCount')?.addEventListener('input', (e) => {
+    STATE.config.questionCountType = 'custom';
+    STATE.config.customQuestionCount = parseInt(e.target.value, 10) || 1;
+    updateQuestionCountPresetButtons();
+    updateSetupSummary();
+  });
+
+  // Select all / Deselect all domains
+  document.getElementById('btnSelectAllDomains')?.addEventListener('click', () => {
+    document.querySelectorAll('.domain-checkbox:not(:disabled)').forEach(cb => cb.checked = true);
+    onDomainCheckboxChange();
+  });
+  document.getElementById('btnDeselectAllDomains')?.addEventListener('click', () => {
+    document.querySelectorAll('.domain-checkbox:not(:disabled)').forEach(cb => cb.checked = false);
+    onDomainCheckboxChange();
+  });
+
+  // Timer minutes input
+  document.getElementById('setupTimerMinutes')?.addEventListener('input', (e) => {
+    e.target.dataset.userEdited = "true";
+    STATE.config.timerMinutes = parseInt(e.target.value, 10) || 1;
+    updateSetupSummary();
+  });
+
+  // Start Exam Button
+  document.getElementById('btnStartExam')?.addEventListener('click', () => startExamFromSetup());
+
+  // Exam screen action buttons
+  document.getElementById('btnExamPrev')?.addEventListener('click', prevQuestion);
+  document.getElementById('btnExamNext')?.addEventListener('click', nextQuestion);
+  document.getElementById('btnExamClear')?.addEventListener('click', clearCurrentAnswer);
+  document.getElementById('btnExamFlag')?.addEventListener('click', toggleCurrentFlag);
+  document.getElementById('btnExamSubmit')?.addEventListener('click', openSubmitModal);
+  document.getElementById('btnPracticeCheck')?.addEventListener('click', checkPracticeAnswer);
+
+  // Submit Modal
+  document.getElementById('btnModalCancelSubmit')?.addEventListener('click', () => {
+    document.getElementById('modalSubmit')?.classList.add('hidden');
+  });
+  document.getElementById('btnModalConfirmSubmit')?.addEventListener('click', () => {
+    submitExam(false);
+  });
+
+  // Timeout Modal
+  document.getElementById('btnModalCloseTimeout')?.addEventListener('click', () => {
+    document.getElementById('modalTimeout')?.classList.add('hidden');
+  });
+
+  // Resume Modal
+  document.getElementById('btnConfirmResume')?.addEventListener('click', restoreSession);
+  document.getElementById('btnDiscardResume')?.addEventListener('click', () => {
+    document.getElementById('modalResume')?.classList.add('hidden');
+    clearSavedSession();
+    showToast('ทิ้งข้อสอบที่ค้างไว้เรียบร้อยแล้ว', 'info');
+  });
+
+  // Result Actions
+  document.getElementById('btnResultReviewAll')?.addEventListener('click', () => {
+    STATE.reviewFilter = 'all';
+    STATE.reviewDomain = 'all';
+    renderReviewView();
+    showView('review');
+  });
+  document.getElementById('btnResultRetakeMissed')?.addEventListener('click', retakeMissedQuestions);
+  document.getElementById('btnResultRetakeSame')?.addEventListener('click', retakeSameExam);
+  document.getElementById('btnResultBackHome')?.addEventListener('click', () => showView('pool'));
+  document.getElementById('btnExportJson')?.addEventListener('click', exportResultsJSON);
+  document.getElementById('btnExportCsv')?.addEventListener('click', exportResultsCSV);
+  document.getElementById('btnPrintResult')?.addEventListener('click', () => window.print());
+
+  // Review Back
+  document.getElementById('btnReviewBackResult')?.addEventListener('click', () => showView('result'));
+
+  // Review Filter Buttons
+  document.querySelectorAll('.review-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.review-filter-btn').forEach(b => {
+        b.className = 'btn btn-sm btn-outline review-filter-btn';
+      });
+      btn.className = 'btn btn-sm btn-primary review-filter-btn';
+      STATE.reviewFilter = btn.dataset.filter;
+      renderReviewView();
+    });
+  });
+
+  // Review Domain Filter Dropdown
+  document.getElementById('reviewDomainSelect')?.addEventListener('change', (e) => {
+    STATE.reviewDomain = e.target.value;
+    renderReviewView();
+  });
+}
+
+function handleFiles(fileList) {
+  Array.from(fileList).forEach(file => {
+    if (!file.name.toLowerCase().endsWith('.json')) {
+      STATE.importErrors.push(`ไฟล์ ${file.name}: ไม่ใช่ไฟล์ .json`);
+      renderImportErrors();
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      importJSONText(e.target.result, file.name);
+    };
+    reader.onerror = () => {
+      STATE.importErrors.push(`ไฟล์ ${file.name}: ไม่สามารถอ่านไฟล์ได้`);
+      renderImportErrors();
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+}
+
+// ============================================================================
+// APP ENTRY POINT
+// ============================================================================
+window.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initEventHandlers();
+
+  // Load history
+  const savedHistory = safeStorage.getItem(STORAGE_KEYS.HISTORY);
+  if (savedHistory) {
+    try {
+      STATE.history = JSON.parse(savedHistory) || [];
+      renderHistoryTable();
+    } catch (e) {
+      console.warn('Failed to parse history:', e);
+    }
+  }
+
+  // Load pool
+  loadPersistedPool();
+
+  // If pool empty, automatically load embedded sample dataset so simulator is instantly ready to test!
+  if (STATE.pool.length === 0 && typeof EMBEDDED_SAMPLE_DATA !== 'undefined') {
+    importJSONText(JSON.stringify(EMBEDDED_SAMPLE_DATA), 'sample-set.json');
+  }
+
+  // Check if incomplete session exists
+  checkResumeSession();
+});
+
+  </script>
+</body>
+</html>

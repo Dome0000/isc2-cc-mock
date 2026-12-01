@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Domain 2 Security Governance — เนื้อหาเตรียมสอบ ISC2 CC ภาษาไทย อ้างอิง Outline v01/2026 (Effective 2026-09-01) หัวข้อ 2.1 GRC · 2.2 BC/DR · 2.3 Security Awareness · 2.4 Measure Effectiveness">
+<title>Domain 2 Security Governance — ISC2 CC Study</title>
+<script>
+try {
+  var t = localStorage.getItem('isc2cc.v1.theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+} catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="เปิด/ปิดเมนูสารบัญ">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>เมนู</span>
+  </button>
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">CC</span> ISC2 CC Study</a>
+  <span class="spacer"></span>
+  <button class="icon-btn" data-search-open aria-expanded="false" aria-label="ค้นหาทั่วเว็บ (Ctrl+K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span class="theme-label" aria-hidden="true">ค้นหา (Ctrl+K)</span>
+  </button>
+  <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดมืด/สว่าง">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <span class="theme-label">โหมดมืด</span>
+  </button>
+</header>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั่วเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="พิมพ์คำที่จะค้นหา… (Esc เพื่อปิด)" aria-label="ค้นหาทั่วเว็บ" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="สารบัญ Domain 2">
+    <h2>Domain 2 · 17.3%</h2>
+    <ul>
+      <li><a href="#2-1" aria-current="true">2.1 Plan GRC</a></li>
+      <li><a href="#2-2-bc">2.2 BC &amp; BIA</a></li>
+      <li><a href="#2-2-dr">2.2 Disaster Recovery</a></li>
+      <li><a href="#2-3">2.3 Security Awareness</a></li>
+      <li><a href="#2-4">2.4 Measure Effectiveness</a></li>
+    </ul>
+    <div class="domain-progress" data-progress-domain="2">
+      <div class="progress-label"><span>ความคืบหน้าโดเมนนี้</span><span class="progress-count">0/5</span></div>
+      <div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 2"><span></span></div>
+    </div>
+    <h2>ลิงก์ด่วน</h2>
+    <ul>
+      <li><a href="../index.html">← กลับหน้าแรก</a></li>
+      <li><a href="../reference/references.html">แหล่งอ้างอิง</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">หน้าแรก</a> › <span aria-current="page">Domain 2 Security Governance</span>
+    </nav>
+
+    <h1>Domain 2: Security Governance <span class="badge domain-2">น้ำหนัก 17.3%</span></h1>
+ <span class="lead" style="font-size:.85rem">💡 คำศัพท์ที่ขีดเส้นใต้ — hover หรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยาม</span>
+    <p class="lead">โดเมนว่าด้วย “การกำกับดูแล” ความปลอดภัยขององค์กร — ครอบคลุม GRC, ความต่อเนื่องทางธุรกิจ (BC/DR), การสร้างวัฒนธรรมความปลอดภัย และการวัดผลอย่างเป็นรูปธรรม อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
+
+    <section class="content-block" id="2-1" data-section-id="2.1">
+      <h2>2.1 Plan Governance, Risk, and Compliance (GRC)</h2>
+      <p><strong>Outline:</strong> 2.1 Plan Governance, Risk, and Compliance (GRC) — <em>Purpose · Importance · Frameworks and tools</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>อธิบายวัตถุประสงค์ (purpose) และความสำคัญ (importance) ของ GRC ต่อองค์กรได้</li>
+        <li>จับคู่ framework หลัก (ISO/IEC 27001, NIST CSF, COBIT, CSA CCM) กับลักษณะการใช้งาน</li>
+        <li>อธิบายบทบาทของ risk register, control mapping และ audit evidence ในเครื่องมือ GRC</li>
+        <li>แยกแยะ “compliance ไม่เท่ากับ security” และตอบโจทย์เชิง BEST/MOST ได้ถูกต้อง</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — GRC</div>
+        <strong>GRC</strong> ย่อมาจาก <strong>Governance (การกำกับดูแล)</strong>, <strong>Risk (การบริหารความเสี่ยง)</strong> และ <strong>Compliance (การปฏิบัติตามข้อกำหนด)</strong> — เป็นระบบที่ทำให้การตัดสินใจด้านความปลอดภัยสอดคล้องกับเป้าหมายธุรกิจ (alignment) และมีความรับผิดชอบที่ตรวจสอบได้ (accountability)</div>
+
+      <p>เริ่มจากภาพใหญ่ก่อน: องค์กรไม่ได้ทำ security เพราะ “อยากทำ” แต่ทำเพื่อให้ธุรกิจอยู่รอดและเติบโต GRC จึงเป็นตัวเชื่อมระหว่างห้องบอร์ดกับห้อง SOC — <strong>Governance</strong> คือทิศทางและกฎเกณฑ์จากผู้นำ (นโยบาย, โครงสร้างการตัดสินใจ, บทบาท/ความรับผิดชอบ) · <strong>Risk</strong> คือกระบวนการระบุ วิเคราะห์ จัดลำดับ และจัดการความเสี่ยงให้อยู่ในระดับที่องค์กรยอมรับได้ · <strong>Compliance</strong> คือการปฏิบัติตามกฎหมาย ระเบียบ มาตรฐาน และสัญญาที่ผูกพันองค์กร (เช่น กฎหมายคุ้มครองข้อมูลส่วนบุคคล ข้อกำหนดของคู่ค้า หรือมาตรฐานอุตสาหกรรม)</p>
+
+      <p>ทำไมสำคัญ? (importance) — ถ้าไม่มี GRC องค์กรจะเผชิญ <strong>regulatory exposure</strong> (ค่าปรับ/มาตรการจากผู้กำกับดูแล), <strong>reputation damage</strong> (ความเชื่อมั่นของลูกค้าและคู่ค้าเสียหาย), และ <strong>investor/customer trust</strong> ที่พังทลาย ผู้ถือหุ้นและลูกค้าในยุคนี้มักถามหาหลักฐานการกำกับดูแลก่อนตัดสินใจลงทุนหรือทำธุรกิจเสมอ</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Framework</th><th>โดยใคร / ลักษณะ</th><th>เหมาะกับ</th><th>จุดเด่นที่ควรจำ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ISO/IEC 27001</strong></td><td>ISO + IEC · มาตรฐาน ISMS ที่รับรองได้ (certifiable)</td><td>องค์กรที่ต้องการใบรับรอง สร้างความเชื่อมั่นกับลูกค้า/คู่ค้า</td><td>โครงสร้าง PDCA, มี Statement of Applicability (SoA)</td></tr>
+            <tr><td><strong>NIST CSF</strong></td><td>NIST (สหรัฐฯ) · กรอบบริหารความเสี่ยงเชิงฟังก์ชัน</td><td>องค์กรที่ต้องการกรอบยืดหยุ่น วัดระดับความพร้อม (Tiers)</td><td>ฟังก์ชัน Govern · Identify · Protect · Detect · Respond · Recover (CSF 2.0)</td></tr>
+            <tr><td><strong>COBIT</strong></td><td>ISACA · กรอบ governance ของ enterprise IT</td><td>บอร์ด/ผู้บริหารที่ต้องการเชื่อม IT กับเป้าหมายธุรกิจ</td><td>เน้น governance + management objectives, เชื่อมกับ COSO</td></tr>
+            <tr><td><strong>CSA CCM</strong></td><td>Cloud Security Alliance · Cloud Controls Matrix</td><td>องค์กรที่ใช้/ขายบริการคลาวด์</td><td>แคตตาล็อก control เฉพาะคลาวด์ เชื่อมโยงกับมาตรฐานอื่นได้</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>เครื่องมือ GRC (GRC platforms/tools)</strong> ช่วยทำงานที่คนทำเองไม่ไหว เช่น <strong>risk register</strong> (ทะเบียนความเสี่ยง — กลางของกระบวนการ), <strong>control mapping</strong> (จับคู่นโยบาย ↔ control ↔ framework requirement เพื่อไม่ต้องทำซ้ำ), <strong>audit evidence collection</strong> (รวบรวมหลักฐานอัตโนมัติ) และ workflow อนุมัติ/ติดตาม remediation — สิ่งเหล่านี้ทำให้ GRC เป็นงาน <strong>continuous</strong> (ต่อเนื่อง) ไม่ใช่กิจกรรม “ตรวจปีละครั้งแล้วลืม” (continuous GRC / continuous control monitoring)</p>
+
+      <div class="callout ex"><div class="callout-title">Example — เหมือนระบบนำทางของบริษัท</div>
+        ลองนึกถึงการขับรถข้ามประเทศของบริษัทขนส่ง: <strong>Governance</strong> คือแผนเส้นทางและกฎของบริษัท (ห้ามเร็วเกิน, ห้ามรับของผิดกฎหมาย) · <strong>Risk</strong> คือการดูพยากรณ์ฝน/สภาพถนนก่อนออกเดินทางและวางเส้นทางเลี่ยง · <strong>Compliance</strong> คือการปฏิบัติตามกฎหมายจราจรและน้ำหนักบรรทุก — รถที่ “ถูกกฎหมายครบทุกข้อ” แต่คนขับขับรถอย่างประมาทก็ยังพังได้ นั่นคือเหตุที่ <strong>compliance ≠ security</strong>: การผ่าน audit/checklist ไม่ได้แปลว่าระบบปลอดภัยจริง เพราะ checklist วัด “สิ่งที่มีเอกสาร” ไม่ใช่ “สิ่งที่เกิดขึ้นจริง”</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — AI governance ใน GRC</div>
+        Outline 2026 ฝัง AI ไว้ในทุกโดเมน: ใน GRC คือ <strong>AI governance</strong> — องค์กรควรมี <strong>model inventory</strong> (ทะเบียน AI model ที่ใช้งาน: โมเดลไหน เจ้าของใคร ใช้ข้อมูลอะไร ระดับความเสี่ยงเท่าไร), <strong>policy for AI use</strong> (นโยบายการใช้ AI เช่น ห้ามป้อนข้อมูลลูกค้า/ความลับเข้า generative AI สาธารณะ, ต้อง label ผลลัพธ์จาก AI) และรวม AI risk เข้า risk register ด้วย — เพราะ AI ที่ไม่ถูกกำกับคือ “ความเสี่ยงที่มองไม่เห็น” ของบอร์ด</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — “ผ่าน audit แล้ว = ปลอดภัย”</div>
+        Compliance วัดว่าองค์กรปฏิบัติตามข้อกำหนดที่เขียนไว้หรือไม่ ไม่ใช่วัดความปลอดภัยจริง — องค์กรที่ผ่าน ISO 27001 ก็ยังถูก breach ได้ถ้าไม่ได้ทำจริง ข้อสอบมักถามว่าอะไรคือเหตุผลที่ compliance ≠ security</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า GRC คือโครงการทำครั้งเดียว</div>
+        GRC เป็นวงจรต่อเนื่อง (identify → assess → treat → monitor → review) ถ้าทำเฉพาะก่อน audit แล้วหยุด ถือว่าไม่ใช่ GRC แต่เป็นการ “แต่งตัวรับตรวจ”</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — Risk register เก็บแล้วลืม</div>
+        Risk register ต้องเป็น living document: มีเจ้าของความเสี่ยง (risk owner), แผน treatment, residual risk (ความเสี่ยงคงเหลือหลังควบคุม) และวันทบทวน — เอกสารที่ไม่มีการทบทวน = ไม่มีค่าในการบริหารความเสี่ยง</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “นำ–ลด–ตรง” หรือ GRC = G-R-C</div>
+        <strong>G</strong>overnance = <em>“ใครนำ?”</em> ทิศทางจากบอร์ด · <strong>R</strong>isk = <em>“อะไรเสี่ยง?”</em> ระบุและจัดการ · <strong>C</strong>ompliance = <em>“ตรงกฎไหม?”</em> ปฏิบัติตามข้อกำหนด<br>
+        ท่องว่า <strong>“ผู้นำกำหนด ความเสี่ยงถูกจัด กฎเกณฑ์ถูกทำ”</strong></div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>เมื่อโจทย์ถามว่าจุดประสงค์หลักของ GRC คืออะไร — คำตอบที่ BEST มักเป็นการ <strong>align security กับเป้าหมายธุรกิจ + สร้าง accountability</strong> ไม่ใช่ “ป้องกันแฮกเกอร์” หรือ “หลีกเลี่ยงค่าปรับ” (นั่นคือผลพลอยได้ ไม่ใช่จุดประสงค์หลัก)</li>
+        <li>ถ้าตัวเลือกแยกระหว่าง “ปฏิบัติตามกฎหมาย” กับ “ลดความเสี่ยงเชิงธุรกิจ” ให้เลือกตามคำถาม: ถาม purpose → เลือก alignment; ถาม importance → เลือกผลกระทบ (regulatory exposure, trust)</li>
+        <li>ข้อสอบชอบถามลำดับ BEFORE/FIRST: ถ้ามีประเด็นชีวิตมนุษย์ (life safety) ปะปนมา ให้เลือกข้อที่คุ้มครองชีวิตก่อนเสมอ — GRC เป็นเรื่อง “บริหาร” แต่ชีวิตคนอยู่เหนือเอกสาร compliance เสมอ</li>
+        <li>AI note (outline 2026): จับตาข้อสอบที่พูดถึง AI ในบริบท governance — คำตอบที่ดีมักเกี่ยวกับ “นโยบาย/การกำกับ (policy, inventory, accountability)” มากกว่า “เครื่องมือเทคนิค”</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>Q1. What is the PRIMARY purpose of a GRC program?</summary>
+          <div class="answer"><strong>เฉลย: Align security activities with business objectives and establish accountability</strong> — GRC คือระบบเชื่อมการตัดสินใจด้านความปลอดภัยกับเป้าหมายธุรกิจ ไม่ใช่เครื่องมือทางเทคนิคเพื่อป้องกันการโจมตีโดยตรง</div>
+        </details>
+        <details>
+          <summary>Q2. An organization passed its ISO/IEC 27001 audit but was breached a month later. What does this BEST illustrate?</summary>
+          <div class="answer"><strong>เฉลย: Compliance does not equal security</strong> — การผ่าน audit ยืนยันแค่ว่าองค์กรมีกระบวนการตามที่เขียนไว้ ณ จุดตรวจ ไม่ได้รับประกันว่า control ทำงานจริงหรือเพียงพอ</div>
+        </details>
+        <details>
+          <summary>Q3. Which document should an organization use to track identified risks, owners, treatment plans and review dates?</summary>
+          <div class="answer"><strong>เฉลย: Risk register</strong> — คือทะเบียนความเสี่ยงกลางที่รวม risk ID, likelihood, impact, owner, treatment และ residual risk เป็น living document</div>
+        </details>
+        <details>
+          <summary>Q4. A board asks for a single view showing controls mapped to multiple regulatory requirements without duplicating evidence. Which GRC capability supports this?</summary>
+          <div class="answer"><strong>เฉลย: Control mapping (via a GRC platform)</strong> — จับคู่ control เดียวกับหลาย framework/ข้อกำหนดได้ ทำให้ลดงานซ้ำและเตรียม audit ได้เร็ว</div>
+        </details>
+        <details>
+          <summary>Q5. Under the 2026 outline, which activity is MOST appropriate for the "AI governance" part of a GRC program?</summary>
+          <div class="answer"><strong>เฉลย: Maintaining a model inventory and policy for acceptable AI use</strong> — การจัดการความเสี่ยง AI ในระดับ governance = รู้ว่ามี AI อะไรบ้าง ใครเป็นเจ้าของ ใช้ข้อมูลอะไร และมีนโยบายกำกับการใช้งาน</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>GRC = Governance (กำกับดูแล) + Risk (จัดการความเสี่ยง) + Compliance (ปฏิบัติตามข้อกำหนด) — เป้าหมายคือ alignment กับธุรกิจ + accountability</li>
+        <li>Importance: regulatory exposure, reputation, และ investor/customer trust — ไม่ใช่แค่ “หลีกเลี่ยงค่าปรับ”</li>
+        <li>Frameworks: ISO/IEC 27001 (certifiable ISMS) · NIST CSF (Govern/Identify/Protect/Detect/Respond/Recover) · COBIT (enterprise IT governance) · CSA CCM (cloud)</li>
+        <li>Risk register คือศูนย์กลาง และ GRC ที่ดีต้องเป็น continuous ไม่ใช่ปีละครั้ง</li>
+        <li>AI governance (model inventory, AI use policy) เป็นส่วนหนึ่งของ GRC ใน outline 2026</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-2-1" class="section-done-toggle" data-section-id="2.1">
+        <label for="done-2-1">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <section class="content-block" id="2-2-bc" data-section-id="2.2bc">
+      <h2>2.2 Business Continuity (BC) &amp; BIA — ความต่อเนื่องทางธุรกิจ</h2>
+      <p><strong>Outline:</strong> 2.2 Understand redundancy — <em>Business Continuity (BC)</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>แยกแยะ BC กับ DR (และ <button type="button" class="term" data-term="BCP">BCP</button> กับ <button type="button" class="term" data-term="DRP">DRP</button>) ได้อย่างชัดเจน</li>
+        <li>อธิบายขั้นตอนของ Business Impact Analysis (BIA) และการ derive <button type="button" class="term" data-term="MTD">MTD</button>/<button type="button" class="term" data-term="RTO">RTO</button>/RPO</li>
+        <li>เลือก continuity strategy ที่เหมาะสม (redundancy, alternate process, workaround)</li>
+        <li>อธิบายบทบาทของ crisis communication และการทดสอบแผนด้วย tabletop exercise</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — BC vs DR</div>
+        <strong>Business Continuity (BC)</strong> คือความสามารถขององค์กรในการ “รักษาการดำเนินธุรกิจให้ต่อเนื่อง” ระหว่างและหลังเหตุการณ์ผิดปกติ — ครอบคลุมคน กระบวนการ และเทคโนโลยี · <strong>Disaster Recovery (DR)</strong> คือส่วนย่อยที่เน้น “การกู้คืนระบบ IT และข้อมูล” โดยเฉพาะ — BC กว้างกว่า และครอบคลุม DR</div>
+
+      <p>ภาพใหญ่: BC ถามว่า “ถ้าเหตุร้ายเกิดขึ้น ธุรกิจจะอยู่รอดและให้บริการลูกค้าต่อได้อย่างไร?” ไม่ใช่แค่ “เซิร์ฟเวอร์จะกลับมาเมื่อไร” — BCP (Business Continuity Plan) คือแผนภาพรวมขององค์กร ส่วน DRP (Disaster Recovery Plan) คือแผนกู้ระบบ IT ที่เป็นหนึ่งในองค์ประกอบของ BCP การสับสนสองคำนี้คือจุดหลอกที่พบบ่อยที่สุดของหัวข้อนี้</p>
+
+      <p><strong>Business Impact Analysis (BIA)</strong> — การวิเคราะห์ผลกระทบทางธุรกิจ คือหัวใจของการทำ BC ขั้นตอนหลักคือ: (1) <strong>ระบุกระบวนการทางธุรกิจที่สำคัญ</strong> (critical business processes) เช่น การรับออเดอร์ การจ่ายเงินเดือน (2) <strong>วิเคราะห์ dependency</strong> ว่ากระบวนการพึ่งอะไรบ้าง — คน, ระบบ, ข้อมูล, ซัพพลายเออร์, สถานที่ (3) <strong>ประเมินผลกระทบ</strong> หากกระบวนการหยุด — มูลค่าทางการเงินต่อชั่วโมง/วัน, ชื่อเสียง, ผลทางกฎหมาย (4) <strong>กำหนดค่าเวลาเป้าหมาย</strong>: <strong>MTD/MTO</strong> (Maximum Tolerable Downtime/Outage — เวลาสูงสุดที่ธุรกิจทนได้ก่อนเสียหายถาวร) → นำไป derive <strong>RTO</strong> (Recovery Time Objective — เป้าหมายเวลากู้คืน) และ <strong>RPO</strong> (Recovery Point Objective — เป้าหมายจุดข้อมูลที่ยอมเสียได้ เช่น ข้อมูลย้อนหลัง 1 ชั่วโมง)</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>คำ</th><th>ความหมาย</th><th>ถามว่า</th><th>ใครกำหนด</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MTD / MTO</strong></td><td>Maximum Tolerable Downtime/Outage — เวลาสูงสุดที่หยุดได้</td><td>“ธุรกิจทนได้นานแค่ไหน?”</td><td>ผู้บริหารธุรกิจ</td></tr>
+            <tr><td><strong>RTO</strong></td><td>Recovery Time Objective — เป้าหมายเวลากู้ระบบคืน</td><td>“ต้องกลับมาในกี่ชั่วโมง?”</td><td>ธุรกิจ + IT ร่วมกัน</td></tr>
+            <tr><td><strong>RPO</strong></td><td>Recovery Point Objective — เป้าหมายจุดข้อมูลที่ยอมย้อนกลับได้</td><td>“ยอมเสียข้อมูลย้อนหลังกี่ชั่วโมง?”</td><td>ธุรกิจ + IT ร่วมกัน</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Continuity strategies</strong> หลังรู้ค่าต่าง ๆ แล้ว องค์กรเลือกกลยุทธ์ เช่น <strong>redundancy</strong> (ซ้ำซ้อน — ระบบ/บุคลากร/ซัพพลายเออร์สองชุด), <strong>alternate process</strong> (กระบวนการสำรอง เช่น สลับสาขา, ใช้คลาวด์แทนดาต้าเซ็นเตอร์), <strong>manual workaround</strong> (วิธีทำมือชั่วคราว เช่น จดออเดอร์ด้วยกระดาษเมื่อระบบล่ม) และ <strong>cross-training</strong> (อบรมข้ามหน้าที่ให้คนทำแทนกันได้) — แผนที่ดีต้อง <strong>ทดสอบ</strong> เช่น <strong>tabletop exercise</strong> (จำลองสถานการณ์นั่งโต๊ะ อภิปรายบทบาท), walkthrough, simulation หรือ full-scale test เพราะแผนที่ไม่ทดสอบ = แผนที่ใช้ไม่ได้จริง</p>
+
+      <p><strong>Crisis communication</strong> — ท่ามกลางเหตุวิกฤต ใครพูดอะไรกับใคร: โดยทั่วไปมี <strong>โฆษก (spokesperson)</strong> เพียงคนเดียว, มี <strong>call tree / notification list</strong> สำหรับเรียกทีม, และมีข้อความสำหรับ stakeholder แต่ละกลุ่ม (พนักงาน, ลูกค้า, สื่อ, ผู้กำกับดูแล) — การสื่อสารมั่วหรือขัดแย้งกันเองมักสร้างความเสียหายเท่ากับเหตุการณ์จริง</p>
+
+      <div class="callout ex"><div class="callout-title">Example — เหมือนร้านอาหารช่วงครัวไฟไหม้</div>
+        ร้านอาหารวางแผนล่วงหน้า: ถ้าครัวหลักใช้ไม่ได้ ย้ายไปครัวสาขา (<strong>alternate process</strong>), มีวัตถุดิบและอุปกรณ์สำรอง (<strong>redundancy</strong>), จดออเดอร์มือไว้ก่อน (<strong>manual workaround</strong>), มีพนักงานที่อบรมข้ามหน้าที่ไว้ (<strong>cross-training</strong>) — ส่วน “ระบบ POS จะกู้คืนเมื่อไร / ข้อมูลออเดอร์ย้อนหลังกี่นาทีหายได้” คือเรื่อง <strong>DR</strong> ไม่ใช่ BC</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — AI dependency คือ continuity risk</div>
+        ถ้ากระบวนการสำคัญพึ่ง AI เช่น fraud detection, chatbot บริการลูกค้า หรือ demand forecasting — <strong>model drift</strong> (โมเดลค่อย ๆ แม่นยำลดลงเมื่อโลกเปลี่ยน) หรือ AI service ล่ม/ถูกถอนบริการ ล้วนเป็นความเสี่ยงต่อเนื่องทางธุรกิจ องค์กรต้องมีทางสำรอง (manual fallback / non-AI path) และติดตาม drift เป็น <button type="button" class="term" data-term="KPI">KPI</button> ของ BIA ด้วย</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — สลับ RTO กับ RPO</div>
+        RTO = เวลาที่กู้ <em>ระบบ</em> กลับมา (time) · <button type="button" class="term" data-term="RPO">RPO</button> = จุดข้อมูลที่ยอมเสีย (data point) — ท่องว่า “RTO = Time to restore, RPO = Point of data” โจทย์มักให้สถานการณ์แล้วถามว่าค่าไหนคืออะไร</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า BC = DR</div>
+        BC ครอบคลุมการทำธุรกิจทั้งหมดระหว่างหยุดชะงัก (คน กระบวนการ อาคาร สื่อสาร) ส่วน DR เน้นกู้ระบบ IT และข้อมูลเท่านั้น — คำตอบที่ “กว้างกว่า” มักถูกต้องเมื่อโจทย์ถามเรื่อง BC</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — MTD/MTO สับสนกับ RTO</div>
+        MTD คือ “เพดานความอดทนสูงสุด” ที่ธุรกิจกำหนดจากผลกระทบ ส่วน RTO คือ “เป้าหมายเวลาที่ IT ต้องกู้ให้ทัน” ซึ่งต้อง ≤ MTD เสมอ</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “BIA → MTD → RTO/RPO”</div>
+        ไหลแบบ domino: <strong>BIA</strong> วิเคราะห์ผลกระทบ → ได้ <strong>MTD</strong> (เพดานที่ทนได้) → ตั้ง <strong>RTO</strong> (กู้ระบบ) และ <strong>RPO</strong> (จุดข้อมูล) ให้ไม่เกิน MTD<br>
+        ไทย: <strong>“วัดก่อน — ทนได้แค่ไหน — ตั้งเป้ากู้”</strong> · RPO = <em>“ย้อนหลังกี่ชั่วโมง”</em></div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>โจทย์ถาม “สิ่งที่ควรทำ FIRST/BEST เมื่อจัดทำแผนต่อเนื่อง” — คำตอบที่ถูกต้องมักคือ <strong>ทำ BIA ก่อน</strong> (ต้องรู้ก่อนว่าอะไรสำคัญและทนได้นานแค่ไหน) ไม่ใช่เลือกซื้อระบบสำรองทันที</li>
+        <li>ถ้าตัวเลือกพูดถึงชีวิตมนุษย์หรือความปลอดภัยของชีวิต (life safety) ปะปนกับความต่อเนื่องทางธุรกิจ — เลือกชีวิตมนุษย์ก่อนเสมอ ตามหลัก ISC2</li>
+        <li>Tabletop exercise = ราคาถูกและเริ่มต้นได้เร็ว เหมาะเป็นขั้นแรกของการทดสอบแผน; การหยุดระบบจริง (full interruption) เป็นขั้นสูงสุดที่ทำไม่ง่าย</li>
+        <li>AI note (outline 2026): คำถามเกี่ยวกับ AI ใน BC มักอยู่ในรูป “ความเสี่ยงใหม่ที่ BIA ต้องครอบคลุม” — ตอบเชิง governance/planning เช่น ระบุ dependency ของ AI ใน BIA มากกว่าการ “ซื้อโมเดลใหม่”</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>Q1. What is the MAIN distinction between Business Continuity and Disaster Recovery?</summary>
+          <div class="answer"><strong>เฉลย: BC keeps the whole business operating; DR restores IT systems and data</strong> — DR เป็น subset ของ BC; BC ครอบคลุมคน กระบวนการ สถานที่ และการสื่อสาร ไม่ใช่แค่เทคโนโลยี</div>
+        </details>
+        <details>
+          <summary>Q2. During a BIA, management states the order-taking process cannot stop for more than 4 hours. Which value is this?</summary>
+          <div class="answer"><strong>เฉลย: MTD/MTO (Maximum Tolerable Downtime/Outage)</strong> — เป็นเพดานความอดทนของธุรกิจ ใช้เป็นฐานในการ derive RTO/RPO ให้ IT ตั้งเป้ากู้ภายในกรอบนี้</div>
+        </details>
+        <details>
+          <summary>Q3. An e-commerce site can lose at most 15 minutes of transaction data. Which objective does this define?</summary>
+          <div class="answer"><strong>เฉลย: RPO (Recovery Point Objective)</strong> — จุดข้อมูลที่ยอมเสียได้วัดเป็นช่วงเวลาย้อนหลัง ต่างจาก RTO ที่วัดเวลากู้ระบบกลับมา</div>
+        </details>
+        <details>
+          <summary>Q4. Which test type is BEST for a first, low-cost validation of a newly written continuity plan?</summary>
+          <div class="answer"><strong>เฉลย: Tabletop exercise</strong> — จำลองอภิปรายสถานการณ์กับผู้มีบทบาท ไม่แตะระบบจริง ราคาถูก เหมาะเป็นขั้นแรกก่อน simulation หรือ full-scale test</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>BC = ความต่อเนื่องของธุรกิจทั้งองค์กร · DR = กู้คืน IT/ข้อมูล (subset ของ BC)</li>
+        <li>BIA → MTD/MTO → derive RTO (กู้ระบบ) และ RPO (จุดข้อมูล) โดย RTO ≤ MTD</li>
+        <li>กลยุทธ์ continuity: redundancy · alternate process · manual workaround · cross-training — ต้องทดสอบ (tabletop เป็นต้น)</li>
+        <li>Crisis communication: โฆษกคนเดียว + call tree + ข้อความตามกลุ่ม stakeholder</li>
+        <li>AI dependency (model drift, service outage) ต้องถูกระบุใน BIA เป็นความเสี่ยงต่อเนื่อง</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-2-2-bc" class="section-done-toggle" data-section-id="2.2bc">
+        <label for="done-2-2-bc">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <section class="content-block" id="2-2-dr" data-section-id="2.2dr">
+      <h2>2.2 Disaster Recovery (DR) — การกู้คืนเมื่อภัยพิบัติ</h2>
+      <p><strong>Outline:</strong> 2.2 Understand redundancy — <em>Disaster Recovery (DR)</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>แยก DRP ออกจาก BCP และอธิบายลำดับการกู้คืนระบบ</li>
+        <li>เปรียบเทียบ backup แบบ full/incremental/differential และเลือกใช้ตามสถานการณ์</li>
+        <li>เปรียบเทียบ alternate sites (hot/warm/cold) และอธิบาย RTO/RPO ด้วยตัวอย่างจริง</li>
+        <li>อธิบาย cloud DR, immutable backup และแนวทางกู้คืนจาก ransomware ได้</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — DRP</div>
+        <strong>Disaster Recovery Plan (DRP)</strong> คือแผนเอกสารที่กำหนดวิธีกู้คืนระบบ IT, ข้อมูล และโครงสร้างพื้นฐานหลังเหตุร้าย — เป็นส่วนเทคนิคของ BCP โดยมีเป้าหมายคือทำให้ได้ตาม <strong>RTO</strong> (เวลากู้คืน) และ <strong>RPO</strong> (จุดข้อมูล) ที่ธุรกิจกำหนดจาก BIA</div>
+
+      <p>ภาพใหญ่: ถ้า BCP คือ “ธุรกิจจะอยู่รอดอย่างไร” DRP คือ “IT จะกลับมาทำงานได้อย่างไร” — DRP ระบุลำดับความสำคัญของระบบ (ระบบไหนกู้ก่อนตาม tier), ผู้รับผิดชอบ, ข้อมูลติดต่อฉุกเฉิน, ขั้นตอนสลับไป alternate site และวิธี verify ว่าระบบกลับมาถูกต้องครบถ้วน</p>
+
+      <p><strong>Backup strategies</strong> — หัวใจของ DR คือ backup ที่กู้ได้จริง:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ประเภท</th><th>สำรองอะไร</th><th>ข้อดี</th><th>ข้อเสีย / การกู้คืน</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Full backup</strong></td><td>ทุกไฟล์ทุกครั้ง</td><td>กู้ง่ายและเร็วที่สุด (ไฟล์เดียว)</td><td>กินเวลาสำรองและพื้นที่มากที่สุด</td></tr>
+            <tr><td><strong>Incremental</strong></td><td>เฉพาะที่เปลี่ยนตั้งแต่ backup <em>ล่าสุดทุกประเภท</em></td><td>สำรองเร็ว ใช้พื้นที่น้อย</td><td>กู้ช้า: ต้องใช้ full + ทุก incremental ตามลำดับ</td></tr>
+            <tr><td><strong>Differential</strong></td><td>เฉพาะที่เปลี่ยนตั้งแต่ full ล่าสุด</td><td>สำรองเร็ว กู้กลาง (full + differential ล่าสุด)</td><td>ไฟล์ใหญ่ขึ้นเรื่อย ๆ จนกว่าจะ full ครั้งใหม่</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout ex"><div class="callout-title">Example — เหมือนกุญแจสำรองและบ้านสำรอง</div>
+        ลองนึกถึงกุญแจบ้าน: ทำสำเนากุญแจไว้ <strong>3 ดอก</strong> (copy) · เก็บคนละที่/คนละชนิด (keyring กับเซฟ — <strong>2 media</strong>) · ดอกหนึ่งฝากไว้กับญาติอีกอำเภอ (<strong>1 offsite</strong>) — และที่สำคัญ ต้องเคย <em>ลองไข</em> ว่ากุญแจสำรองใช้ได้จริง (restore test) ส่วน “บ้านสำรอง” ที่พร้อมย้ายเข้าไปอยู่ทันทีคือ <strong>hot site</strong>, บ้านที่มีโครงแต่ต้องรื้อเฟอร์นิเจอร์บ้างคือ <strong>warm site</strong>, ที่ดินเปล่าคือ <strong>cold site</strong></div>
+
+      <p>กฎทองคือ <strong>3-2-1 rule</strong>: สำเนาข้อมูลอย่างน้อย <strong>3</strong> ชุด · อยู่บน <strong>2</strong> สื่อ/แพลตฟอร์มที่ต่างกัน · อย่างน้อย <strong>1</strong> ชุดต้องอยู่นอกสถานที่ (offsite) — ปัจจุบันขยายเป็น 3-2-1-1-0 ในหลายองค์กร: เพิ่มสำเนา <strong>1 offline/immutable</strong> (แก้ไข/ลบไม่ได้) และ <strong>0</strong> error จากการทดสอบกู้คืน — เพราะ backup ที่ไม่เคยทดสอบ restore ถือว่ายังไม่ใช่ backup</p>
+
+      <p><strong>Alternate sites</strong> — เปรียบเทียบ 3 ตัวเลือก:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ประเภทไซต์</th><th>สถานะ</th><th>ความเร็วกู้คืน</th><th>ค่าใช้จ่าย</th><th>เหมาะกับ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hot site</strong></td><td>พร้อมทำงานทันที มีฮาร์ดแวร์/ข้อมูล/เครือข่ายครบ</td><td>นาที–ชั่วโมง</td><td>สูงมาก</td><td>ระบบวิกฤตที่หยุดไม่ได้ (ระบบธนาคาร)</td></tr>
+            <tr><td><strong>Warm site</strong></td><td>มีโครงสร้างพื้นฐานบางส่วน ต้องตั้งค่า/โหลดข้อมูลเพิ่ม</td><td>ชั่วโมง–วัน</td><td>กลาง</td><td>องค์กรส่วนใหญ่ที่ยอมรับ downtime ระดับหนึ่ง</td></tr>
+            <tr><td><strong>Cold site</strong></td><td>พื้นที่ว่าง/ไฟ/เครือข่าย ไม่มีอุปกรณ์</td><td>วัน–สัปดาห์</td><td>ต่ำ</td><td>ระบบที่ไม่วิกฤต หรือเป็น fallback สุดท้าย</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>RTO vs RPO — ตัวอย่างตัวเลขจริง</strong>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ระบบ</th><th>RPO (ยอมเสียข้อมูลย้อนหลัง)</th><th>RTO (กู้คืนภายใน)</th></tr></thead>
+          <tbody>
+            <tr><td>ระบบจ่ายเงิน/ATM</td><td>≈ 0 (sync ตลอดเวลา)</td><td>นาที</td></tr>
+            <tr><td>อีคอมเมิร์ซ/ออเดอร์ออนไลน์</td><td>15 นาที</td><td>1 ชั่วโมง</td></tr>
+            <tr><td>ระบบ HR/เงินเดือน</td><td>24 ชั่วโมง</td><td>1–3 วัน</td></tr>
+            <tr><td>คลังเอกสารภายใน</td><td>7 วัน</td><td>1 สัปดาห์</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>การทดสอบการกู้คืน</strong> เพิ่มระดับความเข้มข้น: tabletop (อภิปราย) → walkthrough → simulation → parallel test (รันระบบสำรองคู่ระบบจริง) → full-interruption (หยุดระบบจริงแล้วสลับ) ทุกครั้งต้องมี <strong>restore test</strong> และตรวจสอบความครบถ้วน/ความถูกต้องของข้อมูล — <strong>Cloud DR</strong> ช่วยลดต้นทุนด้วยโมเดลอย่าง pilot light (แกนกลางรันเบา ๆ แล้วขยายเมื่อ disaster), warm standby (สำเนารันขนาดเล็กตลอดเวลา) หรือ multi-site active-active (หลายภูมิภาคให้บริการพร้อมกัน) ส่วน <strong>ransomware recovery</strong> ต้อง: แยกเครือข่าย (isolate) → ห้ามจ่ายค่าไถ่โดยพลาด → กู้จาก known-good immutable backup → ตรวจสอบ integrity ทั้งระบบก่อนเปิดให้บริการ</p>
+
+      <div class="callout tip"><div class="callout-title">AI note — AI ในงาน DR</div>
+        Outline 2026 ฝัง AI ใน D2: ใน DR คือ <strong>AI-assisted anomaly detection ในการตรวจสอบการกู้คืน</strong> — เช่น ใช้ AI วิเคราะห์ log หลัง restore, ตรวจหาความผิดปกติของ backup (backup ที่ขนาด/pattern เปลี่ยนผิดปกติอาจบ่งชี้ว่าถูกทำลาย/เข้ารหัส) และจัดลำดับความสำคัญระบบที่ต้องกู้ก่อน — แต่ผลลัพธ์ AI ต้องถูก validate โดยมนุษย์เสมอ ห้ามเชื่อผลตรวจโดยไม่ verify</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — มี backup = กู้ได้</div>
+        Backup ที่ไม่เคยทดสอบ restore อาจเสียหาย ใช้ไม่ได้ หรือหายทั้งหมด (เช่น อยู่บนระบบเดียวกับ production และโดน ransomware เข้ารหัสพร้อมกัน) — กฎ 3-2-1 + ทดสอบ restore เป็นคำตอบที่ถูกกว่า “เรามี backup ทุกวัน”</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — เลือก hot site เมื่อ warm/cold ก็พอ</div>
+        ข้อสอบถาม BEST มักวัด “ความคุ้มค่าตาม RTO/RPO ที่กำหนด” ไม่ใช่ “แพงที่สุด = ดีที่สุด” — hot site เฉพาะระบบที่หยุดไม่ได้จริง ๆ เท่านั้น</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — จ่ายค่าไถ่เพื่อกู้ระบบเร็วขึ้น</div>
+        ISC2 ถือว่าการจ่ายค่าไถ่ไม่การันตีการกู้ข้อมูล และอาจผิดกฎหมายในบางเขตอำนาจ — เส้นทางที่ถูกต้องคือกู้จาก immutable/offline backup และรายงานตาม incident response plan</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “3-2-1” และ “Hot–Warm–Cold”</div>
+        <strong>3</strong> copies · <strong>2</strong> media · <strong>1</strong> offsite — ท่องว่า <em>“สามชุด สองสื่อ หนึ่งนอกสถานที่”</em><br>
+        อุณหภูมิไซต์ = ความเร็ว: <strong>Hot</strong> = ร้อนพร้อมใช้ทันที · <strong>Warm</strong> = อุ่นต้องเตรียมบ้าง · <strong>Cold</strong> = เย็นต้องสร้างใหม่</div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>โจทย์ถามว่า “องค์กรควรทำอะไร FIRST หลัง backup เสร็จ” — คำตอบที่ BEST คือ <strong>ทดสอบการกู้คืน (restore test)</strong> ไม่ใช่เก็บ backup ไว้เฉย ๆ หรือย้ายไป offsite ทันที</li>
+        <li>จับคู่ค่า RTO/RPO ให้เข้ากับตัวเลือก: RPO เล็ก = ต้อง replicate ใกล้เรียลไทม์ · RTO เล็ก = ต้องมีไซต์พร้อม (hot/active-active) เสมอ</li>
+        <li>ถ้ามีชีวิตมนุษย์เกี่ยวข้อง (เช่น ไฟไหม้อาคาร) — เลือกการอพยพ/ความปลอดภัยของชีวิตก่อนแผน IT เสมอ (life safety มาก่อนทุกอย่างตามหลัก ISC2)</li>
+        <li>AI note (outline 2026): โจทย์ AI ใน DR มักถามว่า “ใครตัดสินใจสุดท้าย” — คำตอบคือ <strong>มนุษย์/ผู้รับผิดชอบ (human-in-the-loop)</strong> ไม่ใช่ AI อัตโนมัติ</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>Q1. Which backup strategy uses the least storage per run but requires the last full backup plus every subsequent incremental backup to restore?</summary>
+          <div class="answer"><strong>เฉลย: Incremental backup</strong> — สำรองเฉพาะที่เปลี่ยนตั้งแต่ backup ล่าสุด ทำให้แต่ละครั้งเล็ก/เร็ว แต่ลำดับกู้คืนยาวที่สุดในสามแบบ</div>
+        </details>
+        <details>
+          <summary>Q2. The 3-2-1 backup rule requires, at minimum, what?</summary>
+          <div class="answer"><strong>เฉลย: 3 copies, on 2 different media/platforms, with 1 stored offsite</strong> — เพิ่ม 1 immutable/offline copy และทดสอบ restore 0 error คือแนว 3-2-1-1-0 ที่แข็งกว่า</div>
+        </details>
+        <details>
+          <summary>Q3. A bank must resume ATM-switch processing within minutes with near-zero data loss. Which alternate site AND RPO/RTO profile fits BEST?</summary>
+          <div class="answer"><strong>เฉลย: Hot site (or active-active) with RPO ≈ 0 and RTO in minutes</strong> — ระบบวิกฤตต้องพร้อมทันทีและข้อมูล sync ตลอดเวลา ไซต์ warm/cold กู้ไม่ทัน</div>
+        </details>
+        <details>
+          <summary>Q4. During ransomware recovery, what should the organization do BEFORE bringing systems back online?</summary>
+          <div class="answer"><strong>เฉลย: Isolate affected systems, restore from known-good immutable backups, and verify integrity of the restored environment</strong> — ห้ามเปิดระบบก่อนมั่นใจว่าสะอาด และไม่ควรจ่ายค่าไถ่เป็นทางออกหลัก</div>
+        </details>
+        <details>
+          <summary>Q5. A differential backup is taken Sunday after the full backup, then Wednesday. What is needed to restore on Thursday?</summary>
+          <div class="answer"><strong>เฉลย: The Sunday full backup + the latest differential backup only</strong> — differential ครอบคลุมทุกอย่างตั้งแต่ full ล่าสุด จึงใช้แค่ full + differential ล่าสุด ไม่ต้องไล่ incremental ทุกชุด</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>DRP = แผนกู้ IT/ข้อมูล (subset ของ BCP) · ตั้งเป้าตาม RTO/RPO ที่มาจาก BIA</li>
+        <li>Full = กู้ง่าย/ใหญ่ · Incremental = เล็ก/กู้ช้า · Differential = กลาง (full + differential ล่าสุด)</li>
+        <li>กฎ 3-2-1 (→ 3-2-1-1-0): 3 copies, 2 media, 1 offsite, 1 immutable/offline, restore test 0 error</li>
+        <li>Hot = พร้อมทันที/แพง · Warm = กลาง · Cold = ถูก/ช้า — เลือกตาม RTO/RPO ไม่ใช่ราคา</li>
+        <li>Ransomware: isolate → known-good immutable backup → verify integrity → อย่าจ่ายค่าไถ่เป็นแผนหลัก</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-2-2-dr" class="section-done-toggle" data-section-id="2.2dr">
+        <label for="done-2-2-dr">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <section class="content-block" id="2-3" data-section-id="2.3">
+      <h2>2.3 Security Awareness &amp; Organizational Culture</h2>
+      <p><strong>Outline:</strong> 2.3 Understand security awareness — <em>Organizational culture · Concepts (social engineering, password protection, phishing)</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>อธิบายบทบาทของวัฒนธรรมองค์กรและ “tone at the top” ต่อ security awareness</li>
+        <li>แยกแยะ social engineering แต่ละรูปแบบ (phishing, vishing, smishing, pretexting ฯลฯ)</li>
+        <li>อธิบายหลัก password protection ที่ถูกต้อง (length &gt; complexity, MFA, password manager)</li>
+        <li>ระบุสัญญาณของ phishing email และอธิบายวิธีตรวจสอบผ่าน out-of-band channel</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — Security Awareness</div>
+        <strong>Security awareness</strong> คือการทำให้พนักงาน (ทุกระดับ) <em>เข้าใจและปฏิบัติตาม</em> หลักความปลอดภัยในงานประจำวัน — ต่างจาก security training (สอนทักษะเฉพาะบทบาท) และ security education (สร้างผู้เชี่ยวชาญ) — เป้าหมายคือเปลี่ยน “พฤติกรรม” ไม่ใช่แค่ส่งสไลด์</div>
+
+      <p>ภาพใหญ่: เทคโนโลยีป้องกันได้แค่บางส่วน — คนคือทั้ง “กำแพงด่านสุดท้าย” และ “จุดอ่อนที่โดนโจมตีบ่อยที่สุด” องค์กรที่มีวัฒนธรรมความปลอดภัยดีจึงวัดผลด้วยพฤติกรรมจริง ไม่ใช่จำนวนชั่วโมงอบรม</p>
+
+      <p><strong>Organizational culture</strong> — วัฒนธรรมที่ดีประกอบด้วย: <strong>importance of security</strong> (ทุกคนเข้าใจว่า security คือส่วนหนึ่งของงาน ไม่ใช่เรื่องของ IT), <strong>security leadership</strong> และ <strong>tone at the top</strong> (ผู้บริหารพูดและทำเป็นตัวอย่าง เช่น ไม่ขอข้ามขั้นตอน security), และกลไกอย่าง <strong>security champions</strong> (อาสาสมัครในแต่ละทีมที่คอยเตือน/แนะนำเพื่อนร่วมงาน) — วัฒนธรรมแบบนี้ทำให้พนักงานกล้ารายงานเหตุผิดปกติโดยไม่กลัวโดนลงโทษ</p>
+
+      <p><strong>Social engineering</strong> — การหลอกล่อจิตวิทยาเพื่อให้เหยื่อทำบางอย่างตาม. รูปแบบหลักที่ต้องจำ:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>รูปแบบ</th><th>ช่องทาง / วิธีการ</th><th>ตัวอย่าง</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Phishing</strong></td><td>อีเมลหว่านกว้าง ไม่เจาะจงเป้า</td><td>“บัญชีของคุณจะถูกระงับ คลิกลิงก์ยืนยัน”</td></tr>
+            <tr><td><strong>Spear-phishing</strong></td><td>อีเมลเจาะจงบุคคล/องค์กร มีข้อมูลจริงปะปน</td><td>“สวัสดีคุณ[ชื่อจริง] จากฝ่ายบัญชี เรื่อง invoice ล่าสุด”</td></tr>
+            <tr><td><strong>Whaling</strong></td><td>spear-phishing ที่เล็งผู้บริหารระดับสูง (CEO/CFO)</td><td>อีเมลปลอมจาก CEO สั่งโอนเงินด่วน</td></tr>
+            <tr><td><strong>Vishing</strong></td><td>หลอกทางโทรศัพท์/เสียง</td><td>แก๊งค์ปลอมเป็นธนาคารโทรขอ OTP</td></tr>
+            <tr><td><strong>Smishing</strong></td><td>หลอกทาง SMS</td><td>SMS “พัสดุค้างส่ง คลิกลิงก์”</td></tr>
+            <tr><td><strong>Pretexting</strong></td><td>สร้างเรื่องราวปลอมเพื่อให้ข้อมูล (อ้างตัวเป็นใครสักคน)</td><td>ปลอมเป็น IT support ขอรหัสผ่าน</td></tr>
+            <tr><td><strong>Baiting</strong></td><td>เหยื่อล่อ เช่น USB ทิ้งไว้ / ของฟรี</td><td>USB “เงินเดือน 2569” เสียบแล้วติด malware</td></tr>
+            <tr><td><strong>Tailgating / Piggybacking</strong></td><td>ตามคนอื่นเข้าประตูควบคุมเข้าออก (โดยไม่ได้รับอนุญาต / โดยได้รับอนุญาตแบบไม่ตั้งใจ)</td><td>ถือของเยอะแล้วขอให้ช่วยดันประตู</td></tr>
+            <tr><td><strong>Dumpster diving</strong></td><td>ค้นถังขยะหาเอกสาร/ข้อมูลที่ไม่ถูกทำลาย</td><td>ใบแจ้งยอด/ทะเบียนลูกค้าในถังขยะ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Password protection</strong> — หลักที่ถูกต้องตามแนวทางสมัยใหม่: <strong>ความยาวสำคัญกว่าความซับซ้อน</strong> (length &gt; complexity — passphrase ยาว ๆ จำง่ายและแคร็กยากกว่า), ใช้ <strong>password manager</strong> สร้างและเก็บรหัสที่ไม่ซ้ำกัน (unique) ต่อเว็บไซต์, เปิด <strong>MFA</strong> (Multi-Factor Authentication — การยืนยันหลายปัจจัย) ทุกที่ที่ทำได้, ห้าม reuse รหัสผ่าน, และห้ามแชร์รหัสผ่านผ่านอีเมล/แชท</p>
+
+      <p><strong>Phishing recognition</strong> — จุดสังเกต: (1) <strong>ความเร่งด่วน/กดดัน</strong> (urgency — “ภายใน 1 ชั่วโมง” ไม่งั้นบัญชีถูกปิด) (2) <strong>ผู้ส่งไม่ตรง</strong> (display name กับโดเมนจริงไม่ตรงกัน — hover ดู) (3) <strong>ลิงก์น่าสงสัย</strong> (URL ยาวแปลก ใช้โดเมนใกล้เคียงเช่น faceb00k.com) (4) คำทักทายทั่วไป, ไฟล์แนบที่ไม่คาดคิด, ไวยากรณ์ผิด — เมื่อสงสัยให้ <strong>ตรวจสอบผ่าน out-of-band channel</strong> (ช่องทางแยก เช่น โทรกลับเบอร์ทางการที่หาเอง ไม่ใช่เบอร์ในอีเมล)</p>
+
+      <p><strong>Metrics สำหรับ awareness</strong> — วัดสิ่งที่เป็นพฤติกรรมจริง: <strong>phishing click rate</strong> (สัดส่วนคลิกลิงก์จำลอง), <strong>reporting rate</strong> (สัดส่วนที่รายงานอีเมลน่าสงสัย — ยิ่งสูงยิ่งดี), <strong>training completion rate</strong> (% จบหลักสูตร) — การเพิ่ม report rate คือสัญญาณวัฒนธรรมที่ดีกว่าการลด click rate อย่างเดียว</p>
+
+      <div class="callout ex"><div class="callout-title">Example — อีเมลปลอม “CFO” สั่งโอนเงิน</div>
+        พนักงานบัญชีได้รับอีเมล: “สวัสดี ฉันกำลังประชุม โอนเงิน 850,000 บาทให้ supplier รายนี้ภายในวันนี้” — ตรวจสอบ 3 จุด: โดเมนผู้ส่ง (ceo@company-supplier.com ≠ company.com), ความเร่งด่วนกดดัน, ข้ามขั้นตอนอนุมัติ — พนักงานที่ดีโทรกลับเบอร์ CFO ที่รู้จัก (<strong>out-of-band</strong>) แทนการตอบอีเมล แล้วรายงานทีม security</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — AI-generated phishing &amp; deepfake voice</div>
+        ปี 2026 ผู้โจมตีใช้ AI สร้างอีเมลภาษาไทย/อังกฤษที่ไร้คำผิดไวยากรณ์ และ <strong>deepfake voice</strong> เลียนเสียงผู้บริหารสั่งงานผ่านโทรศัพท์ — “สังเกตคำผิด” ไม่พออีกต่อไป หลักฝึกใหม่คือ <strong>verify via out-of-band channel เสมอ</strong> สำหรับคำสั่งที่มีผลต่อเงิน/ข้อมูล — ข้อสอบ outline 2026 อาจถามว่า “พนักงานควรทำอะไรเมื่อได้ยินเสียง CEO สั่งโอนเงิน” คำตอบคือยืนยันผ่านช่องทางอื่นที่รู้จัก ไม่ใช่เชื่อเสียงที่ได้ยิน</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — “รหัสผ่านซับซ้อน = ปลอดภัย”</div>
+        ความยาว beats ความซับซ้อนเสมอ — <code>Tr0ub4dor&amp;3</code> (สั้น ซับซ้อน) ถูกแคร็กง่ายกว่า passphrase ยาว เช่น <code>cafe-bicycle-moon-2026</code>; หลักจำคือยาว + unique + MFA</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — Spear-phishing vs whaling vs phishing</div>
+        Phishing = หว่านกว้าง · spear-phishing = เจาะจงบุคคล/องค์กร · whaling = เจาะจงผู้บริหารระดับสูง — ถ้าโจทย์ระบุเป้าเป็น "executive/CEO/CFO" คำตอบคือ whaling ทันที</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — เห็นว่า tailgating เป็นเรื่องสุภาพ ไม่ใช่ความเสี่ยง</div>
+        การปล่อยคนตามเข้าประตูที่ควบคุมเข้าออก (แม้จะดูสุภาพ) คือ physical social engineering โดยตรง — มาตรการคือ challenge อย่างสุภาพ/แจ้ง security ไม่ใช่ถือประตูให้</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “URGENT” สัญญาณ phishing</div>
+        <strong>U</strong>rgency (เร่งด่วน) · <strong>R</strong>equest money/credentials (ขอเงิน/รหัส) · <strong>G</strong>eneric greeting (ทักทายทั่วไป) · <strong>E</strong>rrors (ข้อผิดพลาด/ลิงก์แปลก) · <strong>N</strong>o match (ผู้ส่งไม่ตรง) · <strong>T</strong>oo good to be true (ดีเกินจริง)<br>
+        ท่อง: <strong>“เร่ง–ขอ–กว้าง–เพี้ยน–ไม่ตรง–เกินจริง”</strong></div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>โจทย์ถามมาตรการที่ BEST ลดความเสี่ยง phishing ในองค์กร — คำตอบมักเป็น <strong>security awareness training + reporting culture</strong> ไม่ใช่แค่เทคโนโลยีกรอง spam (เทคโนโลยีกรองไม่ได้ 100%)</li>
+        <li>ถ้าตัวเลือกมี “โทรกลับ/ยืนยันผ่านช่องทางแยก (out-of-band)” — มักเป็นคำตอบที่ถูกสำหรับคำสั่งที่มีผลต่อเงินหรือข้อมูล โดยเฉพาะ deepfake voice</li>
+        <li>FIRST/BEST เมื่อพนักงานสงสัยว่าตนเองคลิกลิงก์ phishing: <strong>แจ้ง/รายงานทันที</strong> (report) — ไม่ใช่รอดูก่อนหรือลบอีเมลทิ้ง (รายงานเร็ว = จำกัดความเสียหายได้)</li>
+        <li>AI note (outline 2026): คำถาม AI ใน awareness มักอยู่ในรูป deepfake/AI-phishing — อย่าตอบ “ตรวจจับด้วยตา” ให้ตอบ “ยืนยันผ่านช่องทางอื่น”</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>Q1. An email appears to be from the CFO, demanding an urgent wire transfer to a new supplier. What should the employee do FIRST?</summary>
+          <div class="answer"><strong>เฉลย: Verify the request through a separate, known-good channel (e.g., call the CFO directly)</strong> — เป็น pretexting/whaling ที่คลาสสิกที่สุด การยืนยัน out-of-band คือขั้นแรกที่ถูกต้อง ก่อนโอนเงินหรือกดลิงก์ใด ๆ</div>
+        </details>
+        <details>
+          <summary>Q2. Which password practice provides the STRONGEST improvement against credential cracking and reuse?</summary>
+          <div class="answer"><strong>เฉลย: Long, unique passphrases stored in a password manager, plus MFA</strong> — ความยาวสำคัญกว่าความซับซ้อน และ unique + MFA จำกัดความเสียหายเมื่อรหัสเว็บหนึ่งรั่ว</div>
+        </details>
+        <details>
+          <summary>Q3. An employee receives an SMS with a link to "release your package". What type of attack is this?</summary>
+          <div class="answer"><strong>เฉลย: Smishing</strong> — phishing ผ่าน SMS; ถ้าเป็นโทรศัพท์จะเรียก vishing และถ้าเป็นอีเมลเจาะจงผู้บริหารจะเรียก whaling</div>
+        </details>
+        <details>
+          <summary>Q4. Which awareness metric BEST indicates a healthy reporting culture?</summary>
+          <div class="answer"><strong>เฉลย: Phishing report rate (percentage of users reporting suspicious messages)</strong> — report rate สูงแปลว่าพนักงานกล้าแจ้งและรู้ช่องทาง ดีกว่าการวัดแค่ click rate ที่ลดลง</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>วัฒนธรรมความปลอดภัยเริ่มจาก tone at the top + security leadership + security champions — วัดจากพฤติกรรม (report rate) ไม่ใช่ชั่วโมงอบรม</li>
+        <li>Phishing หว่านกว้าง · Spear-phishing เจาะจง · Whaling เจาะผู้บริหาร — whaling = เป้า executive เสมอ</li>
+        <li>ช่องทางอื่น: Vishing (โทร) · Smishing (SMS) · Pretexting (สร้างเรื่อง) · Baiting (ล่อ) · Tailgating (ตามเข้าประตู) · Dumpster diving (ค้นขยะ)</li>
+        <li>Password: ยาว &gt; ซับซ้อน · unique ต่อเว็บ · password manager · MFA ทุกที่</li>
+        <li>AI/deepfake ทำให้ “ตรวจด้วยตา/หู” ไม่พอ — verify ผ่าน out-of-band channel เสมอ</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-2-3" class="section-done-toggle" data-section-id="2.3">
+        <label for="done-2-3">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <section class="content-block" id="2-4" data-section-id="2.4">
+      <h2>2.4 Measure Cybersecurity Effectiveness</h2>
+      <p><strong>Outline:</strong> 2.4 Measure cybersecurity effectiveness — <em>Key metrics, Key Risk Indicators (<button type="button" class="term" data-term="KRI">KRI</button>) · Dashboards, score cards, reports</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>อธิบายเหตุผลว่าทำไมต้องวัดผลความปลอดภัย (board evidence, budget justification, improvement tracking)</li>
+        <li>ยกตัวอย่าง key metrics ที่ใช้จริงและแยกแยะ KRI ออกจาก KPI ได้</li>
+        <li>แยก leading กับ lagging indicators และเลือกใช้ dashboard/scorecard ให้เหมาะกับผู้ชม</li>
+        <li>รู้จัก benchmark/maturity models และเข้าใจ pitfall ของการวัด (metrics gaming)</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — Measurement</div>
+        <strong>Security measurement</strong> คือการแปลง “ความปลอดภัย” ให้เป็นตัวเลข/หลักฐานที่เปรียบเทียบได้ตามเวลา เพื่อให้ผู้บริหารตัดสินใจได้ — <strong>KPI</strong> (Key Performance Indicator) วัดประสิทธิภาพของสิ่งที่ทำ · <strong>KRI</strong> (Key Risk Indicator) วัดระดับความเสี่ยงที่กำลังก่อตัว</div>
+
+      <p>ภาพใหญ่: “ถ้าวัดไม่ได้ ก็จัดการไม่ได้” — บอร์ดและผู้บริหารไม่เชื่อคำพูด “เราปลอดภัยแล้ว” แต่เชื่อ trend ของตัวเลข; เหตุผลหลักที่ต้องวัดคือ (1) <strong>evidence for the board</strong> (หลักฐานให้บอร์ดกำกับดูแล) (2) <strong>justify budget</strong> (พิสูจน์ว่าลงทุนแล้วผลดีขึ้นจริง เพื่อของบประมาณต่อ) (3) <strong>track improvement</strong> (เห็นว่าปรับแล้วดีขึ้นหรือแย่ลง)</p>
+
+      <p><strong>Key metrics ที่พบบ่อย</strong> เช่น % patches ที่ติดตั้งภายใน SLA, <strong>MTTD</strong> (Mean Time To Detect — เวลาเฉลี่ยในการตรวจจับ), <strong>MTTR</strong> (Mean Time To Respond/Recover — เวลาเฉลี่ยในการตอบสนอง/กู้คืน), <strong>phishing click rate</strong>, <strong>% assets inventoried</strong> (สัดส่วนเครื่องที่มีใน inventory), % จบ security training — เลือกเฉพาะที่นำไปสู่การตัดสินใจ ไม่ใช่วัดทุกอย่างที่วัดได้</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ด้าน</th><th>KPI</th><th>KRI</th></tr></thead>
+          <tbody>
+            <tr><td>ความหมาย</td><td>วัด “ผลงาน/ประสิทธิภาพ” ของ control หรือทีม</td><td>วัด “ระดับความเสี่ยง” ที่เพิ่ม/ลด</td></tr>
+            <tr><td>คำถาม</td><td>“เราทำงานได้ดีแค่ไหน?”</td><td>“ความเสี่ยงกำลังก่อตัวหรือไม่?”</td></tr>
+            <tr><td>ตัวอย่าง</td><td>% patches ภายใน SLA · MTTR · % training จบ · backup success rate</td><td>% systems ที่ unpatched เกิน SLA · # critical vulnerabilities เปิดค้าง · # failed logins พุ่ง · % vendor ไม่ตรวจประเมิน</td></tr>
+            <tr><td>ใช้กับใคร</td><td>ผู้จัดการทีม / executives ดูประสิทธิภาพ</td><td>บอร์ด / risk committee ดู exposure</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Leading vs lagging indicators</strong> — <strong>Leading</strong> (นำ) บอกล่วงหน้าว่าปัญหาจะเกิด (เช่น % assets ยังไม่ patch, จำนวน phishing ที่เข้าระบบ) · <strong>Lagging</strong> (ตาม) บอกว่าเกิดแล้ว (เช่น # breaches ปีนี้, MTTR) — โปรแกรมที่ดีต้องมีทั้งคู่ แต่เน้น leading เพื่อป้องกันก่อนเกิดเหตุ</p>
+
+      <p><strong>Dashboards, scorecards, reports</strong> — ต้อง “เหมาะกับผู้ชม” (audience-appropriate): <strong>technical dashboard</strong> สำหรับ SOC/IT (รายละเอียด alert, queue, SLA รายระบบ) · <strong>executive dashboard/scorecard</strong> สำหรับผู้บริหาร/บอร์ด (ระดับความเสี่ยงรวม, trend, สี RAG — Red/Amber/Green, ค่าใช้จ่าย vs ความเสี่ยงที่ลดลง, เทียบ benchmark) — <strong>report</strong> เป็นฉบับเต็มสำหรับ audit/regulator — ตัวเลขชุดเดียวกันนำเสนอคนละรูปแบบได้ แต่ความหมายต้องตรงกัน</p>
+
+      <p><strong>Benchmarks &amp; maturity models</strong> — เปรียบเทียบตนเองกับมาตรฐาน/มาตรวัดเดียวกัน เช่น <strong>NIST CSF Tiers</strong> (Partial → Risk Informed → Repeatable → Adaptive) หรือ maturity model แบบ <strong>CMMI-style</strong> (ระดับ 1–5: initial → managed → defined → quantitatively managed → optimizing) — ช่วยบอก “เราอยู่ขั้นไหน เทียบกับที่ควรจะเป็น” ไม่ใช่แค่ “ดีขึ้นจากปีก่อน”</p>
+
+      <p><strong>Pitfalls / metrics gaming</strong> — ระวัง: (1) <strong>vanity metrics</strong> (ตัวเลขที่ดูดีแต่ไม่เชื่อมกับความเสี่ยง เช่น จำนวนอีเมลที่กรองได้โดยไม่ดูว่ามีอะไรหลุด) (2) <strong>gaming</strong> (ทีมปิด ticket เร็ว ๆ ให้เมตดีแทนการแก้ต้นเหตุ) (3) <strong>วัดแต่ output ไม่ดู outcome</strong> (สอนครบ 100% ≠ พนักงานไม่คลิก phishing) (4) วัดมากเกินไปจนตัดสินใจไม่ได้ — เลือกไม่กี่ตัวที่ผูกกับเป้าหมายธุรกิจ</p>
+
+      <div class="callout ex"><div class="callout-title">Example — scorecard สำหรับบอร์ด 30 วินาที</div>
+        บอร์ดเปิด scorecard เห็น: สถานะความเสี่ยงรวม <strong style="color:#b45309">Amber</strong> (จากแดง), % critical patches ภายใน SLA = 92% (เป้า 95%), MTTR ลดจาก 14 ชม. เหลือ 6 ชม., phishing click rate ลดจาก 18% → 6% — สรุปว่า “ลงทุนด้าน training + patching ช่วยลดความเสี่ยงจริง ขอบุประมาณต่อ” — 30 วินาทีเข้าใจทุกอย่าง นี่คือ audience-appropriate reporting</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — AI analytics ใน security dashboards</div>
+        Outline 2026 ฝัง AI ใน D2: ในงานวัดผลคือ <strong>AI analytics</strong> — เช่น สรุป trend อัตโนมัติ, ตรวจ anomaly (เช่น MTTR พุ่งผิดปกติในภูมิภาคหนึ่ง), แนะนำ root cause และ draft รายงานผู้บริหาร — ช่วยทีมเล็กทำ dashboard ระดับ enterprise ได้ แต่ต้อง <strong>validate ผลก่อนนำเสนอบอร์ด</strong> (garbage in, garbage out — และ AI อาจสรุปผิดหรือเผลอ fabricate ตัวเลข)</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — สับสน KRI กับ KPI</div>
+        KPI ดู “ผลงาน” (เราทำได้ดีไหม) · KRI ดู “ความเสี่ยง” (กำลังจะมีปัญหาไหม) — ถ้าโจทย์ให้ตัวเลขแล้วถามว่า “เตือนภัยล่วงหน้า” คำตอบคือ KRI; ถ้าถาม “วัดประสิทธิภาพ” คำตอบคือ KPI</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — สับสน leading กับ lagging</div>
+        Leading = สัญญาณเตือนล่วงหน้า (% assets ยังไม่ patch) · Lagging = ผลที่เกิดแล้ว (# breaches) — โปรแกรมที่โตแล้วควรเน้น leading เพื่อป้องกันก่อนเกิด</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — เชื่อว่าตัวเลขเดียวบอกทุกอย่าง</div>
+        Metric ดีต้องผูกกับเป้าหมายธุรกิจและมี context (trend, target, benchmark) — ตัวเลขเดี่ยว ๆ ไร้เปรียบเทียบ = ไม่มีความหมาย และระวัง metrics gaming</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “KPI ทำงาน, KRI เสี่ยง”</div>
+        <strong>KPI</strong> = <em>“Key Performance”</em> วัดผลงาน · <strong>KRI</strong> = <em>“Key Risk”</em> วัดความเสี่ยง<br>
+        ไทย: <strong>“พี–งาน : อาร์–เสี่ยง”</strong> · Leading = <em>“นำหน้า เตือนก่อน”</em> · Lagging = <em>“ตามหลัง เห็นผล”</em></div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>โจทย์ถามว่า “บอร์ด/ผู้บริหารควรดูอะไร” — คำตอบ BEST คือ <strong>ความเสี่ยงรวม + trend + สี RAG</strong> (executive scorecard/risk posture) ไม่ใช่ alert รายระบบ (นั่นสำหรับ SOC)</li>
+        <li>ถามว่า “จะพิสูจน์ว่า security budget คุ้มค่าอย่างไร” — ตอบเชิง <strong>metrics/evidence ที่เชื่อมกับความเสี่ยงที่ลดลง</strong> (เช่น MTTR ลด, click rate ลด) ไม่ใช่จำนวนเครื่องมือที่ซื้อ</li>
+        <li>เมื่อตัวเลือกระหว่าง leading กับ lagging — ถ้าโจทย์ถาม “ป้องกันก่อนเกิดเหตุ” เลือก leading; ถ้าถาม “วัดผลหลังเกิดเหตุ” เลือก lagging</li>
+        <li>AI note (outline 2026): AI ช่วยวิเคราะห์ dashboard ได้ แต่คำตอบข้อสอบที่ดีต้องคง <strong>human oversight/validation</strong> ไว้ — AI ไม่ใช่ผู้ตัดสินใจสุดท้ายแทนบอร์ด</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>Q1. A board wants a one-page view of overall risk posture with trend over time. What should be provided?</summary>
+          <div class="answer"><strong>เฉลย: An executive dashboard/scorecard (e.g., RAG-rated risk summary)</strong> — ภาพรวมระดับความเสี่ยง แนวโน้ม และสีสถานะ เหมาะกับผู้บริหาร; technical dashboard มีรายละเอียดเกินจำเป็นสำหรับบอร์ด</div>
+        </details>
+        <details>
+          <summary>Q2. "Percentage of internet-facing systems missing critical patches beyond SLA" is an example of WHAT?</summary>
+          <div class="answer"><strong>เฉลย: A Key Risk Indicator (KRI) — and it is a leading indicator</strong> — บอกระดับความเสี่ยงที่กำลังก่อตัว ล่วงหน้าก่อนจะเกิด breach จริง</div>
+        </details>
+        <details>
+          <summary>Q3. Mean Time To Respond (MTTR) measured over the last quarter is which type of indicator?</summary>
+          <div class="answer"><strong>เฉลย: A lagging indicator (and typically a KPI)</strong> — วัดผลการตอบสนองที่เกิดไปแล้ว เหมาะวัดประสิทธิภาพย้อนหลัง มากกว่าเป็นสัญญาณเตือนล่วงหน้า</div>
+        </details>
+        <details>
+          <summary>Q4. A team closes every ticket within 1 hour but root causes are never fixed. This shows WHICH pitfall?</summary>
+          <div class="answer"><strong>เฉลย: Metrics gaming (optimizing the metric, not the outcome)</strong> — ตัวเลขดูดีแต่ผลจริงแย่ลง แก้โดยผูก metric กับ outcome และสุ่มตรวจคุณภาพ</div>
+        </details>
+        <details>
+          <summary>Q5. Which factor MOST justifies continued security funding to executives?</summary>
+          <div class="answer"><strong>เฉลย: Evidence that risk decreased (e.g., MTTR down, phishing click rate down, fewer critical findings)</strong> — ผู้บริหารตัดสินใจจากหลักฐานเชิงผลลัพธ์ ไม่ใช่จำนวนเครื่องมือหรือชั่วโมงอบรม</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>วัดผลเพื่อ 3 เหตุผล: evidence ให้บอร์ด · justify budget · track improvement — “วัดไม่ได้ จัดการไม่ได้”</li>
+        <li>KPI = ประสิทธิภาพ (ทำงานดีไหม) · KRI = ความเสี่ยง (กำลังจะมีปัญหาไหม) — ตัวอย่าง: MTTR vs % unpatched เกิน SLA</li>
+        <li>Leading เตือนก่อน · Lagging เห็นผลหลังเกิด — โปรแกรมที่ดีใช้ทั้งคู่ เน้น leading</li>
+        <li>รายงานต้อง audience-appropriate: technical (SOC) vs executive/board (RAG scorecard, trend, benchmark)</li>
+        <li>ระวัง vanity metrics และ metrics gaming — ผูก metric กับ outcome ของธุรกิจ และ validate ผลจาก AI เสมอ</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-2-4" class="section-done-toggle" data-section-id="2.4">
+        <label for="done-2-4">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="ไปยังหัวข้ออื่น">
+      <a href="../domains/domain1.html">← Domain 1: Security Principles</a>
+      <span class="spacer"></span>
+      <a href="../domains/domain3.html">Domain 3: IAM →</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="disclaimer-footer">
+  <p><strong>Disclaimer:</strong> เนื้อหานี้ไม่ใช่เอกสารทางการของ ISC2 และไม่รับประกันผลการสอบ — ISC2 CC® เป็นเครื่องหมายการค้าของ ISC2, Inc.</p>
+  <p>Outline อ้างอิง: <a href="../reference/CC_Exam_Outline_2026-09-01.pdf">CC Exam Outline v01/2026</a> (Effective 2026-09-01) · <a href="../reference/references.html">แหล่งอ้างอิงทั้งหมด</a></p>
+</footer>
+
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

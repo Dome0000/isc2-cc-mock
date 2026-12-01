@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Domain 3 Identity And Access Management (IAM) Concepts — เนื้อหาเตรียมสอบ ISC2 CC ภาษาไทย อ้างอิง Outline 2026-09-01 หัวข้อ 3.1 Identity Life Cycle Management และ 3.2 Logical Access Controls">
+<title>Domain 3 Identity And Access Management (IAM) Concepts — ISC2 CC Study</title>
+<script>
+try {
+  var t = localStorage.getItem('isc2cc.v1.theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+} catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="เปิด/ปิดเมนูสารบัญ">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>เมนู</span>
+  </button>
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">CC</span> ISC2 CC Study</a>
+  <span class="spacer"></span>
+  <button class="icon-btn" data-search-open aria-expanded="false" aria-label="ค้นหาทั่วเว็บ (Ctrl+K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span class="theme-label" aria-hidden="true">ค้นหา (Ctrl+K)</span>
+  </button>
+  <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดมืด/สว่าง">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <span class="theme-label">โหมดมืด</span>
+  </button>
+</header>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั่วเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="พิมพ์คำที่จะค้นหา… (Esc เพื่อปิด)" aria-label="ค้นหาทั่วเว็บ" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="สารบัญ Domain 3">
+    <h2>Domain 3 · 20%</h2>
+    <ul>
+      <li><a href="#3-1" aria-current="true">3.1 Identity Life Cycle Management</a></li>
+      <li><a href="#3-2a">3.2a Logical Access Control Models</a></li>
+      <li><a href="#3-2b">3.2b Authentication &amp; Access</a></li>
+    </ul>
+    <div class="domain-progress" data-progress-domain="3">
+      <div class="progress-label"><span>ความคืบหน้าโดเมนนี้</span><span class="progress-count">0/3</span></div>
+      <div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 3"><span></span></div>
+    </div>
+    <h2>ลิงก์ด่วน</h2>
+    <ul>
+      <li><a href="../index.html">← กลับหน้าแรก</a></li>
+      <li><a href="../reference/references.html">แหล่งอ้างอิง</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">หน้าแรก</a> › <span aria-current="page">Domain 3 IAM Concepts</span>
+    </nav>
+
+    <h1>Domain 3: Identity And Access Management (IAM) Concepts <span class="badge domain-3">น้ำหนัก 20%</span></h1>
+ <span class="lead" style="font-size:.85rem">💡 คำศัพท์ที่ขีดเส้นใต้ — hover หรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยาม</span>
+    <p class="lead">โดเมนที่คุมการพิสูจน์ตัวตนและสิทธิ์การเข้าถึงทั้งหมด — วงจรชีวิตตัวตน (identity life cycle) การให้/ทบทวน/ถอนสิทธิ์ หลักสิทธิ์น้อยที่สุด การแยกหน้าที่ โมเดลการควบคุมสิทธิ์ และการยืนยันตัวตน อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
+
+    <section class="content-block" id="3-1" data-section-id="3.1">
+      <h2>3.1 Identity Life Cycle Management</h2>
+      <p><strong>Outline:</strong> 3.1 Understand identity life cycle management — <em>Roles definition · Provision · Review · Deprovision · Frameworks and tools</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>อธิบายวงจรชีวิตตัวตน (identity life cycle) ตั้งแต่สร้าง ใช้งาน ทบทวน จนถอนออก ได้</li>
+        <li>นิยามบทบาท (roles) — user, administrator, service, service account — พร้อมความต่างด้านสิทธิ์</li>
+        <li>ออกแบบ provision (onboarding) และ deprovision (offboarding) ภายใต้โครง JML (Joiner–Mover–Leaver)</li>
+        <li>เลือกเครื่องมือ/เฟรมเวิร์ก (directory, IdP, <button type="button" class="term" data-term="SSO">SSO</button>/federation, SCIM, PAM) ให้ตรงสถานการณ์โจทย์</li>
+        <li>วิเคราะห์ปัญหา dormant account และ privilege creep จากผล access review</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — Identity Life Cycle</div>
+        Identity life cycle คือกระบวนการดูแลตัวตนดิจิทัล (digital identity) ของทุก entity — ตั้งแต่ <strong>Roles definition</strong> (นิยามบทบาท) → <strong>Provision</strong> (ให้สิทธิ์) → <strong>Review</strong> (ทบทวน) → <strong>Deprovision</strong> (ถอนสิทธิ์) ภายใต้โครง <strong>JML (Joiner–Mover–Leaver — ผู้เข้าใหม่/ผู้ย้ายตำแหน่ง/ผู้ลาออก)</strong> ครอบคลุมทั้งตัวตนมนุษย์และตัวตนที่ไม่ใช่มนุษย์ (non-human identity เช่น service account, API key, bot)</div>
+
+      <p>ภาพใหญ่: identity (ตัวตน) คือ “สิ่งที่ระบบใช้แยกแยะว่าใครกำลังขอเข้าถึง” ทุกระบบที่มี login ล้วนขึ้นกับวงจรนี้ — วงจรรั่วที่ไหน ความปลอดภัยก็รั่วที่นั่น องค์กรที่ให้สิทธิ์เกินจำเป็น ไม่เคยทบทวน และลืมถอนสิทธิ์พนักงานเก่า คือเป้าหมายที่ผู้โจมตีมองหาเสมอ</p>
+
+      <h4>1) Roles definition — บทบาทที่พบในองค์กร</h4>
+      <ul>
+        <li><strong>User</strong> — พนักงาน/ลูกค้า สิทธิ์พื้นฐานต่ำสุด</li>
+        <li><strong>Administrator (privileged user)</strong> — สิทธิ์ระดับสูง (ติดตั้ง config เข้าถึงข้อมูลทุกอย่าง) ต้องคุมเข้ม + บันทึก audit log</li>
+        <li><strong>Service</strong> — process/แอปที่ทำงานเบื้องหลัง เช่น web server, backup job</li>
+        <li><strong>Service account</strong> — ตัวตนของโปรแกรม/สคริปต์/API ไม่ใช่คน ต้องมีเจ้าของ (owner) และวันหมดอายุกำกับเสมอ</li>
+      </ul>
+
+      <h4>2) Provision — การให้สิทธิ์ (onboarding)</h4>
+      <ul>
+        <li>ออก <strong>unique identity</strong> ต่อคน/ต่อบริการเสมอ — ห้าม shared account เพราะทำลาย accountability</li>
+        <li>ตั้ง baseline ตาม <strong>least privilege</strong> ตาม role/แผนก ไม่ให้เผื่อไว้</li>
+        <li>ต้องมี <strong>manager approval</strong> ก่อนให้สิทธิ์ โดยเฉพาะสิทธิ์ระดับสูง และตรวจ identity (proofing) ก่อนออก credential</li>
+      </ul>
+
+      <h4>3) Review — การทบทวนสิทธิ์</h4>
+      <ul>
+        <li>ทำ <strong>periodic access review / recertification</strong> (เช่น รายไตรมาส/ทุก 6–12 เดือน) — manager/data owner ต้อง certify ว่าสิทธิ์ยังจำเป็น</li>
+        <li>ตรวจ <strong>dormant account</strong> (ไม่ active เกินกำหนด เช่น 90 วัน) และ <strong>privilege creep</strong> (สิทธิ์สะสมจากการย้ายแผนกโดยไม่ถอนของเก่า)</li>
+        <li>เก็บผลทบทวนเป็น evidence สำหรับ audit และ compliance</li>
+      </ul>
+
+      <h4>4) Deprovision — การถอนสิทธิ์ (offboarding)</h4>
+      <ul>
+        <li>ถอน <strong>ทันที</strong> เมื่อลาออก/เปลี่ยนตำแหน่ง — ไม่รอ access review รอบถัดไป</li>
+        <li>มาตรฐาน: <strong>disable ก่อน → รอ retention → แล้วค่อย delete</strong> (ลบทันที = ทำลาย audit trail)</li>
+        <li>JML บังคับทั้ง 3 กรณี: Joiner ให้ · Mover ปรับ · Leaver ถอนทั้งหมด</li>
+      </ul>
+
+      <h4>5) Frameworks and tools</h4>
+      <ul>
+        <li><strong>Identity directory</strong> — แหล่งเก็บตัวตนกลาง เช่น Active Directory (AD), LDAP (Lightweight Directory Access Protocol)</li>
+        <li><strong>IdP (Identity Provider)</strong> — ผู้ให้บริการออกบัตรผ่าน เช่น AD, Entra ID (ชื่อเดิม Azure AD), Okta — ข้อสอบถามแนวคิด ไม่ใช่ท่องชื่อ</li>
+        <li><strong>SSO / Federation</strong> — ล็อกอินครั้งเดียวใช้หลายแอป; ข้ามองค์กรด้วย <strong>SAML</strong> (XML-based, enterprise web app) และ <strong>OAuth 2.0 / OIDC</strong> (OpenID Connect — ยืนยันตัวตนบนฐาน OAuth นิยมกับ API/mobile)</li>
+        <li><strong>SCIM (System for Cross-domain Identity Management)</strong> — มาตรฐาน <strong>automated provisioning/deprovisioning</strong> ข้ามระบบ ลดงานมือและ error</li>
+        <li><strong>PAM (Privileged Access Management)</strong> — คุมบัญชีสิทธิ์สูงด้วย vault, check-out/check-in, session recording · <strong>Audit logs</strong> — บันทึกทุกเหตุการณ์สร้าง/ใช้/ถอนสิทธิ์</li>
+      </ul>
+
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>ช่วงวงจร</th><th>คำถามสำคัญ</th><th>กิจกรรมหลัก</th><th>ความเสี่ยงถ้าละเลย</th></tr></thead>
+        <tbody>
+          <tr><td>Roles definition</td><td>“บทบาทไหนควรมีสิทธิ์อะไร?”</td><td>นิยาม role + สิทธิ์ baseline</td><td>ให้สิทธิ์เฉพาะกิจ ไร้มาตรฐาน</td></tr>
+          <tr><td>Provision</td><td>“ใครอนุมัติ?”</td><td>unique ID, least privilege, manager approval</td><td>บัญชีร่วม สิทธิ์เกินจำเป็น</td></tr>
+          <tr><td>Review</td><td>“ยังจำเป็นอยู่ไหม?”</td><td>access review/recertification, dormant account</td><td>สิทธิ์สะสม บัญชีร้างถูกใช้โจมตี</td></tr>
+          <tr><td>Deprovision</td><td>“ถอนทันทีหรือยัง?”</td><td>disable → retention → delete, JML, SCIM</td><td>อดีตพนักงานยังล็อกอินได้ (orphaned account)</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="callout ex"><div class="callout-title">Example — บัตรพนักงาน</div>
+        ลูกจ้างใหม่ได้บัตรที่เปิดได้เฉพาะชั้นที่ตัวเองทำงาน (provision แบบ least privilege) · ทุก 6 เดือน รปภ.+ผู้จัดการเช็คว่าบัตรแต่ละใบยังใช้ไหม (review) · วันที่ลาออก บัตรถูกตัดที่ประตูทันที ไม่ใช่สิ้นเดือน (deprovision) · บัตรผู้รับเหมามีวันหมดอายุอัตโนมัติ — ตัวตนดิจิทัลใช้ตรรกะเดียวกันทุกประการ</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — ตัวตน AI และ Shadow AI</div>
+        outline 2026 ฝัง AI ไว้ทุกโดเมน: <strong>AI bots / service accounts / API keys ของโมเดล AI ต้องอยู่ใน identity life cycle เช่นกัน</strong> — มีเจ้าของ มี least privilege มี review และ deprovision เมื่อโปรเจกต์จบ ส่วน <strong>shadow AI</strong> (พนักงานแอบใช้ AI SaaS ออก key เองโดยไม่ผ่าน IT) คือบัญชีล่องหนที่ไม่ถูก review — โจทย์อาจถาม: audit พบบัญชี API ของ AI ภายนอกไม่มีเจ้าของ ควรทำอะไรก่อน (คำตอบ: ระบุเจ้าของ/ปิดการเข้าถึงก่อน แล้วค่อยสืบสวน)</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — คิดว่า offboard = ลบบัญชีทันที</div>
+        มาตรฐานคือ <strong>disable ก่อน → รอ retention → แล้วค่อย delete</strong> เพราะ audit log อาจใช้พิสูจน์เหตุการณ์ย้อนหลัง การลบทันทีทำลาย non-repudiation</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า access review เป็นงาน IT ฝ่ายเดียว</div>
+        ผู้ certify สิทธิ์คือ <strong>manager/data owner</strong> — IT จัดเตรียมรายงาน แต่การตัดสิน “ยังจำเป็นหรือไม่” เป็นของเจ้าของฝ่ายธุรกิจ</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — บัญชีร่วม “ชั่วคราว” สำหรับผู้รับเหมา</div>
+        shared account ทำลาย accountability ทันที — คำตอบที่ถูกต้องคือออกบัญชีของตนเอง พร้อมวันหมดอายุ</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “JML”</div>
+        <strong>J</strong>oiner (เข้าใหม่ → ให้) · <strong>M</strong>over (ย้ายตำแหน่ง → ปรับ) · <strong>L</strong>eaver (ลาออก → ถอน)<br>
+        ไทย: <strong>“ให้–ปรับ–ถอน”</strong> — ให้ตามหน้าที่ ปรับตามตำแหน่ง ถอนทันทีที่ออก<br>
+        กฎเหล็ก: <strong>disable ก่อน delete เสมอ</strong> · unique identity ต่อคน/ต่อบริการเสมอ</div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>ถาม <strong>FIRST</strong> ในกรณีเลิกจ้าง: ตอบ <strong>disable บัญชีทันที</strong> แต่ถ้าเสี่ยงความรุนแรง (hostile termination) ยึด <strong>life safety</strong> — ให้คนพ้นพื้นที่อย่างปลอดภัยก่อน แล้วประสานหยุดสิทธิ์พร้อมกัน</li>
+        <li>เจอ <strong>dormant account &gt; 90 วัน</strong> ใน access review — ตอบ <strong>disable แล้วให้ manager ยืนยันก่อนเปิดใหม่</strong> ไม่ใช่ลบทิ้งทันที</li>
+        <li><strong>BEST</strong> คำตอบสำหรับลดงาน provision ซ้ำข้ามระบบ → <strong>SCIM / automated provisioning</strong> มากกว่าเขียนสคริปต์เองหรือให้พนักงานแจ้งเอง</li>
+        <li>AI tip: service account ของ AI/automation ให้ตอบด้วยหลักเดียวกับบัญชีคน — unique identity, least privilege, review สม่ำเสมอ, deprovision เมื่อเลิกใช้</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>ข้อ 1. An employee is terminated on short notice. What is the FIRST action the organization should take regarding the employee's access?</summary>
+          <div class="answer"><strong>เฉลย: Disable the employee's accounts (deprovision) ทันที</strong> — disable ก่อน, delete หลัง retention; การรอ access review รอบหน้าคือช่องโหว่ร้ายแรง</div>
+        </details>
+        <details>
+          <summary>ข้อ 2. Which activity verifies that users still require the access rights they hold, usually performed periodically by managers or data owners?</summary>
+          <div class="answer"><strong>เฉลย: Access review / recertification</strong> — ขั้น Review ของวงจรชีวิตตัวตน จุดสังเกตคือ “periodic + manager/data owner เป็นผู้ certify” ไม่ใช่งาน IT ฝ่ายเดียว</div>
+        </details>
+        <details>
+          <summary>ข้อ 3. What does "JML" stand for in identity and access management?</summary>
+          <div class="answer"><strong>เฉลย: Joiner–Mover–Leaver</strong> — Joiner = ให้สิทธิ์ผู้เข้าใหม่, Mover = ปรับสิทธิ์เมื่อย้ายตำแหน่ง, Leaver = ถอนทั้งหมดเมื่อออก — โครงหลักของ provision/review/deprovision</div>
+        </details>
+        <details>
+          <summary>ข้อ 4. Which standard protocol automates user provisioning and deprovisioning across cloud applications?</summary>
+          <div class="answer"><strong>เฉลย: SCIM (System for Cross-domain Identity Management)</strong> — SCIM ส่งข้อมูลสร้าง/แก้ไข/ลบบัญชีระหว่างระบบอัตโนมัติ (SAML/OIDC เน้นล็อกอิน/ยืนยันตัวตน ไม่ใช่การ provision)</div>
+        </details>
+        <details>
+          <summary>ข้อ 5. A team created an API key for an AI service months ago; nobody remembers the owner. What should happen FIRST?</summary>
+          <div class="answer"><strong>เฉลย: ระบุเจ้าของและจำกัด/ปิดการเข้าถึง key ก่อน แล้วค่อยสืบสวน + ตั้ง owner/review cycle</strong> — ตัวตนที่ไม่ใช่มนุษย์ต้องมีเจ้าของและอยู่ใน life cycle เดียวกับบัญชีคน</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>Identity life cycle = Roles → Provision → Review → Deprovision ภายใต้ JML — “ให้–ปรับ–ถอน”</li>
+        <li>Unique identity เสมอ + manager approval + least privilege baseline</li>
+        <li>Offboard: <strong>disable ก่อน delete</strong> เพื่อรักษา audit trail</li>
+        <li>Access review ทำเป็นงวดโดย manager/data owner — ตรวจ dormant account และ privilege creep</li>
+        <li>SCIM = provisioning อัตโนมัติ · IdP/SSO/federation (SAML/OIDC) = ศูนย์รวมล็อกอิน · PAM = คุมสิทธิ์สูง — ตัวตน AI/service account อยู่ในวงจรเดียวกัน</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-3-1" class="section-done-toggle" data-section-id="3.1">
+        <label for="done-3-1">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <section class="content-block" id="3-2a" data-section-id="3.2a">
+      <h2>3.2a Logical Access Control Models (PoLP · SoD · <button type="button" class="term" data-term="DAC">DAC</button>/<button type="button" class="term" data-term="MAC">MAC</button>/<button type="button" class="term" data-term="RBAC">RBAC</button>/<button type="button" class="term" data-term="ABAC">ABAC</button>)</h2>
+      <p><strong>Outline:</strong> 3.2 Understand logical access controls — <em>Principle of <button type="button" class="term" data-term="Least Privilege">Least Privilege</button> (PoLP) · <button type="button" class="term" data-term="Separation of Duties">Separation of Duties</button> (SoD) · Access control models</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>อธิบาย PoLP (Principle of Least Privilege — สิทธิ์น้อยที่สุด) และแยก need-to-know ออกจาก least privilege ได้</li>
+        <li>อธิบาย SoD (Separation of Duties — การแยกหน้าที่) พร้อมตัวอย่าง request/approve split และ collusion</li>
+        <li>เปรียบเทียบ DAC, MAC, RBAC, ABAC, rule-based และเลือกโมเดลให้ตรงสถานการณ์</li>
+        <li>อธิบายความต่าง mandatory vs discretionary access control ได้</li>
+        <li>ตอบโจทย์ “องค์กรแบบนี้ควรใช้โมเดลใด” ได้ถูกต้อง</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — Logical Access Control</div>
+        Logical access control (การควบคุมสิทธิ์เชิงตรรกะ) คือกลไกที่ระบบตัดสินว่า <strong>ใคร (subject) เข้าถึงอะไร (object) ทำอะไรได้บ้าง (action)</strong> หลังยืนยันตัวตนแล้ว — แก่นคือ “ใครเข้าได้ เข้าแล้วทำอะไรได้” กำกับด้วย PoLP (ให้เท่าที่ต้องใช้) และ SoD (ไม่ให้คนเดียวทำครบ)</div>
+
+      <p>ภาพใหญ่: หัวข้อ 3.1 ดูแลว่า “ใครมีกุญแจ” ส่วนหัวข้อนี้กำหนดว่า “กุญแจดอกไหนเปิดประตูไหน และห้ามใครถือดอกกุญแจครบทุกดอก” — ทั้งหมดเกิดเชิงตรรกะบนระบบ ไม่ใช่ทางกายภาพ</p>
+
+      <h4>1) Principle of Least Privilege (PoLP)</h4>
+      <p>PoLP = ให้สิทธิ์ <strong>น้อยที่สุดเท่าที่จำเป็นต่องาน</strong> — ไม่ให้ล่วงหน้า ไม่ให้เผื่อไว้ และถอนทันทีเมื่อไม่ใช้ จุดที่ข้อสอบถามบ่อยคือความต่างจาก <strong>need-to-know</strong>:</p>
+      <ul>
+        <li><strong>Need-to-know</strong> — จำกัด “การมองเห็นข้อมูล” (data visibility): ตำแหน่งเดียวกันก็ไม่เห็นข้อมูลที่ไม่เกี่ยวกับงาน เช่น หมอเห็นเวชระเบียนเฉพาะคนไข้ที่ตัวเองดูแล</li>
+        <li><strong>Least privilege</strong> — จำกัด “การกระทำที่ทำได้” (capabilities): execute, write, admin ให้น้อยที่สุด เช่น backup service อ่านได้ทุกที่แต่ห้ามแก้ไข</li>
+      </ul>
+      <p>need-to-know คือส่วนย่อยด้านข้อมูลของ least privilege — สองหลักนี้ทำงานคู่กันเสมอ</p>
+
+      <h4>2) Separation of Duties (SoD)</h4>
+      <p>SoD = แบ่งกระบวนการวิกฤตเป็นหลายขั้น มอบคนละคน ป้องกัน <strong>fraud (ทุจริต) และ error (ความผิดพลาด)</strong> — ตัวอย่างคลาสสิก: พนักงานที่ “ขอ (request)” ห้ามเป็นคนเดียวกับผู้ “อนุมัติ (approve)” และทั้งคู่ห้ามเป็นคนเดียวกับผู้ “จ่าย/รับของ (execute/receive)” ถ้าคนเดียวทำครบทั้ง 3 ขั้น ก็สร้างใบสั่งซื้อปลอมและเบิกจ่ายได้คนเดียว</p>
+      <p>ข้อควรรู้: SoD ไม่ได้ทำให้ทุจริตเป็นไปไม่ได้ แต่บังคับให้ต้อง <strong>collusion</strong> (สมรู้ร่วมคิด ≥ 2 คน) — องค์กรเล็กที่แยกหน้าที่ครบไม่ได้ต้องใช้ <strong>compensating controls</strong> (audit log ละเอียด, ตรวจย้อนหลัง, mandatory vacation) แทน</p>
+
+      <h4>3) Access control models — ตารางเปรียบเทียบ</h4>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>โมเดล</th><th>ใครตัดสิน / กลไก</th><th>จุดเด่น</th><th>จุดอ่อน</th><th>เหมาะกับ</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DAC</strong><br>Discretionary (เลือกได้)</td><td><strong>เจ้าของทรัพยากร</strong>ตัดสินเอง ผ่าน ACL (Access Control List)</td><td>ยืดหยุ่น ตั้งง่าย</td><td>คุมส่วนกลางยาก สิทธิ์รั่วจากการแชร์ ไม่สเกล</td><td>ระบบไฟล์ทั่วไป (Windows/Unix ACL)</td></tr>
+          <tr><td><strong>MAC</strong><br>Mandatory (บังคับ)</td><td><strong>ระบบ</strong>บังคับตาม security label เทียบกับ clearance — ผู้ใช้แก้เองไม่ได้</td><td>เข้มงวด ผู้ใช้ override ไม่ได้</td><td>ยืดหยุ่นต่ำ ตั้งค่าซับซ้อน</td><td>ทหาร/รัฐ ข้อมูล classified</td></tr>
+          <tr><td><strong>RBAC</strong><br>Role-Based (ตามบทบาท)</td><td><strong>องค์กร</strong>กำหนด role → ผูก role กับ permissions</td><td>สเกลดี จัดการง่าย</td><td>role explosion, สิทธิ์แฝงใน role</td><td>องค์กรทั่วไป — มาตรฐานโดยพฤตินัย</td></tr>
+          <tr><td><strong>ABAC</strong><br>Attribute-Based (ตามคุณลักษณะ)</td><td><strong>policy engine</strong> ประเมิน attributes: user + resource + environment + action</td><td>ละเอียด context-aware ที่สุด</td><td>ซับซ้อน ต้องมี policy engine</td><td>คลาวด์ ระบบ fine-grained/dynamic</td></tr>
+          <tr><td><strong>Rule-Based</strong><br>(ตามกฎ)</td><td><strong>กฎสากลของระบบ</strong> ใช้กับทุกคนเหมือนกัน เช่น “ปฏิเสธทุก connection หลัง 18:00”</td><td>บังคับสม่ำเสมอ</td><td>ไม่ยืดหยุ่นรายบุคคล</td><td>firewall rules, time-of-day restriction</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>สรุป: <strong>mandatory (MAC)</strong> = ระบบบังคับ ผู้ใช้แทรกไม่ได้ · <strong>discretionary (DAC)</strong> = เจ้าของเลือกเอง · RBAC ≈ DAC เชิงพฤติกรรม (องค์กรตั้งกฎกลาง) · ABAC = MAC ยุคใหม่ที่ประเมินแบบ dynamic</p>
+
+      <div class="callout ex"><div class="callout-title">Example — อาคารสำนักงาน</div>
+        <strong>DAC</strong>: หัวหน้าให้กุญแจห้องเก็บเอกสารใครก็ได้ตามใจ · <strong>MAC</strong>: ตู้ “ลับมาก” เปิดได้เฉพาะคน clearance “ลับมาก” ไม่ว่าหัวหน้าจะสั่งก็ตาม · <strong>RBAC</strong>: ตำแหน่ง “แคชเชียร์” ได้ชุดสิทธิ์เดียวกันทั้งบริษัท · <strong>ABAC</strong>: เข้าได้เฉพาะ 08:00–18:00 + เป็นพนักงาน + badge active + จากอุปกรณ์ที่ตรวจแล้ว</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — ABAC กับ AI policy engines</div>
+        outline 2026 ฝัง AI ไว้ทุกโดเมน: policy engine สมัยใหม่ใช้ <strong>AI ประเมิน context ของ ABAC</strong> (เช่น ความเสี่ยง ณ ขณะนั้น) และใช้ <strong>anomaly detection แนะนำถอนสิทธิ์ที่ไม่ได้ใช้ (privilege recommendation)</strong> แต่หลัก ISC2 คือ <strong>AI แนะนำ — มนุษย์อนุมัติ</strong> (human-in-the-loop) โดยเฉพาะการถอนสิทธิ์คนจริง และ AI อาจ false positive จนกระทบ Availability จึงต้องมีขั้นยืนยันเสมอ</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — need-to-know = least privilege?</div>
+        ใกล้กันแต่ไม่เท่า: <strong>need-to-know จำกัดการเห็นข้อมูล</strong> (ใครควรเห็นเอกสารนี้) ส่วน <strong>least privilege จำกัดสิทธิ์การกระทำทั้งหมด</strong> (ทำอะไรได้บ้าง)</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า MAC = “รหัสผ่านแข็งแรง”</div>
+        MAC = <strong>Mandatory</strong> — ระบบบังคับตาม label/clearance ผู้ใช้ override ไม่ได้ อย่าสับสนกับ password strength หรือ permission bit แบบ DAC</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — RBAC กับ ABAC สับสน</div>
+        <strong>RBAC คงที่ตามบทบาท</strong> (ตำแหน่งเดียวกัน = สิทธิ์เดียวกันเสมอ) · <strong>ABAC ยืดหยุ่นตามบริบท</strong> — ถ้าโจทย์มี “time of day / location / device” คำตอบมักเป็น ABAC</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “DAC / MAC / RBAC / ABAC”</div>
+        <strong>DAC</strong> = <em>“เจ้าของตัดสิน”</em> (discretion) · <strong>MAC</strong> = <em>“ป้ายลับ ระบบบังคับ”</em> (labels/clearance) · <strong>RBAC</strong> = <em>“ตามบทบาท”</em> (role) · <strong>ABAC</strong> = <em>“ตามคุณลักษณะ”</em> (attributes)<br>
+        ไทย: <strong>“เจ้าของ–ป้าย–บทบาท–คุณลักษณะ”</strong> — mandatory = ระบบบังคับ · discretionary = เจ้าของเลือก</div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>ทหาร/รัฐ/classified → <strong>MAC</strong> · องค์กรทั่วไป ให้สิทธิ์ตามตำแหน่ง → <strong>RBAC</strong> · fine-grained/context-aware (เวลา/ตำแหน่ง/อุปกรณ์) → <strong>ABAC</strong></li>
+        <li>“พนักงานคนเดียวสร้างและอนุมัติใบแจ้งหนี้ได้” → ขาด <strong>SoD</strong> — ถ้าแยกไม่ไหว ตอบ <strong>compensating controls</strong> (audit log + mandatory vacation) ไม่ใช่ “ยกเลิก SoD”</li>
+        <li><strong>BEST</strong> ลดผลกระทบจาก account ที่ถูกขโมย → <strong>least privilege + SoD</strong> (จำกัด blast radius) มากกว่า “เปลี่ยนรหัสผ่านบ่อยขึ้น” · Life safety: ประตูหนีไฟต้องเปิดออกได้แม้ access control ล็อกไว้ — ชีวิตมาก่อน เสมอ</li>
+        <li>AI tip: “AI ถอนสิทธิ์อัตโนมัติฝ่ายเดียว” ผิดหลัก — ถูกต้องคือ AI แนะนำ มนุษย์ตรวจและอนุมัติเสมอ</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>ข้อ 1. A military intelligence agency needs a system-enforced model where access is granted based on security labels and clearance levels. Which model fits BEST?</summary>
+          <div class="answer"><strong>เฉลย: MAC (Mandatory Access Control)</strong> — ระบบเทียบ label กับ clearance และผู้ใช้ (แม้แต่ owner) override ไม่ได้ — จุดสังเกตคือ “system-enforced + labels + clearance”</div>
+        </details>
+        <details>
+          <summary>ข้อ 2. An organization wants access decisions that consider time of day, device posture, and physical location. Which model provides this?</summary>
+          <div class="answer"><strong>เฉลย: ABAC (Attribute-Based Access Control)</strong> — ABAC ประเมิน attributes ของ subject + object + environment — RBAC ให้สิทธิ์คงที่ตามบทบาท มองไม่เห็นบริบท</div>
+        </details>
+        <details>
+          <summary>ข้อ 3. What is the key difference between need-to-know and least privilege?</summary>
+          <div class="answer"><strong>เฉลย: need-to-know จำกัดการ “เห็น” ข้อมูล ส่วน least privilege จำกัด “สิทธิ์การกระทำ” โดยรวม</strong> — หมอเห็นเฉพาะเวชระเบียนคนไข้ที่ดูแล (need-to-know) และมีสิทธิ์แค่อ่าน ไม่มีสิทธิ์แก้ config (least privilege)</div>
+        </details>
+        <details>
+          <summary>ข้อ 4. A single employee can create a vendor and approve payments to that vendor. Which control is missing?</summary>
+          <div class="answer"><strong>เฉลย: Separation of Duties (SoD)</strong> — งานวิกฤตต้องแยกเป็นคนละคน (ขอ ≠ อนุมัติ ≠ จ่าย) บังคับให้ทุจริตต้องสมรู้ร่วมคิด ≥ 2 คน</div>
+        </details>
+        <details>
+          <summary>ข้อ 5. In which model does the resource OWNER decide who gets access, typically via an access control list (ACL)?</summary>
+          <div class="answer"><strong>เฉลย: DAC (Discretionary Access Control)</strong> — เจ้าของตัดสินเอง ยืดหยุ่นดีแต่คุมส่วนกลางยากและสิทธิ์ส่งต่อกันจนรั่วได้ — ต่างจาก MAC ที่ระบบบังคับ และ RBAC/ABAC ที่องค์กรตั้ง policy กลาง</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>PoLP = สิทธิ์น้อยที่สุดเท่าที่ต้องใช้ · need-to-know = มิติการเห็นข้อมูล · least privilege = มิติการกระทำทั้งหมด</li>
+        <li>SoD แยก request/approve/execute — ทุจริตต้องพึ่ง collusion; องค์กรเล็กใช้ compensating controls แทน</li>
+        <li>MAC = ระบบบังคับ (labels/clearance) · DAC = เจ้าของตัดสิน (ACL) · RBAC = บทบาท · ABAC = คุณลักษณะ/บริบท · Rule-based = กฎสากล</li>
+        <li>Military/classified → MAC · องค์กรทั่วไป → RBAC · context-aware → ABAC</li>
+        <li>AI แนะนำได้ แต่มนุษย์ต้องอนุมัติ เสมอ</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-3-2a" class="section-done-toggle" data-section-id="3.2a">
+        <label for="done-3-2a">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <section class="content-block" id="3-2b" data-section-id="3.2b">
+      <h2>3.2b Authentication &amp; Access (Factors · <button type="button" class="term" data-term="MFA">MFA</button> · SSO · Privileged Access)</h2>
+      <p><strong>Outline:</strong> 3.2 Understand logical access controls — <em>ขยายความส่วนการยืนยันตัวตนและการบริหารสิทธิ์ที่วางอยู่บน access control เชิงตรรกะ (PoLP / SoD / models)</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>แยก authentication factors (know / have / are + somewhere you are / something you do) ได้</li>
+        <li>อธิบายว่าทำไม MFA ดีกว่า single factor และ FIDO2/passkeys ต่างจาก OTP/push อย่างไร</li>
+        <li>อธิบาย SSO และ federation พร้อมข้อแลกเปลี่ยน (convenience vs blast radius)</li>
+        <li>อธิบาย PAM, just-in-time (JIT) access และ admin workstations</li>
+        <li>แยก brute force / password spraying / credential stuffing และ trade-off ของ account lockout</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — Authentication vs Authorization</div>
+        <strong>Authentication (การยืนยันตัวตน)</strong> = “คุณคือใคร?” — พิสูจน์ก่อนเข้าใช้ ส่วน <strong>Authorization (การอนุญาต)</strong> = “คุณทำอะไรได้บ้าง?” — ตัดสินสิทธิ์หลังยืนยันแล้ว (ส่วนนี้ = Authentication; 3.2a คือ Authorization) และ <strong>Accounting</strong> = บันทึกว่าทำอะไรไป (audit log)</div>
+
+      <p>ภาพใหญ่: หัวข้อนี้คือ “วิธีพิสูจน์ว่าคนถือกุญแจคือเจ้าของจริง” — ยิ่งพิสูจน์หลายมิติที่ผิดกัน ผู้โจมตีก็ยิ่งปลอมตัวยากขึ้น และต่อให้รหัสผ่านหลุด บัญชีก็ยังไม่รัวทันที</p>
+
+      <h4>1) Authentication factors</h4>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>ปัจจัย</th><th>ความหมาย</th><th>ตัวอย่าง</th><th>จุดอ่อน</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Something you KNOW</strong><br>(สิ่งที่คุณรู้)</td><td>ความลับที่จำได้</td><td>รหัสผ่าน, PIN</td><td>เดา/phishing/reuse ข้ามเว็บ</td></tr>
+          <tr><td><strong>Something you HAVE</strong><br>(สิ่งที่คุณมี)</td><td>สิ่งของหรืออุปกรณ์</td><td>smart card, token, มือถือ (OTP/push)</td><td>หาย/ถูกขโมย, SIM swap</td></tr>
+          <tr><td><strong>Something you ARE</strong><br>(สิ่งที่คุณเป็น)</td><td>ลักษณะชีวภาพ</td><td>ลายนิ้วมือ, ใบหน้า, iris</td><td>เปลี่ยนไม่ได้ถ้าหลุด, ต้องมี liveness detection</td></tr>
+          <tr><td><strong>Somewhere you ARE</strong><br>(สถานที่ของคุณ)</td><td>บริบทตำแหน่งที่ตั้ง</td><td>geolocation, IP range, impossible travel</td><td>VPN/proxy หลบได้</td></tr>
+          <tr><td><strong>Something you DO</strong><br>(สิ่งที่คุณทำ)</td><td>พฤติกรรมที่วัดได้</td><td>typing rhythm, gait (behavioral biometrics)</td><td>เป็นกลไกเสริม ไม่ใช่ปัจจัยหลักเดี่ยว</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h4>2) MFA — ทำไม 2 ปัจจัยจึงมากกว่า 1 มาก</h4>
+      <p><strong>MFA (Multi-Factor Authentication)</strong> ต้องใช้ ≥ 2 ปัจจัยจาก <strong>คนละประเภท</strong> (เช่น know + have) — รหัสผ่าน 2 ตัวซ้อนกัน <strong>ไม่ใช่</strong> MFA เพราะเป็น know ทั้งคู่ คุณค่าของ MFA: ต่อให้รหัสผ่านหลุด ผู้โจมตีก็ยังขาดปัจจัยที่สอง</p>
+      <p>ลำดับความแข็งแรง: <strong>FIDO2 / passkeys</strong> (challenge–response ผูกกับ origin — <strong>phishing-resistant</strong>) &gt; <strong>authenticator app / hardware token (HOTP/TOTP)</strong> &gt; <strong>push notification</strong> (เสี่ยง MFA fatigue) &gt; <strong>SMS OTP</strong> (อ่อนสุด — SIM swap)</p>
+
+      <h4>3) SSO และ Federation — สะดวก แต่ blast radius ใหญ่</h4>
+      <p><strong>SSO (Single Sign-On)</strong> ล็อกอินครั้งเดียวใช้ได้หลายแอป — ลด password fatigue แต่แลกด้วย <strong>blast radius</strong>: SSO credential หลุด = เข้าได้ทุกระบบที่ผูกไว้พร้อมกัน จึงต้องคุม IdP ด้วย MFA เข้มที่สุด <strong>Federation</strong> คือการขยายความเชื่อใจข้ามโดเมน/องค์กร (เช่น ใช้ credentials ข้ามบริษัทผ่าน SAML/OIDC) — รวมศูนย์ความเชื่อใจ แล้วต้องคุมศูนย์ให้แน่น</p>
+
+      <h4>4) Privileged access — สิทธิ์สูงคุมเป็นพิเศษ</h4>
+      <ul>
+        <li><strong>PAM (Privileged Access Management)</strong> — เก็บรหัส admin ใน <strong>vault</strong>, check-out/check-in, หมุนรหัสอัตโนมัติ, session recording ตรวจย้อนหลังได้</li>
+        <li><strong>Just-in-Time (JIT) access</strong> — ให้สิทธิ์ admin <strong>เฉพาะตอนต้องใช้ เฉพาะเวลาจำกัด</strong> (auto-expire) แทนถือ admin ค้าง — ลด attack surface</li>
+        <li><strong>Admin workstation (PAW)</strong> — เครื่อง hardened แยกสำหรับงาน admin เท่านั้น ไม่ใช้เปิดเว็บ/อีเมลทั่วไป</li>
+      </ul>
+
+      <h4>5) Session management และการโจมตีรหัสผ่าน</h4>
+      <ul>
+        <li><strong>Session management</strong> — <strong>session timeout</strong> (idle/absolute), <strong>re-authentication</strong> ก่อนงานอ่อนไหว, token อายุสั้น, กัน session hijacking (HTTPS, secure/httpOnly cookie)</li>
+        <li><strong>Brute force</strong> — สุ่มรหัสจำนวนมากใส่บัญชีเดียว · <strong>Password spraying</strong> — รหัสยอดนิยมไม่กี่ตัว x <em>หลายบัญชี</em> (เลี่ยง lockout) · <strong>Credential stuffing</strong> — เอา credential จาก breach อื่นมาลองเว็บนี้ (ได้ผลเพราะคน reuse รหัส)</li>
+        <li><strong>Account lockout trade-off</strong> — ล็อกหลังผิด N ครั้ง: กัน brute force ได้ แต่ (ก) ถูกใช้ทำ <strong>DoS</strong> ล็อกบัญชีคนอื่น (ข) เพิ่มภาระ helpdesk (ค) กัน spraying ไม่ได้ที่กระจายข้ามบัญชี — แก้ที่ root cause: MFA + rate limiting + anomaly detection</li>
+      </ul>
+
+      <h4>6) เชื่อมกับ physical access control</h4>
+      <p>CC ผสม physical: <strong>badge/key card คือ “something you have” ภาคกายภาพ</strong> — สแกนเข้าอาคารต้องถูกบันทึก (accounting) เช่นกัน แนวคิดเดียวกันใช้กับ <strong>tailgating</strong> (เดินตามคนมี badge เข้า) ซึ่งแก้ด้วย badge + PIN (MFA ภาคกายภาพ) และ security awareness</p>
+
+      <div class="callout ex"><div class="callout-title">Example — ธนาคารออนไลน์</div>
+        โอนเงิน: รหัสผ่าน (know) → ยืนยันผ่านแอป (have) → เช็ค IP อยู่ในประเทศ (somewhere you are) → ยอดเกินเพดาน บังคับกรอก PIN ซ้ำ → ทุกขั้นถูกบันทึก — แต่ละชั้นไม่ใช้ร่วมกัน และถ้าชั้นใด fail ทั้งธุรกรรมถูกปฏิเสธ</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — anomaly detection และ AI phishing</div>
+        outline 2026 ฝัง AI ไว้ทุกโดเมน: ระบบใช้ <strong>AI ตรวจ impossible travel</strong> (login Bangkok แล้ว 5 นาทีถัดมา New York) และ <strong>anomaly detection</strong> บนพฤติกรรม session เพื่อ trigger step-up MFA — ในทางกลับกัน ผู้โจมตีใช้ <strong>AI สร้าง phishing แนบเนียน + MFA fatigue/push bombing</strong> (ส่ง push รัวจนเหยื่อกดยินยอม) และ deepfake voice หลอก helpdesk — คำตอบ: FIDO2/passkeys + number-matching push + ฝึกอบรมผู้ใช้</div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout warn"><div class="callout-title">Trap 1 — “รหัสผ่าน 2 ตัว” นับเป็น MFA?</div>
+        <strong>ไม่ใช่</strong> — MFA ต้องข้าม <strong>คนละประเภท factor</strong> (know/have/are) เท่านั้น password + PIN เป็น know ทั้งคู่ พังจาก breach เดียวกันทั้งคู่</div>
+      <div class="callout warn"><div class="callout-title">Trap 2 — SSO = ปลอดภัยกว่า เพราะรหัสตัวเดียว?</div>
+        SSO เพิ่ม <strong>ความสะดวก ไม่ใช่ความปลอดภัยโดยตรง</strong> — รวมศูนย์ความเสี่ยงไว้จุดเดียว หลุดแล้วกระทบทุกระบบ ต้องคู่กับ MFA เข้มและ monitoring เสมอ</div>
+      <div class="callout warn"><div class="callout-title">Trap 3 — biometrics = ปัจจัยที่ปลอดภัยที่สุด เปลี่ยนได้ถ้าหลุด?</div>
+        ลายนิ้วมือ/ใบหน้า <strong>เปลี่ยนไม่ได้</strong> — ระบบดีจึงเก็บ template ฝั่งอุปกรณ์/server ที่ปลอดภัย และใช้ชีวภาพเป็นปัจจัยเสริมควบคู่ ไม่ใช่แทนทุกอย่าง</div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — “KNOW · HAVE · ARE”</div>
+        <strong>K</strong>now = รหัส/PIN · <strong>H</strong>ave = บัตร/มือถือ/token · <strong>A</strong>re = ชีวภาพ<br>
+        ไทย: <strong>“รู้–มี–เป็น”</strong> — รู้ไม่พอ ต้องมีหรือเป็นประกบ<br>
+        <strong>brute force = ทุบประตูเดียว · spraying = ลองลูกบิดทีละบ้าน · stuffing = ใช้กุญแจขโมยจากบ้านอื่น</strong></div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li><strong>BEST</strong> ป้องกัน phishing ตอนยืนยันตัวตน → <strong>FIDO2/passkeys</strong> ไม่ใช่ SMS OTP หรือ push ธรรมดา</li>
+        <li>“รหัสยอดนิยมยิงใส่หลายพันบัญชี” → <strong>password spraying</strong> (lockout กันไม่ได้) · “username/password จากเว็บที่ breach มาลองเว็บนี้” → <strong>credential stuffing</strong> · “MOST effective ลดผล SSO compromise” → <strong>MFA เข้มที่ IdP + conditional access</strong></li>
+        <li>Life safety: ระบบ badge ทางกายภาพห้ามล็อกทางหนีไฟ — <strong>ชีวิตมาก่อน ความลับทีหลัง</strong> เสมอ; ประตูหนีไฟต้องเปิดจากด้านในโดยไม่ต้องใช้ badge</li>
+        <li>AI tip: ตัวเลือก “AI ตรวจ impossible travel แล้วบล็อก/ขอ MFA เพิ่ม” = คำตอบที่ outline 2026 มองว่าถูกต้อง · “AI ปลดล็อกบัญชีอัตโนมัติฝ่ายเดียว” = ผิดหลัก human oversight</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>ข้อ 1. Which combination qualifies as multi-factor authentication (MFA)?</summary>
+          <div class="answer"><strong>เฉลย: รหัสผ่าน (know) + รหัสจาก authenticator app (have)</strong> — ต้องข้ามคนละหมวด; password + PIN เป็น know ทั้งคู่ ไม่ใช่ MFA</div>
+        </details>
+        <details>
+          <summary>ข้อ 2. Which MFA method is considered phishing-resistant by design?</summary>
+          <div class="answer"><strong>เฉลย: FIDO2 / passkeys</strong> — public-key challenge–response ผูกกับ origin เว็บปลอมไม่มี private key จึงปลอมไม่ได้ SMS OTP และ push ธรรมดายังถูกหลอก/MFA fatigue ได้</div>
+        </details>
+        <details>
+          <summary>ข้อ 3. An attacker tries "Summer2026!" against thousands of employee accounts, a few attempts each. Which attack is this?</summary>
+          <div class="answer"><strong>เฉลย: Password spraying</strong> — รหัสยอดนิยม x หลายบัญชี เลี่ยง lockout — ต่างจาก brute force (หลายรหัส x บัญชีเดียว) และ credential stuffing (ใช้ credential จาก breach อื่น)</div>
+        </details>
+        <details>
+          <summary>ข้อ 4. What is the PRIMARY risk introduced by single sign-on (SSO)?</summary>
+          <div class="answer"><strong>เฉลย: Blast radius — credential ลัดจุดเดียวกระทบทุกระบบที่ผูกไว้</strong> — SSO ให้ convenience แต่รวมศูนย์ความเสี่ยงที่ IdP จึงต้องคู่กับ MFA เข้ม + monitoring</div>
+        </details>
+        <details>
+          <summary>ข้อ 5. What does "just-in-time (JIT) access" mean for privileged accounts?</summary>
+          <div class="answer"><strong>เฉลย: ให้สิทธิ์ admin เฉพาะเมื่อต้องใช้ เฉพาะช่วงเวลาที่จำกัด (auto-expire)</strong> — ลด attack surface แทนถือ admin ถาวร ทำงานคู่กับ PAM vault, session recording, PAW</div>
+        </details>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>Authentication = “คุณคือใคร” (know/have/are) — Authorization = “ทำอะไรได้” — Accounting = บันทึก</li>
+        <li>MFA ต้องข้ามประเภท factor — แข็งสุด FIDO2/passkeys; SMS OTP อ่อนสุด</li>
+        <li>SSO = สะดวกแต่ blast radius ใหญ่ — คุม IdP ด้วย MFA + conditional access · Federation = ขยายความเชื่อใจข้ามโดเมน</li>
+        <li>Privileged: PAM vault + JIT (time-bound) + PAW — ไม่ถือ admin ค้าง</li>
+        <li>brute force ≠ spraying ≠ stuffing · lockout กัน brute force ได้แต่เปิดช่อง DoS และกัน spraying ไม่ได้ · badge = “have” ภาคกายภาพ</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-3-2b" class="section-done-toggle" data-section-id="3.2b">
+        <label for="done-3-2b">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="ไปยังหัวข้ออื่น">
+      <a href="../domains/domain2.html">← Domain 2: Security Governance</a>
+      <span class="spacer"></span>
+      <a href="../domains/domain4.html">Domain 4: Networking &amp; Cloud →</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="disclaimer-footer">
+  <p><strong>Disclaimer:</strong> เนื้อหานี้ไม่ใช่เอกสารทางการของ ISC2 และไม่รับประกันผลการสอบ — ISC2 CC® เป็นเครื่องหมายการค้าของ ISC2, Inc.</p>
+  <p>Outline อ้างอิง: <a href="../reference/CC_Exam_Outline_2026-09-01.pdf">CC Exam Outline v01/2026</a> (Effective 2026-09-01) · <a href="../reference/references.html">แหล่งอ้างอิงทั้งหมด</a></p>
+</footer>
+
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

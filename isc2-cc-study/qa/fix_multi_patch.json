@@ -1,0 +1,140 @@
+[
+ {
+  "id": "CC-S001-D1-024",
+  "options": [
+   {"id": "o1", "text": "Promptly disclose the potential conflict of interest in writing to corporate leadership"},
+   {"id": "o2", "text": "Secretly review the sibling's proposal to compare pricing and technical approach"},
+   {"id": "o3", "text": "Order all other bidders to withdraw their submissions immediately"},
+   {"id": "o4", "text": "Accept personal gifts from the sibling as long as the bid meets technical standards"}
+  ],
+  "stem": "A certified security professional is reviewing bids for a new corporate firewall infrastructure. The professional discovers that their sibling owns one of the competing vendor firms. According to the ISC2 Code of Ethics, which action should the professional take FIRST?",
+  "answer": ["o1"],
+  "difficulty": "medium",
+  "explain_th": {
+   "correct_reason": "ตาม ISC2 Code of Ethics เมื่อพบ Conflict of Interest (ส่วนได้เสียทับซ้อน) ต้องเปิดเผย (Disclose) ความสัมพันธ์ต่อผู้บริหารหรือคณะกรรมการจัดซื้อทันทีและเป็นลายลักษณ์อักษร เพื่อให้มีการตัดสินใจอย่างโปร่งใส เช่น โอนหน้าที่ประเมินให้ผู้อื่นหรือประกาศ abstain จากการตัดสินใจ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — การเปิดเผยส่วนได้เสียเป็นขั้นตอนแรกที่ถูกต้องและจำเป็นที่สุด ผู้มีอำนาจจะเป็นผู้ตัดสินใจขั้นต่อไป",
+    "o2": "ผิด — การลอบตรวจข้อเสนอของญาติถือเป็นการใช้ข้อมูลโดยมิชอบและละเมิดจรรยาบรรณวิชาชีพ",
+    "o3": "ผิด — ผู้ประเมินไม่มีอำนาจสั่งให้ผู้ประมูลถอนตัว และการกระทำดังกล่าวเป็นการกระทำโดยพลการ ไม่ใช่กลไกที่ชอบธรรม",
+    "o4": "ผิด — การรับของขวัญจากญาติที่เกี่ยวข้องกับดีลถือเป็นการรับผลประโยชน์ที่ไม่เหมาะสม ละเมิดจรรยาบรรณและหลัก fairness"
+   },
+   "key_takeaway": "พบ Conflict of Interest → Disclose ทันที (เรื่องจริงสำคัญกว่าการปกปิด) จากนั้นให้ผู้เกี่ยวข้องตัดสินใจว่าจะจัดการอย่างไร",
+   "exam_tip": "ข้อ Conflict of Interest ในข้อสอบ CC คำตอบที่ถูกมักเป็น \"เปิดเผย + ถ่ายโอนความรับผิดชอบ\" ไม่ใช่ \"ถอนตัวเงียบ ๆ\" และไม่ใช่ \"แกล้งทำเป็นไม่รู้\""
+  }
+ },
+ {
+  "id": "CC-S001-D2-017",
+  "stem": "A healthcare provider is preparing to engage a cloud storage provider to host patient diagnosis archives. Which due diligence activity is MOST important for the security committee to perform BEFORE executing the vendor contract?",
+  "options": [
+   {"id": "o1", "text": "Review independent third-party audit reports such as SOC 2 Type II or ISO 27001 certifications"},
+   {"id": "o2", "text": "Deploy custom internal malware onto the vendor's multi-tenant infrastructure without prior consent"},
+   {"id": "o3", "text": "Grant vendor engineers unmonitored domain administrator access to all internal hospital servers"},
+   {"id": "o4", "text": "Waive all security compliance assessments to accelerate cloud onboarding"}
+  ],
+  "answer": ["o1"],
+  "difficulty": "medium",
+  "explain_th": {
+   "correct_reason": "หลัก Due Diligence สำหรับ third-party คือการตรวจสอบหลักฐานจากองค์กรตรวจสอบอิสระ (เช่น SOC 2 Type II หรือใบรับรอง ISO 27001) เพื่อยืนยันว่าระบบควบคุมของผู้ให้บริการมีประสิทธิผลจริงในช่วงเวลาหนึ่ง ก่อนลงนามสัญญาหรือส่งข้อมูลผู้ป่วยให้ดูแล",
+   "option_explanations": {
+    "o1": "ถูกต้อง — หลักฐานจากผู้ตรวจสอบอิสระเป็นวิธีมาตรฐานที่ใช้ประเมินความน่าเชื่อถือของผู้ให้บริการคลาวด์",
+    "o2": "ผิด — การ deploy malware โดยไม่ได้รับอนุญาตเป็นการกระทำผิดกฎหมายและละเมิดสัญญา ไม่ใช่ due diligence",
+    "o3": "ผิด — การให้สิทธิ์ admin โดยไม่มีการกำกับดูแลเป็นการเสียการควบคุม ตรงข้ามกับ least privilege และ due care",
+    "o4": "ผิด — การยกเว้นการประเมินเพื่อความเร็วคือการละเลยความเสี่ยง ถือเป็น Lack of Due Care"
+   },
+   "key_takeaway": "Third-party due diligence = หลักฐานจากผู้ตรวจสอบอิสระ + สัญญาที่บังคับเงื่อนไขความปลอดภัย — ต้องทำก่อนลงนาม ไม่ใช่หลังเกิดเหตุ",
+   "exam_tip": "ข้อสอบ CC มักถาม \"อะไรควรทำก่อน\" คำตอบที่ดีที่สุดคือการตรวจหลักฐานภายนอก ไม่ใช่การเชื่อคำพูดของผู้ขาย"
+  }
+ },
+ {
+  "id": "CC-S001-D3-020",
+  "stem": "A security operations team is establishing auditing procedures for domain administrator and root accounts across the enterprise cloud environment. Which control is ESSENTIAL to detect unauthorized privileged activity?",
+  "options": [
+   {"id": "o1", "text": "Send all privileged account authentication logs to an immutable, write-once centralized SIEM"},
+   {"id": "o2", "text": "Permit administrators to delete their own audit logs to preserve disk storage capacity"},
+   {"id": "o3", "text": "Exempt all senior executives from multi-factor authentication mandates"},
+   {"id": "o4", "text": "Allow service accounts to operate with default manufacturer passwords"}
+  ],
+  "answer": ["o1"],
+  "difficulty": "medium",
+  "explain_th": {
+   "correct_reason": "สิ่งที่ขาดไม่ได้คือการส่ง log จากบัญชี privileged ไปเก็บที่ศูนย์กลางที่แก้ไขไม่ได้ (Immutable/Write-once SIEM) เพื่อให้แม้ผู้โจมตีหรือผู้ดูแลระบบจะลบร่องรอยในเครื่องต้นทางก็ไม่สามารถทำได้ และทีม SOC สามารถวิเคราะห์ย้อนหลังได้เสมอ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — central immutable logging คือรากฐานของการตรวจจับและพิสูจน์หลักฐานสำหรับ privileged accounts",
+    "o2": "ผิด — การให้ผู้มีสิทธิ์ลบ log ของตัวเองทำลายหลักฐานและทำให้ audit ไร้ความหมาย",
+    "o3": "ผิด — ผู้บริหารไม่ควรได้รับการยกเว้น MFA การยกเว้นเพิ่มความเสี่ยงอย่างมาก",
+    "o4": "ผิด — รหัสผ่านดีฟอลต์เป็นช่องโหว่ที่ทราบกันดีและต้องเปลี่ยนเสมอ"
+   },
+   "key_takeaway": "บัญชี privileged ต้องถูก log ไปศูนย์กลางแบบแก้ไขไม่ได้ และต้องมีการแจ้งเตือนพฤติกรรมผิดปกติ",
+   "exam_tip": "ข้อสอบถ้าพูดถึง privileged account + logging → คำตอบมักเกี่ยวกับ immutable/centralized log ไม่ใช่ local log"
+  }
+ },
+ {
+  "id": "CC-S001-D4-021",
+  "stem": "An enterprise deploys a fine-tuned machine learning model on a shared public cloud artificial intelligence platform. Which is the PRIMARY security concern the organization must evaluate regarding multi-tenant cloud AI services?",
+  "options": [
+   {"id": "o1", "text": "Risk of training data cross-contamination or co-mingling across multi-tenant workloads"},
+   {"id": "o2", "text": "Mandatory requirement to deploy unshielded twisted pair copper cables across the provider's backbone"},
+   {"id": "o3", "text": "Total absence of any cryptographic capabilities in modern cloud hypervisors"},
+   {"id": "o4", "text": "Immediate power loss due to unpatched biometric entrance turnstiles"}
+  ],
+  "answer": ["o1"],
+  "difficulty": "hard",
+  "explain_th": {
+   "correct_reason": "บนแพลตฟอร์ม public AI แบบ multi-tenant ข้อมูลฝึกสอนและโมเดลของลูกค้าหลายรายใช้ทรัพยากรร่วมกัน ความเสี่ยงหลักคือข้อมูลฝึกสอน/พารามิเตอร์อาจปนกัน (cross-contamination/co-mingling) หรือถูกเข้าถึงข้าม tenant ผ่านช่องทางที่ไม่ปลอดภัย องค์กรต้องประเมิน data isolation ของผู้ให้บริการ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — เป็นความเสี่ยงโดยตรงของ multi-tenant AI และเป็นสิ่งที่ต้องตรวจสอบในสัญญา/สถาปัตยกรรม",
+    "o2": "ผิด — การเดินสาย UTP ไม่ใช่ข้อกำหนดและไม่ใช่ประเด็นความปลอดภัยของ AI workload",
+    "o3": "ผิด — hypervisor สมัยใหม่มักมี cryptographic capability ครบถ้วน ข้อความนี้ไม่เป็นจริง",
+    "o4": "ผิด — ประตู biometric ไม่เกี่ยวกับความปลอดภัยของ cloud AI โดยตรง"
+   },
+   "key_takeaway": "ความเสี่ยงหลักของ multi-tenant AI cloud = data isolation/contamination + ความปลอดภัยของ API ที่เปิดเผยโมเดล",
+   "exam_tip": "ข้อสอบ CC ด้าน AI/cloud มักออกในแนว scenario — มองหาคำตอบเรื่อง data isolation, shared responsibility และ API security"
+  }
+ },
+ {
+  "id": "CC-S001-D4-022",
+  "stem": "A network security team identifies legacy servers utilizing unencrypted Telnet for remote management. Which modern protocol should the team mandate to replace Telnet?",
+  "options": [
+   {"id": "o1", "text": "Secure Shell (SSH)"},
+   {"id": "o2", "text": "Post Office Protocol 3 (POP3)"},
+   {"id": "o3", "text": "Simple Network Management Protocol version 1 (SNMPv1)"},
+   {"id": "o4", "text": "Trivial File Transfer Protocol (TFTP)"}
+  ],
+  "answer": ["o1"],
+  "difficulty": "easy",
+  "explain_th": {
+   "correct_reason": "Telnet ส่งข้อมูลเป็น cleartext รวมถึงรหัสผ่าน การทดแทนที่มาตรฐานคือ Secure Shell (SSH) ซึ่งเข้ารหัสทั้งการยืนยันตัวตนและ session บนพอร์ต 22 และยังเป็นฐานของโปรโตคอลอื่น เช่น SFTP และ SCP",
+   "option_explanations": {
+    "o1": "ถูกต้อง — SSH เข้ารหัส session ทั้งหมด เป็นสิ่งที่ใช้แทน Telnet จริงในทางปฏิบัติ",
+    "o2": "ผิด — POP3 คือโปรโตคอลดึงอีเมล ไม่เกี่ยวกับการจัดการรีโมตเซิร์ฟเวอร์",
+    "o3": "ผิด — SNMPv1 เป็น cleartext เช่นกัน (community string อ่านได้) ไม่ใช่การทดแทนที่ปลอดภัย",
+    "o4": "ผิด — TFTP ไม่มีการยืนยันตัวตนและไม่เข้ารหัส ใช้สำหรับถ่ายโอนไฟล์ boot/config ในเครือข่ายภายในเท่านั้น"
+   },
+   "key_takeaway": "Cleartext protocols ที่ต้องจำเลิกใช้: Telnet (23) → SSH (22), FTP (21) → SFTP/FTPS, HTTP (80) → HTTPS (443), SNMPv1 → SNMPv3",
+   "exam_tip": "จำคู่ cleartext→encrypted ให้ขึ้นใจ ข้อสอบชอบถามแบบนี้เป็นการวัด port/protocol"
+  }
+ },
+ {
+  "id": "CC-S001-D5-017",
+  "stem": "An enterprise email administrator wants to prevent external cybercriminals from sending spoofed emails that appear to originate from the company's official corporate domain. Which DNS-based email authentication standard should the administrator implement to specify which mail servers are authorized to send on behalf of the domain?",
+  "options": [
+   {"id": "o1", "text": "Sender Policy Framework (SPF)"},
+   {"id": "o2", "text": "Post Office Protocol version 3 (POP3)"},
+   {"id": "o3", "text": "Trivial File Transfer Protocol (TFTP)"},
+   {"id": "o4", "text": "Internet Group Management Protocol (IGMP)"}
+  ],
+  "answer": ["o1"],
+  "difficulty": "medium",
+  "explain_th": {
+   "correct_reason": "SPF เป็นบันทึก DNS (TXT record) ที่ประกาศรายการ IP/host ที่ได้รับอนุญาตให้ส่งอีเมลแทนโดเมน ผู้รับตรวจสอบได้ว่าอีเมลที่อ้างว่ามาจากโดเมนเราส่งจากเซิร์ฟเวอร์ที่อนุญาตจริง — เป็นด่านแรกป้องกัน email spoofing",
+   "option_explanations": {
+    "o1": "ถูกต้อง — SPF ระบุผู้ส่งที่ได้รับอนุญาตผ่าน DNS ตรงกับโจทย์พอดี",
+    "o2": "ผิด — POP3 เป็นโปรโตคอลรับอีเมล ไม่มีฟังก์ชันยืนยันผู้ส่ง",
+    "o3": "ผิด — TFTP เป็นโปรโตคอลถ่ายโอนไฟล์แบบไม่เข้ารหัส ไม่เกี่ยวกับอีเมล",
+    "o4": "ผิด — IGMP ใช้จัดการ multicast group membership ในเครือข่าย ไม่เกี่ยวกับอีเมล"
+   },
+   "key_takeaway": "3 มาตรฐานต้าน email spoofing: SPF (IP ที่ส่งได้) + DKIM (ลายเซ็นคริปโตกราฟีในอีเมล) + DMARC (นโยบายการจัดการเมื่อตรวจสอบไม่ผ่าน)",
+   "exam_tip": "ถ้าโจทย์ถาม \"อนุญาต IP ผู้ส่ง\" → SPF · \"ลายเซ็นยืนยันเนื้อหา\" → DKIM · \"นโยบายเมื่อ fail + รายงาน\" → DMARC"
+  }
+ }
+]

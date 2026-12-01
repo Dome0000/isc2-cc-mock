@@ -1,0 +1,769 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "exam": "ISC2 CC Mock Exam",
+    "outline_version": "2026-09-01",
+    "set_id": "set-001",
+    "title": "ISC2 CC Mock Exam – Sample 15 Questions",
+    "created_at": "2026-11-05",
+    "question_count": 15,
+    "domain_distribution": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+    },
+    "focus_domains": [],
+    "disclaimer": "Unofficial practice questions. Not affiliated with or endorsed by ISC2."
+  },
+  "questions": [
+    {
+      "id": "CC-S001-D1-001",
+      "domain_id": 1,
+      "domain_name": "Security Principles",
+      "subtopic": "CIA Triad",
+      "concept_key": "cia-confidentiality-data-classification",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A hospital implements role-based permissions to ensure that medical records can only be viewed by attending physicians and nurses assigned to the patient. Which core principle of the CIA triad is being directly upheld by this measure?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "o2",
+          "text": "Integrity"
+        },
+        {
+          "id": "o3",
+          "text": "Availability"
+        },
+        {
+          "id": "o4",
+          "text": "Non-repudiation"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Confidentiality (การรักษาความลับ) มุ่งเน้นการจำกัดสิทธิ์การเข้าถึงข้อมูลให้เฉพาะบุคคลที่มีอำนาจหน้าที่เท่านั้น การป้องกันไม่ให้ผู้ไม่มีส่วนเกี่ยวข้องเข้าดูเวชระเบียนจึงเป็นการรักษาความลับโดยตรง",
+        "option_explanations": {
+          "o1": "Confidentiality มุ่งเน้นการปกป้องข้อมูลจากการเปิดเผยต่อผู้ไม่มีอำนาจ ซึ่งตรงกับมาตรการจำกัดการดูเวชระเบียน",
+          "o2": "Integrity มุ่งเน้นความถูกต้องและไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต ไม่ใช่การจำกัดสิทธิ์ในการมองเห็น",
+          "o3": "Availability มุ่งเน้นความพร้อมใช้งานของระบบและข้อมูลเมื่อผู้มีสิทธิ์ต้องการเข้าถึง",
+          "o4": "Non-repudiation คือการป้องกันการปฏิเสธความรับผิดชอบในการกระทำหรือการส่งข้อมูล"
+        },
+        "key_takeaway": "Confidentiality ป้องกันการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาต (Unauthorized disclosure)",
+        "exam_tip": "เมื่อโจทย์กล่าวถึงการจำกัดสิทธิ์การมองเห็นหรือการดูข้อมูล ให้เชื่อมโยงกับ Confidentiality ก่อนเสมอ"
+      },
+      "tags": [
+        "cia-triad",
+        "confidentiality",
+        "access-control"
+      ]
+    },
+    {
+      "id": "CC-S001-D1-002",
+      "domain_id": 1,
+      "domain_name": "Security Principles",
+      "subtopic": "CIA Triad",
+      "concept_key": "cia-integrity-hash-verification",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A financial auditor downloads monthly ledger files from a remote server and calculates a cryptographic checksum to confirm that the files have not been modified during transmission. Which component of the CIA triad does this checksum verification safeguard?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "o2",
+          "text": "Integrity"
+        },
+        {
+          "id": "o3",
+          "text": "Availability"
+        },
+        {
+          "id": "o4",
+          "text": "Accountability"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Integrity (ความถูกต้องสมบูรณ์ของข้อมูล) เป็นการรับประกันว่าข้อมูลจะไม่ถูกเปลี่ยนแปลง ดัดแปลง หรือทำลายโดยไม่ได้รับอนุญาต การตรวจสอบค่าแฮชหรือ Checksum จึงเป็นการยืนยันความถูกต้องสมบูรณ์โดยตรง",
+        "option_explanations": {
+          "o1": "Confidentiality ป้องกันการล่วงรู้ข้อมูล ซึ่งการคำนวณแฮชไม่ได้เข้ารหัสหรือซ่อนข้อมูล",
+          "o2": "Integrity ตรวจสอบและยืนยันว่าข้อมูลไม่มีการเปลี่ยนแปลงระหว่างทางตรงตามวัตถุประสงค์ของการแฮช",
+          "o3": "Availability ดูแลให้เข้าถึงระบบได้ต่อเนื่อง ไม่ได้ตรวจสอบการดัดแปลงข้อมูล",
+          "o4": "Accountability เป็นการระบุตัวผู้กระทำและตรวจสอบย้อนหลัง ไม่ใช่การตรวจสภาพความสมบูรณ์ของไฟล์"
+        },
+        "key_takeaway": "Integrity เน้นความถูกต้อง ไม่ถูกดัดแปลง (Tamper-proofing / Verification)",
+        "exam_tip": "การเปรียบเทียบค่า Checksum หรือ Hashing เป็นเครื่องมือคลาสสิกในการวัดและตรวจสอบ Integrity"
+      },
+      "tags": [
+        "cia-triad",
+        "integrity",
+        "hashing"
+      ]
+    },
+    {
+      "id": "CC-S001-D1-024",
+      "domain_id": 1,
+      "domain_name": "Security Principles",
+      "subtopic": "ISC2 Code of Ethics",
+      "concept_key": "ethics-conflict-of-interest-resolution",
+      "difficulty": "hard",
+      "question_type": "multiple",
+      "is_scenario": true,
+      "question": "A certified security professional is reviewing bids for a new corporate firewall infrastructure. The professional discovers that their sibling owns one of the competing vendor firms. According to the ISC2 Code of Ethics, which TWO actions must the professional take to resolve this situation ethically? (Select TWO.)",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Secretly review the sibling's proposal to ensure it underbids other competitors"
+        },
+        {
+          "id": "o2",
+          "text": "Promptly disclose the potential conflict of interest in writing to corporate leadership"
+        },
+        {
+          "id": "o3",
+          "text": "Order other bidders to withdraw their submissions immediately"
+        },
+        {
+          "id": "o4",
+          "text": "Recuse themselves completely from evaluating bids and the vendor selection decision"
+        },
+        {
+          "id": "o5",
+          "text": "Accept personal gifts from the sibling as long as the bid meets technical standards"
+        }
+      ],
+      "correct_answers": [
+        "o2",
+        "o4"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "ตามจรรยาบรรณของ ISC2 เมื่อมีผลประโยชน์ทับซ้อน (Conflict of Interest) เกิดขึ้น สมาชิกจะต้องเปิดเผยความสัมพันธ์อย่างโปร่งใสต่อฝ่ายบริหารหรือนายจ้างทันที (Disclose) และถอนตัวออกจากการตัดสินใจหรือการมีส่วนได้ส่วนเสียในกระบวนการคัดเลือก (Recuse) เพื่อรักษาความเป็นธรรมและความน่าเชื่อถือของวิชาชีพ",
+        "option_explanations": {
+          "o1": "การช่วยให้ญาติชนะการประมูลถือเป็นการทุจริตและละเมิดจรรยาบรรณอย่างรุนแรง",
+          "o2": "การเปิดเผยผลประโยชน์ทับซ้อนเป็นลายลักษณ์อักษรต่อฝ่ายบริหารคือขั้นตอนที่ต้องทำตามหลักจริยธรรม",
+          "o3": "การสั่งให้คู่แข่งรายอื่นถอนตัวเป็นการใช้อำนาจหน้าที่โดยมิชอบ",
+          "o4": "การถอนตัวจากการประเมินและคัดเลือกผู้ขายช่วยป้องกันข้อครหาและรักษาความโปร่งใส",
+          "o5": "การรับของขวัญจากผู้ประมูลถือเป็นการรับสินบนและขัดต่อจรรยาบรรณวิชาชีพ"
+        },
+        "key_takeaway": "การจัดการผลประโยชน์ทับซ้อน: เปิดเผยความจริง (Disclose) และถอนตัวจากการตัดสินใจ (Recuse)",
+        "exam_tip": "เมื่อพบ Conflict of interest สองสิ่งที่ถูกต้องเสมอคือ Full disclosure และ Recusal"
+      },
+      "tags": [
+        "isc2-code-of-ethics",
+        "conflict-of-interest",
+        "governance"
+      ]
+    },
+    {
+      "id": "CC-S001-D2-001",
+      "domain_id": 2,
+      "domain_name": "Security Governance",
+      "subtopic": "GRC Planning",
+      "concept_key": "grc-governance-alignment-strategic-goals",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "What is the overarching objective of information security governance within an enterprise?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Aligning cybersecurity activities and investments directly with organizational business goals"
+        },
+        {
+          "id": "o2",
+          "text": "Eliminating all technical network vulnerabilities to achieve zero operational risk"
+        },
+        {
+          "id": "o3",
+          "text": "Purchasing commercial security appliances to replace written organizational policies"
+        },
+        {
+          "id": "o4",
+          "text": "Restricting end users from utilizing cloud applications regardless of business needs"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Security Governance (การกำกับดูแลความมั่นคงปลอดภัย) มีเป้าหมายสูงสุดเพื่อประสานการรักษาความมั่นคงปลอดภัยให้สอดคล้องและสนับสนุนเป้าหมายเชิงกลยุทธ์ทางธุรกิจขององค์กรอย่างมีประสิทธิภาพ",
+        "option_explanations": {
+          "o1": "การจัดแนวทางความมั่นคงปลอดภัยให้สอดรับกับเป้าหมายทางธุรกิจคือหัวใจหลักของ Governance",
+          "o2": "การทำให้ความเสี่ยงเป็นศูนย์เป็นสิ่งที่เป็นไปไม่ได้ในทางปฏิบัติ",
+          "o3": "การซื้ออุปกรณ์เทคโนโลยีไม่สามารถทดแทนนโยบายและการกำกับดูแลได้",
+          "o4": "การห้ามใช้เทคโนโลยีโดยไม่คำนึงถึงความจำเป็นทางธุรกิจขัดต่อหลักการสนับสนุนธุรกิจ"
+        },
+        "key_takeaway": "Security Governance ต้องสนับสนุนและสอดคล้องกับวัตถุประสงค์ทางธุรกิจ (Business Alignment)",
+        "exam_tip": "ในข้อสอบ ISC2 หากมีตัวเลือกเรื่อง 'aligning security with business goals' มักเป็นตัวเลือกที่ถูกต้องเสมอ"
+      },
+      "tags": [
+        "governance",
+        "grc",
+        "business-alignment"
+      ]
+    },
+    {
+      "id": "CC-S001-D2-002",
+      "domain_id": 2,
+      "domain_name": "Security Governance",
+      "subtopic": "GRC Planning",
+      "concept_key": "grc-compliance-regulatory-vs-contractual",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A merchant processing online credit card orders must satisfy both national data privacy laws and the Payment Card Industry Data Security Standard (PCI DSS). Which term best describes compliance obligations arising from commercial agreements such as merchant acquirer contracts?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Statutory compliance"
+        },
+        {
+          "id": "o2",
+          "text": "Contractual compliance"
+        },
+        {
+          "id": "o3",
+          "text": "Common law compliance"
+        },
+        {
+          "id": "o4",
+          "text": "Administrative tort"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Contractual compliance (การปฏิบัติตามสัญญา) เกิดขึ้นจากข้อตกลงและสัญญาทางธุรกิจระหว่างคู่สัญญา เช่น ข้อตกลงรับบัตรเครดิตที่กำหนดให้ต้องปฏิบัติตามมาตรฐาน PCI DSS ซึ่งแตกต่างจาก Statutory compliance ที่เป็นกฎหมายของรัฐ",
+        "option_explanations": {
+          "o1": "Statutory compliance เป็นหน้าที่ตามกฎหมายที่ออกโดยรัฐสภาหรือฝ่ายนิติบัญญัติ",
+          "o2": "Contractual compliance เกิดจากภาระผูกพันตามสัญญาทางธุรกิจระหว่างคู่สัญญา เช่น PCI DSS",
+          "o3": "Common law เป็นกฎหมายจารีตประเพณีจากคำพิพากษาของศาล ไม่ใช่สัญญาเชิงพาณิชย์",
+          "o4": "Administrative tort คือละเมิดทางปกครอง ไม่เกี่ยวข้องกับข้อกำหนดการรับบัตร"
+        },
+        "key_takeaway": "กฎหมายจากรัฐคือ Regulatory/Statutory ส่วนมาตรฐานจากคู่ค้าหรือสมาคมบัตรคือ Contractual",
+        "exam_tip": "PCI DSS ไม่ใช่กฎหมายของรัฐโดยตรง แต่เป็นมาตรฐานข้อตกลงทางสัญญาในอุตสาหกรรมชำระเงิน"
+      },
+      "tags": [
+        "compliance",
+        "grc",
+        "pci-dss"
+      ]
+    },
+    {
+      "id": "CC-S001-D2-003",
+      "domain_id": 2,
+      "domain_name": "Security Governance",
+      "subtopic": "Policies, Standards, Procedures, Guidelines",
+      "concept_key": "governance-policy-mandatory-high-level",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "In the hierarchy of security documentation, which document is characterized as a mandatory, high-level statement that outlines executive management's intent and direction without specifying technical implementation details?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Guideline"
+        },
+        {
+          "id": "o2",
+          "text": "Procedure"
+        },
+        {
+          "id": "o3",
+          "text": "Policy"
+        },
+        {
+          "id": "o4",
+          "text": "Standard"
+        }
+      ],
+      "correct_answers": [
+        "o3"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Policy (นโยบาย) เป็นเอกสารระดับสูงสุดที่เป็นข้อบังคับ (Mandatory) กำหนดเจตนารมณ์ ทิศทาง และเป้าหมายของฝ่ายบริหารระดับสูง โดยไม่มีการลงรายละเอียดทางเทคนิคหรือขั้นตอนปฏิบัติอย่างละเอียด",
+        "option_explanations": {
+          "o1": "Guideline เป็นคำแนะนำหรือแนวทางปฏิบัติที่ไม่ได้บังคับ (Discretionary/Optional)",
+          "o2": "Procedure เป็นขั้นตอนการทำงานแบบทีละก้าว (Step-by-step)",
+          "o3": "Policy เป็นเอกสารระดับสูง มีผลบังคับใช้ และแสดงเจตนารมณ์ของฝ่ายบริหาร",
+          "o4": "Standard เป็นข้อกำหนดเชิงเทคนิคที่ระบุเกณฑ์ขั้นต่ำที่ต้องปฏิบัติอย่างสม่ำเสมอ"
+        },
+        "key_takeaway": "Policy = เอกสารระดับสูง บังคับใช้ สะท้อนเจตจำนงของฝ่ายบริหาร",
+        "exam_tip": "ลำดับเอกสาร: Policy (ภาพรวม/บังคับ) -> Standard (เกณฑ์ขั้นต่ำ/บังคับ) -> Procedure (ขั้นตอน/บังคับ) -> Guideline (คำแนะนำ/ไม่บังคับ)"
+      },
+      "tags": [
+        "policies",
+        "governance",
+        "documentation-hierarchy"
+      ]
+    },
+    {
+      "id": "CC-S001-D3-001",
+      "domain_id": 3,
+      "domain_name": "Identity and Access Management (IAM) Concepts",
+      "subtopic": "Identity Lifecycle",
+      "concept_key": "iam-lifecycle-deprovisioning-offboarding-risk",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A sales representative resigns from an organization. Three weeks later, security logs indicate that the former employee logged into the corporate CRM system from an external residential IP address. Which identity lifecycle management process failed?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Deprovisioning"
+        },
+        {
+          "id": "o2",
+          "text": "Federation"
+        },
+        {
+          "id": "o3",
+          "text": "Onboarding"
+        },
+        {
+          "id": "o4",
+          "text": "Provisioning"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Deprovisioning (การเพิกถอนสิทธิ์และการยกเลิกบัญชี) เป็นขั้นตอนสำคัญเมื่อพนักงานลาออก (Offboarding) โดยจะต้องระงับหรือลบบัญชีผู้ใช้ทันทีเพื่อป้องกันไม่ให้อดีตพนักงานกลับเข้ามาเข้าถึงข้อมูลขององค์กรได้อีก",
+        "option_explanations": {
+          "o1": "Deprovisioning คือการเพิกถอนบัญชีและสิทธิ์เข้าถึงทั้งหมดเมื่อพนักงานสิ้นสภาพการทำงาน",
+          "o2": "Federation คือการเชื่อมโยงระบบยืนยันตัวตนข้ามองค์กร ไม่ใช่กระบวนการเพิกถอนสิทธิ์พนักงาน",
+          "o3": "Onboarding คือกระบวนการรับพนักงานใหม่เข้าทำงาน",
+          "o4": "Provisioning คือการสร้างบัญชีและมอบหมายสิทธิ์เริ่มต้นให้กับผู้ใช้งาน"
+        },
+        "key_takeaway": "เมื่อพนักงานลาออก ต้องทำ Deprovisioning ทันทีเพื่อป้องกันบัญชีผีสิง (Orphaned accounts)",
+        "exam_tip": "คำว่า 'former employee still logging in' เป็นโจทย์คลาสสิกของความล้มเหลวด้าน Deprovisioning / Offboarding"
+      },
+      "tags": [
+        "iam",
+        "identity-lifecycle",
+        "deprovisioning"
+      ]
+    },
+    {
+      "id": "CC-S001-D3-002",
+      "domain_id": 3,
+      "domain_name": "Identity and Access Management (IAM) Concepts",
+      "subtopic": "Identity Lifecycle",
+      "concept_key": "iam-lifecycle-joiner-mover-leaver-privilege-creep",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "Over five years, an employee transfers between customer support, quality assurance, and internal accounting teams. During an annual audit, inspectors discover that the employee retains active administrative permissions for software tools used in all three previous roles. What term describes this accumulation of excessive access rights?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Session hijacking"
+        },
+        {
+          "id": "o2",
+          "text": "Privilege creep"
+        },
+        {
+          "id": "o3",
+          "text": "Credential stuffing"
+        },
+        {
+          "id": "o4",
+          "text": "Role exhaustion"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Privilege creep (หรือ Privilege aggregation) คือการที่ผู้ใช้งานสะสมสิทธิ์การเข้าถึงระบบมากขึ้นเรื่อย ๆ จากการย้ายแผนกหรือเปลี่ยนตำแหน่งงาน โดยที่สิทธิ์เก่าไม่ถูกเพิกถอนออกไป ทำให้มีสิทธิ์เกินความจำเป็นจริง",
+        "option_explanations": {
+          "o1": "Session hijacking คือการดักขโมยเซสชันการเชื่อมต่อของผู้ใช้",
+          "o2": "Privilege creep คือปรากฏการณ์การสะสมสิทธิ์ตกค้างจากการเปลี่ยนบทบาทหน้าที่หลายครั้ง",
+          "o3": "Credential stuffing คือการนำรหัสผ่านที่หลุดมาไปทดลองล็อกอินกับระบบอื่นอัตโนมัติ",
+          "o4": "Role exhaustion ไม่ใช่ศัพท์มาตรฐานทางด้านความมั่นคงปลอดภัย"
+        },
+        "key_takeaway": "Privilege creep เกิดขึ้นเมื่อพนักงานย้ายตำแหน่ง (Mover) แล้วไม่ลบสิทธิ์เดิมออก",
+        "exam_tip": "การแก้ปัญหา Privilege creep ทำได้โดยการทำ User Access Review เป็นประจำ และใช้ Role-Based Access Control (RBAC)"
+      },
+      "tags": [
+        "iam",
+        "privilege-creep",
+        "access-review"
+      ]
+    },
+    {
+      "id": "CC-S001-D3-020",
+      "domain_id": 3,
+      "domain_name": "Identity and Access Management (IAM) Concepts",
+      "subtopic": "Logging and Monitoring Access",
+      "concept_key": "iam-audit-privileged-account-activity-review",
+      "difficulty": "medium",
+      "question_type": "multiple",
+      "is_scenario": true,
+      "question": "A security operations team is establishing mandatory auditing procedures for all domain administrator and root accounts across enterprise cloud environments. Which TWO monitoring controls are essential to detect unauthorized privileged activity? (Select TWO.)",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Permit administrators to delete their own audit logs to preserve disk storage capacity"
+        },
+        {
+          "id": "o2",
+          "text": "Send all privileged account authentication logs to an immutable write-once centralized SIEM"
+        },
+        {
+          "id": "o3",
+          "text": "Exempt all senior executives from multi-factor authentication mandates"
+        },
+        {
+          "id": "o4",
+          "text": "Allow service accounts to operate with default manufacturer passwords"
+        },
+        {
+          "id": "o5",
+          "text": "Generate automated alerts for off-hours privilege elevation and administrative role assignment changes"
+        }
+      ],
+      "correct_answers": [
+        "o2",
+        "o5"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "ในการเฝ้าระวังบัญชีสิทธิ์สูง (Privileged accounts) ข้อมูล Log การใช้งานจะต้องถูกส่งไปยังระบบ SIEM ส่วนกลางที่ไม่สามารถแก้ไขหรือลบได้ (Immutable / Write-Once) และต้องมีการตั้งค่าแจ้งเตือนอัตโนมัติเมื่อเกิดกิจกรรมที่มีความเสี่ยงสูง เช่น การเลื่อนขั้นสิทธิ์นอกเวลาทำการ หรือการเปลี่ยนแปลงบทบาทผู้ดูแลระบบ",
+        "option_explanations": {
+          "o1": "การอนุญาตให้แอดมินลบ Log ของตัวเองเปิดโอกาสให้ผู้โจมตีทำลายหลักฐาน",
+          "o2": "การส่ง Log ไปยังศูนย์กลางที่แก้ไขไม่ได้ (Immutable SIEM) รับประกันความถูกต้องของหลักฐาน",
+          "o3": "การยกเว้นผู้บริหารจากการทำ MFA เพิ่มความเสี่ยงต่อการถูกยึดบัญชี",
+          "o4": "การใช้รหัสผ่านเริ่มต้นเป็นความผิดพลาดร้ายแรงด้านความมั่นคงปลอดภัย",
+          "o5": "การแจ้งเตือนอัตโนมัติเมื่อมีการปรับเปลี่ยนสิทธิ์หรือใช้งานนอกเวลาทำการช่วยตรวจจับพฤติกรรมผิดปกติได้ทันที"
+        },
+        "key_takeaway": "การควบคุม Privileged Accounts ต้องมี Centralized Immutable Logging และ Real-time Alerting",
+        "exam_tip": "Log สำหรับตรวจสอบสิทธิ์สูงต้องแยกเก็บต่างหากและผู้ดูแลระบบทั่วไปต้องไม่มีสิทธิ์ลบ"
+      },
+      "tags": [
+        "iam-monitoring",
+        "privileged-accounts",
+        "siem"
+      ]
+    },
+    {
+      "id": "CC-S001-D4-001",
+      "domain_id": 4,
+      "domain_name": "Networking and Cloud Security Concepts",
+      "subtopic": "OSI and TCP/IP Models",
+      "concept_key": "osi-model-data-link-mac-addressing",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "At which layer of the Open Systems Interconnection (OSI) reference model do network interface card physical Media Access Control (MAC) addresses operate to deliver frames between locally connected nodes?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Layer 2 - Data Link Layer"
+        },
+        {
+          "id": "o2",
+          "text": "Layer 3 - Network Layer"
+        },
+        {
+          "id": "o3",
+          "text": "Layer 4 - Transport Layer"
+        },
+        {
+          "id": "o4",
+          "text": "Layer 7 - Application Layer"
+        }
+      ],
+      "correct_answers": [
+        "o1"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Layer 2 หรือ Data Link Layer ของ OSI model ทำหน้าที่ส่งเฟรมข้อมูล (Frames) ระหว่างโหนดที่เชื่อมต่อกันในเครือข่ายท้องถิ่นเดียวกันโดยใช้ที่อยู่ฮาร์ดแวร์กายภาพคือ Media Access Control (MAC) Address",
+        "option_explanations": {
+          "o1": "Data Link Layer (Layer 2) ใช้ MAC address และส่งข้อมูลในรูปของ Frames",
+          "o2": "Network Layer (Layer 3) ทำงานกับ IP address และแพ็กเก็ต (Packets)",
+          "o3": "Transport Layer (Layer 4) ดูแลการส่งข้อมูลระหว่างโฮสต์ด้วยพอร์ตและเซกเมนต์ เช่น TCP/UDP",
+          "o4": "Application Layer (Layer 7) เป็นชั้นติดต่อกับผู้ใช้และแอปพลิเคชัน เช่น HTTP/DNS"
+        },
+        "key_takeaway": "Layer 2 = Data Link Layer ทำงานกับ MAC Address และ Frames (สวิตช์ทำงานที่นี่)",
+        "exam_tip": "จำหน่วยข้อมูล (PDU): Layer 1 = Bits, Layer 2 = Frames, Layer 3 = Packets, Layer 4 = Segments"
+      },
+      "tags": [
+        "osi-model",
+        "data-link-layer",
+        "mac-address"
+      ]
+    },
+    {
+      "id": "CC-S001-D4-002",
+      "domain_id": 4,
+      "domain_name": "Networking and Cloud Security Concepts",
+      "subtopic": "OSI and TCP/IP Models",
+      "concept_key": "osi-model-transport-tcp-vs-udp-handshake",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A voice-over-IP conference application prioritizes low-latency audio transmission over guaranteed packet delivery, accepting minor packet loss to prevent audible delay. Which Transport layer protocol is selected for this real-time stream?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Transmission Control Protocol (TCP)"
+        },
+        {
+          "id": "o2",
+          "text": "User Datagram Protocol (UDP)"
+        },
+        {
+          "id": "o3",
+          "text": "Internet Control Message Protocol (ICMP)"
+        },
+        {
+          "id": "o4",
+          "text": "Address Resolution Protocol (ARP)"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "User Datagram Protocol (UDP) เป็นโปรโตคอลในระดับ Transport Layer ที่เป็น Connectionless และไม่มีการยืนยันการรับส่ง (No handshake/acknowledgment) จึงมีความเร็วสูงและ Latency ต่ำ เหมาะกับแอปพลิเคชันถ่ายทอดสดเสียงและวิดีโอ (VoIP/Streaming) ที่ยอมรับข้อมูลสูญหายได้บ้างแต่ไม่ยอมให้เกิดความล่าช้า",
+        "option_explanations": {
+          "o1": "TCP เป็น Connection-oriented ที่มีการจับมือ 3 ขั้นตอนและส่งข้อมูลซ้ำ จึงมี Latency สูงกว่า",
+          "o2": "UDP เน้นความเร็ว ไม่รอตรวจสอบความถูกต้อง เหมาะกับ VoIP และการสตรีมมิงสด",
+          "o3": "ICMP ทำงานที่ระดับ Network Layer ใช้ส่งข้อมูลสถานะการเชื่อมต่อ เช่น คำสั่ง ping",
+          "o4": "ARP ทำงานที่รอยต่อ Layer 2/3 ใช้จับคู่ IP Address กับ MAC Address"
+        },
+        "key_takeaway": "TCP = เน้นความถูกต้อง ชัวร์ ไม่หาย (Reliable) / UDP = เน้นเร็ว ไม่รอ ไม่ส่งซ้ำ (Fast/Low Latency)",
+        "exam_tip": "แอปพลิเคชันอย่าง DNS queries, VoIP, Video streaming และ Gaming มักใช้ UDP เป็นหลัก"
+      },
+      "tags": [
+        "tcp-ip",
+        "transport-layer",
+        "udp"
+      ]
+    },
+    {
+      "id": "CC-S001-D4-003",
+      "domain_id": 4,
+      "domain_name": "Networking and Cloud Security Concepts",
+      "subtopic": "Common Protocols and Ports, IPv4/IPv6",
+      "concept_key": "network-ports-https-ssh-dns-dhcp",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "Which standard network port is designated for encrypted web browser communications using Hypertext Transfer Protocol Secure (HTTPS)?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Port 22"
+        },
+        {
+          "id": "o2",
+          "text": "Port 53"
+        },
+        {
+          "id": "o3",
+          "text": "Port 443"
+        },
+        {
+          "id": "o4",
+          "text": "Port 80"
+        }
+      ],
+      "correct_answers": [
+        "o3"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Port 443 (TCP) เป็นพอร์ตมาตรฐานสากลที่กำหนดไว้สำหรับการรับส่งข้อมูลเว็บบราวเซอร์แบบเข้ารหัสผ่าน HTTPS (TLS/SSL)",
+        "option_explanations": {
+          "o1": "Port 22 เป็นพอร์ตสำหรับ Secure Shell (SSH) และ SFTP",
+          "o2": "Port 53 เป็นพอร์ตสำหรับ Domain Name System (DNS)",
+          "o3": "Port 443 คือพอร์ตมาตรฐานของ HTTPS",
+          "o4": "Port 80 เป็นพอร์ตสำหรับ HTTP แบบไม่เข้ารหัส (Cleartext)"
+        },
+        "key_takeaway": "HTTPS ทำงานบน Port 443 / HTTP ทำงานบน Port 80 / SSH ทำงานบน Port 22 / DNS ทำงานบน Port 53",
+        "exam_tip": "พอร์ตที่ต้องจำขึ้นใจสำหรับ CC: 20/21 (FTP), 22 (SSH), 23 (Telnet), 25 (SMTP), 53 (DNS), 80 (HTTP), 443 (HTTPS)"
+      },
+      "tags": [
+        "ports",
+        "protocols",
+        "https"
+      ]
+    },
+    {
+      "id": "CC-S001-D5-001",
+      "domain_id": 5,
+      "domain_name": "Security Operations and Incident Response",
+      "subtopic": "Data Lifecycle, Classification, Handling, Retention, Destruction",
+      "concept_key": "data-destruction-degaussing-magnetic-sanitization",
+      "difficulty": "medium",
+      "question_type": "single",
+      "is_scenario": true,
+      "question": "A decommissioning facility must permanently sanitize retired magnetic tape reels and spinning mechanical hard disk drives containing top secret telemetry data before the equipment leaves the secure area. Which physical sanitization method neutralizes magnetic domains to make data unrecoverable?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Re-formatting the partition table using a quick format command"
+        },
+        {
+          "id": "o2",
+          "text": "Moving the files to a temporary recycle folder"
+        },
+        {
+          "id": "o3",
+          "text": "Painting the drive casing with non-conductive polyurethane"
+        },
+        {
+          "id": "o4",
+          "text": "Degaussing using a certified high-intensity electromagnetic field"
+        }
+      ],
+      "correct_answers": [
+        "o4"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Degaussing (การล้างอำนาจแม่เหล็ก) คือการใช้สนามแม่เหล็กความเข้มข้นสูงเพื่อทำลายขั้วแม่เหล็กบนอุปกรณ์จัดเก็บข้อมูลประเภทแม่เหล็ก (Magnetic media เช่น ฮาร์ดดิสก์แบบจานหมุน หรือแถบแม่เหล็ก) ทำให้ข้อมูลสูญหายอย่างถาวรและไม่สามารถกู้คืนได้อีก",
+        "option_explanations": {
+          "o1": "Quick format เป็นเพียงการล้างสารบัญตารางไฟล์ ข้อมูลจริงยังคงอยู่บนจานแม่เหล็ก",
+          "o2": "การย้ายลงถังขยะไม่ได้เป็นการทำลายข้อมูลจริง สามารถกู้กลับมาได้ง่ายดาย",
+          "o3": "การทาสีเคสด้านนอกไม่มีผลต่อข้อมูลแม่เหล็กที่อยู่ภายในตัวไดรฟ์",
+          "o4": "Degaussing ใช้สนามแม่เหล็กพลังงานสูงเพื่อทำลายการจัดเรียงอนุภาคแม่เหล็กอย่างถาวร"
+        },
+        "key_takeaway": "Degaussing ใช้สำหรับสื่อแม่เหล็ก (Magnetic media) เพื่อลบข้อมูลอย่างสิ้นเชิง แต่ใช้ไม่ได้กับ SSD (Flash)",
+        "exam_tip": "สำหรับสื่อบันทึกข้อมูลแบบแม่เหล็ก การทำ Degaussing หรือการบดทำลายทางกายภาพ (Disintegration/Incineration) เป็นวิธีที่ปลอดภัยที่สุด"
+      },
+      "tags": [
+        "data-destruction",
+        "sanitization",
+        "degaussing"
+      ]
+    },
+    {
+      "id": "CC-S001-D5-002",
+      "domain_id": 5,
+      "domain_name": "Security Operations and Incident Response",
+      "subtopic": "Data Lifecycle, Classification, Handling, Retention, Destruction",
+      "concept_key": "data-handling-data-in-transit-tls-protection",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "In the data security lifecycle, what operational state describes information traversing corporate networks or the public Internet, and which cryptographic protocol is predominantly used to protect it?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Data in use, protected by CPU cache partitioning"
+        },
+        {
+          "id": "o2",
+          "text": "Data in transit, protected by Transport Layer Security (TLS)"
+        },
+        {
+          "id": "o3",
+          "text": "Data at rest, protected by optical drive burning"
+        },
+        {
+          "id": "o4",
+          "text": "Data in dormancy, protected by symmetric hash salts"
+        }
+      ],
+      "correct_answers": [
+        "o2"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "ข้อมูลที่กำลังเดินทางข้ามเครือข่ายเรียกว่า Data in transit (หรือ Data in motion) ซึ่งมาตรการหลักในการป้องกันการดักจับและแก้ไขข้อมูลระหว่างทางคือการใช้โปรโตคอลเข้ารหัสการสื่อสารอย่าง Transport Layer Security (TLS)",
+        "option_explanations": {
+          "o1": "Data in use คือข้อมูลที่กำลังถูกประมวลผลอยู่ในหน่วยความจำแรมหรือซีพียู",
+          "o2": "Data in transit คือข้อมูลที่กำลังเคลื่อนที่ในเครือข่าย ปกป้องด้วยโปรโตคอล TLS อย่างเหมาะสม",
+          "o3": "Data at rest คือข้อมูลที่ถูกจัดเก็บบนสื่อบันทึกข้อมูล เช่น Storage/Hard drive",
+          "o4": "Data in dormancy ไม่ใช่สถานะมาตรฐานของข้อมูลในวงจรความปลอดภัย"
+        },
+        "key_takeaway": "3 สถานะของข้อมูล: Data at rest (จัดเก็บ), Data in transit (เคลื่อนที่ในเครือข่าย), Data in use (กำลังประมวลผล)",
+        "exam_tip": "Data in transit มักจับคู่กับ TLS/IPsec ส่วน Data at rest มักจับคู่กับ AES/Full Disk Encryption"
+      },
+      "tags": [
+        "data-states",
+        "data-in-transit",
+        "tls"
+      ]
+    },
+    {
+      "id": "CC-S001-D5-003",
+      "domain_id": 5,
+      "domain_name": "Security Operations and Incident Response",
+      "subtopic": "Encryption and DLP",
+      "concept_key": "crypto-asymmetric-public-private-key-exchange",
+      "difficulty": "easy",
+      "question_type": "single",
+      "is_scenario": false,
+      "question": "Which cryptographic principle characterizes asymmetric encryption systems such as RSA?",
+      "options": [
+        {
+          "id": "o1",
+          "text": "A single secret key is shared across both sender and receiver for encryption and decryption"
+        },
+        {
+          "id": "o2",
+          "text": "Encrypted text can be converted back to plaintext using simple reversible bit rotation without any key"
+        },
+        {
+          "id": "o3",
+          "text": "Data is transformed into fixed-length outputs that can never be reversed under any circumstance"
+        },
+        {
+          "id": "o4",
+          "text": "Two mathematically mathematically related keys are used, where data encrypted with the public key can only be decrypted by the matching private key"
+        }
+      ],
+      "correct_answers": [
+        "o4"
+      ],
+      "lock_option_order": false,
+      "explanation_th": {
+        "correct_reason": "Asymmetric encryption (การเข้ารหัสแบบอสมมาตร หรือ Public Key Cryptography) ใช้คู่กุญแจสองดอกที่มีความสัมพันธ์ทางคณิตศาสตร์กัน ได้แก่ Public key (กุญแจสาธารณะที่เปิดเผยได้) และ Private key (กุญแจส่วนตัวที่ต้องเก็บเป็นความลับ) โดยข้อมูลที่เข้ารหัสด้วยกุญแจสาธารณะจะสามารถถอดรหัสได้ด้วยกุญแจส่วนตัวที่เข้าคู่กันเท่านั้น",
+        "option_explanations": {
+          "o1": "การใช้กุญแจดอกเดียวร่วมกันคือหลักการของ Symmetric encryption",
+          "o2": "การหมุนบิตกลับไปมาโดยไม่มีกุญแจคือ Obfuscation หรือ Caesar cipher ซึ่งไม่ใช่ระบบเข้ารหัสที่ปลอดภัย",
+          "o3": "ผลลัพธ์ขนาดคงที่และไม่สามารถแปลงกลับได้คือนิยามของ Hashing",
+          "o4": "การใช้คู่กุญแจ Public/Private คือนิยามและหลักการพื้นฐานของ Asymmetric encryption"
+        },
+        "key_takeaway": "Symmetric = กุญแจดอกเดียว (เร็ว แต่แจกจ่ายกุญแจยาก) / Asymmetric = กุญแจคู่ Public/Private (แก้ปัญหาแจกจ่ายกุญแจ)",
+        "exam_tip": "ถ้าต้องการ Confidentiality ผู้ส่งจะเข้ารหัสด้วย Public key ของผู้รับ / ถ้าต้องการ Digital Signature ผู้ส่งจะเซ็นด้วย Private key ของตนเอง"
+      },
+      "tags": [
+        "cryptography",
+        "asymmetric-encryption",
+        "public-key"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mock Exam จำลองสอบ ISC2 CC — 100 ข้อ จับเวลา 2 ชั่วโมง สุ่มตามน้ำหนักโดเมน พร้อมเฉลยและการวิเคราะห์จุดอ่อน">
+<title>Mock Exam จำลองสอบ — ISC2 CC Study</title>
+<script>
+try {
+  var t = localStorage.getItem('isc2cc.v1.theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+} catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="เปิด/ปิดเมนูสารบัญ">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>เมนู</span>
+  </button>
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">CC</span> ISC2 CC Study</a>
+  <span class="spacer"></span>
+  <button class="icon-btn" data-search-open aria-expanded="false" aria-label="ค้นหาทั่วเว็บ (Ctrl+K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span class="theme-label" aria-hidden="true">ค้นหา (Ctrl+K)</span>
+  </button>
+  <div class="timer" id="exam-timer" aria-live="polite" aria-label="เวลาที่เหลือ">--:--:--</div>
+</header>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั่วเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="พิมพ์คำที่จะค้นหา… (Esc เพื่อปิด)" aria-label="ค้นหาทั่วเว็บ" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="เมนูเครื่องมือ">
+    <h2>เครื่องมือ</h2>
+    <ul>
+      <li><a href="quiz.html">✅ Quiz รายโดเมน</a></li>
+      <li><a href="mock-exam.html" aria-current="true">⏱️ Mock Exam (จำลองสอบ)</a></li>
+      <li><a href="flashcards.html">🃏 Flashcards</a></li>
+      <li><a href="glossary.html">📖 Glossary A–Z</a></li>
+      <li><a href="cheatsheet.html">🧾 Cheat Sheet (พิมพ์ได้)</a></li>
+    </ul>
+    <div id="exam-side" hidden>
+      <h2>ข้อสอบ</h2>
+      <p class="lead" style="font-size:.85rem">ธง 🚩 = ข้อที่ต้องทบทวน · คลิกเลขข้อเพื่อกระโดดไป</p>
+      <div class="palette" id="palette" role="navigation" aria-label="กระโดดไปข้อสอบ"></div>
+      <button class="icon-btn" id="submit-exam" style="width:100%;justify-content:center;background:var(--brand);color:var(--on-brand);border-color:var(--brand)">📤 ส่งข้อสอบ</button>
+    </div>
+    <h2>ลิงก์ด่วน</h2>
+    <ul>
+      <li><a href="../index.html">← หน้าแรก</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">หน้าแรก</a> › <span aria-current="page">Mock Exam</span></nav>
+
+    <div id="setup-view">
+      <h1>Mock Exam จำลองสอบ CC <span class="badge">100 ข้อ · 2 ชั่วโมง</span></h1>
+      <p class="lead">จำลองสภาพแวดล้อมการสอบจริง — จับเวลาถอยหลัง สุ่มข้อสอบตามน้ำหนักโดเมน (24/17/20/22/17) ไม่มีเฉลยระหว่างทำ ส่งข้อสอบแล้วดูเฉลยละเอียดพร้อมการวิเคราะห์จุดอ่อนรายโดเมน</p>
+      <div class="callout warn"><div class="callout-title">หมายเหตุสำคัญ</div>
+        การสอบจริงเป็น CAT (Computerized Adaptive Testing) 100–125 ข้อ ผ่าน 700/1000 — Mock Exam นี้ <strong>ไม่ใช่</strong> CAT และคะแนนที่แสดง (สเกล ≈ ถูก/ทั้งหมด × 1000) เป็น <strong>ค่าประมาณเท่านั้น</strong> ไม่ใช่คะแนนทางการ</div>
+      <div class="callout tip"><div class="callout-title">Tip</div>
+        ระบบจะบันทึกคำตอบอัตโนมัติในเบราว์เซอร์นี้ — ถ้าปิดแท็บหรือรีเฟรช กลับมาแล้วกด <strong>“ทำต่อ”</strong> ได้จนกว่าจะหมดเวลา</div>
+      <p class="lead" id="exam-topup-note" style="font-size:.88rem" hidden>หมายเหตุ: คลังข้อสอบบางโดเมนมีน้อยกว่าโควตาที่สุ่ม ระบบจึงเติมจากข้ออื่นให้ได้ครบ 100 ข้อ</p>
+      <div class="content-block" id="resume-box" hidden>
+        <h2>พบข้อสอบที่ยังทำค้างไว้</h2>
+        <p id="resume-summary"></p>
+        <div class="quiz-actions">
+          <button class="icon-btn" id="resume-yes" style="background:var(--brand);color:var(--on-brand);border-color:var(--brand)">ทำต่อ</button>
+          <button class="icon-btn" id="resume-no">ทิ้งและเริ่มใหม่</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="start-exam" style="background:var(--brand);color:var(--on-brand);border-color:var(--brand);font-size:1.05rem;padding:.7rem 1.4rem">🚀 เริ่มทำข้อสอบ</button>
+    </div>
+
+    <div id="exam-view" hidden>
+      <p class="lead" style="font-size:.95rem">ข้อ <span id="q-pos">1</span> / <span id="q-total">100</span> · ตอบแล้ว <span id="q-answered">0</span> · ธง <span id="q-flagged">0</span></p>
+      <div class="content-block">
+        <div class="quiz-meta"><span class="badge" id="q-domain">D1</span><span class="badge" id="q-scenario" hidden>Scenario</span><span class="badge" id="q-difficulty">medium</span></div>
+        <h2 class="quiz-stem" id="q-stem"></h2>
+        <div class="quiz-options" id="q-options" role="group" aria-label="ตัวเลือกคำตอบ"></div>
+        <div class="quiz-actions">
+          <button class="icon-btn" id="q-flag" aria-pressed="false">🚩 ธงทบทวน (F)</button>
+          <button class="icon-btn" id="q-prev">← ก่อนหน้า</button>
+          <button class="icon-btn" id="q-next">ถัดไป →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result-view" hidden>
+      <h1>สรุปผล Mock Exam</h1>
+      <div class="content-block">
+        <p class="lead" style="font-size:1.3rem">คะแนนรวม (ค่าประมาณ): <strong><span id="scaled-score">0</span> / 1000</strong> · ตอบถูก <span id="raw-correct">0</span>/<span id="raw-total">100</span> ข้อ (<span id="raw-pct">0</span>%)</p>
+        <p class="lead" style="font-size:.88rem"><strong>หมายเหตุ:</strong> สเกลนี้ = (ถูก/ทั้งหมด × 1000) ค่าประมาณเท่านั้น ไม่ใช่คะแนนทางการ ไม่ใช่ผล CAT — การสอบจริงใช้ adaptive testing</p>
+        <h2>ผลรายโดเมน</h2>
+        <div id="domain-breakdown"></div>
+        <div class="quiz-actions">
+          <button class="icon-btn" id="toggle-missed" aria-pressed="false">แสดงเฉพาะข้อที่ผิด</button>
+          <button class="icon-btn" id="restart-exam">ทำ Mock Exam อีกครั้ง</button>
+          <a class="icon-btn" href="../index.html">กลับหน้าแรก</a>
+        </div>
+      </div>
+      <h2>เฉลย</h2>
+      <div id="answer-review"></div>
+    </div>
+  </main>
+</div>
+
+<footer class="disclaimer-footer">
+  <p><strong>Disclaimer:</strong> ข้อสอบจำลองนี้ทำขึ้นเอง ไม่ใช่ข้อสอบจริง ไม่ใช่เอกสารทางการของ ISC2 · คะแนนที่แสดงเป็นค่าประมาณ · ISC2 CC® เป็นเครื่องหมายการค้าของ ISC2, Inc.</p>
+  <p>Outline อ้างอิง: <a href="../reference/CC_Exam_Outline_2026-09-01.pdf">CC Exam Outline v01/2026</a> · <a href="../reference/references.html">แหล่งอ้างอิง</a></p>
+</footer>
+
+<script src="../data/questions.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = 'isc2cc.v1.';
+  var storage = window.CCStorage;
+  var STATE_KEY = P + 'mockexam.state';
+  var DOMAIN_ALLOC = { 1: 24, 2: 17, 3: 20, 4: 22, 5: 17 }; // sums to 100
+  var EXAM_SECONDS = 2 * 60 * 60;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(a) {
+    var r = a.slice();
+    var buf = new Uint32Array(r.length);
+    try { (window.crypto || window.msCrypto).getRandomValues(buf); } catch (e) { for (var i = 0; i < buf.length; i++) buf[i] = Math.floor(Math.random() * 4294967296); }
+    for (var j = r.length - 1; j > 0; j--) { var k = buf[j] % (j + 1); var t = r[j]; r[j] = r[k]; r[k] = t; }
+    return r;
+  }
+  function sampleExam(all) {
+    var byDomain = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+    all.forEach(function (q, i) { if (byDomain[q.domain]) byDomain[q.domain].push(i); });
+    var picked = [];
+    var used = {};
+    Object.keys(DOMAIN_ALLOC).forEach(function (d) {
+      var poolIdx = shuffle(byDomain[d]);
+      picked = picked.concat(poolIdx.slice(0, DOMAIN_ALLOC[d]));
+      poolIdx.slice(0, DOMAIN_ALLOC[d]).forEach(function (qi) { used[qi] = true; });
+    });
+    // Top up to 100 from unused questions if any domain pool was short.
+    if (picked.length < 100) {
+      var rest = [];
+      all.forEach(function (q, i) { if (!used[i]) rest.push(i); });
+      rest = shuffle(rest);
+      picked = picked.concat(rest.slice(0, 100 - picked.length));
+    }
+    var note = document.getElementById('exam-topup-note');
+    if (note) note.hidden = picked.length === 100 && Object.keys(DOMAIN_ALLOC).length === 5 && picked.length === 100;
+    return shuffle(picked); // shuffle presentation order
+  }
+
+  var questions = window.CC_QUESTIONS || [];
+  var state = null;   // { order:[idx], answers:{qid:optId}, flags:{qid:true}, startedAt, deadline }
+  var idx = 0;
+  var timerHandle = null;
+
+  function saveState() { if (state) storage.set(STATE_KEY, JSON.stringify(state)); }
+  function loadState() {
+    try {
+      var raw = storage.get(STATE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !Array.isArray(s.order) || !s.startedAt) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function clearState() { storage.remove(STATE_KEY); }
+
+  function show(view) {
+    ['setup-view', 'exam-view', 'result-view'].forEach(function (id) {
+      document.getElementById(id).hidden = id !== view;
+    });
+    document.getElementById('exam-side').hidden = view !== 'exam-view';
+  }
+
+  /* ---------- Setup / resume ---------- */
+  var saved = loadState();
+  var resumeBox = document.getElementById('resume-box');
+  if (saved && questions.length) {
+    resumeBox.hidden = false;
+    var answered = Object.keys(saved.answers || {}).length;
+    var remain = Math.max(0, Math.floor((saved.deadline - Date.now()) / 1000));
+    document.getElementById('resume-summary').textContent =
+      'ทำไปแล้ว ' + answered + '/' + saved.order.length + ' ข้อ · เหลือเวลาประมาณ ' + Math.floor(remain / 60) + ' นาที';
+    if (Date.now() >= saved.deadline) {
+      document.getElementById('resume-yes').textContent = 'เวลาหมดแล้ว — ส่งข้อสอบ';
+    }
+  }
+  document.getElementById('resume-yes').addEventListener('click', function () {
+    state = loadState();
+    if (!state) return;
+    if (Date.now() >= state.deadline) { submitExam(); return; }
+    idx = 0;
+    startTimer();
+    show('exam-view');
+    renderQuestion();
+  });
+  document.getElementById('resume-no').addEventListener('click', function () {
+    clearState();
+    resumeBox.hidden = true;
+  });
+  document.getElementById('start-exam').addEventListener('click', function () {
+    clearState();
+    var order = sampleExam(questions);
+    state = { order: order, answers: {}, flags: {}, startedAt: Date.now(), deadline: Date.now() + EXAM_SECONDS * 1000 };
+    saveState();
+    idx = 0;
+    startTimer();
+    show('exam-view');
+    renderQuestion();
+  });
+
+  /* ---------- Timer ---------- */
+  function fmt(sec) {
+    sec = Math.max(0, sec);
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function tick() {
+    if (!state) return;
+    var remain = Math.floor((state.deadline - Date.now()) / 1000);
+    var el = document.getElementById('exam-timer');
+    el.textContent = fmt(remain);
+    el.classList.toggle('low', remain <= 300);
+    if (remain <= 0) submitExam();
+  }
+  var visibilityBound = false;
+  function startTimer() {
+    if (timerHandle) clearInterval(timerHandle);
+    tick();
+    timerHandle = setInterval(tick, 500);
+    if (!visibilityBound) {
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+      visibilityBound = true;
+    }
+  }
+
+  /* ---------- Rendering ---------- */
+  function currentQ() { return questions[state.order[idx]]; }
+  function renderQuestion() {
+    var q = currentQ();
+    var total = state.order.length;
+    document.getElementById('q-pos').textContent = idx + 1;
+    document.getElementById('q-total').textContent = total;
+    document.getElementById('q-answered').textContent = Object.keys(state.answers).length;
+    document.getElementById('q-flagged').textContent = Object.keys(state.flags).length;
+    document.getElementById('q-domain').textContent = 'D' + q.domain;
+    document.getElementById('q-domain').className = 'badge domain-' + q.domain;
+    document.getElementById('q-difficulty').textContent = q.difficulty || 'medium';
+    document.getElementById('q-scenario').hidden = !q.scenario;
+    document.getElementById('q-stem').textContent = q.stem;
+    var chosen = state.answers[q.id] || null;
+    var letters = ['A', 'B', 'C', 'D', 'E'];
+    var box = document.getElementById('q-options');
+    box.innerHTML = '';
+    q.options.forEach(function (o, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option' + (chosen === o.id ? ' is-selected' : '');
+      btn.setAttribute('data-option', o.id);
+      btn.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span></span>';
+      btn.querySelector('span:last-child').textContent = o.text;
+      btn.addEventListener('click', function () {
+        state.answers[q.id] = o.id;
+        saveState();
+        renderQuestion();
+        renderPalette();
+      });
+      box.appendChild(btn);
+    });
+    var flagBtn = document.getElementById('q-flag');
+    flagBtn.setAttribute('aria-pressed', String(!!state.flags[q.id]));
+    flagBtn.textContent = state.flags[q.id] ? '🚩 ยกเลิกธง (F)' : '🚩 ธงทบทวน (F)';
+    renderPalette();
+  }
+  function renderPalette() {
+    var pal = document.getElementById('palette');
+    pal.innerHTML = '';
+    state.order.forEach(function (qi, i) {
+      var q = questions[qi];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = i + 1;
+      if (state.answers[q.id]) b.classList.add('answered');
+      if (state.flags[q.id]) b.classList.add('flagged');
+      if (i === idx) b.classList.add('current');
+      b.setAttribute('aria-label', 'ข้อ ' + (i + 1) + (state.flags[q.id] ? ' (ติดธง)' : ''));
+      b.addEventListener('click', function () { idx = i; renderQuestion(); });
+      pal.appendChild(b);
+    });
+  }
+  document.getElementById('q-prev').addEventListener('click', function () { if (idx > 0) { idx--; renderQuestion(); } });
+  document.getElementById('q-next').addEventListener('click', function () { if (state && idx < state.order.length - 1) { idx++; renderQuestion(); } });
+  document.getElementById('q-flag').addEventListener('click', function () { toggleFlag(); });
+  function toggleFlag() {
+    var q = currentQ();
+    if (state.flags[q.id]) delete state.flags[q.id]; else state.flags[q.id] = true;
+    saveState();
+    renderQuestion();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!state || document.getElementById('exam-view').hidden) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (e.key === 'ArrowLeft') { document.getElementById('q-prev').click(); }
+    else if (e.key === 'ArrowRight') { document.getElementById('q-next').click(); }
+    else if (e.key === 'f' || e.key === 'F') { toggleFlag(); }
+    else if (/^[1-5]$/.test(e.key)) {
+      var opt = currentQ().options[Number(e.key) - 1];
+      if (opt) { state.answers[currentQ().id] = opt.id; saveState(); renderQuestion(); }
+    } else if (/^[a-eA-E]$/.test(e.key)) {
+      var opt2 = currentQ().options[e.key.toLowerCase().charCodeAt(0) - 97];
+      if (opt2) { state.answers[currentQ().id] = opt2.id; saveState(); renderQuestion(); }
+    }
+  });
+
+  /* ---------- Submit & results ---------- */
+  document.getElementById('submit-exam').addEventListener('click', function () {
+    var answered = Object.keys(state.answers).length;
+    if (answered < state.order.length && !window.confirm('ยังตอบไม่ครบ (' + answered + '/' + state.order.length + ' ข้อ) — ยืนยันส่งข้อสอบ?')) return;
+    submitExam();
+  });
+  function submitExam() {
+    if (timerHandle) clearInterval(timerHandle);
+    document.getElementById('exam-timer').textContent = '00:00:00';
+    show('result-view');
+    var total = state.order.length;
+    var correct = 0;
+    var perDomain = {};
+    state.order.forEach(function (qi) {
+      var q = questions[qi];
+      var ok = state.answers[q.id] === (q.answer || [])[0];
+      if (ok) correct++;
+      var s = perDomain[q.domain] || (perDomain[q.domain] = { total: 0, correct: 0 });
+      s.total++; if (ok) s.correct++;
+    });
+    var pct = total ? Math.round((correct / total) * 100) : 0;
+    document.getElementById('scaled-score').textContent = Math.round((correct / total) * 1000);
+    document.getElementById('raw-correct').textContent = correct;
+    document.getElementById('raw-total').textContent = total;
+    document.getElementById('raw-pct').textContent = pct;
+
+    var db = document.getElementById('domain-breakdown');
+    var names = { 1: 'D1 Security Principles', 2: 'D2 Security Governance', 3: 'D3 IAM Concepts', 4: 'D4 Networking & Cloud', 5: 'D5 Security Operations & IR' };
+    db.innerHTML = Object.keys(perDomain).sort().map(function (d) {
+      var s = perDomain[d];
+      var p = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+      return '<div class="domain-progress" style="margin:.4rem 0"><div class="progress-label"><span>' + esc(names[d]) + '</span><span>' + s.correct + '/' + s.total + ' (' + p + '%)</span></div><div class="progressbar"><span style="width:' + p + '%"></span></div></div>';
+    }).join('');
+
+    var review = document.getElementById('answer-review');
+    var showMissedOnly = false;
+    function renderReview() {
+      var i = 0;
+      review.innerHTML = '';
+      state.order.forEach(function (qi) {
+        var q = questions[qi];
+        var chosen = state.answers[q.id] || null;
+        var correctId = (q.answer || [])[0];
+        var ok = chosen === correctId;
+        if (showMissedOnly && ok) return;
+        i++;
+        var letters = ['A', 'B', 'C', 'D', 'E'];
+        var ex = q.explain_th || {};
+        var div = document.createElement('div');
+        div.className = 'callout ' + (ok ? 'ex' : 'warn');
+        var html = '<div class="callout-title">' + (ok ? '✅ ข้อถูก' : '❌ ข้อผิด') + (state.flags[q.id] ? ' · 🚩 ติดธง' : '') + ' · D' + q.domain + '</div>';
+        html += '<p><strong>Q' + i + '.</strong> ' + esc(q.stem) + '</p><ul class="option-expl">';
+        q.options.forEach(function (o, j) {
+          var mark = o.id === correctId ? '✔' : (o.id === chosen ? '✘' : '&nbsp;&nbsp;');
+          html += '<li>' + mark + ' <strong>' + letters[j] + '.</strong> ' + esc(o.text) + '</li>';
+        });
+        html += '</ul>';
+        html += '<p><strong>เฉลย: ' + esc(correctId) + '</strong> — ' + esc(ex.correct_reason || '') + '</p>';
+        if (ex.key_takeaway) html += '<p><strong>จำง่ายๆ:</strong> ' + esc(ex.key_takeaway) + '</p>';
+        if (ex.exam_tip) html += '<p><strong>Exam tip:</strong> ' + esc(ex.exam_tip) + '</p>';
+        div.innerHTML = html;
+        review.appendChild(div);
+      });
+      if (!i) review.innerHTML = '<p class="lead">ไม่มีข้อผิด — เยี่ยมมาก!</p>';
+    }
+    renderReview();
+    var toggle = document.getElementById('toggle-missed');
+    toggle.addEventListener('click', function () {
+      showMissedOnly = !showMissedOnly;
+      toggle.setAttribute('aria-pressed', String(showMissedOnly));
+      toggle.textContent = showMissedOnly ? 'แสดงเฉลยทุกข้อ' : 'แสดงเฉพาะข้อที่ผิด';
+      renderReview();
+    });
+    document.getElementById('restart-exam').addEventListener('click', function () {
+      clearState();
+      window.location.reload();
+    });
+    clearState(); // exam finished — do not offer resume next visit
+  }
+})();
+</script>
+</body>
+</html>

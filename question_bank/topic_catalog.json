@@ -1,0 +1,224 @@
+{
+  "outline_version": "2026-09-01",
+  "domains": [
+    {
+      "domain_id": 1,
+      "domain_name": "Security Principles",
+      "weight_percent": 24.0,
+      "subtopics": [
+        {
+          "name": "CIA Triad",
+          "used_count": 9
+        },
+        {
+          "name": "AAA and MFA",
+          "used_count": 9
+        },
+        {
+          "name": "Non-repudiation and Privacy",
+          "used_count": 9
+        },
+        {
+          "name": "Risk Management",
+          "used_count": 10
+        },
+        {
+          "name": "Security Controls",
+          "used_count": 9
+        },
+        {
+          "name": "Security Principles",
+          "used_count": 10
+        },
+        {
+          "name": "ISC2 Code of Ethics",
+          "used_count": 10
+        },
+        {
+          "name": "Foundational AI Risks",
+          "used_count": 6
+        }
+      ]
+    },
+    {
+      "domain_id": 2,
+      "domain_name": "Security Governance",
+      "weight_percent": 17.3,
+      "subtopics": [
+        {
+          "name": "GRC Planning",
+          "used_count": 6
+        },
+        {
+          "name": "Policies, Standards, Procedures, Guidelines",
+          "used_count": 6
+        },
+        {
+          "name": "Conceptual Laws, Regulations, and Standards",
+          "used_count": 6
+        },
+        {
+          "name": "Business Continuity, Redundancy, and Disaster Recovery",
+          "used_count": 9
+        },
+        {
+          "name": "Security Awareness and Social Engineering",
+          "used_count": 6
+        },
+        {
+          "name": "Cybersecurity Effectiveness Metrics",
+          "used_count": 6
+        },
+        {
+          "name": "Third-party and Supply Chain Risk, SLA",
+          "used_count": 6
+        },
+        {
+          "name": "Roles and Responsibilities",
+          "used_count": 3
+        },
+        {
+          "name": "AI Governance and Acceptable Use",
+          "used_count": 3
+        }
+      ]
+    },
+    {
+      "domain_id": 3,
+      "domain_name": "Identity and Access Management (IAM) Concepts",
+      "weight_percent": 20.0,
+      "subtopics": [
+        {
+          "name": "Identity Lifecycle",
+          "used_count": 9
+        },
+        {
+          "name": "Authentication Factors, MFA, SSO, Federation",
+          "used_count": 10
+        },
+        {
+          "name": "Access Control Models",
+          "used_count": 9
+        },
+        {
+          "name": "Least Privilege, Need-to-know, Separation of Duties, PAM",
+          "used_count": 9
+        },
+        {
+          "name": "Account Types",
+          "used_count": 6
+        },
+        {
+          "name": "Physical Access Controls",
+          "used_count": 6
+        },
+        {
+          "name": "Logging and Monitoring Access",
+          "used_count": 6
+        },
+        {
+          "name": "AI-assisted Identity Attacks",
+          "used_count": 5
+        }
+      ]
+    },
+    {
+      "domain_id": 4,
+      "domain_name": "Networking and Cloud Security Concepts",
+      "weight_percent": 21.3,
+      "subtopics": [
+        {
+          "name": "OSI and TCP/IP Models",
+          "used_count": 6
+        },
+        {
+          "name": "Common Protocols and Ports, IPv4/IPv6",
+          "used_count": 7
+        },
+        {
+          "name": "Network Devices",
+          "used_count": 6
+        },
+        {
+          "name": "Network Threats and Malware",
+          "used_count": 6
+        },
+        {
+          "name": "Network Architecture",
+          "used_count": 6
+        },
+        {
+          "name": "Firewalls and IDS/IPS",
+          "used_count": 6
+        },
+        {
+          "name": "VPN, TLS, Wireless Security",
+          "used_count": 6
+        },
+        {
+          "name": "Zero Trust Architecture",
+          "used_count": 6
+        },
+        {
+          "name": "Cloud Service and Deployment Models, Shared Responsibility",
+          "used_count": 7
+        },
+        {
+          "name": "Cloud Risks",
+          "used_count": 5
+        },
+        {
+          "name": "Cloud AI Services Risks",
+          "used_count": 5
+        }
+      ]
+    },
+    {
+      "domain_id": 5,
+      "domain_name": "Security Operations and Incident Response",
+      "weight_percent": 17.3,
+      "subtopics": [
+        {
+          "name": "Data Lifecycle, Classification, Handling, Retention, Destruction",
+          "used_count": 6
+        },
+        {
+          "name": "Encryption and DLP",
+          "used_count": 6
+        },
+        {
+          "name": "Asset Lifecycle, Configuration Management, Hardening",
+          "used_count": 6
+        },
+        {
+          "name": "Patch, Vulnerability, and Change Management",
+          "used_count": 6
+        },
+        {
+          "name": "Security Testing",
+          "used_count": 4
+        },
+        {
+          "name": "Logging, Monitoring, SIEM, Security Event Triage",
+          "used_count": 6
+        },
+        {
+          "name": "Cyber Threat Intelligence",
+          "used_count": 3
+        },
+        {
+          "name": "Incident Response Lifecycle, Roles, Communication, Chain of Custody",
+          "used_count": 7
+        },
+        {
+          "name": "Endpoint and Email Security, Antimalware/EDR",
+          "used_count": 4
+        },
+        {
+          "name": "AI Risks and Controls in Operations",
+          "used_count": 3
+        }
+      ]
+    }
+  ]
+}

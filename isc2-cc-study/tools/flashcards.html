@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Flashcards ISC2 CC — พลิกการ์ด สุ่ม กรองตามโดเมน ทบทวนเฉพาะที่ยังไม่แน่ใจ">
+<title>Flashcards — ISC2 CC Study</title>
+<script>
+try {
+  var t = localStorage.getItem('isc2cc.v1.theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+} catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+</script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="เปิด/ปิดเมนูสารบัญ">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>เมนู</span>
+  </button>
+  <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">CC</span> ISC2 CC Study</a>
+  <span class="spacer"></span>
+  <button class="icon-btn" data-search-open aria-expanded="false" aria-label="ค้นหาทั่วเว็บ (Ctrl+K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span class="theme-label" aria-hidden="true">ค้นหา (Ctrl+K)</span>
+  </button>
+  <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดมืด/สว่าง">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <span class="theme-label">โหมดมืด</span>
+  </button>
+</header>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั่วเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="พิมพ์คำที่จะค้นหา… (Esc เพื่อปิด)" aria-label="ค้นหาทั่วเว็บ" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="เมนูเครื่องมือ">
+    <h2>เครื่องมือ</h2>
+    <ul>
+      <li><a href="quiz.html">✅ Quiz รายโดเมน</a></li>
+      <li><a href="mock-exam.html">⏱️ Mock Exam (จำลองสอบ)</a></li>
+      <li><a href="flashcards.html" aria-current="true">🃏 Flashcards</a></li>
+      <li><a href="glossary.html">📖 Glossary A–Z</a></li>
+      <li><a href="cheatsheet.html">🧾 Cheat Sheet (พิมพ์ได้)</a></li>
+    </ul>
+    <h2>ลิงก์ด่วน</h2>
+    <ul>
+      <li><a href="../index.html">← หน้าแรก</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">หน้าแรก</a> › <span aria-current="page">Flashcards</span></nav>
+
+    <h1>Flashcards <span class="badge">≥200 ใบ</span></h1>
+    <p class="lead">แตะการ์ดเพื่อพลิกดูเฉลย — กด “จำได้” หรือ “ยังไม่แน่ใจ” ระบบจะจำสถานะไว้ และมีโหมดทบทวนเฉพาะการ์ดที่ยังไม่แน่ใจ</p>
+
+    <section id="search-flashcards-1" class="content-block">
+      <div class="table-wrap" style="margin:.25rem 0 .5rem">
+        <table><tbody>
+          <tr><th scope="row"><label for="fc-domain">กรองตามโดเมน</label></th>
+              <td><select id="fc-domain">
+                <option value="all">ทุกโดเมน</option><option value="1">D1 Security Principles</option><option value="2">D2 Security Governance</option><option value="3">D3 IAM</option><option value="4">D4 Networking &amp; Cloud</option><option value="5">D5 Security Operations &amp; IR</option>
+              </select>
+              &nbsp; <label><input type="checkbox" id="fc-unsure-only"> ทบทวนเฉพาะที่ยังไม่แน่ใจ</label></td></tr>
+        </tbody></table>
+      </div>
+      <p class="lead" style="font-size:.9rem">ใบที่ <span id="fc-pos">–</span> / <span id="fc-total">–</span> · จำได้แล้ว <span id="fc-known">0</span> ใบ · <span id="fc-unsure">0</span> ใบยังไม่แน่ใจ</p>
+
+      <div class="fc-stage">
+        <button class="fc-card" id="fc-card" aria-pressed="false" aria-label="พลิกการ์ด">
+          <span class="fc-face fc-front"><span class="badge fc-tag" id="fc-tag-front">—</span><span class="fc-text" id="fc-front-text">กำลังโหลด…</span><span class="badge">แตะเพื่อพลิก</span></span>
+          <span class="fc-face fc-back"><span class="badge fc-tag" id="fc-tag-back">เฉลย</span><span class="fc-text" id="fc-back-text">—</span></span>
+        </button>
+      </div>
+      <div class="fc-controls">
+        <button class="icon-btn" id="fc-prev">← ก่อนหน้า</button>
+        <button class="icon-btn" id="fc-shuffle">🔀 สุ่ม</button>
+        <button class="icon-btn fc-unsure" id="fc-mark-unsure">🤔 ยังไม่แน่ใจ</button>
+        <button class="icon-btn fc-known" id="fc-mark-known">✅ จำได้</button>
+        <button class="icon-btn" id="fc-next">ถัดไป →</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="disclaimer-footer">
+  <p><strong>Disclaimer:</strong> Flashcards นี้จัดทำเอง ไม่ใช่ข้อสอบจริงหรือเอกสารทางการของ ISC2 · ISC2 CC® เป็นเครื่องหมายการค้าของ ISC2, Inc.</p>
+  <p>Outline อ้างอิง: <a href="../reference/CC_Exam_Outline_2026-09-01.pdf">CC Exam Outline v01/2026</a> · <a href="../reference/references.html">แหล่งอ้างอิง</a></p>
+</footer>
+
+<script src="../data/flashcards.js"></script>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = 'isc2cc.v1.fc.';
+  var storage = window.CCStorage;
+  function getStatus(id) { return storage.get(P + id); }
+  function setStatus(id, s) { if (s) storage.set(P + id, s); else storage.remove(P + id); }
+
+  var cards = (window.CC_FLASHCARDS || []).slice();
+  var pool = [];
+  var idx = 0;
+  var domainSel = document.getElementById('fc-domain');
+  var unsureOnly = document.getElementById('fc-unsure-only');
+  var cardEl = document.getElementById('fc-card');
+
+  function rebuildPool() {
+    var d = domainSel.value;
+    pool = cards.filter(function (c) {
+      if (d !== 'all' && String(c.domain) !== d) return false;
+      if (unsureOnly.checked && getStatus(c.id) !== 'unsure') return false;
+      return true;
+    });
+    idx = 0;
+    render();
+  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function counts() {
+    var known = 0, unsure = 0;
+    cards.forEach(function (c) { var s = getStatus(c.id); if (s === 'known') known++; else if (s === 'unsure') unsure++; });
+    document.getElementById('fc-known').textContent = known;
+    document.getElementById('fc-unsure').textContent = unsure;
+  }
+
+  function render() {
+    var total = pool.length;
+    document.getElementById('fc-total').textContent = total;
+    var posEl = document.getElementById('fc-pos');
+    if (!total) {
+      posEl.textContent = '0';
+      document.getElementById('fc-front-text').textContent = unsureOnly.checked ? 'ไม่มีการ์ดที่ยังไม่แน่ใจในโดเมนนี้ 🎉' : 'ไม่พบการ์ด';
+      document.getElementById('fc-back-text').textContent = '—';
+      document.getElementById('fc-tag-front').textContent = '—';
+      counts();
+      return;
+    }
+    idx = ((idx % total) + total) % total;
+    posEl.textContent = idx + 1;
+    var c = pool[idx];
+    cardEl.classList.remove('flipped');
+    cardEl.setAttribute('aria-pressed', 'false');
+    document.getElementById('fc-front-text').textContent = c.front;
+    document.getElementById('fc-back-text').textContent = c.back;
+    document.getElementById('fc-tag-front').textContent = 'D' + c.domain + ' · ' + (c.subtopic || '');
+    document.getElementById('fc-tag-back').textContent = 'D' + c.domain + ' · เฉลย';
+    counts();
+  }
+
+  cardEl.addEventListener('click', function () {
+    var flipped = cardEl.classList.toggle('flipped');
+    cardEl.setAttribute('aria-pressed', String(flipped));
+  });
+  document.getElementById('fc-next').addEventListener('click', function () { idx++; render(); });
+  document.getElementById('fc-prev').addEventListener('click', function () { idx--; render(); });
+  document.getElementById('fc-shuffle').addEventListener('click', function () { pool = shuffle(pool); idx = 0; render(); });
+  document.getElementById('fc-mark-known').addEventListener('click', function () { if (pool.length) { setStatus(pool[idx].id, 'known'); idx++; render(); } });
+  document.getElementById('fc-mark-unsure').addEventListener('click', function () { if (pool.length) { setStatus(pool[idx].id, 'unsure'); idx++; render(); } });
+  domainSel.addEventListener('change', rebuildPool);
+  unsureOnly.addEventListener('change', rebuildPool);
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight') { idx++; render(); }
+    else if (e.key === 'ArrowLeft') { idx--; render(); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); cardEl.click(); }
+    else if (e.key === 'k' || e.key === 'K') { document.getElementById('fc-mark-known').click(); }
+    else if (e.key === 'u' || e.key === 'U') { document.getElementById('fc-mark-unsure').click(); }
+  });
+
+  if (!cards.length) {
+    document.getElementById('fc-front-text').textContent = 'ไม่พบข้อมูล flashcards (data/flashcards.js)';
+  }
+  rebuildPool();
+})();
+</script>
+</body>
+</html>

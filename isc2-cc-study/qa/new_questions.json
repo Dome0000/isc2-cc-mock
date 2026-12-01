@@ -1,0 +1,4500 @@
+[
+ {
+  "id": "CC-NEW-D1-001",
+  "domain": 1,
+  "subtopic": "CIA Triad",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which CIA principle does a checksum verification primarily protect?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Integrity"
+   },
+   {
+    "id": "o2",
+    "text": "Availability"
+   },
+   {
+    "id": "o3",
+    "text": "Confidentiality"
+   },
+   {
+    "id": "o4",
+    "text": "Non-repudiation"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "cia-triad",
+   "hashing"
+  ],
+  "explain_th": {
+   "correct_reason": "Checksum/hash พิสูจน์ว่าข้อมูลไม่ถูกแก้ไขระหว่างทางหรือในที่เก็บ — เป็นเครื่องมือตรวจสอบ Integrity โดยตรง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — hash เทียบค่าเพื่อยืนยันความถูกต้องของข้อมูล",
+    "o2": "ผิด — ไม่เกี่ยวกับการพร้อมใช้งาน",
+    "o3": "ผิด — ไม่ได้ซ่อนเนื้อหา",
+    "o4": "ผิด — non-repudiation ต้องใช้ลายเซ็นดิจิทัล (hash + private key) ไม่ใช่ checksum เปล่า"
+   },
+   "key_takeaway": "Checksum = Integrity verification",
+   "exam_tip": "hash ปรากฏเมื่อโจทย์พูดถึงการตรวจสอบว่าไฟล์ถูกแก้ไขไหม"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-002",
+  "domain": 1,
+  "subtopic": "CIA Triad",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A hospital encrypts all patient records at rest and in transit. Which principle is MOST directly supported by this control?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Confidentiality"
+   },
+   {
+    "id": "o2",
+    "text": "Availability"
+   },
+   {
+    "id": "o3",
+    "text": "Integrity"
+   },
+   {
+    "id": "o4",
+    "text": "Accountability"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "cia-triad",
+   "encryption",
+   "healthcare"
+  ],
+  "explain_th": {
+   "correct_reason": "การเข้ารหัสทำให้ข้อมูลอ่านไม่ได้สำหรับผู้ไม่ได้รับอนุญาต — ตรงกับจุดประสงค์หลักของ Confidentiality",
+   "option_explanations": {
+    "o1": "ถูกต้อง — encryption ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต",
+    "o2": "ผิด — availability เกี่ยวกับการเข้าถึงของผู้มีสิทธิ์ ไม่ใช่การกันคนอื่นอ่าน",
+    "o3": "ผิด — encryption ธรรมดาไม่พิสูจน์ว่าข้อมูลไม่ถูกแก้ไข (ต้อง AEAD/signature)",
+    "o4": "ผิด — accountability มาจาก logging/audit ไม่ใช่ encryption"
+   },
+   "key_takeaway": "Encryption เป็นเครื่องมือของ Confidentiality เป็นหลัก",
+   "exam_tip": "ถ้าโจทย์ถาม encryption ให้เลือก Confidentiality เว้นแต่โจทย์จะชี้ integrity (signature/AEAD)"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-003",
+  "domain": 1,
+  "subtopic": "AAA",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which AAA component verifies a user's identity before granting access?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Authentication"
+   },
+   {
+    "id": "o2",
+    "text": "Accounting"
+   },
+   {
+    "id": "o3",
+    "text": "Authorization"
+   },
+   {
+    "id": "o4",
+    "text": "Availability"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "aaa",
+   "authentication"
+  ],
+  "explain_th": {
+   "correct_reason": "Authentication คือการพิสูจน์ตัวตนว่าคุณเป็นใคร เช่น รหัสผ่าน MFA biometric",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ขั้นตอนแรกของ AAA: ยืนยันตัวตน",
+    "o2": "ผิด — accounting คือการบันทึกกิจกรรมหลังเข้าใช้งาน",
+    "o3": "ผิด — authorization คือกำหนดสิทธิ์หลังยืนยันตัวตนแล้ว",
+    "o4": "ผิด — availability ไม่ใช่ส่วนหนึ่งของ AAA"
+   },
+   "key_takeaway": "AAA = Authentication → Authorization → Accounting",
+   "exam_tip": "ลำดับ AAA ออกสอบเสมอ: ยืนยันก่อน แล้วค่อยอนุญาต แล้วค่อยบันทึก"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-004",
+  "domain": 1,
+  "subtopic": "AAA",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "An audit log of every command executed by a database administrator supports which AAA component?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Accounting"
+   },
+   {
+    "id": "o2",
+    "text": "Authorization"
+   },
+   {
+    "id": "o3",
+    "text": "Authentication"
+   },
+   {
+    "id": "o4",
+    "text": "Administration"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "aaa",
+   "logging"
+  ],
+  "explain_th": {
+   "correct_reason": "การบันทึกว่าใครทำอะไรเมื่อไรคือ Accounting — สร้างหลักฐานตรวจสอบย้อนหลังและ accountability",
+   "option_explanations": {
+    "o1": "ถูกต้อง — accounting บันทึกการกระทำ",
+    "o2": "ผิด — authorization ไม่บันทึก แค่ตัดสินสิทธิ์",
+    "o3": "ผิด — authentication เป็นแค่ขั้นพิสูจน์ตัวตน",
+    "o4": "ผิด — administration ไม่ใช่องค์ประกอบของ AAA"
+   },
+   "key_takeaway": "Accounting = บันทึกการกระทำ (who did what, when)",
+   "exam_tip": "log = accounting = accountability เป็นคำตอบคู่กันเสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-005",
+  "domain": 1,
+  "subtopic": "Non-repudiation",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An executive sends an approval email for a wire transfer. Which control provides the STRONGEST proof that the executive cannot deny sending it?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Digital signature with the executive's private key"
+   },
+   {
+    "id": "o2",
+    "text": "Read receipt from the email server"
+   },
+   {
+    "id": "o3",
+    "text": "Carbon copy to the executive's assistant"
+   },
+   {
+    "id": "o4",
+    "text": "Storing the email on a shared drive"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "non-repudiation",
+   "digital-signature"
+  ],
+  "explain_th": {
+   "correct_reason": "Digital signature ผูกตัวตนผู้ส่งกับข้อความโดยใช้ private key ที่มีเจ้าของเพียงคนเดียว — ปลอมไม่ได้และปฏิเสธไม่ได้ (non-repudiation)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ลายเซ็นดิจิทัลให้ non-repudiation + integrity + authenticity",
+    "o2": "ผิด — read receipt แค่ยืนยันว่าอีเมลถูกเปิดอ่าน ไม่พิสูจน์ตัวตนผู้ส่ง",
+    "o3": "ผิด — cc เป็นหลักฐานสังคม ไม่ใช่หลักฐานทางเทคนิคที่แน่นหนา",
+    "o4": "ผิด — การเก็บไฟล์ไม่ได้ยืนยันว่าใครเป็นคนส่ง"
+   },
+   "key_takeaway": "Non-repudiation ต้องมี private key ที่ควบคุมโดยเจ้าของเท่านั้น + ตรวจสอบด้วย public key",
+   "exam_tip": "ถาม non-repudiation → คำตอบคือ digital signature (หรือ audit log + signature) เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-006",
+  "domain": 1,
+  "subtopic": "Risk Management",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A company calculates its expected annual loss from server hardware failure as $20,000 using SLE and ARO. Which type of risk analysis is this?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Quantitative"
+   },
+   {
+    "id": "o2",
+    "text": "Qualitative"
+   },
+   {
+    "id": "o3",
+    "text": "Descriptive"
+   },
+   {
+    "id": "o4",
+    "text": "Comparative"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "risk-analysis",
+   "quantitative"
+  ],
+  "explain_th": {
+   "correct_reason": "การคำนวณด้วยตัวเลขและสูตร (ALE = SLE × ARO = 20,000) คือ quantitative risk analysis — qualitative ใช้ระดับสูง/กลาง/ต่ำ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ตัวเลข ALE คือ quantitative",
+    "o2": "ผิด — qualitative ใช้ตาราง likelihood×impact แบบเกรด ไม่ใช้ตัวเลขจริง",
+    "o3": "ผิด — ไม่มีประเภทวิเคราะห์ชื่อนี้ในกรอบมาตรฐาน",
+    "o4": "ผิด — ไม่ใช่ชื่อเทคนิคใน CC outline"
+   },
+   "key_takeaway": "Quantitative = ตัวเลข (SLE/ARO/ALE) · Qualitative = เกรด (สูง/กลาง/ต่ำ)",
+   "exam_tip": "เห็น ALE/SLE/ARO → quantitative ทันที"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-007",
+  "domain": 1,
+  "subtopic": "Risk Management",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "After implementing firewalls and patching, a company re-evaluates its remaining risk to be within acceptable levels. What is this remaining risk called?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Residual risk"
+   },
+   {
+    "id": "o2",
+    "text": "Inherent risk"
+   },
+   {
+    "id": "o3",
+    "text": "Control risk"
+   },
+   {
+    "id": "o4",
+    "text": "Transferred risk"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "risk-management",
+   "residual-risk"
+  ],
+  "explain_th": {
+   "correct_reason": "ความเสี่ยงที่เหลือหลังใช้การควบคุมแล้วคือ residual risk — inherent risk คือก่อนมีการควบคุม",
+   "option_explanations": {
+    "o1": "ถูกต้อง — คงเหลือหลัง mitigation",
+    "o2": "ผิด — นั่นคือก่อนควบคุม",
+    "o3": "ผิด — control risk เป็นคำจาก audit/financial ไม่ใช่ศัพท์หลักใน outline",
+    "o4": "ผิด — โอนความเสี่ยงคือการย้ายให้คนอื่น (ประกัน/ผู้ให้บริการ) ไม่ใช่ชื่อของความเสี่ยงที่เหลือ"
+   },
+   "key_takeaway": "Inherent (ก่อนควบคุม) → controls → Residual (หลังควบคุม)",
+   "exam_tip": "ข้อสอบชอบจับคู่คำศัพท์ inherent/residual — ตอบตามลำดับ ก่อน/หลัง"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-008",
+  "domain": 1,
+  "subtopic": "Risk Management",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which risk treatment option means formally deciding to live with a risk without further mitigation?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Accept"
+   },
+   {
+    "id": "o2",
+    "text": "Avoid"
+   },
+   {
+    "id": "o3",
+    "text": "Mitigate"
+   },
+   {
+    "id": "o4",
+    "text": "Transfer"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "risk-treatment"
+  ],
+  "explain_th": {
+   "correct_reason": "Risk acceptance = ยอมรับความเสี่ยงอย่างเป็นทางการ เพราะผลกระทบน้อยหรือต้นทุน mitigation สูงเกินคุ้ม",
+   "option_explanations": {
+    "o1": "ถูกต้อง — รับความเสี่ยงไว้",
+    "o2": "ผิด — avoid = เลี่ยง/ยกเลิกกิจกรรมที่ก่อความเสี่ยง",
+    "o3": "ผิด — mitigate = ลดโอกาส/ผลกระทบด้วยมาตรการ",
+    "o4": "ผิด — transfer = โอนให้ผู้อื่น เช่น ประกัน"
+   },
+   "key_takeaway": "Treatment 4T: Treat/mitigate – Transfer – Avoid – Accept",
+   "exam_tip": "ถ้าค่า mitigation แพงกว่าความเสียหายที่คาดไว้ → accept เป็นคำตอบ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-009",
+  "domain": 1,
+  "subtopic": "Risk Management",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A bank's board sets a policy that operational losses from cyber incidents must not exceed 0.5% of annual revenue. This threshold is BEST described as:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Risk tolerance"
+   },
+   {
+    "id": "o2",
+    "text": "Risk appetite"
+   },
+   {
+    "id": "o3",
+    "text": "Key risk indicator"
+   },
+   {
+    "id": "o4",
+    "text": "Risk register"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "risk-appetite",
+   "risk-tolerance"
+  ],
+  "explain_th": {
+   "correct_reason": "ตัวเลขขอบเขต 0.5% คือ risk tolerance (ช่วงเบี่ยงเบนที่ยอมรับได้) — risk appetite คือระดับโดยรวมที่องค์กรอยากไล่ความเสี่ยง ไม่ใช่ตัวเลขเพดานเฉพาะจุด",
+   "option_explanations": {
+    "o1": "ถูกต้อง — tolerance = ขอบเขตตัวเลขที่ทนได้",
+    "o2": "ผิด — appetite ไม่ใช่เพดานเชิงปริมาณแบบนี้ แต่เป็นระดับเชิงนโยบาย",
+    "o3": "ผิด — KRI คือตัวชี้วัดเตือน ไม่ใช่เพดาน",
+    "o4": "ผิด — risk register คือเอกสารบันทึกความเสี่ยง ไม่ใช่เกณฑ์"
+   },
+   "key_takeaway": "Appetite = ใจกลางระดับที่ยอมรับ · Tolerance = ขอบเขตเบี่ยงเบนที่ทนได้",
+   "exam_tip": "appetite = ถ้อยคำเชิงนโยบาย · tolerance = ตัวเลขเพดาน — โจทย์ให้ตัวเลข = tolerance"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-010",
+  "domain": 1,
+  "subtopic": "Risk Management",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A retailer hires an external firm to run penetration tests and purchases cyber insurance. Which two risk treatment options is it using?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Mitigate and transfer"
+   },
+   {
+    "id": "o2",
+    "text": "Accept and avoid"
+   },
+   {
+    "id": "o3",
+    "text": "Avoid and accept"
+   },
+   {
+    "id": "o4",
+    "text": "Transfer and avoid"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "risk-treatment"
+  ],
+  "explain_th": {
+   "correct_reason": "Pen test = ลดความเสี่ยงโดยตรง (mitigate) · cyber insurance = โอนผลกระทบทางการเงินให้ประกัน (transfer)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — mitigate (ลด) + transfer (โอนเงินไปประกัน)",
+    "o2": "ผิด — ไม่ใช่การหลบหรือรับ",
+    "o3": "ผิด — เหมือนข้อบน ลำดับไม่ถูก",
+    "o4": "ผิด — ไม่มี avoid คือการยกเลิกกิจกรรม ซึ่งไม่ได้เกิดขึ้น"
+   },
+   "key_takeaway": "Mitigate = มาตรการลด · Transfer = ประกัน/ผู้ให้บริการ · Avoid = เลิกกิจกรรม · Accept = ยอมรับ",
+   "exam_tip": "insurance ในโจทย์ = transfer เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-011",
+  "domain": 1,
+  "subtopic": "Governance",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which document states the high-level intent of what an organization will do about security?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Policy"
+   },
+   {
+    "id": "o2",
+    "text": "Procedure"
+   },
+   {
+    "id": "o3",
+    "text": "Guideline"
+   },
+   {
+    "id": "o4",
+    "text": "Baseline"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "governance",
+   "policy"
+  ],
+  "explain_th": {
+   "correct_reason": "Policy คือเจตนา/หลักการระดับสูง (why/what) บังคับใช้กับทุกคน — standard กำหนดรายละเอียดบังคับ, procedure ขั้นตอน, guideline แนะนำทางเลือก",
+   "option_explanations": {
+    "o1": "ถูกต้อง — policy คือระดับสูงสุดของลำดับเอกสาร",
+    "o2": "ผิด — procedure คือวิธีทำ step-by-step",
+    "o3": "ผิด — guideline เป็นคำแนะนำไม่บังคับ",
+    "o4": "ผิด — baseline คือการตั้งค่ามาตรฐานขั้นต่ำ (security configuration)"
+   },
+   "key_takeaway": "Policy > Standard > Procedure > Guideline (บังคับมาก→น้อย)",
+   "exam_tip": "ลำดับเอกสาร governance ออกข้อสอบบ่อย — จำ policy ไว้บนสุด"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-012",
+  "domain": 1,
+  "subtopic": "Governance",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A company wants a recognized structure to organize its security program and achieve certification. Which should it adopt FIRST?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "ISO/IEC 27001 ISMS"
+   },
+   {
+    "id": "o2",
+    "text": "OWASP Top 10"
+   },
+   {
+    "id": "o3",
+    "text": "CVSS v3.1"
+   },
+   {
+    "id": "o4",
+    "text": "PCI DSS for all data"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "governance",
+   "framework",
+   "iso27001"
+  ],
+  "explain_th": {
+   "correct_reason": "ISO/IEC 27001 เป็นมาตรฐาน ISMS สากลที่องค์กรใช้จัดวางระบบความปลอดภัยและรับการตรวจรับรอง — OWASP ใช้ทดสอบเว็บแอป, CVSS ให้คะแนนช่องโหว่, PCI DSS ครอบคลุมเฉพาะข้อมูลบัตร",
+   "option_explanations": {
+    "o1": "ถูกต้อง — กรอบ ISMS ที่ตรวจรับรองได้",
+    "o2": "ผิด — OWASP Top 10 เป็นรายการความเสี่ยงเว็บแอป ไม่ใช่กรอบองค์กร",
+    "o3": "ผิด — CVSS ให้คะแนนความรุนแรงของช่องโหว่",
+    "o4": "ผิด — PCI DSS ใช้เฉพาะงานข้อมูลบัตรชำระเงิน"
+   },
+   "key_takeaway": "ISO 27001 = ISMS กรอบองค์กร · CIS/NIST = อ้างอิง baseline · OWASP = เว็บแอป",
+   "exam_tip": "คำว่า 'certification ของระบบบริหาร' → ISO/IEC 27001 ทันที"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-013",
+  "domain": 1,
+  "subtopic": "Controls",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which control category does a security awareness training program belong to?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Administrative"
+   },
+   {
+    "id": "o2",
+    "text": "Technical"
+   },
+   {
+    "id": "o3",
+    "text": "Physical"
+   },
+   {
+    "id": "o4",
+    "text": "Recovery"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "controls"
+  ],
+  "explain_th": {
+   "correct_reason": "Awareness training คือการควบคุมเชิงกระบวนการ/คน จัดอยู่ใน administrative controls — technical คือซอฟต์แวร์/ฮาร์ดแวร์, physical คือกายภาพ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — training คือ administrative",
+    "o2": "ผิด — ไม่ใช่ซอฟต์แวร์/ฮาร์ดแวร์",
+    "o3": "ผิด — ไม่ใช่กายภาพ",
+    "o4": "ผิด — recovery เป็นประเภทหน้าที่ (functional) ไม่ใช่ประเภทหมวด (category)"
+   },
+   "key_takeaway": "Category: technical/administrative/physical · Function: preventive/detective/corrective...",
+   "exam_tip": "training, policy, hiring = administrative เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-014",
+  "domain": 1,
+  "subtopic": "Controls",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An organization installs an MFA solution. Which TWO descriptions apply to this control?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Preventive and technical"
+   },
+   {
+    "id": "o2",
+    "text": "Detective and technical"
+   },
+   {
+    "id": "o3",
+    "text": "Corrective and administrative"
+   },
+   {
+    "id": "o4",
+    "text": "Deterrent and physical"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "controls"
+  ],
+  "explain_th": {
+   "correct_reason": "MFA ป้องกันก่อนเกิด (preventive) และเป็นซอฟต์แวร์/ระบบยืนยันตัวตน (technical) — ไม่ใช่ detective เพราะไม่ได้ค้นหาเหตุ, ไม่ใช่ administrative",
+   "option_explanations": {
+    "o1": "ถูกต้อง — MFA = preventive + technical",
+    "o2": "ผิด — ไม่ได้ทำหน้าที่ค้นหาเหตุ",
+    "o3": "ผิด — corrective คือหลังเกิดเหตุ และไม่ใช่ administrative",
+    "o4": "ผิด — ไม่ใช่กายภาพและไม่เน้นยับยั้งเชิงจิตวิทยา"
+   },
+   "key_takeaway": "MFA/firewall/encryption = preventive technical · CCTV = detective/deterrent physical",
+   "exam_tip": "จำคู่ Preventive–Technical ของ MFA ให้ขึ้นใจ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-015",
+  "domain": 1,
+  "subtopic": "Controls",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A company cannot install a patch immediately. Instead it blocks the vulnerable port at the firewall until the patch is applied. What is the firewall rule called?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Compensating control"
+   },
+   {
+    "id": "o2",
+    "text": "Corrective control"
+   },
+   {
+    "id": "o3",
+    "text": "Deterrent control"
+   },
+   {
+    "id": "o4",
+    "text": "Detective control"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "controls",
+   "compensating"
+  ],
+  "explain_th": {
+   "correct_reason": "Compensating control = มาตรการทดแทนที่ให้ protection เท่าเทียมกันชั่วคราวเมื่อควบคุมหลัก (patch) ยังใช้ไม่ได้",
+   "option_explanations": {
+    "o1": "ถูกต้อง — กั้นพอร์ตแทนการแพตช์คือ compensating control",
+    "o2": "ผิด — corrective คือแก้หลังเกิดเหตุ ไม่ใช่ป้องกันล่วงหน้า",
+    "o3": "ผิด — deterrent เน้นยับยั้งเชิงจิตวิทยา ไม่ใช่ปิดช่องทางจริง",
+    "o4": "ผิด — ไม่ใช่การตรวจจับ"
+   },
+   "key_takeaway": "แก้ไม่ได้ตอนนี้ → มาตรการทดแทนชั่วคราว = compensating control",
+   "exam_tip": "คำว่า 'จนกว่าจะ patch ได้' → compensating แน่นอน"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-016",
+  "domain": 1,
+  "subtopic": "Ethics",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A certified security professional discovers a coworker is using company resources to mine cryptocurrency. Per the ISC2 Code of Ethics, which canon should guide the professional's FIRST action?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Protect society, the common good, and the infrastructure of the enterprise"
+   },
+   {
+    "id": "o2",
+    "text": "Advance and protect the profession"
+   },
+   {
+    "id": "o3",
+    "text": "Provide diligent and competent service"
+   },
+   {
+    "id": "o4",
+    "text": "Act honorably, honestly, justly, responsibly, and legally"
+   }
+  ],
+  "answer": [
+   "o4"
+  ],
+  "tags": [
+   "ethics",
+   "isc2-code"
+  ],
+  "explain_th": {
+   "correct_reason": "การรายงานตามขั้นตอนที่ถูกต้อง/ไม่ปกปิดเพื่อนร่วมงาน ผูกกับความซื่อสัตย์และความรับผิดชอบ — canon 2 (act honorably/honestly/legally) คือกรอบการตัดสินใจในสถานการณ์นี้ (รายงานในช่องทางที่ถูกต้อง ไม่ใช่ลงมือเองโดยพลการ)",
+   "option_explanations": {
+    "o1": "ผิด — canon 1 คือการคุ้มครองภาพรวม (life safety/infrastructure) ไม่ใช่บริบทหลักของการใช้ทรัพยากรผิดวัตถุประสงค์",
+    "o2": "ผิด — canon 4 เกี่ยวกับวิชาชีพโดยรวม ไม่ใช่การกระทำต่อเหตุในองค์กร",
+    "o3": "ผิด — canon 3 คือความสามารถในการให้บริการ ไม่ใช่ประเด็นซื่อสัตย์",
+    "o4": "ถูกต้อง — ต้องซื่อตรง ทำตามกฎและขั้นตอนการรายงาน"
+   },
+   "key_takeaway": "ISC2 canons: 1) คุ้มครองส่วนรวม 2) ซื่อสัตย์/ถูกต้อง 3) บริการมีความสามารถ 4) พัฒนาวิชาชีพ",
+   "exam_tip": "โจทย์จริยธรรม → มองว่าทำเรื่องไหนให้ถูกต้องโปร่งใสมากที่สุด ไม่ใช่ทำตัวเป็นฮีโร่เอง"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-017",
+  "domain": 1,
+  "subtopic": "Ethics",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A contractor signs an NDA, then discovers a security flaw the vendor asked him to keep secret. The flaw puts customers at risk. What should he do?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Report to the appropriate authority within the engagement and escalate if unresolved"
+   },
+   {
+    "id": "o2",
+    "text": "Stay silent because of the NDA"
+   },
+   {
+    "id": "o3",
+    "text": "Post the flaw publicly to force a fix"
+   },
+   {
+    "id": "o4",
+    "text": "Use the knowledge for personal gain"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ethics",
+   "due-care"
+  ],
+  "explain_th": {
+   "correct_reason": "canon 1 (คุ้มครองส่วนรวม) มีน้ำหนักกว่า NDA — ช่องทางที่ถูกคือรายงานผ่านสายงาน/ผู้ว่าจ้าง และยกระดับหากไม่ถูกจัดการ ไม่ใช่เปิดเผยสาธารณะก่อน",
+   "option_explanations": {
+    "o1": "ถูกต้อง — รายงานตามสายงานและยกระดับเมื่อจำเป็น",
+    "o2": "ผิด — NDA ไม่ได้รับการยอมรับให้นิ่งต่ออันตรายต่อสาธารณะ",
+    "o3": "ผิด — เปิดเผยสาธารณะโดยพลการอาจผิดกฎหมายและ canon 2",
+    "o4": "ผิด — ผิดจริยธรรมชัดเจน canon 2/4"
+   },
+   "key_takeaway": "Public good ชนะ NDA — แต่ต้องรายงานผ่านช่องทาง ไม่ใช่เปิดเผยเอง",
+   "exam_tip": "โจทย์ NDA vs อันตราย → รายงานตามสายงาน/หน่วยงาน ไม่ใช่เงียบ ไม่ใช่แฉ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-018",
+  "domain": 1,
+  "subtopic": "Ethics",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Due care vs due diligence — which pairing is correct?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Due care = reasonable steps to protect; Due diligence = ongoing verification"
+   },
+   {
+    "id": "o2",
+    "text": "Due care = auditing; Due diligence = installing antivirus"
+   },
+   {
+    "id": "o3",
+    "text": "Due care = only for executives; Due diligence = only for auditors"
+   },
+   {
+    "id": "o4",
+    "text": "Due care = documenting; Due diligence = deleting logs"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ethics",
+   "due-care",
+   "due-diligence"
+  ],
+  "explain_th": {
+   "correct_reason": "Due care = มาตรฐานความระมัดระวังสมเหตุสมผล (เช่น ตั้งรหัสผ่าน) · Due diligence = การตรวจสอบ/เฝ้าติดตามต่อเนื่อง (เช่น review เป็นประจำ)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ทำสิ่งที่ควรทำ vs ตรวจทานอย่างต่อเนื่อง",
+    "o2": "ผิด — กลับหัวกลับหาง และการติด AV เป็นแค่ตัวอย่างส่วนหนึ่ง",
+    "o3": "ผิด — ทั้งคู่ใช้กับทุกระดับ",
+    "o4": "ผิด — ไม่ใช่คำนิยาม"
+   },
+   "key_takeaway": "Due care = do it; Due diligence = check it keeps working",
+   "exam_tip": "ถ้าโจทย์พูดถึง 'ตรวจสอบสม่ำเสมอ' → due diligence"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-019",
+  "domain": 1,
+  "subtopic": "Privacy",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A marketing team wants to use customer purchase history to train an AI model without consent. Which principle is MOST directly implicated?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Privacy — purpose limitation and consent"
+   },
+   {
+    "id": "o2",
+    "text": "Integrity — data must be accurate"
+   },
+   {
+    "id": "o3",
+    "text": "Availability — model needs uptime"
+   },
+   {
+    "id": "o4",
+    "text": "Non-repudiation — consent proof"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "privacy",
+   "ai"
+  ],
+  "explain_th": {
+   "correct_reason": "การใช้ข้อมูลส่วนบุคคลเพื่อวัตถุประสงค์ใหม่โดยไม่ได้ขอ consent ละเมิดหลัก purpose limitation/consent ของ privacy (PDPA/GDPR)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — privacy/consent",
+    "o2": "ผิด — integrity เกี่ยวกับความถูกต้องของข้อมูล",
+    "o3": "ผิด — availability ไม่เกี่ยว",
+    "o4": "ผิด — non-repudiation เป็นเรื่องพิสูจน์การกระทำ ไม่ใช่ยินยอม"
+   },
+   "key_takeaway": "ใช้ข้อมูลเพื่อวัตถุประสงค์ใหม่ = ต้อง consent ใหม่",
+   "exam_tip": "โจทย์ AI + ข้อมูลส่วนบุคคล → ตอบ privacy/consent"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-020",
+  "domain": 1,
+  "subtopic": "Privacy",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Data minimization means:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Collect only the data necessary for the stated purpose"
+   },
+   {
+    "id": "o2",
+    "text": "Compress data to save storage"
+   },
+   {
+    "id": "o3",
+    "text": "Anonymize all data immediately upon collection"
+   },
+   {
+    "id": "o4",
+    "text": "Delete logs after 24 hours"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "privacy"
+  ],
+  "explain_th": {
+   "correct_reason": "Data minimization = เก็บเท่าที่จำเป็นต่อวัตถุประสงค์ที่ระบุ ไม่เก็บเผื่อ — หลักสำคัญของ GDPR/PDPA",
+   "option_explanations": {
+    "o1": "ถูกต้อง — น้อยที่สุดเท่าที่จำเป็น",
+    "o2": "ผิด — ไม่ใช่ compression",
+    "o3": "ผิด — anonymization เป็นมาตรการเสริม ไม่ใช่นิยาม",
+    "o4": "ผิด — retention เป็นอีกหัวข้อหนึ่ง"
+   },
+   "key_takeaway": "Minimization = collect only what you need, keep only as long as needed",
+   "exam_tip": "เลือกข้อที่พูดถึง 'เฉพาะที่จำเป็น' เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-021",
+  "domain": 1,
+  "subtopic": "Governance",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Under the ISO/IEC 27001 lifecycle, which activity belongs to the 'Check' phase?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Internal audit and management review"
+   },
+   {
+    "id": "o2",
+    "text": "Define the ISMS scope"
+   },
+   {
+    "id": "o3",
+    "text": "Implement risk treatment plan"
+   },
+   {
+    "id": "o4",
+    "text": "Establish roles and policies"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "governance",
+   "iso27001",
+   "pdca"
+  ],
+  "explain_th": {
+   "correct_reason": "ISO 27001 ใช้ PDCA: Plan (กำหนดขอบเขต/ความเสี่ยง) → Do (ปฏิบัติ/ใช้ควบคุม) → Check (ตรวจสอบ/audit/ทบทวน) → Act (ปรับปรุง)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — Check = audit + management review",
+    "o2": "ผิด — scope เป็น Plan",
+    "o3": "ผิด — การปฏิบัติคือ Do",
+    "o4": "ผิด — การตั้งนโยบายคือ Plan"
+   },
+   "key_takeaway": "PDCA: Plan–Do–Check–Act",
+   "exam_tip": "audit = Check เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-022",
+  "domain": 1,
+  "subtopic": "Risk Management",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "A vulnerability with no known patch being exploited in the wild is called:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "A zero-day vulnerability"
+   },
+   {
+    "id": "o2",
+    "text": "A residual risk"
+   },
+   {
+    "id": "o3",
+    "text": "A control deficiency"
+   },
+   {
+    "id": "o4",
+    "text": "A risk appetite breach"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "risk",
+   "zero-day"
+  ],
+  "explain_th": {
+   "correct_reason": "Zero-day = ช่องโหว่ที่ยังไม่มีแพตช์หรือเพิ่งรู้จัก — ผู้โจมตีใช้โจมตีก่อนผู้ผลิตแก้ไข",
+   "option_explanations": {
+    "o1": "ถูกต้อง — นิยาม zero-day ตรงตัว",
+    "o2": "ผิด — residual risk คือความเสี่ยงหลังควบคุม",
+    "o3": "ผิด — นั่นคือช่องโหว่ของ control เอง",
+    "o4": "ผิด — ไม่มีคำนี้ในกรอบมาตรฐาน"
+   },
+   "key_takeaway": "Zero-day = ช่องโหว่ไร้แพตช์ ณ เวลาที่โจมตี",
+   "exam_tip": "'no patch exists' → zero-day เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-023",
+  "domain": 1,
+  "subtopic": "Ethics",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A penetration tester finishes an engagement early because the client failed to provide credentials. The client insists on the full report by Monday. Which action is MOST appropriate?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Document the limitation, report what was tested, and clearly state coverage gaps"
+   },
+   {
+    "id": "o2",
+    "text": "Fill the report with assumed findings"
+   },
+   {
+    "id": "o3",
+    "text": "Breach the client's systems without credentials using whatever means necessary"
+   },
+   {
+    "id": "o4",
+    "text": "Deliver an empty report and walk away"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ethics",
+   "due-care",
+   "pentest"
+  ],
+  "explain_th": {
+   "correct_reason": "ให้บริการอย่างซื่อสัตย์และมีความสามารถ (canon 3) = รายงานตามจริง ระบุ limitation และขอบเขตที่ยังไม่ได้ทดสอบ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — รายงานตามจริง + ระบุข้อจำกัด",
+    "o2": "ผิด — แต่งข้อค้นพบผิดจรรยาบรรณ",
+    "o3": "ผิด — ทดสอบเกินขอบเขตสัญญา = ผิดกฎหมายและ canon 2",
+    "o4": "ผิด — ทิ้งงานไม่เหมาะสม ควรรายงานสถานะจริง"
+   },
+   "key_takeaway": "รายงานตามจริงเสมอ — ไม่แต่งเติม ไม่เกินขอบเขต",
+   "exam_tip": "เมื่อติดขัดในเคสงาน → เลือกความซื่อสัตย์และเอกสาร ไม่ใช่วิธีลัด"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D1-024",
+  "domain": 1,
+  "subtopic": "Controls",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "Which of the following is a DETERRENT control?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "A visible sign warning of prosecution for trespassing"
+   },
+   {
+    "id": "o2",
+    "text": "A smoke detector"
+   },
+   {
+    "id": "o3",
+    "text": "A UPS"
+   },
+   {
+    "id": "o4",
+    "text": "A RAID array"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "controls",
+   "deterrent"
+  ],
+  "explain_th": {
+   "correct_reason": "Deterrent control ทำให้ผู้บุกรุกลังเลใจโดยไม่ได้ขวางหรือจับ — ป้ายเตือนถูกออกแบบมาเพื่อยับยั้งความตั้งใจ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — deterrent = ยับยั้ง",
+    "o2": "ผิด — smoke detector แจ้งเตือน (detective)",
+    "o3": "ผิด — UPS ชดเชยไฟดับ (compensating/recovery)",
+    "o4": "ผิด — RAID เพิ่ม availability (corrective/preventive)"
+   },
+   "key_takeaway": "Deterrent = ขู่ให้กลัว · Detective = รู้ทัน · Preventive = กัน · Corrective = แก้",
+   "exam_tip": "ป้าย/ไฟจ่ายรอบ/เพลงเตือน ฯลฯ → deterrent"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-001",
+  "domain": 2,
+  "subtopic": "GRC",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A startup treats security as a one-time project before going live. What is the PRIMARY weakness of this approach?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Risk posture degrades silently — GRC must be continuous, not one-time"
+   },
+   {
+    "id": "o2",
+    "text": "Projects should always be expensive"
+   },
+   {
+    "id": "o3",
+    "text": "Penetration tests are unnecessary"
+   },
+   {
+    "id": "o4",
+    "text": "Compliance requires certification first"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "grc",
+   "governance"
+  ],
+  "explain_th": {
+   "correct_reason": "ความเสี่ยงเปลี่ยนตามเวลา (ระบบใหม่ ภัยใหม่ คนใหม่) — GRC ต้องเป็นกระบวนการต่อเนื่อง ไม่ใช่ milestone ครั้งเดียว",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ความเสี่ยงกลับเข้ามาเรื่อย ๆ ต้องเฝ้าระวังต่อเนื่อง",
+    "o2": "ผิด — ไม่ใช่ประเด็น",
+    "o3": "ผิด — pen test จำเป็นและควรทำเป็นระยะ",
+    "o4": "ผิด — ไม่จำเป็นต้องมีใบรับรองก่อนทำ GRC"
+   },
+   "key_takeaway": "GRC is a continuous program, not a project",
+   "exam_tip": "ถ้าโจทย์ถามจุดอ่อนของการทำครั้งเดียว → 'ไม่ต่อเนื่อง' คือคำตอบ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-002",
+  "domain": 2,
+  "subtopic": "GRC",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "GRC stands for:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Governance, Risk, and Compliance"
+   },
+   {
+    "id": "o2",
+    "text": "Guard, Review, Control"
+   },
+   {
+    "id": "o3",
+    "text": "Guidance, Regulation, Certification"
+   },
+   {
+    "id": "o4",
+    "text": "Governance, Reliability, Continuity"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "grc"
+  ],
+  "explain_th": {
+   "correct_reason": "GRC = Governance (กำกับดูแล) + Risk (ความเสี่ยง) + Compliance (ปฏิบัติตามกฎเกณฑ์)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — คำย่อมาตรฐาน",
+    "o2": "ผิด — ไม่มีคำนี้",
+    "o3": "ผิด — ไม่ใช่ความหมาย",
+    "o4": "ผิด — ตัว R คือ Risk ไม่ใช่ Reliability"
+   },
+   "key_takeaway": "GRC = Governance · Risk · Compliance",
+   "exam_tip": "จำคำย่อให้แม่น"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-003",
+  "domain": 2,
+  "subtopic": "GRC",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A vendor provides a SOC 2 Type II report. What does it demonstrate to the buying organization?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "The vendor's controls operated effectively over a period of time"
+   },
+   {
+    "id": "o2",
+    "text": "The vendor passed a single penetration test"
+   },
+   {
+    "id": "o3",
+    "text": "The vendor is ISO 27001 certified"
+   },
+   {
+    "id": "o4",
+    "text": "The vendor has never had a breach"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "grc",
+   "third-party",
+   "soc2"
+  ],
+  "explain_th": {
+   "correct_reason": "SOC 2 Type II = รายงานจากผู้ตรวจสอบอิสระว่าระบบควบคุมของผู้ให้บริการมีประสิทธิผลในช่วงเวลากำหนด (Type I = ณ จุดเวลาหนึ่ง)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — Type II ครอบคลุมการทำงานจริงตามเวลา",
+    "o2": "ผิด — ไม่ใช่ pen test",
+    "o3": "ผิด — ISO 27001 เป็นอีกใบรับรองหนึ่ง ไม่ใช่ SOC 2",
+    "o4": "ผิด — ไม่มีใบรับรองใดรับประกันว่า 'ไม่เคย'"
+   },
+   "key_takeaway": "SOC 2 Type II = ควบคุมมีประสิทธิผลตามช่วงเวลา · Type I = ออกแบบ ณ จุดเวลา",
+   "exam_tip": "โจทย์ Third-party due diligence + SOC 2 → ตอบเรื่องความมีประสิทธิผลตามช่วงเวลา"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-004",
+  "domain": 2,
+  "subtopic": "GRC",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A company outsources payroll to a SaaS. Which statement about compliance is TRUE?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "The company remains accountable for the data even if the vendor operates it"
+   },
+   {
+    "id": "o2",
+    "text": "The vendor absorbs all legal liability for the data"
+   },
+   {
+    "id": "o3",
+    "text": "Compliance transfers fully with the contract"
+   },
+   {
+    "id": "o4",
+    "text": "Auditors will not ask about outsourced functions"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "grc",
+   "third-party"
+  ],
+  "explain_th": {
+   "correct_reason": "ความรับผิดชอบทางกฎหมาย/ชื่อเสียงย้ายไปไม่ได้ทั้งหมด — องค์กรยัง accountable ต้องกำกับดูแล/ตรวจสอบ vendor",
+   "option_explanations": {
+    "o1": "ถูกต้อง — accountability โอนไม่ได้ ต้องกำกับ vendor",
+    "o2": "ผิด — รับโทษแทนไม่ได้",
+    "o3": "ผิด — สัญญาไม่ลบล้างความรับผิดชอบ",
+    "o4": "ผิด — ผู้ตรวจสอบตรวจสอบ vendor เสมอ (right-to-audit)"
+   },
+   "key_takeaway": "Vendor ทำงานแทนได้ แต่ความรับผิดชอบโอนไม่ได้",
+   "exam_tip": "โจทย์ outsourcing → มักตอบ 'you remain accountable/must monitor'"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-005",
+  "domain": 2,
+  "subtopic": "BC/DR",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "During a Business Impact Analysis, the company finds that every hour of warehouse system outage costs $50,000. What does this help determine?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "RTO — the required recovery time objective"
+   },
+   {
+    "id": "o2",
+    "text": "The firewall ruleset"
+   },
+   {
+    "id": "o3",
+    "text": "The frequency of security awareness training"
+   },
+   {
+    "id": "o4",
+    "text": "The cause of the next breach"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "bia",
+   "rto",
+   "bc"
+  ],
+  "explain_th": {
+   "correct_reason": "BIA แปลงผลกระทบทางธุรกิจเป็นตัวเลข เพื่อกำหนด RTO/RPO/MTD — ความเร่งด่วนในการกู้คืนวัดจากต้นทุนต่อชั่วโมง/วัน",
+   "option_explanations": {
+    "o1": "ถูกต้อง — RTO derived จาก BIA โดยตรง",
+    "o2": "ผิด — ไม่เกี่ยวกับ firewall",
+    "o3": "ผิด — ไม่เกี่ยวกับอบรม",
+    "o4": "ผิด — ไม่มีการพยากรณ์เหตุการณ์"
+   },
+   "key_takeaway": "BIA → กำหนด criticality → ตั้ง RTO/RPO/MTD",
+   "exam_tip": "โจทย์ BIA → คำตอบเชื่อมกับ RTO/RPO เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-006",
+  "domain": 2,
+  "subtopic": "BC/DR",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A firm can tolerate losing at most 4 hours of transaction data. What metric is this, and what backup frequency does it imply?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "RPO = 4 hours — backups every ≤4 hours"
+   },
+   {
+    "id": "o2",
+    "text": "RTO = 4 hours — restore within 4 hours"
+   },
+   {
+    "id": "o3",
+    "text": "MTD = 4 hours — business dies after 4 hours"
+   },
+   {
+    "id": "o4",
+    "text": "ARO = 4 — four incidents per year"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "rpo",
+   "backup",
+   "bc"
+  ],
+  "explain_th": {
+   "correct_reason": "ยอมให้ข้อมูลหายย้อนหลังได้ 4 ชม. = RPO (จุดกู้คืนข้อมูล) → ต้องมี backup อย่างน้อยทุก 4 ชั่วโมง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — RPO กำหนดความถี่ backup",
+    "o2": "ผิด — RTO เป็นเวลาที่กู้ระบบได้ ไม่ใช่ข้อมูล",
+    "o3": "ผิด — MTD เป็นเส้นตายธุรกิจ",
+    "o4": "ผิด — ARO คืออัตราเกิดเหตุต่อปี"
+   },
+   "key_takeaway": "RPO = ย้อนหลังได้เท่าไร → กำหนด backup frequency · RTO = กู้เร็วแค่ไหน",
+   "exam_tip": "ข้อมูลหายได้เท่าไร = RPO · กู้ระบบได้กี่ชม. = RTO"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-007",
+  "domain": 2,
+  "subtopic": "BC/DR",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which backup follows the 3-2-1 rule?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "3 copies, 2 different media, 1 offsite"
+   },
+   {
+    "id": "o2",
+    "text": "3 tapes, 2 clouds, 1 hot site"
+   },
+   {
+    "id": "o3",
+    "text": "3 full backups per month, 2 incremental per week, 1 differential daily"
+   },
+   {
+    "id": "o4",
+    "text": "3 administrators, 2 vendors, 1 backup generator"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "backup",
+   "3-2-1"
+  ],
+  "explain_th": {
+   "correct_reason": "3-2-1 = สำเนา 3 ชุด เก็บในสื่อ 2 แบบ อย่างน้อย 1 ชุดนอกสถานที่ (แนะนำ immutable/offline ด้วย)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — นิยาม 3-2-1 ตรงตัว",
+    "o2": "ผิด — มัวสับสน hot site",
+    "o3": "ผิด — บอก schedule ไม่ใช่หลักการ 3-2-1",
+    "o4": "ผิด — ไม่ใช่ความหมาย"
+   },
+   "key_takeaway": "3-2-1: 3 copies · 2 media · 1 offsite/immutable",
+   "exam_tip": "จำคำ '3-2-1' + offsite เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-008",
+  "domain": 2,
+  "subtopic": "BC/DR",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Ransomware encrypted your primary data center. Restoring from an immutable offsite backup 3 tiers behind is chosen over paying. This decision aligns with which plan?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Disaster Recovery Plan"
+   },
+   {
+    "id": "o2",
+    "text": "Risk Register"
+   },
+   {
+    "id": "o3",
+    "text": "Security Awareness Program"
+   },
+   {
+    "id": "o4",
+    "text": "Data Classification Standard"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "drp",
+   "ransomware"
+  ],
+  "explain_th": {
+   "correct_reason": "การกู้ระบบหลังภัยพิบัติ (แรนซัมแวร์ = ภัยต่อ IT) อยู่ใน Disaster Recovery Plan — BCP ครอบคลุมธุรกิจโดยรวม DRP โฟกัสระบบ IT",
+   "option_explanations": {
+    "o1": "ถูกต้อง — DRP คือการกู้ระบบหลังภัย",
+    "o2": "ผิด — risk register เป็นเอกสารบันทึกความเสี่ยง ไม่ใช่แผนกู้คืน",
+    "o3": "ผิด — awareness ไม่เกี่ยวกับการกู้คืน",
+    "o4": "ผิด — classification ไม่เกี่ยวกับการตัดสินใจครั้งนี้"
+   },
+   "key_takeaway": "BCP = ธุรกิจทั้งหมด · DRP = ระบบ IT โดยเฉพาะ",
+   "exam_tip": "โจทย์ 'กู้ระบบ/กู้ข้อมูลหลังเหตุ' → DRP"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-009",
+  "domain": 2,
+  "subtopic": "Awareness",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "'Tone at the top' means:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Leadership visibly prioritizes security, setting culture for the whole organization"
+   },
+   {
+    "id": "o2",
+    "text": "The loudest employee sets policy"
+   },
+   {
+    "id": "o3",
+    "text": "Only C-level staff need training"
+   },
+   {
+    "id": "o4",
+    "text": "Security messages should be humorous"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "awareness",
+   "culture"
+  ],
+  "explain_th": {
+   "correct_reason": "วัฒนธรรมความปลอดภัยเริ่มจากพฤติกรรมและการสื่อสารของผู้นำ — ถ้าผู้บริหารไม่สนใจ ไม่มีใครสนใจ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — นิยาม tone at the top",
+    "o2": "ผิด — ไม่เกี่ยวกับเสียงดัง",
+    "o3": "ผิด — ทุกคนต้องอบรม",
+    "o4": "ผิด — ไม่ใช่นิยาม"
+   },
+   "key_takeaway": "Security culture starts with leadership behavior",
+   "exam_tip": "โจทย์พูดถึง 'วัฒนธรรม security ล้มเหลว' → มองว่าผู้นำตัวอย่างไหม"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-010",
+  "domain": 2,
+  "subtopic": "Awareness",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An employee receives a text message claiming to be IT support asking for their password reset code. What is this attack?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Smishing"
+   },
+   {
+    "id": "o2",
+    "text": "Vishing"
+   },
+   {
+    "id": "o3",
+    "text": "Spear phishing"
+   },
+   {
+    "id": "o4",
+    "text": "Baiting"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "awareness",
+   "social-engineering"
+  ],
+  "explain_th": {
+   "correct_reason": "SMS phishing = smishing — หลอกผ่านข้อความ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — SMS + phishing = smishing",
+    "o2": "ผิด — vishing คือโทรศัพท์",
+    "o3": "ผิด — spear phishing คืออีเมลเล็งเป้าเฉพาะคน (ช่องทางไม่ใช่ SMS)",
+    "o4": "ผิด — baiting ใช้ของล่อ (USB/รางวัล)"
+   },
+   "key_takeaway": "phishing=อีเมล · vishing=โทร · smishing=SMS · whaling=ผู้บริหาร · spear=เล็งเป้า",
+   "exam_tip": "จำช่องทาง: อีเมล/โทร/SMS"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-011",
+  "domain": 2,
+  "subtopic": "Awareness",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "After a phishing simulation, 15% of staff clicked the link and only 5% reported it. What should leadership do FIRST?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Targeted training and easier reporting, then re-measure"
+   },
+   {
+    "id": "o2",
+    "text": "Fire the clickers immediately"
+   },
+   {
+    "id": "o3",
+    "text": "Disable email for the whole company"
+   },
+   {
+    "id": "o4",
+    "text": "Blame the security team for bad simulation"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "awareness",
+   "metrics"
+  ],
+  "explain_th": {
+   "correct_reason": "อบรมแบบเล็งเป้ากลุ่มที่คลิก + เพิ่มช่องทางรายงานให้สะดวก แล้ววัดซ้ำ — ลงโทษทำให้คนรายงานน้อยลง (กลัว) แก้ปัญหาไม่ได้",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ปรับอบรม/รายงาน แล้ววัดผล",
+    "o2": "ผิด — ลงโทษสร้างวัฒนธรรมกลัว ลดการรายงาน",
+    "o3": "ผิด — ทำงานอัมพาตเกินเหตุ",
+    "o4": "ผิด — ไม่แก้ปัญหาที่คนคลิก"
+   },
+   "key_takeaway": "Awareness program = วัด → อบรม → วัดซ้ำ (ไม่ใช่ลงโทษ)",
+   "exam_tip": "คำตอบที่เน้น 'ฝึกและวัดซ้ำ' มักถูก"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-012",
+  "domain": 2,
+  "subtopic": "Awareness",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "An executive receives a voice message that sounds exactly like the CEO authorizing a wire transfer. The MOST reliable verification is:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Call the CEO back on a known, previously-used number"
+   },
+   {
+    "id": "o2",
+    "text": "Trust it — the voice matched perfectly"
+   },
+   {
+    "id": "o3",
+    "text": "Reply to the voicemail"
+   },
+   {
+    "id": "o4",
+    "text": "Ask colleagues if they heard the same"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "awareness",
+   "ai",
+   "vishing"
+  ],
+  "explain_th": {
+   "correct_reason": "เสียง AI ปลอม (deepfake voice) เนียนจนแยกไม่ได้อยู่แล้ว — ต้องยืนยันผ่านช่องทางที่รู้จักล่วงหน้า (out-of-band)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — out-of-band verification",
+    "o2": "ผิด — เสียงปลอมทำได้ง่ายด้วย AI",
+    "o3": "ผิด — voicemail อาจเป็นของผู้โจมตี",
+    "o4": "ผิด — เพื่อนอาจถูกหลอกไปด้วยกัน"
+   },
+   "key_takeaway": "Deepfake voice → ยืนยันด้วยช่องทางอื่นเท่านั้น",
+   "exam_tip": "โจทย์ AI voice/video → ตอบ 'callback to known number' เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-013",
+  "domain": 2,
+  "subtopic": "Metrics",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "A KRI is best described as:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "A leading indicator that risk is increasing"
+   },
+   {
+    "id": "o2",
+    "text": "A measure of how well a process performs"
+   },
+   {
+    "id": "o3",
+    "text": "A record of incidents that already happened"
+   },
+   {
+    "id": "o4",
+    "text": "A budget line item"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "metrics",
+   "kri"
+  ],
+  "explain_th": {
+   "correct_reason": "Key Risk Indicator = ดัชนีนำที่เตือนว่าความเสี่ยงกำลังเพิ่ม (เช่น open critical vulns เพิ่มขึ้น) — KPI คือวัดผลงาน, lagging = ย้อนหลัง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — KRI = ตัวชี้วัดเตือน",
+    "o2": "ผิด — นั่นคือ KPI",
+    "o3": "ผิด — นั่นคือ lagging indicator",
+    "o4": "ผิด — ไม่เกี่ยว"
+   },
+   "key_takeaway": "KRI = risk warning · KPI = performance",
+   "exam_tip": "คำว่า 'เตือนก่อนเกิด' → KRI"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-014",
+  "domain": 2,
+  "subtopic": "Metrics",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An executive dashboard shows MTTD dropped from 10 days to 2 days. This demonstrates improvement in:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Detection capability"
+   },
+   {
+    "id": "o2",
+    "text": "Vendor selection"
+   },
+   {
+    "id": "o3",
+    "text": "Physical security"
+   },
+   {
+    "id": "o4",
+    "text": "Backup frequency"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "metrics",
+   "mttd"
+  ],
+  "explain_th": {
+   "correct_reason": "MTTD (Mean Time To Detect) ลดลง = ทีมตรวจจับภัยได้เร็วขึ้น — แสดงผลของ monitoring/SIEM ที่ดีขึ้น",
+   "option_explanations": {
+    "o1": "ถูกต้อง — MTTD คือความเร็วในการตรวจจับ",
+    "o2": "ผิด — vendor ไม่เกี่ยวโดยตรง",
+    "o3": "ผิด — physical ไม่เกี่ยว",
+    "o4": "ผิด — backup เป็น RPO ไม่ใช่ MTTD"
+   },
+   "key_takeaway": "MTTD = เร็วแค่ไหนถึงตรวจเจอ · MTTR = เร็วแค่ไหนถึงแก้",
+   "exam_tip": "จำ MTTD/MTTR คู่กัน"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-015",
+  "domain": 2,
+  "subtopic": "Metrics",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "Which metric would BEST show the organization's exposure to unpatched critical vulnerabilities?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Number of open critical vulnerabilities older than SLA"
+   },
+   {
+    "id": "o2",
+    "text": "Number of emails blocked by the spam filter"
+   },
+   {
+    "id": "o3",
+    "text": "Percentage of laptops with encryption"
+   },
+   {
+    "id": "o4",
+    "text": "Hours of security awareness training delivered"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "metrics",
+   "kri"
+  ],
+  "explain_th": {
+   "correct_reason": "จำนวน critical vulns ที่เกิน SLA คือ KRI ที่ชี้ exposure โดยตรง — ตรงที่สุดกับความเสี่ยงจากแพตช์ค้าง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — open critical vulns > SLA คือ KRI exposure",
+    "o2": "ผิด — spam blocked ไม่ได้บอก exposure ของระบบภายใน",
+    "o3": "ผิด — นั่นคือ control coverage metric ไม่ใช่ความเสี่ยงแพตช์",
+    "o4": "ผิด — ชั่วโมงอบรมไม่บอก exposure"
+   },
+   "key_takeaway": "เลือก KRI ที่ผูกกับ exposure จริง ไม่ใช่ activity ทั่วไป",
+   "exam_tip": "โจทย์เลือก metrics → เลือกตัวที่สะท้อนความเสี่ยงโดยตรง"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-016",
+  "domain": 2,
+  "subtopic": "BC/DR",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A city plans its data center. Given equal cost, which alternate site strategy BEST supports an RTO of 4 hours?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Warm site with pre-installed systems and current-ish data"
+   },
+   {
+    "id": "o2",
+    "text": "Cold site with empty space and power only"
+   },
+   {
+    "id": "o3",
+    "text": "A shared storage closet across the hall"
+   },
+   {
+    "id": "o4",
+    "text": "Rely on the primary site only"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "bc",
+   "dr",
+   "alternate-site"
+  ],
+  "explain_th": {
+   "correct_reason": "RTO 4 ชม.ต้องมีระบบพร้อมกึ่ง ๆ (warm site) — cold site ใช้เวลาเป็นวัน/สัปดาห์ ไม่ทัน; hot site เร็วกว่าแต่โจทย์บอกให้เทียบ cost เท่ากัน (warm คือสมดุล)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — warm site ตรงกับ RTO ชั่วโมง ๆ",
+    "o2": "ผิด — cold ช้าเกินไปหลายเท่า",
+    "o3": "ผิด — ไม่ใช่ alternate site",
+    "o4": "ผิด — ไม่มี redundancy = ไม่มีแผน"
+   },
+   "key_takeaway": "Hot = นาที-ชั่วโมง · Warm = ชั่วโมง-วัน · Cold = วัน-สัปดาห์",
+   "exam_tip": "จับคู่ RTO กับประเภท site: ชั่วโมง→warm · นาที→hot"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D2-017",
+  "domain": 2,
+  "subtopic": "GRC",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "What is the primary purpose of a risk register?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Centralized tracking of risks, owners and treatment status"
+   },
+   {
+    "id": "o2",
+    "text": "Recording employee attendance"
+   },
+   {
+    "id": "o3",
+    "text": "Storing firewall rules"
+   },
+   {
+    "id": "o4",
+    "text": "Logging failed login attempts"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "grc",
+   "risk-register"
+  ],
+  "explain_th": {
+   "correct_reason": "ทะเบียนความเสี่ยงคือเอกสารกลางที่เก็บความเสี่ยง ใครเป็นเจ้าของ และสถานะการจัดการ — ใช้ในการรายงานระดับบอร์ด",
+   "option_explanations": {
+    "o1": "ถูกต้อง — นิยามทะเบียนความเสี่ยง",
+    "o2": "ผิด — ไม่เกี่ยว",
+    "o3": "ผิด — firewall config เป็นเรื่องอื่น",
+    "o4": "ผิด — นั่นคือ log ไม่ใช่ risk register"
+   },
+   "key_takeaway": "Risk register = single source of truth for risk status",
+   "exam_tip": "คำถาม risk register → ตอบเรื่องบันทึก/ติดตามความเสี่ยง"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-001",
+  "domain": 3,
+  "subtopic": "Identity Lifecycle",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "What is provisioning in IAM?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Creating identities and granting initial access when someone joins"
+   },
+   {
+    "id": "o2",
+    "text": "Removing access when someone leaves"
+   },
+   {
+    "id": "o3",
+    "text": "Encrypting the directory"
+   },
+   {
+    "id": "o4",
+    "text": "Backing up the identity database"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "iam",
+   "lifecycle"
+  ],
+  "explain_th": {
+   "correct_reason": "provisioning คือการสร้างตัวตนและให้สิทธิ์เริ่มต้นตาม least privilege เมื่อคนเข้าร่วมองค์กร",
+   "option_explanations": {
+    "o1": "ถูกต้อง — สร้าง + ให้สิทธิ์เริ่มต้น",
+    "o2": "ผิด — นั่นคือ deprovisioning",
+    "o3": "ผิด — ไม่ใช่การเข้ารหัส",
+    "o4": "ผิด — นั่นคือ backup"
+   },
+   "key_takeaway": "Provision (เข้า) → Review (ระหว่างทำงาน) → Deprovision (ออก)",
+   "exam_tip": "JML lifecycle ออกสอบเสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-002",
+  "domain": 3,
+  "subtopic": "Identity Lifecycle",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An employee is promoted from support agent to senior developer 3 months into the year. Their access rights should be handled how?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Reviewed and re-scoped: remove support rights no longer needed, add dev rights as required"
+   },
+   {
+    "id": "o2",
+    "text": "Add dev rights on top of all existing rights forever"
+   },
+   {
+    "id": "o3",
+    "text": "No change — moving departments is automatic"
+   },
+   {
+    "id": "o4",
+    "text": "Create a brand-new identity and delete the old one"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "iam",
+   "lifecycle",
+   "least-privilege"
+  ],
+  "explain_th": {
+   "correct_reason": "การเปลี่ยน role ต้อง re-scope สิทธิ์ (mover): ถอนสิทธิ์ที่ไม่ใช้แล้ว เพิ่มสิทธิ์ใหม่ตอบงานใหม่ — สะสมสิทธิ์ = privilege creep",
+   "option_explanations": {
+    "o1": "ถูกต้อง — review + re-scope",
+    "o2": "ผิด — สะสมสิทธิ์ไม่ปลอดภัย",
+    "o3": "ผิด — การย้ายทุกครั้งต้องทบทวน",
+    "o4": "ผิด — ใช้ identity เดิมและปรับสิทธิ์ ไม่สร้างใหม่"
+   },
+   "key_takeaway": "Mover events = re-review access",
+   "exam_tip": "โจทย์โปรโมท/ย้ายตำแหน่ง → คำตอบเรื่อง re-review สิทธิ์"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-003",
+  "domain": 3,
+  "subtopic": "Identity Lifecycle",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An engineer resigns on Friday. The most important IAM task BEFORE they leave is:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Disable their accounts and revoke access as of their last day (or immediately upon notice)"
+   },
+   {
+    "id": "o2",
+    "text": "Transfer all files to their personal cloud"
+   },
+   {
+    "id": "o3",
+    "text": "Ask them to write documentation"
+   },
+   {
+    "id": "o4",
+    "text": "Leave accounts open for 90 days for convenience"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "iam",
+   "deprovisioning"
+  ],
+  "explain_th": {
+   "correct_reason": "deprovisioning ต้องรวดเร็ว — ปิดบัญชีทันทีเมื่อออก บัญชีค้างเป็นช่องทางการโจมตีที่คนมองข้าม",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ปิดสิทธิ์ทันที",
+    "o2": "ผิด — ข้อมูลองค์กรห้ามออก",
+    "o3": "ผิด — ไม่เกี่ยวกับความปลอดภัย ทำได้แต่ไม่ใช่สิ่งสำคัญที่สุด",
+    "o4": "ผิด — เสี่ยงสูงโดยไม่จำเป็น"
+   },
+   "key_takeaway": "Leaver = deprovision immediately",
+   "exam_tip": "คำถาม offboarding → ปิดบัญชีเดี๋ยวนั้น"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-004",
+  "domain": 3,
+  "subtopic": "Identity Lifecycle",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A deprovisioning checklist missed revoking a developer's VPN certificate, which is found active 6 months later. Which control would have caught this?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Periodic access reviews/recertification"
+   },
+   {
+    "id": "o2",
+    "text": "A stronger firewall ruleset"
+   },
+   {
+    "id": "o3",
+    "text": "Antivirus on the VPN concentrator"
+   },
+   {
+    "id": "o4",
+    "text": "Security awareness training"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "iam",
+   "access-review"
+  ],
+  "explain_th": {
+   "correct_reason": "access review รายไตรมาส/รายครึ่งปีกวาดดูสิทธิ์ทั้งหมด — เป็น safety net สำหรับสิ่งที่หลุดจาก deprovisioning",
+   "option_explanations": {
+    "o1": "ถูกต้อง — recertification จับสิ่งที่หลงเหลือ",
+    "o2": "ผิด — firewall ไม่รู้ตัวตนเก่า",
+    "o3": "ผิด — AV ไม่เกี่ยวกับสิทธิ์",
+    "o4": "ผิด — อบรมไม่สร้าง control นี้"
+   },
+   "key_takeaway": "Deprovisioning + periodic recertification = complete lifecycle control",
+   "exam_tip": "โจทย์ 'หลงเหลือ' → access review"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-005",
+  "domain": 3,
+  "subtopic": "Logical Access",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which principle says users should get ONLY the permissions required for their job?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Principle of Least Privilege"
+   },
+   {
+    "id": "o2",
+    "text": "Defense in Depth"
+   },
+   {
+    "id": "o3",
+    "text": "Separation of Duties"
+   },
+   {
+    "id": "o4",
+    "text": "Mandatory Access Control"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "least-privilege"
+  ],
+  "explain_th": {
+   "correct_reason": "PoLP = สิทธิ์น้อยที่สุดที่จำเป็นต่อการทำงาน — ลดความเสียหายเมื่อบัญชีถูกเจาะ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — นิยาม PoLP",
+    "o2": "ผิด — defense in depth คือหลายชั้น",
+    "o3": "ผิด — SoD คือแบ่งหน้าที่",
+    "o4": "ผิด — MAC คือโมเดลสิทธิ์ตาม label"
+   },
+   "key_takeaway": "Least privilege = just enough, nothing more",
+   "exam_tip": "จำ PoLP ให้แม่น — ออกข้อสอบบ่อยมาก"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-006",
+  "domain": 3,
+  "subtopic": "Logical Access",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "The person who approves payments must be different from the person who initiates them. Which principle does this implement?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Separation of Duties"
+   },
+   {
+    "id": "o2",
+    "text": "Least Privilege"
+   },
+   {
+    "id": "o3",
+    "text": "Need to Know"
+   },
+   {
+    "id": "o4",
+    "text": "Mandatory Access Control"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "sod",
+   "separation-of-duties"
+  ],
+  "explain_th": {
+   "correct_reason": "Separation of Duties แบ่งงานสำคัญให้คนละคน เพื่อกันทุจริตหรือผิดพลาดคนเดียว",
+   "option_explanations": {
+    "o1": "ถูกต้อง — SoD คือแยกขอ/อนุมัติ",
+    "o2": "ผิด — least privilege คือขนาดสิทธิ์ ไม่ใช่การแบ่งหน้าที่",
+    "o3": "ผิด — need-to-know คือการเข้าถึงข้อมูลเฉพาะที่เกี่ยวข้อง",
+    "o4": "ผิด — MAC เป็นโมเดล"
+   },
+   "key_takeaway": "SoD: request ≠ approve ≠ execute",
+   "exam_tip": "โจทย์การเงิน/การอนุมัติ → SoD เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-007",
+  "domain": 3,
+  "subtopic": "Logical Access",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "In RBAC, permissions are assigned to:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Roles, which are assigned to users"
+   },
+   {
+    "id": "o2",
+    "text": "Individual users only"
+   },
+   {
+    "id": "o3",
+    "text": "Labels and clearances"
+   },
+   {
+    "id": "o4",
+    "text": "Departments by building"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "rbac"
+  ],
+  "explain_th": {
+   "correct_reason": "RBAC ให้สิทธิ์ผ่านบทบาท — ผู้ใช้ได้สิทธิ์จาก role ที่ได้รับ ไม่ต้องจัดการรายคน",
+   "option_explanations": {
+    "o1": "ถูกต้อง — สิทธิ์ตามบทบาท",
+    "o2": "ผิด — นั่นคือ DAC รายบุคคล",
+    "o3": "ผิด — นั่นคือ MAC",
+    "o4": "ผิด — ไม่ใช่ส่วนประกอบของ RBAC"
+   },
+   "key_takeaway": "RBAC: users → roles → permissions",
+   "exam_tip": "คำว่า 'สิทธิ์ตามบทบาทงาน' → RBAC"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-008",
+  "domain": 3,
+  "subtopic": "Logical Access",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A defense contractor classifies documents SECRET and clears staff with clearances of matching levels. Users cannot change document classifications. Which access model is this?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "MAC"
+   },
+   {
+    "id": "o2",
+    "text": "DAC"
+   },
+   {
+    "id": "o3",
+    "text": "RBAC"
+   },
+   {
+    "id": "o4",
+    "text": "ABAC"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "mac",
+   "access-models"
+  ],
+  "explain_th": {
+   "correct_reason": "MAC = ระบบบังคับตาม label/clearance และเจ้าของเปลี่ยนสิทธิ์เองไม่ได้ — typical ของงานข่าวกรอง/ทหาร",
+   "option_explanations": {
+    "o1": "ถูกต้อง — MAC คือ label + system-enforced",
+    "o2": "ผิด — DAC ให้เจ้าของตั้งสิทธิ์เอง",
+    "o3": "ผิด — RBAC ไม่ใช้ label",
+    "o4": "ผิด — ABAC ตัดสินจาก attribute ไม่ใช่ label ชั้นความลับ"
+   },
+   "key_takeaway": "MAC = ระบบบังคับ label · DAC = เจ้าของตัดสิน · RBAC = บทบาท · ABAC = attribute",
+   "exam_tip": "เห็น 'classification label' + 'can't change' → MAC"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-009",
+  "domain": 3,
+  "subtopic": "Logical Access",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A cloud app grants data access only during business hours, only from corporate devices, and only for sales-region customers. Which access model BEST fits?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "ABAC"
+   },
+   {
+    "id": "o2",
+    "text": "DAC"
+   },
+   {
+    "id": "o3",
+    "text": "MAC"
+   },
+   {
+    "id": "o4",
+    "text": "RBAC"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "abac",
+   "access-models"
+  ],
+  "explain_th": {
+   "correct_reason": "เงื่อนไขผสม (เวลา/อุปกรณ์/ภูมิภาคของข้อมูล) = attribute-based — ABAC ตัดสินจาก subject/resource/environment attributes",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ABAC จัดการบริบทหลายมิติได้",
+    "o2": "ผิด — DAC เป็นสิทธิ์รายคนไม่พอ",
+    "o3": "ผิด — MAC ใช้ label เดียว",
+    "o4": "ผิด — RBAC ไม่มีมิติเวลา/อุปกรณ์"
+   },
+   "key_takeaway": "เงื่อนไขบริบท (เวลา/สถานที่/อุปกรณ์) → ABAC",
+   "exam_tip": "หลายเงื่อนไขในโจทย์ → ABAC"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-010",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which of these is 'something you have'?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "A hardware security key (FIDO2)"
+   },
+   {
+    "id": "o2",
+    "text": "A PIN"
+   },
+   {
+    "id": "o3",
+    "text": "A fingerprint"
+   },
+   {
+    "id": "o4",
+    "text": "A passphrase"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "mfa",
+   "factors"
+  ],
+  "explain_th": {
+   "correct_reason": "security key คือสิ่งที่คุณมี (possession factor) — PIN/passphrase คือสิ่งที่รู้, fingerprint คือสิ่งที่เป็น",
+   "option_explanations": {
+    "o1": "ถูกต้อง — possession factor",
+    "o2": "ผิด — นั่นคือสิ่งที่รู้",
+    "o3": "ผิด — นั่นคือสิ่งที่เป็น",
+    "o4": "ผิด — นั่นคือสิ่งที่รู้"
+   },
+   "key_takeaway": "know = password/PIN · have = token/key/phone · are = biometrics",
+   "exam_tip": "แยกปัจจัย 3 กลุ่มให้แม่น"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-011",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Attackers stole a user's password from a breach of another site. Which control BEST prevents account takeover in your app?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Multi-factor authentication"
+   },
+   {
+    "id": "o2",
+    "text": "A longer password policy"
+   },
+   {
+    "id": "o3",
+    "text": "Security questions"
+   },
+   {
+    "id": "o4",
+    "text": "Account lockout after 5 failures"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "mfa",
+   "credential-stuffing"
+  ],
+  "explain_th": {
+   "correct_reason": "รหัสผ่านรั่วจากที่อื่น — MFA บังคับปัจจัยที่สอง (สิ่งที่มี/เป็น) ทำให้รหัสผ่านอย่างเดียวใช้เข้าไม่ได้",
+   "option_explanations": {
+    "o1": "ถูกต้อง — MFA บล็อก credential stuffing",
+    "o2": "ผิด — เขายัง reuse รหัสยาวเดิมอยู่",
+    "o3": "ผิด — คำตอบความลับมักรั่วพร้อมรหัสผ่าน (breach เดียวกัน)",
+    "o4": "ผิด — ช่วยกัน brute force ไม่ช่วยกับการใช้รหัสถูกต้องจาก breach"
+   },
+   "key_takeaway": "Password reuse breach → MFA is the fix",
+   "exam_tip": "credential stuffing → MFA"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-012",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A user logs in from Bangkok at 9:00, then the same account logs in from Berlin at 9:30. What should the system do?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Flag as impossible travel and challenge or block the session"
+   },
+   {
+    "id": "o2",
+    "text": "Allow silently — users travel"
+   },
+   {
+    "id": "o3",
+    "text": "Reset their password automatically"
+   },
+   {
+    "id": "o4",
+    "text": "Disable the account permanently"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "impossible-travel",
+   "ai",
+   "mfa"
+  ],
+  "explain_th": {
+   "correct_reason": "พิกัดเดินทางไม่ทันคือ impossible travel — ระบบควร challenge (MFA เพิ่ม/ยืนยัน identity) หรือบล็อก session",
+   "option_explanations": {
+    "o1": "ถูกต้อง — impossible travel detection",
+    "o2": "ผิด — ไม่ทันทางจริง ต้องเด้งเตือน",
+    "o3": "ผิด — reset อัตโนมัติแรงเกินไปโดยไม่ตรวจสอบก่อน",
+    "o4": "ผิด — แรงเกินไปจนกระทบธุรกิจ"
+   },
+   "key_takeaway": "Impossible travel = UEBA/AI anomaly detection",
+   "exam_tip": "โจทย์พิกัดกระโดด → challenge/block"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-013",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An admin needs elevated access for a 15-minute maintenance window only. Which approach applies least privilege best?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Just-in-time elevation with automatic expiry"
+   },
+   {
+    "id": "o2",
+    "text": "Permanent admin rights for the admin's team"
+   },
+   {
+    "id": "o3",
+    "text": "A shared root password in a safe"
+   },
+   {
+    "id": "o4",
+    "text": "Emailing the password to the admin at the start of the window"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "pam",
+   "jit"
+  ],
+  "explain_th": {
+   "correct_reason": "just-in-time elevation ให้สิทธิ์ชั่วคราวแล้วคืนสิทธิ์อัตโนมัติ — ลด window of exposure สูงสุด",
+   "option_explanations": {
+    "o1": "ถูกต้อง — JIT = least privilege แบบชั่วคราว",
+    "o2": "ผิด — สิทธิ์ถาวรมากเกินไป",
+    "o3": "ผิด — shared password ไม่มี accountability",
+    "o4": "ผิด — ส่งรหัสผ่านทางอีเมลไม่ปลอดภัย"
+   },
+   "key_takeaway": "PAM + JIT = minimal standing privilege",
+   "exam_tip": "โจทย์ 'ชั่วคราว' → JIT"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-014",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "SSO's main risk is:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "One compromised credential unlocks many applications"
+   },
+   {
+    "id": "o2",
+    "text": "Users must remember many passwords"
+   },
+   {
+    "id": "o3",
+    "text": "It prevents MFA from working"
+   },
+   {
+    "id": "o4",
+    "text": "It only works offline"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "sso"
+  ],
+  "explain_th": {
+   "correct_reason": "จุดเดียวผ่านได้ทุกที่ — ถ้าบัญชี SSO ถูกเจาะ ทุกแอปที่ผูกไว้ก็เปิดให้หมด (single point of compromise)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — blast radius กว้าง",
+    "o2": "ผิด — กลับกัน SSO ลดจำนวนรหัสที่ต้องจำ",
+    "o3": "ผิด — ใช้ร่วมกับ MFA ได้เสมอ",
+    "o4": "ผิด — ไม่เกี่ยวกับออฟไลน์"
+   },
+   "key_takeaway": "SSO convenience vs single point of compromise — mitigate with MFA",
+   "exam_tip": "ข้อดี SSO = สะดวก/น้อยรหัส · ข้อเสีย = จุดเดียวเจาะได้หมด"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-015",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An employee uses the same password for personal email and corporate VPN. The personal site is breached. What attack follows?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Credential stuffing"
+   },
+   {
+    "id": "o2",
+    "text": "SQL injection"
+   },
+   {
+    "id": "o3",
+    "text": "ARP spoofing"
+   },
+   {
+    "id": "o4",
+    "text": "Cross-site scripting"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "credential-stuffing"
+  ],
+  "explain_th": {
+   "correct_reason": "credential stuffing = นำ username/password ที่หลุดไปลองกับบริการอื่นอัตโนมัติ — reuse รหัสซ้ำคือสาเหตุ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ชื่อการโจมตีตรงตัว",
+    "o2": "ผิด — SQLi คือเว็บแอป",
+    "o3": "ผิด — ARP spoofing คือ LAN",
+    "o4": "ผิด — XSS คือเว็บแอป"
+   },
+   "key_takeaway": "Password reuse → credential stuffing",
+   "exam_tip": "โจทย์ breach ของเว็บอื่น + ใช้รหัสซ้ำ → credential stuffing"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-016",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "A fingerprint reader is which factor?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Something you are"
+   },
+   {
+    "id": "o2",
+    "text": "Something you have"
+   },
+   {
+    "id": "o3",
+    "text": "Something you know"
+   },
+   {
+    "id": "o4",
+    "text": "Somewhere you are"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "mfa",
+   "biometrics"
+  ],
+  "explain_th": {
+   "correct_reason": "biometric = สิ่งที่เป็น (inherence factor)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — inherence",
+    "o2": "ผิด — possession คือสิ่งของ",
+    "o3": "ผิด — knowledge คือรหัสผ่าน",
+    "o4": "ผิด — location เป็นปัจจัยเสริมไม่ใช่ 3 หลัก"
+   },
+   "key_takeaway": "Biometrics = something you are",
+   "exam_tip": "แยกปัจจัย 3 กลุ่มให้แม่น"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-017",
+  "domain": 3,
+  "subtopic": "Logical Access",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "Two financial officers must co-sign any transfer over $50,000. This is an example of:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Separation of duties combined with two-person integrity"
+   },
+   {
+    "id": "o2",
+    "text": "Least privilege restriction"
+   },
+   {
+    "id": "o3",
+    "text": "Need-to-know classification"
+   },
+   {
+    "id": "o4",
+    "text": "Role explosion mitigation"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "sod",
+   "two-person"
+  ],
+  "explain_th": {
+   "correct_reason": "ต้องมีสองคนยืนยันพร้อมกัน = two-person integrity (ขยายของ SoD) สำหรับงานที่ผลกระทบสูง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — SoD/two-person control",
+    "o2": "ผิด — least privilege ไม่ใช่การบังคับสองคน",
+    "o3": "ผิด — need-to-know คือการเข้าถึงข้อมูล",
+    "o4": "ผิด — ไม่ใช่คำมาตรฐาน"
+   },
+   "key_takeaway": "Two-person rule = SoD สำหรับงานวิกฤติ",
+   "exam_tip": "โจทย์โอนเงิน/ปลดอาวุธ/รูทคีย์ → two-person control"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-018",
+  "domain": 3,
+  "subtopic": "Identity Lifecycle",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "What protocol is commonly used to automate user provisioning across systems?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "SCIM"
+   },
+   {
+    "id": "o2",
+    "text": "LDAP (for read)"
+   },
+   {
+    "id": "o3",
+    "text": "Syslog"
+   },
+   {
+    "id": "o4",
+    "text": "RADIUS"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "scim",
+   "provisioning"
+  ],
+  "explain_th": {
+   "correct_reason": "SCIM (System for Cross-domain Identity Management) เป็นมาตรฐาน REST สำหรับ provision/deprovision อัตโนมัติข้ามระบบ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — SCIM = อัตโนมัติของ lifecycle",
+    "o2": "ผิด — LDAP ใช้ค้นหา/อ่าน ไม่ใช่ provisioning อัตโนมัติ",
+    "o3": "ผิด — syslog คือ log transport",
+    "o4": "ผิด — RADIUS คือ network access AAA"
+   },
+   "key_takeaway": "SCIM automates joiner/mover/leaver flows",
+   "exam_tip": "โจทย์ 'อัตโนมัติ provisioning' → SCIM"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-019",
+  "domain": 3,
+  "subtopic": "Authentication",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A contractor keeps asking why the company can't just 'email the password' instead of deploying a password manager. The strongest reason to deploy one is:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Unique strong passwords per site without human memory burden — kills reuse and weak patterns"
+   },
+   {
+    "id": "o2",
+    "text": "It makes passwords shorter so users type faster"
+   },
+   {
+    "id": "o3",
+    "text": "It removes the need for MFA"
+   },
+   {
+    "id": "o4",
+    "text": "It encrypts the network"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "password-manager"
+  ],
+  "explain_th": {
+   "correct_reason": "ทำให้ใช้รหัสไม่ซ้ำ + ยาว + แรนดอม ได้จริงในชีวิต — ตัดปัญหา reuse ซึ่งเป็นสาเหตุหลักของ account takeover",
+   "option_explanations": {
+    "o1": "ถูกต้อง — password manager แก้ reuse โดยตรง",
+    "o2": "ผิด — ไม่ใช่ประเด็นความเร็ว",
+    "o3": "ผิด — ไม่ได้ทดแทน MFA",
+    "o4": "ผิด — ไม่เกี่ยวกับเครือข่าย"
+   },
+   "key_takeaway": "Password manager + MFA = baseline ปัจจัยรู้/มี",
+   "exam_tip": "โจทย์รหัสซ้ำ → password manager"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D3-020",
+  "domain": 3,
+  "subtopic": "Identity Lifecycle",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An access review shows 30 dormant admin accounts unused for 180+ days. What should happen FIRST?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Disable/remove and investigate why they were missed by deprovisioning"
+   },
+   {
+    "id": "o2",
+    "text": "Leave them — admins might return"
+   },
+   {
+    "id": "o3",
+    "text": "Rotate their passwords"
+   },
+   {
+    "id": "o4",
+    "text": "Email everyone reminding them to log in"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "iam",
+   "dormant-accounts"
+  ],
+  "explain_th": {
+   "correct_reason": "บัญชีร้างที่มีสิทธิ์ admin คือช่องโหว่ร้ายแรง — ปิด/ถอนทันทีและตรวจสอบว่าทำไมหลุดจาก lifecycle",
+   "option_explanations": {
+    "o1": "ถูกต้อง — disable + root cause",
+    "o2": "ผิด — เสี่ยงโดยไม่จำเป็น",
+    "o3": "ผิด — หมุนรหัสผ่านของบัญชีที่ไม่ใช้แล้วยังเปิดค้างอยู่",
+    "o4": "ผิด — ไม่ใช่มาตรการ"
+   },
+   "key_takeaway": "Dormant accounts = deprovision + fix the process gap",
+   "exam_tip": "โจทย์บัญชีไม่ใช้ → ปิดก่อนเสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-001",
+  "domain": 4,
+  "subtopic": "OSI/TCP-IP",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "At which OSI layer do routers primarily operate?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Network (Layer 3)"
+   },
+   {
+    "id": "o2",
+    "text": "Data Link (Layer 2)"
+   },
+   {
+    "id": "o3",
+    "text": "Transport (Layer 4)"
+   },
+   {
+    "id": "o4",
+    "text": "Physical (Layer 1)"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "osi",
+   "network"
+  ],
+  "explain_th": {
+   "correct_reason": "เราท์เตอร์ตัดสินใจด้วย IP address → Layer 3 (Network)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — Layer 3 = IP/routing",
+    "o2": "ผิด — switch อยู่ L2",
+    "o3": "ผิด — L4 คือ ports/TCP/UDP",
+    "o4": "ผิด — L1 คือสื่อ/สัญญาณ"
+   },
+   "key_takeaway": "Routers = L3 · Switches = L2 · Hubs = L1",
+   "exam_tip": "จำ routers/IP = L3 ให้แม่น"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-002",
+  "domain": 4,
+  "subtopic": "OSI/TCP-IP",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "A switch forwards frames based on MAC addresses. Which layer is this?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Layer 2 — Data Link"
+   },
+   {
+    "id": "o2",
+    "text": "Layer 3 — Network"
+   },
+   {
+    "id": "o3",
+    "text": "Layer 4 — Transport"
+   },
+   {
+    "id": "o4",
+    "text": "Layer 1 — Physical"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "osi",
+   "switching"
+  ],
+  "explain_th": {
+   "correct_reason": "MAC อยู่ที่ L2 (Data Link) — switch ตัดสิน forward ด้วย MAC table",
+   "option_explanations": {
+    "o1": "ถูกต้อง — MAC = L2",
+    "o2": "ผิด — IP = L3",
+    "o3": "ผิด — L4 = ports",
+    "o4": "ผิด — L1 = สัญญาณ"
+   },
+   "key_takeaway": "MAC = L2 · IP = L3",
+   "exam_tip": "คำถาม MAC/แพ็กเก็ต/frames → เลือกชั้นถูก"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-003",
+  "domain": 4,
+  "subtopic": "OSI/TCP-IP",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A video streaming app tolerates occasional lost packets. Which transport protocol should it use?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "UDP"
+   },
+   {
+    "id": "o2",
+    "text": "TCP"
+   },
+   {
+    "id": "o3",
+    "text": "ICMP"
+   },
+   {
+    "id": "o4",
+    "text": "ARP"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "udp",
+   "tcp",
+   "transport"
+  ],
+  "explain_th": {
+   "correct_reason": "UDP ไม่รับประกันการส่ง/ลำดับ — เหมาะกับสตรีมมิ่งที่เร็วสำคัญกว่าความครบ (แพ็กเก็ตหายบ้างไม่เป็นไร)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — UDP เหมาะกับ real-time media",
+    "o2": "ผิด — TCP เน้นเชื่อถือได้ ช้ากว่า เหมาะกับไฟล์/เว็บ",
+    "o3": "ผิด — ICMP ไม่ใช่ transport",
+    "o4": "ผิด — ARP ไม่ใช่ transport"
+   },
+   "key_takeaway": "TCP = แน่นอน · UDP = เร็ว",
+   "exam_tip": "วิดีโอ/เสียงสด/เกม → UDP · ธุรกรรม/ไฟล์ → TCP"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-004",
+  "domain": 4,
+  "subtopic": "Ports/Protocols",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which port does HTTPS use?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "443"
+   },
+   {
+    "id": "o2",
+    "text": "80"
+   },
+   {
+    "id": "o3",
+    "text": "8080"
+   },
+   {
+    "id": "o4",
+    "text": "22"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ports"
+  ],
+  "explain_th": {
+   "correct_reason": "HTTPS = HTTP over TLS บนพอร์ต 443",
+   "option_explanations": {
+    "o1": "ถูกต้อง — 443",
+    "o2": "ผิด — 80 คือ HTTP",
+    "o3": "ผิด — 8080 เป็น alternate ไม่ใช่มาตรฐาน HTTPS",
+    "o4": "ผิด — 22 คือ SSH"
+   },
+   "key_takeaway": "HTTPS = 443",
+   "exam_tip": "จำคู่ 80→443 ให้ขึ้นใจ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-005",
+  "domain": 4,
+  "subtopic": "Ports/Protocols",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Which port is used by SSH?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "22"
+   },
+   {
+    "id": "o2",
+    "text": "23"
+   },
+   {
+    "id": "o3",
+    "text": "21"
+   },
+   {
+    "id": "o4",
+    "text": "443"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ports",
+   "ssh"
+  ],
+  "explain_th": {
+   "correct_reason": "SSH (Secure Shell) ใช้พอร์ต 22",
+   "option_explanations": {
+    "o1": "ถูกต้อง — 22",
+    "o2": "ผิด — 23 คือ Telnet (cleartext)",
+    "o3": "ผิด — 21 คือ FTP control",
+    "o4": "ผิด — 443 คือ HTTPS"
+   },
+   "key_takeaway": "SSH = 22",
+   "exam_tip": "22/23 มาคู่ ข้อสอบชอบถาม Telnet vs SSH"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-006",
+  "domain": 4,
+  "subtopic": "Ports/Protocols",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "A firewall ACL permits only DNS queries. Which ports must it allow?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "53 UDP (and 53 TCP for zone transfers)"
+   },
+   {
+    "id": "o2",
+    "text": "389 UDP"
+   },
+   {
+    "id": "o3",
+    "text": "443 TCP"
+   },
+   {
+    "id": "o4",
+    "text": "161 UDP"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ports",
+   "dns"
+  ],
+  "explain_th": {
+   "correct_reason": "DNS ใช้ 53 — queries ส่วนใหญ่ UDP, zone transfer และ responses ใหญ่ใช้ TCP",
+   "option_explanations": {
+    "o1": "ถูกต้อง — 53",
+    "o2": "ผิด — 389 คือ LDAP",
+    "o3": "ผิด — 443 คือ HTTPS",
+    "o4": "ผิด — 161 คือ SNMP"
+   },
+   "key_takeaway": "DNS = 53 (UDP queries, TCP transfers)",
+   "exam_tip": "จำพอร์ตหลัก: 22/53/80/443/3389"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-007",
+  "domain": 4,
+  "subtopic": "Ports/Protocols",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Hardening guidelines say outbound SMTP from user workstations should be blocked. Which port implements this?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "TCP 25"
+   },
+   {
+    "id": "o2",
+    "text": "TCP 143"
+   },
+   {
+    "id": "o3",
+    "text": "UDP 123"
+   },
+   {
+    "id": "o4",
+    "text": "TCP 636"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ports",
+   "smtp",
+   "hardening"
+  ],
+  "explain_th": {
+   "correct_reason": "SMTP ใช้พอร์ต 25 — การบล็อกขาออกหยุด botnet ที่ส่ง spam",
+   "option_explanations": {
+    "o1": "ถูกต้อง — 25",
+    "o2": "ผิด — 143 คือ IMAP",
+    "o3": "ผิด — 123 คือ NTP",
+    "o4": "ผิด — 636 คือ LDAPS"
+   },
+   "key_takeaway": "SMTP = 25 · NTP = 123 · IMAP = 143",
+   "exam_tip": "จำคู่ port ยอดนิยม"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-008",
+  "domain": 4,
+  "subtopic": "Firewalls",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A company wants to block web attacks (SQLi/XSS) before they reach its public web app. Which control is MOST appropriate?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "A Web Application Firewall (WAF)"
+   },
+   {
+    "id": "o2",
+    "text": "A packet-filtering firewall"
+   },
+   {
+    "id": "o3",
+    "text": "A host-based antivirus"
+   },
+   {
+    "id": "o4",
+    "text": "Full disk encryption"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "waf",
+   "firewalls"
+  ],
+  "explain_th": {
+   "correct_reason": "WAF ตรวจ trafik HTTP/HTTPS ระดับ Layer 7 กรอง SQLi/XSS/payload ก่อนถึงแอป",
+   "option_explanations": {
+    "o1": "ถูกต้อง — WAF คือด่านเว็บแอป",
+    "o2": "ผิด — packet filter ดู L3/L4 ไม่เห็น payload HTTP",
+    "o3": "ผิด — AV ตรวจไฟล์ ไม่ใช่ trafik เว็บ",
+    "o4": "ผิด — การเข้ารหัสดิสก์ไม่เกี่ยวกับการโจมตีเว็บ"
+   },
+   "key_takeaway": "Web app attacks → WAF",
+   "exam_tip": "โจทย์ SQLi/XSS ป้องกันที่ขอบ → WAF"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-009",
+  "domain": 4,
+  "subtopic": "Firewalls",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "A stateful firewall differs from a packet-filtering firewall because it:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Tracks connection state and allows replies belonging to established sessions"
+   },
+   {
+    "id": "o2",
+    "text": "Blocks all UDP traffic by default"
+   },
+   {
+    "id": "o3",
+    "text": "Works only at Layer 7"
+   },
+   {
+    "id": "o4",
+    "text": "Encrypts all traffic passing through it"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "stateful",
+   "firewalls"
+  ],
+  "explain_th": {
+   "correct_reason": "stateful จำสถานะ TCP session — อนุญาต trafik ตอบที่เป็นส่วนหนึ่งของ session ที่อนุมัติแล้วโดยอัตโนมัติ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ความจำ session",
+    "o2": "ผิด — ไม่ได้บล็อก UDP ทั้งหมด",
+    "o3": "ผิด — เป็น L3/L4 ไม่ใช่ L7",
+    "o4": "ผิด — ไม่เข้ารหัส"
+   },
+   "key_takeaway": "Stateful = จำ connection · Packet filter = ดูทีละแพ็กเก็ต",
+   "exam_tip": "คำถาม stateful vs packet → คำตอบเรื่อง connection state"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-010",
+  "domain": 4,
+  "subtopic": "VPN/Wireless",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Field employees need secure access to the corporate network from hotels and cafés. Which technology applies?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Remote-access VPN (TLS or IPsec)"
+   },
+   {
+    "id": "o2",
+    "text": "Open Wi-Fi with browser HTTPS only"
+   },
+   {
+    "id": "o3",
+    "text": "A DMZ-published SMB share"
+   },
+   {
+    "id": "o4",
+    "text": "Bluetooth tethering"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "vpn",
+   "remote-access"
+  ],
+  "explain_th": {
+   "correct_reason": "Remote-access VPN เข้ารหัสอุโมงค์ทั้งหมดจากอุปกรณ์ไปยังองค์กร — ปลอดภัยแม้ใช้ไวไฟสาธารณะ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — VPN คือคำตอบสำหรับการเข้าถึงจากนอกองค์กรอย่างปลอดภัย",
+    "o2": "ผิด — HTTPS ปกป้องแอปเดียว ไม่ใช่ทั้งทราฟฟิก",
+    "o3": "ผิด — SMB ไม่ควรเปิดเผย",
+    "o4": "ผิด — Bluetooth ไม่ใช่ทางออก"
+   },
+   "key_takeaway": "Remote work + untrusted networks → VPN",
+   "exam_tip": "โจทย์พนักงานนอกสถานที่ + เครือข่ายสาธารณะ → VPN"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-011",
+  "domain": 4,
+  "subtopic": "VPN/Wireless",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An employee connects to 'Hotel_WiFi' which is identical to the hotel's real network name. What attack is likely?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Evil twin (rogue access point)"
+   },
+   {
+    "id": "o2",
+    "text": "DNSSEC failure"
+   },
+   {
+    "id": "o3",
+    "text": "ARP cache poisoning by ISP"
+   },
+   {
+    "id": "o4",
+    "text": "BGP hijack"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "evil-twin",
+   "wireless"
+  ],
+  "explain_th": {
+   "correct_reason": "AP ปลอมชื่อเดียวกับของจริง = evil twin — ดักทราฟฟิกของผู้ใช้ที่หลงเชื่อมต่อ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — evil twin คือ rogue AP แอบอ้างชื่อ SSID",
+    "o2": "ผิด — DNSSEC คือเรื่อง DNS",
+    "o3": "ผิด — ARP poisoning เป็นอีกชั้น ไม่ใช่ชื่อเป้าหมายหลัก",
+    "o4": "ผิด — BGP เป็นระดับอินเทอร์เน็ต"
+   },
+   "key_takeaway": "Same SSID, stronger signal = evil twin suspicion",
+   "exam_tip": "โจทย์ Wi-Fi ปลอม → evil twin"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-012",
+  "domain": 4,
+  "subtopic": "ICS/IoT",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A factory cannot patch its SCADA controllers that run a 20-year-old OS. What is the BEST compensating strategy?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Isolate the ICS network with strict segmentation and monitoring"
+   },
+   {
+    "id": "o2",
+    "text": "Disable the network and run manually forever"
+   },
+   {
+    "id": "o3",
+    "text": "Install antivirus updated weekly"
+   },
+   {
+    "id": "o4",
+    "text": "Replace controllers with office PCs"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ics",
+   "segmentation"
+  ],
+  "explain_th": {
+   "correct_reason": "ICS/SCADA เก่าแพตช์ไม่ได้ — คลาสสิกคือการแยกโซนและเฝ้าระวัง (compensating control)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — segmentation = มาตรการทดแทนมาตรฐานของ ICS",
+    "o2": "ผิด — ทำงานไม่ได้จริง",
+    "o3": "ผิด — AV บน SCADA มักทำไม่ได้/รบกวนระบบ",
+    "o4": "ผิด — ไม่เหมาะกับควบคุมโรงงาน"
+   },
+   "key_takeaway": "Unpatchable ICS → isolate + monitor",
+   "exam_tip": "โจทย์ SCADA + แพตช์ไม่ได้ → คำตอบเรื่อง segmentation เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-013",
+  "domain": 4,
+  "subtopic": "Architecture",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "An attacker breaches a web server and tries to reach the customer database. Which control STOPS the lateral movement?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Micro-segmentation with strict rules between tiers"
+   },
+   {
+    "id": "o2",
+    "text": "Full-disk encryption on the DB server"
+   },
+   {
+    "id": "o3",
+    "text": "A banner warning message"
+   },
+   {
+    "id": "o4",
+    "text": "A bigger router"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "segmentation",
+   "zero-trust"
+  ],
+  "explain_th": {
+   "correct_reason": "micro-segmentation กันการเคลื่อนที่ระหว่าง tier (web→app→db) ด้วย policy ต่อ workload",
+   "option_explanations": {
+    "o1": "ถูกต้อง — กัก traffic ระหว่างโซน/workload",
+    "o2": "ผิด — encryption ปกป้อง when data at rest ไม่ใช่ตัวกีดขวาง trafik",
+    "o3": "ผิด — ไม่มีผล",
+    "o4": "ผิด — ไม่เกี่ยว"
+   },
+   "key_takeaway": "Lateral movement → segmentation/micro-segmentation",
+   "exam_tip": "คำว่า 'move sideways/pivot' → micro-segmentation"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-014",
+  "domain": 4,
+  "subtopic": "Architecture",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Zero Trust is summarized as:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Never trust, always verify"
+   },
+   {
+    "id": "o2",
+    "text": "Trust internal, verify external"
+   },
+   {
+    "id": "o3",
+    "text": "No security inside the network"
+   },
+   {
+    "id": "o4",
+    "text": "Firewalls are obsolete"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "zero-trust"
+  ],
+  "explain_th": {
+   "correct_reason": "Zero Trust ไม่อนุญาตความไว้วางใจจากตำแหน่งเครือข่าย — ยืนยันทุก request เสมอ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — นิยามสั้นของ ZT",
+    "o2": "ผิด — กลับกัน (ไม่มี implicit trust)",
+    "o3": "ผิด — ZT ไม่ได้บอกว่าภายในไม่มีความปลอดภัย",
+    "o4": "ผิด — firewall ยังสำคัญ"
+   },
+   "key_takeaway": "Never trust, always verify",
+   "exam_tip": "Zero Trust mantra ออกข้อสอบเลย"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-015",
+  "domain": 4,
+  "subtopic": "Cloud",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A company wants its web tier auto-scaling during sales peaks and shrinking afterwards, paying only for usage. Which characteristic is demonstrated?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Rapid elasticity with measured service"
+   },
+   {
+    "id": "o2",
+    "text": "Resource pooling with broad access"
+   },
+   {
+    "id": "o3",
+    "text": "On-demand self-service only"
+   },
+   {
+    "id": "o4",
+    "text": "Broad network access only"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "cloud",
+   "elasticity"
+  ],
+  "explain_th": {
+   "correct_reason": "ขยาย/หดตามโหลดอัตโนมัติ = rapid elasticity · จ่ายตามการใช้ = measured service — ทั้งคู่พร้อมกัน",
+   "option_explanations": {
+    "o1": "ถูกต้อง — elasticity + pay-per-use",
+    "o2": "ผิด — pooling คือใช้ทรัพยากรร่วม",
+    "o3": "ผิด — self-service คือขอเอง",
+    "o4": "ผิด — broad access คือเข้าจากที่ใดก็ได้"
+   },
+   "key_takeaway": "Elastic = ขยายหดได้ · Measured = วัดและจ่ายจริง",
+   "exam_tip": "โจทย์ autoscale + จ่ายตามใช้ → elasticity + measured"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-016",
+  "domain": 4,
+  "subtopic": "Cloud",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A firm uses a PaaS to host its customer portal. The provider's OS gets patched by the vendor. Who must patch the app code?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "The customer — app code is their responsibility in PaaS"
+   },
+   {
+    "id": "o2",
+    "text": "The provider"
+   },
+   {
+    "id": "o3",
+    "text": "Nobody — PaaS is maintenance-free"
+   },
+   {
+    "id": "o4",
+    "text": "The ISP"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "cloud",
+   "shared-responsibility"
+  ],
+  "explain_th": {
+   "correct_reason": "ใน PaaS provider ดูแล platform (OS/runtime) แต่โค้ดแอปและข้อมูลเป็นของลูกค้า — รวมถึง dependency ของโค้ด",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ใน PaaS คุณดูแล code+data",
+    "o2": "ผิด — provider ดูแลเฉพาะ platform",
+    "o3": "ผิด — ไม่มีบริการไหนไร้การดูแล",
+    "o4": "ผิด — ISP ไม่เกี่ยว"
+   },
+   "key_takeaway": "PaaS = provider patch OS · customer patch app code",
+   "exam_tip": "โจทย์ shared responsibility → จับคู่แต่ละ service model ให้ถูก"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-017",
+  "domain": 4,
+  "subtopic": "Cloud",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A healthcare startup wants HIPAA-aligned hosting of sensitive records but needs cloud scalability. Which deployment model fits BEST?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Hybrid — sensitive data on private/VPC, web tier on public cloud"
+   },
+   {
+    "id": "o2",
+    "text": "Public cloud only with no encryption"
+   },
+   {
+    "id": "o3",
+    "text": "Community cloud with anonymous participants"
+   },
+   {
+    "id": "o4",
+    "text": "No cloud, forever on-premises only"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "cloud",
+   "deployment-models"
+  ],
+  "explain_th": {
+   "correct_reason": "hybrid ผสม private สำหรับข้อมูลอ่อนไหว (VPC/private cloud) กับ public สำหรับ scale ของ web tier — สมดุล compliance กับความเร็ว",
+   "option_explanations": {
+    "o1": "ถูกต้อง — hybrid ตอบทั้ง compliance และ scale",
+    "o2": "ผิด — ไม่เข้ารหัส = ละเมิด compliance",
+    "o3": "ผิด — community cloud ใช้กับองค์กรที่มีภารกิจร่วมกัน ไม่ใช่อันนี้",
+    "o4": "ผิด — ไม่ได้ใช้ cloud เลย โจทย์ต้องการ hybrid"
+   },
+   "key_takeaway": "Compliance สูง + อยาก scale → hybrid",
+   "exam_tip": "โจทย์ข้อมูลอ่อนไหว + ต้องการ scale → hybrid"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-018",
+  "domain": 4,
+  "subtopic": "Cloud",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "In the shared responsibility model, what does 'security OF the cloud' cover?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "The provider's physical datacenter, hypervisor, and network backbone"
+   },
+   {
+    "id": "o2",
+    "text": "Customer data encryption keys"
+   },
+   {
+    "id": "o3",
+    "text": "Customer application code"
+   },
+   {
+    "id": "o4",
+    "text": "Customer IAM configuration"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "cloud",
+   "shared-responsibility"
+  ],
+  "explain_th": {
+   "correct_reason": "security OF the cloud = CSP รับผิดชอบกายภาพ/hypervisor/เครือข่ายหลักของตน — security IN the cloud = ลูกค้า",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ชั้นของ provider",
+    "o2": "ผิด — นั่นคือ IN the cloud",
+    "o3": "ผิด — IN the cloud",
+    "o4": "ผิด — IN the cloud"
+   },
+   "key_takeaway": "OF the cloud = provider · IN the cloud = customer",
+   "exam_tip": "OF/IN แปลให้เคลียร์"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-019",
+  "domain": 4,
+  "subtopic": "Attacks",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Hundreds of thousands of IoT devices flood your web shop with requests. What attack is this?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "DDoS via a botnet"
+   },
+   {
+    "id": "o2",
+    "text": "SQL injection"
+   },
+   {
+    "id": "o3",
+    "text": "ARP spoofing"
+   },
+   {
+    "id": "o4",
+    "text": "Spear phishing"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "ddos",
+   "botnet",
+   "iot"
+  ],
+  "explain_th": {
+   "correct_reason": "IoT จำนวนมากโดนควบคุมเป็น botnet ยิง trafik ทิ้งทุกที่ = DDoS (เช่น Mirai botnet)",
+   "option_explanations": {
+    "o1": "ถูกต้อง — DDoS/botnet",
+    "o2": "ผิด — SQLi คือฐานข้อมูล",
+    "o3": "ผิด — ARP spoofing คือ LAN",
+    "o4": "ผิด — phishing คืออีเมล"
+   },
+   "key_takeaway": "IoT + flood = botnet DDoS",
+   "exam_tip": "IoT ในโจทย์มักเชื่อมกับ botnet/DDoS"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-020",
+  "domain": 4,
+  "subtopic": "Attacks",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Users report the bank's login page shows a valid padlock but a very slightly misspelled domain. What's the likely attack?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Typo-squatting phishing site with a fraudulently obtained certificate"
+   },
+   {
+    "id": "o2",
+    "text": "ARP spoofing on the LAN"
+   },
+   {
+    "id": "o3",
+    "text": "BGP route leak"
+   },
+   {
+    "id": "o4",
+    "text": "DNS caching on the user's PC"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "phishing",
+   "tls"
+  ],
+  "explain_th": {
+   "correct_reason": "เว็บปลอมที่คล้ายกัน + cert ที่ได้มาโดยหลอก CA/อัตโนมัติ — padlock บอกแค่ 'มี encryption' ไม่ได้บอกว่าเว็บถูกต้อง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — typosquatting + phishing",
+    "o2": "ผิด — ARP spoofing เป็น LAN ภายใน",
+    "o3": "ผิด — BGP เป็นระดับอินเทอร์เน็ต",
+    "o4": "ผิด — cache ทำให้เข้าเว็บเก่า ไม่ใช่อันนี้"
+   },
+   "key_takeaway": "Padlock ≠ identity — verify the domain",
+   "exam_tip": "โจทย์ padlock ปลอม → มองที่ domain เสมอ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-021",
+  "domain": 4,
+  "subtopic": "OSI/TCP-IP",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A security analyst inspects packet captures showing TLS handshakes. At which OSI layer do TLS/SSL protocols primarily operate?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Session/Presentation (often mapped between L5–L6)"
+   },
+   {
+    "id": "o2",
+    "text": "Network (L3)"
+   },
+   {
+    "id": "o3",
+    "text": "Physical (L1)"
+   },
+   {
+    "id": "o4",
+    "text": "Data Link (L2)"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "osi",
+   "tls"
+  ],
+  "explain_th": {
+   "correct_reason": "TLS ทำงานเหนือ TCP (L4) ในระดับ session/presentation — จัดการ handshake, การเข้ารหัส และ cert",
+   "option_explanations": {
+    "o1": "ถูกต้อง — TLS อยู่ L5/L6",
+    "o2": "ผิด — L3 คือ IP",
+    "o3": "ผิด — L1 คือสัญญาณ",
+    "o4": "ผิด — L2 คือ MAC"
+   },
+   "key_takeaway": "TLS sits between TCP and the app (L5/L6)",
+   "exam_tip": "คำถาม TLS layer → L5/L6"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D4-022",
+  "domain": 4,
+  "subtopic": "VPN/Wireless",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Why should guest Wi-Fi be separated from the corporate LAN?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "So guest devices can't reach internal resources if compromised"
+   },
+   {
+    "id": "o2",
+    "text": "To reduce electricity costs"
+   },
+   {
+    "id": "o3",
+    "text": "Because guests pay for better signal"
+   },
+   {
+    "id": "o4",
+    "text": "To avoid printer conflicts"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "segmentation",
+   "wireless"
+  ],
+  "explain_th": {
+   "correct_reason": "แยก guest ด้วย VLAN ป้องกัน lateral movement จากอุปกรณ์ที่ไม่ควบคุม",
+   "option_explanations": {
+    "o1": "ถูกต้อง — กักโซนตามระดับความไว้วางใจ",
+    "o2": "ผิด — ไม่เกี่ยว",
+    "o3": "ผิด — ไร้สาระ",
+    "o4": "ผิด — ไม่ใช่เหตุผลหลัก"
+   },
+   "key_takeaway": "Guest Wi-Fi = separate VLAN/zone",
+   "exam_tip": "โจทย์ guest access → segmentation"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-001",
+  "domain": 5,
+  "subtopic": "Data Handling",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "Data masking is MOST useful for:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Showing partial card numbers in support screens and test data"
+   },
+   {
+    "id": "o2",
+    "text": "Encrypting backups"
+   },
+   {
+    "id": "o3",
+    "text": "Destroying SSD media"
+   },
+   {
+    "id": "o4",
+    "text": "Compressing log files"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "data-masking"
+  ],
+  "explain_th": {
+   "correct_reason": "masking ปิดค่าบางส่วน (XXXX-1234) ใช้แสดงผลโดยไม่เปิดเผยเต็มจำนวน และทำชุดข้อมูลทดสอบ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — use case หลักของ masking",
+    "o2": "ผิด — การเข้ารหัส backup เป็นคนละเรื่อง",
+    "o3": "ผิด — นั่นคือ media destruction",
+    "o4": "ผิด — ไม่เกี่ยว"
+   },
+   "key_takeaway": "Masking = ซ่อนค่าบางส่วน · Tokenization = แทนค่าทั้งก้อน",
+   "exam_tip": "คำถาม 'แสดงบางส่วน' → masking"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-002",
+  "domain": 5,
+  "subtopic": "Data Handling",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A company must dispose of 500 retired laptops containing PII. Which disposal method is appropriate for NIST media sanitization?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Cryptographic erase or multi-pass overwrite + verification; for failed drives, physical destruction"
+   },
+   {
+    "id": "o2",
+    "text": "Delete the files and sell on the secondary market"
+   },
+   {
+    "id": "o3",
+    "text": "Quick format"
+   },
+   {
+    "id": "o4",
+    "text": "Donate without wiping"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "sanitization",
+   "media"
+  ],
+  "explain_th": {
+   "correct_reason": "การลบไฟล์/format ยังกู้ได้ — ต้อง cryptographic erase/overwrite + verify หรือทำลายทางกายภาพสำหรับไดรฟ์ที่ล้างไม่ผ่าน",
+   "option_explanations": {
+    "o1": "ถูกต้อง — มาตรฐาน sanitization",
+    "o2": "ผิด — ข้อมูลกู้ได้ เสี่ยงรั่ว",
+    "o3": "ผิด — quick format ไม่ลบข้อมูลจริง",
+    "o4": "ผิด — ละเมิดหน้าที่ป้องกันข้อมูล"
+   },
+   "key_takeaway": "Sanitize = overwrite/erase + verify · ทำไม่ได้ → destroy",
+   "exam_tip": "โจทย์ทิ้งอุปกรณ์ → sanitization/destruction ไม่ใช่ delete"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-003",
+  "domain": 5,
+  "subtopic": "Cryptography",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "AES is a:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Symmetric block cipher"
+   },
+   {
+    "id": "o2",
+    "text": "Asymmetric encryption algorithm"
+   },
+   {
+    "id": "o3",
+    "text": "Hash function"
+   },
+   {
+    "id": "o4",
+    "text": "Digital signature scheme"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "aes",
+   "symmetric"
+  ],
+  "explain_th": {
+   "correct_reason": "AES (Advanced Encryption Standard) เป็น symmetric block cipher — คีย์เดียวกันทั้งเข้ารหัสและถอด",
+   "option_explanations": {
+    "o1": "ถูกต้อง — symmetric block",
+    "o2": "ผิด — นั่นคือ RSA/ECC",
+    "o3": "ผิด — นั่นคือ SHA-256",
+    "o4": "ผิด — นั่นคือ RSA-PSSA/ECDSA"
+   },
+   "key_takeaway": "AES = symmetric · RSA/ECC = asymmetric · SHA-256 = hash",
+   "exam_tip": "จำสามตัวหลัก"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-004",
+  "domain": 5,
+  "subtopic": "Cryptography",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Two offices need to exchange encrypted files over the Internet. Using asymmetric crypto, how do they establish a shared symmetric key efficiently?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Generate a random symmetric session key and encrypt it with the recipient's public key"
+   },
+   {
+    "id": "o2",
+    "text": "Encrypt the whole file with the sender's private key"
+   },
+   {
+    "id": "o3",
+    "text": "Share the symmetric key by email in cleartext"
+   },
+   {
+    "id": "o4",
+    "text": "Use hashing to derive the key"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "crypto",
+   "hybrid"
+  ],
+  "explain_th": {
+   "correct_reason": "hybrid encryption — สร้าง session key สด ๆ แล้วส่งโดยเข้ารหัสด้วย public key ของผู้รับ (เร็ว + ปลอดภัย) — นี่คือแบบที่ TLS ทำ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — hybrid encryption",
+    "o2": "ผิด — เอา private key ไปเข้ารหัสทั้งไฟล์ไม่ใช่การแลกคีย์",
+    "o3": "ผิด — ส่งคีย์ cleartext คือรั่วทันที",
+    "o4": "ผิด — hash ไม่สร้าง shared key"
+   },
+   "key_takeaway": "Hybrid = asymmetric wraps a symmetric session key",
+   "exam_tip": "วิธี 'ส่งคีย์ยังไง' → public key เข้ารหัสคีย์ลับ"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-005",
+  "domain": 5,
+  "subtopic": "Cryptography",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A developer stores user passwords with SHA-256 unsalted. What is the BEST improvement?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Use a slow password hashing function with per-user salt (bcrypt/Argon2)"
+   },
+   {
+    "id": "o2",
+    "text": "Encrypt the hashes with AES"
+   },
+   {
+    "id": "o3",
+    "text": "Base64-encode the SHA-256 output"
+   },
+   {
+    "id": "o4",
+    "text": "Store passwords in plain text for debugging"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "crypto",
+   "password-storage"
+  ],
+  "explain_th": {
+   "correct_reason": "unsalted SHA-256 โดน rainbow table ได้ง่าย — ต้องใส่ salt เฉพาะต่อผู้ใช้ + ฟังก์ชันช้า (bcrypt/Argon2/PBKDF2) เพื่อให้ brute force แพง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — salt + slow KDF",
+    "o2": "ผิด — การเข้ารหัสไม่ใช่ทางแก้ปัญหารหัสผ่านและสร้าง key management ใหม่",
+    "o3": "ผิด — Base64 ไม่ใช่ความปลอดภัย",
+    "o4": "ผิด — ผิดวินัยแรงมาก"
+   },
+   "key_takeaway": "Passwords = salt + slow KDF (never plain/fast hash)",
+   "exam_tip": "คำว่า 'unsalted fast hash' → คำตอบ slow KDF + salt"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-006",
+  "domain": 5,
+  "subtopic": "Operations",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Your SOC sees 10,000 alerts/day, most false positives, and analysts miss a real intrusion. What technique reduces noise while preserving signal?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Tune SIEM correlation rules and prioritize by impact/urgency (triage)"
+   },
+   {
+    "id": "o2",
+    "text": "Turn off all alerting"
+   },
+   {
+    "id": "o3",
+    "text": "Hire 100 analysts immediately"
+   },
+   {
+    "id": "o4",
+    "text": "Only keep alerts marked critical by default"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "siem",
+   "triage"
+  ],
+  "explain_th": {
+   "correct_reason": "triage = จัดลำดับ alert ตาม impact/urgency + ปรับ correlation rule เพื่อลด noise — ให้คนทำงานกับสิ่งที่สำคัญก่อน",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ปรับ rules + triage",
+    "o2": "ผิด — ปิด alert ทิ้งสัญญาณจริงด้วย",
+    "o3": "ผิด — ขยายคนไม่แก้ปัญหา rule แย่",
+    "o4": "ผิด — 'critical' default อาจตัดสัญญาณจริงออก"
+   },
+   "key_takeaway": "Alert fatigue → tune rules + triage by impact",
+   "exam_tip": "โจทย์ false positive ล้น → ปรับ SIEM/triage"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-007",
+  "domain": 5,
+  "subtopic": "Operations",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "Why must log source clocks be synchronized (NTP)?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "So events from different systems can be correlated in a single timeline"
+   },
+   {
+    "id": "o2",
+    "text": "To comply with export regulations"
+   },
+   {
+    "id": "o3",
+    "text": "To save disk space"
+   },
+   {
+    "id": "o4",
+    "text": "To make reports look professional"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "logging",
+   "ntp"
+  ],
+  "explain_th": {
+   "correct_reason": "correlation ของ SIEM อาศัยเวลาร่วม — นาฬิกาต่างกันนาที การเรียงลำดับเหตุการณ์จะพัง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — NTP = เวลาเดียวกันทุกเครื่อง",
+    "o2": "ผิด — ไม่ใช่เหตุผลหลัก",
+    "o3": "ผิด — เก็บได้แค่ลบเวลา ไม่เกี่ยว",
+    "o4": "ผิด — ไม่ใช่เป้าหมาย"
+   },
+   "key_takeaway": "NTP = forensic timeline accuracy",
+   "exam_tip": "log + เวลา → NTP"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-008",
+  "domain": 5,
+  "subtopic": "Threat Actors",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "A hacktivist group defaces your website to protest a policy. Their motivation is primarily:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Ideological/political"
+   },
+   {
+    "id": "o2",
+    "text": "Financial gain"
+   },
+   {
+    "id": "o3",
+    "text": "Espionage"
+   },
+   {
+    "id": "o4",
+    "text": "To test skills only"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "threat-actors"
+  ],
+  "explain_th": {
+   "correct_reason": "hacktivist = ขับเคลื่อนด้วยอุดมการณ์/การเมือง",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ideological",
+    "o2": "ผิด — นั่นคือ cybercriminal",
+    "o3": "ผิด — นั่นคือ nation-state",
+    "o4": "ผิด — นั่นคือ script kiddie"
+   },
+   "key_takeaway": "Hacktivist=ideology · Criminal=money · Nation-state=espionage · Insider=mixed",
+   "exam_tip": "จับ motivation จากบริบท"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-009",
+  "domain": 5,
+  "subtopic": "Threat Actors",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "What does MITRE ATT&CK catalog?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Real adversary tactics, techniques, and procedures (TTPs)"
+   },
+   {
+    "id": "o2",
+    "text": "Known CVE severities"
+   },
+   {
+    "id": "o3",
+    "text": "Company org charts"
+   },
+   {
+    "id": "o4",
+    "text": "Firewalls by vendor"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "mitre-attack",
+   "cti"
+  ],
+  "explain_th": {
+   "correct_reason": "ATT&CK = ฐานความรู้ TTP จากการโจมตีจริง ใช้ map detection coverage และ threat hunting",
+   "option_explanations": {
+    "o1": "ถูกต้อง — TTPs จากของจริง",
+    "o2": "ผิด — CVSS/NVD ทำหน้าที่นั้น",
+    "o3": "ผิด — ไม่เกี่ยว",
+    "o4": "ผิด — ไม่ใช่ vendor list"
+   },
+   "key_takeaway": "ATT&CK = adversary TTP knowledge base",
+   "exam_tip": "เห็น 'framework ของ tactics/techniques' → ATT&CK"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-010",
+  "domain": 5,
+  "subtopic": "Threat Actors",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "Your IR team wants to prioritize intel feeds. Which intelligence is MOST actionable for blocking Monday's attack?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Tactical intel — IOCs like hashes/IPs for immediate blocking"
+   },
+   {
+    "id": "o2",
+    "text": "Strategic intel — annual geopolitical risk trends"
+   },
+   {
+    "id": "o3",
+    "text": "Operational intel — the enemy's long-term campaign goals"
+   },
+   {
+    "id": "o4",
+    "text": "Historical case studies from 2015"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "cti"
+  ],
+  "explain_th": {
+   "correct_reason": "tactical CTI (IOCs) คือข้อมูลที่นำไปบล็อก/ตรวจจับได้ทันที — strategic ใช้วางแผน ไม่ใช่จับมือทำ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — tactical = IOC = ใช้บล็อก",
+    "o2": "ผิด — strategic เป็นระดับบริหาร",
+    "o3": "ผิด — operational เป็นระดับปฏิบัติการรณรงค์",
+    "o4": "ผิด — เก่าเกินไป"
+   },
+   "key_takeaway": "Tactical = IOC (block now) · Operational = campaign · Strategic = long-term risk",
+   "exam_tip": "โจทย์ 'เอาไปบล็อกทันที' → tactical"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-011",
+  "domain": 5,
+  "subtopic": "Incident Response",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "During a ransomware incident, staff notice files encrypting. What is the FIRST step?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Ensure human safety, then isolate affected systems (containment)"
+   },
+   {
+    "id": "o2",
+    "text": "Pay the ransom immediately"
+   },
+   {
+    "id": "o3",
+    "text": "Wipe all systems to eradicate"
+   },
+   {
+    "id": "o4",
+    "text": "Wait until Monday to call IT"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "incident-response"
+  ],
+  "explain_th": {
+   "correct_reason": "ชีวิตคนมาก่อนเสมอ → จากนั้น containment: แยกเครื่องที่โดนเพื่อหยุดการแพร่ ก่อน eradication/recovery",
+   "option_explanations": {
+    "o1": "ถูกต้อง — life safety → containment",
+    "o2": "ผิด — ไม่ควรจ่ายทันทีและไม่ใช่ขั้นตอนแรก",
+    "o3": "ผิด — ทำลายหลักฐานและข้าม containment",
+    "o4": "ผิด — ช้าเกินไป"
+   },
+   "key_takeaway": "IR order: life safety → contain → eradicate → recover → learn",
+   "exam_tip": "โจทย์ IR ขั้นแรก → ชีวิตคน/ความปลอดภัย แล้วค่อยกักกัน"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-012",
+  "domain": 5,
+  "subtopic": "Incident Response",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Evidence for a potential lawsuit must be collected from a compromised server. What MUST the IR team maintain?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Chain of custody documentation"
+   },
+   {
+    "id": "o2",
+    "text": "A blog post with screenshots"
+   },
+   {
+    "id": "o3",
+    "text": "Encrypted archives of deleted logs"
+   },
+   {
+    "id": "o4",
+    "text": "The original power cable"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "chain-of-custody",
+   "ir"
+  ],
+  "explain_th": {
+   "correct_reason": "พยานหลักฐานใช้ในชั้นศาลได้ต้องพิสูจน์ว่าไม่ถูกแตะต้อง/ปลอมแปลง — chain of custody บันทึกว่าใครแตะอะไรเมื่อไร",
+   "option_explanations": {
+    "o1": "ถูกต้อง — chain of custody คือข้อบังคับทางกฎหมาย",
+    "o2": "ผิด — โพสต์สาธารณะทำลายคดี",
+    "o3": "ผิด — ลบ log คือการทำลายหลักฐาน",
+    "o4": "ผิด — ไม่เกี่ยว"
+   },
+   "key_takeaway": "Evidence + legal → chain of custody always",
+   "exam_tip": "โจทย์ 'หลักฐานใช้ในศาล' → chain of custody"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-013",
+  "domain": 5,
+  "subtopic": "Incident Response",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "Post-incident, the team writes what happened and what to fix. Which IR phase is this?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Lessons learned (post-incident review)"
+   },
+   {
+    "id": "o2",
+    "text": "Detection and analysis"
+   },
+   {
+    "id": "o3",
+    "text": "Containment"
+   },
+   {
+    "id": "o4",
+    "text": "Eradication"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "incident-response",
+   "lessons-learned"
+  ],
+  "explain_th": {
+   "correct_reason": "การถอดบทเรียนหลังเหตุคือขั้นตอน lessons learned — ปิด loop ให้ดีขึ้นครั้งหน้า",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ขั้นสุดท้ายของ IR",
+    "o2": "ผิด — นั่นคือขั้นระหว่าง",
+    "o3": "ผิด — นั่นคือตัดการแพร่",
+    "o4": "ผิด — นั่นคือกำจัดถาวร"
+   },
+   "key_takeaway": "IR doesn't end at recovery — lessons learned completes it",
+   "exam_tip": "ถาม 'หลังจบเหตุทำอะไร' → lessons learned"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-014",
+  "domain": 5,
+  "subtopic": "Assets",
+  "difficulty": "easy",
+  "scenario": false,
+  "stem": "EOL (End of Life) software should be:",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Replaced or isolated because it no longer receives security patches"
+   },
+   {
+    "id": "o2",
+    "text": "Kept forever for stability"
+   },
+   {
+    "id": "o3",
+    "text": "Given to the new intern to manage"
+   },
+   {
+    "id": "o4",
+    "text": "Published as open source"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "eol",
+   "asset-lifecycle"
+  ],
+  "explain_th": {
+   "correct_reason": "EOL = ผู้ผลิตไม่แพตช์แล้ว — ช่องโหว่ค้างตลอดไป ต้องเปลี่ยนหรือแยกโซน",
+   "option_explanations": {
+    "o1": "ถูกต้อง — เสี่ยงสูงถ้าใช้ต่อ",
+    "o2": "ผิด — stability แลกด้วยความปลอดภัยไม่ได้",
+    "o3": "ผิด — ไม่ใช่ทางแก้",
+    "o4": "ผิด — ไม่มีความหมาย"
+   },
+   "key_takeaway": "No patches = EOL = replace or isolate",
+   "exam_tip": "EOL/EOS → คำตอบเรื่องเสี่ยงแพตช์"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-015",
+  "domain": 5,
+  "subtopic": "Assets",
+  "difficulty": "medium",
+  "scenario": true,
+  "stem": "A production change is deployed Friday night without approval or rollback plan and causes an outage Monday. Which process failed?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Change management"
+   },
+   {
+    "id": "o2",
+    "text": "Incident response"
+   },
+   {
+    "id": "o3",
+    "text": "Data classification"
+   },
+   {
+    "id": "o4",
+    "text": "Backup verification"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "change-management"
+  ],
+  "explain_th": {
+   "correct_reason": "change management บังคับให้อนุมัติ ทดสอบ มีแผน rollback — สิ่งที่ขาดหายไปทุกข้อ",
+   "option_explanations": {
+    "o1": "ถูกต้อง — change control คือคำตอบ",
+    "o2": "ผิด — IR เริ่มหลังเกิดเหตุ ไม่ใช่ป้องกัน",
+    "o3": "ผิด — ไม่เกี่ยวกับ classification",
+    "o4": "ผิด — การกู้คืนสำรองาจะช่วยแต่อุบัติเหตุเกิดจากการ deploy"
+   },
+   "key_takeaway": "Change management = approval + test + rollback",
+   "exam_tip": "โจทย์ deploy โดยไม่อนุมัติ → change management"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-016",
+  "domain": 5,
+  "subtopic": "Testing",
+  "difficulty": "medium",
+  "scenario": false,
+  "stem": "Blue team vs red team — what do they do?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Blue defends/operates; red simulates adversaries"
+   },
+   {
+    "id": "o2",
+    "text": "Blue attacks; red defends"
+   },
+   {
+    "id": "o3",
+    "text": "Blue audits; red does marketing"
+   },
+   {
+    "id": "o4",
+    "text": "Both defend; purple = customers"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "blue-team",
+   "red-team"
+  ],
+  "explain_th": {
+   "correct_reason": "blue = ป้องกัน/ตอบสนอง (SOC) · red = จำลองผู้โจมตี · purple = ทั้งคู่ทำงานร่วมกันพัฒนา",
+   "option_explanations": {
+    "o1": "ถูกต้อง — ทิศทางที่ถูก",
+    "o2": "ผิด — สลับ",
+    "o3": "ผิด — ไม่ใช่",
+    "o4": "ผิด — purple คือการผสม ไม่ใช่ลูกค้า"
+   },
+   "key_takeaway": "Blue = defend · Red = attack · Purple = collaborate",
+   "exam_tip": "จำทิศทางทีม"
+  },
+  "source": "new"
+ },
+ {
+  "id": "CC-NEW-D5-017",
+  "domain": 5,
+  "subtopic": "Testing",
+  "difficulty": "hard",
+  "scenario": true,
+  "stem": "A new customer-facing app is launching next quarter. Which testing should happen BEFORE exposure to the internet?",
+  "options": [
+   {
+    "id": "o1",
+    "text": "Threat modeling during design plus SAST during build, and DAST/vuln scanning before release"
+   },
+   {
+    "id": "o2",
+    "text": "Only a penetration test after launch"
+   },
+   {
+    "id": "o3",
+    "text": "Physical penetration test of the office"
+   },
+   {
+    "id": "o4",
+    "text": "No testing — speed beats security"
+   }
+  ],
+  "answer": [
+   "o1"
+  ],
+  "tags": [
+   "sast",
+   "dast",
+   "threat-modeling"
+  ],
+  "explain_th": {
+   "correct_reason": "shift-left: threat modeling ตั้งแต่ design → SAST ตอนเขียนโค้ด → DAST/scan ก่อนขึ้น production — ถูกและเร็วที่สุด",
+   "option_explanations": {
+    "o1": "ถูกต้อง — หลายชั้นตาม SDL",
+    "o2": "ผิด — หลังออกสู่สาธารณะสายเกินไป",
+    "o3": "ผิด — office pen test ไม่ทดสอบแอป",
+    "o4": "ผิด — ขัดกับ risk management"
+   },
+   "key_takeaway": "Shift left: model → SAST → DAST/scan → release",
+   "exam_tip": "'ก่อนขึ้นอินเทอร์เน็ต' → threat modeling + SAST/DAST"
+  },
+  "source": "new"
+ }
+]

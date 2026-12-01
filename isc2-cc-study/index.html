@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="เว็บเตรียมสอบ ISC2 Certified in Cybersecurity (CC) ภาษาไทย ฉบับ Exam Outline 2026-09-01 — เนื้อหาครบทุก sub-domain, flashcards, quiz, mock exam, glossary, cheat sheet ใช้งานออฟไลน์ได้">
+<title>ISC2 CC Study — เอกสารเตรียมสอบ ISC2 Certified in Cybersecurity (CC)</title>
+<script>
+/* Set theme before first paint to avoid FOUC */
+try {
+  var t = localStorage.getItem('isc2cc.v1.theme');
+  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+} catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="topbar">
+  <button class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar" aria-label="เปิด/ปิดเมนูสารบัญ">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>เมนู</span>
+  </button>
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">CC</span> ISC2 CC Study</a>
+  <span class="spacer"></span>
+  <button class="icon-btn" data-search-open aria-expanded="false" aria-label="ค้นหาทั่วเว็บ (Ctrl+K)">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span class="theme-label" aria-hidden="true">ค้นหา (Ctrl+K)</span>
+  </button>
+  <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="สลับโหมดมืด/สว่าง">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    <span class="theme-label">โหมดมืด</span>
+  </button>
+</header>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="ค้นหาทั่วเว็บ">
+  <div class="search-panel">
+    <input type="search" placeholder="พิมพ์คำที่จะค้นหา… (Esc เพื่อปิด)" aria-label="ค้นหาทั่วเว็บ" autocomplete="off">
+    <div class="search-results" role="listbox" aria-label="ผลการค้นหา"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="สารบัญ">
+    <h2>สารบัญหน้าแรก</h2>
+    <ul>
+      <li><a href="#exam-overview">ภาพรวมข้อสอบ</a></li>
+      <li><a href="#domain-weights">น้ำหนัก 5 โดเมน</a></li>
+      <li><a href="#study-plan">แผนอ่าน 4 สัปดาห์</a></li>
+      <li><a href="#overall-progress">ความคืบหน้าของคุณ</a></li>
+      <li><a href="#domains">เนื้อหาตามโดเมน</a></li>
+      <li><a href="#tools">เครื่องมือฝึกทำข้อสอบ</a></li>
+      <li><a href="#ai-in-cc">AI ใน outline ปี 2026</a></li>
+      <li><a href="reference/references.html">แหล่งอ้างอิง</a></li>
+    </ul>
+    <div class="domain-progress" data-progress-total>
+      <div class="progress-label"><span>ความคืบหน้าโดยรวม</span><span class="progress-count">0/26 หัวข้อ (0%)</span></div>
+      <div class="progressbar" role="progressbar" aria-label="ความคืบหน้าโดยรวม"><span></span></div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <span aria-current="page">หน้าแรก</span>
+    </nav>
+
+    <h1>เอกสารเตรียมสอบ ISC2 Certified in Cybersecurity (CC)</h1>
+    <p class="lead">เตรียมสอบ CC ด้วยภาษาไทยแบบละเอียด อ้างอิง <strong>CC Exam Outline ฉบับ Effective 1 กันยายน 2026</strong> สำหรับผู้เริ่มต้นที่ยังไม่มีพื้นฐานด้าน security โดยเฉพาะ — อธิบายทุกแนวคิดจากง่ายไปยาก พร้อมตัวอย่างจริง ตารางเปรียบเทียบ ข้อควรระวัง และข้อสอบฝึกหัดแบบเดียวกับข้อสอบจริง</p>
+
+    <section class="content-block" id="exam-overview" data-section-id="exam-overview">
+      <h2>📋 ภาพรวมข้อสอบ (ข้อมูลทางการ — ตรวจสอบเมื่อ 2026-11-20)</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th scope="row">ประเภทข้อสอบ</th><td>Computerized Adaptive Testing (CAT) — ข้อสอบปรับความยากตามคำตอบของผู้สอบ</td></tr>
+            <tr><th scope="row">ความยาวเวลา</th><td>2 ชั่วโมง</td></tr>
+            <tr><th scope="row">จำนวนข้อ</th><td>100–125 ข้อ</td></tr>
+            <tr><th scope="row">รูปแบบ item</th><td>Multiple choice และ advanced item types</td></tr>
+            <tr><th scope="row">คะแนนผ่าน</th><td>700 จาก 1000 คะแนน</td></tr>
+            <tr><th scope="row">ภาษา</th><td>English · Simplified Chinese · Japanese · German · Spanish (Modern)</td></tr>
+            <tr><th scope="row">สถานที่สอบ</th><td>Pearson VUE Testing Center</td></tr>
+            <tr><th scope="row">Accreditation</th><td>ANAB ISO/IEC 17024 · DoD approved (U.S. DoDM 8140.03)</td></tr>
+            <tr><th scope="row">ข้อกำหนดผู้สมัคร</th><td>ไม่มี — ไม่ต้องมีประสบการณ์ cybersecurity หรือวุฒิการศึกษา แนะนำมีพื้นฐาน IT เบื้องต้น</td></tr>
+            <tr><th scope="row">ตัวเลือกการซื้อ</th><td>exam-only (1 ครั้ง, ช่วงสอบ 365 วัน) · Peace of Mind (2 ครั้ง, 180 วัน) · training bundles</td></tr>
+            <tr><th scope="row">Retake policy</th><td>สอบครั้งที่ 1 → รอ 30 วัน · ครั้งที่ 2 → 60 วัน · ครั้งที่ 3+ → 90 วัน · สูงสุด 4 ครั้งต่อ 12 เดือน</td></tr>
+            <tr><th scope="row">ค่าสอบ</th><td><strong>$199 USD</strong> (Americas / APAC / MEA) · €191.04 (EMEA) · £161.19 (UK) — ตรวจสอบ ณ 2026-11-20 ที่ isc2.org/register-for-exam/isc2-exam-pricing<br><em>Reschedule $50 · Cancellation $100 · ใช้ภายใน 365 วัน</em></td></tr>
+            <tr><th scope="row">CPE / AMF</th><td><strong>45 CPE (Group A) ต่อ 3 ปี</strong> (แนะนำ 15 ปี/ปี) · <strong>AMF $50/ปี</strong> สำหรับผู้ถือ CC เท่านั้น (ISC2 FAQ + amfs-overview, 2026-11-20)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead" style="font-size:.9rem">คะแนนจำลองในเว็บนี้ (เครื่องมือ Mock Exam) เป็น <strong>ค่าประมาณเท่านั้น</strong> ไม่ใช่คะแนนทางการ และไม่ใช่การจำลอง CAT จริง</p>
+    </section>
+
+    <section class="content-block" id="domain-weights" data-section-id="domain-weights">
+      <h2>📊 น้ำหนัก 5 โดเมน (Effective 2026-09-01)</h2>
+      <div class="chart-row">
+        <svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="กราฟโดนัทแสดงสัดส่วนน้ำหนักคะแนนของ 5 โดเมน">
+          <g transform="rotate(-90 100 100)" fill="none" stroke-width="30">
+            <circle cx="100" cy="100" r="70" stroke="var(--d1)" stroke-dasharray="105.56 439.82" stroke-dashoffset="0"></circle>
+            <circle cx="100" cy="100" r="70" stroke="var(--d2)" stroke-dasharray="76.09 439.82" stroke-dashoffset="-105.56"></circle>
+            <circle cx="100" cy="100" r="70" stroke="var(--d3)" stroke-dasharray="87.96 439.82" stroke-dashoffset="-181.65"></circle>
+            <circle cx="100" cy="100" r="70" stroke="var(--d4)" stroke-dasharray="93.68 439.82" stroke-dashoffset="-269.61"></circle>
+            <circle cx="100" cy="100" r="70" stroke="var(--d5)" stroke-dasharray="76.09 439.82" stroke-dashoffset="-363.29"></circle>
+          </g>
+          <text x="100" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="var(--text)">100</text>
+          <text x="100" y="114" text-anchor="middle" font-size="8.5" fill="var(--muted)">ข้อ (ประมาณ)</text>
+        </svg>
+        <ul class="chart-legend">
+          <li><span class="swatch" style="background:var(--d1)"></span>Domain 1 Security Principles — <strong>24%</strong> (~24 ข้อ)</li>
+          <li><span class="swatch" style="background:var(--d2)"></span>Domain 2 Security Governance — <strong>17.3%</strong> (~17 ข้อ)</li>
+          <li><span class="swatch" style="background:var(--d3)"></span>Domain 3 Identity And Access Management (IAM) Concepts — <strong>20%</strong> (20 ข้อ)</li>
+          <li><span class="swatch" style="background:var(--d4)"></span>Domain 4 Networking and Cloud Security Concepts — <strong>21.3%</strong> (~22 ข้อ)</li>
+          <li><span class="swatch" style="background:var(--d5)"></span>Domain 5 Security Operations and Incident Response — <strong>17.3%</strong> (~17 ข้อ)</li>
+        </ul>
+      </div>
+      <div class="callout tip"><div class="callout-title">Tip — จัดสรรเวลาอ่านตามน้ำหนัก</div>
+        โดเมน 1 + 4 รวมกันเกือบครึ่งหนึ่งของข้อสอบ (45.3%) — ถ้าเวลาจำกัด ให้เริ่มจากสองโดเมนนี้ก่อน แต่ห้ามทิ้งโดเมน 2 และ 5 (โดเมนละ 17.3%) เพราะรวมกันก็เป็น 1/3 ของข้อสอบแล้ว</div>
+    </section>
+
+    <section class="content-block" id="study-plan" data-section-id="study-plan">
+      <h2>🗓️ แผนอ่าน 4 สัปดาห์</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>สัปดาห์</th><th>เป้าหมาย</th><th>งานที่ต้องทำ</th><th>เกณฑ์ผ่านสัปดาห์</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Domain 1 Security Principles (24%) + Domain 2 Security Governance (17.3%)</td><td>อ่านครบทุกหัวข้อ → ติ๊ก “อ่านจบแล้ว” → ทำ Quiz โดเมน 1–2 → ทบทวนข้อผิด</td><td>Quiz โดเมน 1–2 ≥ 80% และติ๊กครบทุกหัวข้อ</td></tr>
+            <tr><td>2</td><td>Domain 3 IAM Concepts (20%)</td><td>อ่านครบ → Flashcards โดเมน 3 → Quiz โดเมน 3 → ทบทวนคำที่ยังไม่แน่ใจ</td><td>Quiz โดเมน 3 ≥ 80%</td></tr>
+            <tr><td>3</td><td>Domain 4 Networking and Cloud Security (21.3%)</td><td>อ่านครบ → วาดตาราง ports/protocols จากความจำ → Quiz โดเมน 4</td><td>Quiz โดเมน 4 ≥ 80% · จำ ports หลักได้ 10 ตัวขึ้นไป</td></tr>
+            <tr><td>4</td><td>Domain 5 Security Operations and IR (17.3%) + ทบทวนรวม</td><td>อ่านครบ → Mock Exam เต็ม 100 ข้อ (จับเวลา 2 ชม.) → ทบทวนเฉพาะข้อที่ผิด → อ่าน Cheat Sheet ก่อนวันสอบ</td><td>Mock Exam ≥ 700/1000 (ค่าประมาณ) 2 ครั้งติดกัน</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout remember"><div class="callout-title">Remember</div>
+        ความเข้าใจ “ทำไม” สำคัญกว่าการจำ “อะไร” — ข้อสอบ CC เน้นการตัดสินใจแบบ ISC2 (BEST / FIRST / MOST) มากกว่าการท่องจำข้อเท็จจริง</div>
+    </section>
+
+    <section class="content-block" id="overall-progress" data-section-id="overall-progress">
+      <h2>✅ ความคืบหน้าของคุณ</h2>
+      <p>ติ๊ก “อ่านจบแล้ว” ท้ายแต่ละหัวข้อในหน้าโดเมน — ระบบจะบันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้ (localStorage)</p>
+      <div data-progress-total>
+        <div class="progress-label"><span>ดำเนินการโดยรวม</span><span class="progress-count">0/26 หัวข้อ (0%)</span></div>
+        <div class="progressbar" role="progressbar" aria-label="ความคืบหน้าโดยรวม"><span></span></div>
+      </div>
+      <div class="card-grid" style="margin-top:.75rem">
+        <div class="domain-progress" data-progress-domain="1"><div class="progress-label"><span>D1 Security Principles</span><span class="progress-count">0/6</span></div><div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 1"><span></span></div></div>
+        <div class="domain-progress" data-progress-domain="2"><div class="progress-label"><span>D2 Security Governance</span><span class="progress-count">0/5</span></div><div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 2"><span></span></div></div>
+        <div class="domain-progress" data-progress-domain="3"><div class="progress-label"><span>D3 IAM Concepts</span><span class="progress-count">0/3</span></div><div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 3"><span></span></div></div>
+        <div class="domain-progress" data-progress-domain="4"><div class="progress-label"><span>D4 Networking &amp; Cloud</span><span class="progress-count">0/6</span></div><div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 4"><span></span></div></div>
+        <div class="domain-progress" data-progress-domain="5"><div class="progress-label"><span>D5 Security Operations &amp; IR</span><span class="progress-count">0/6</span></div><div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 5"><span></span></div></div>
+      </div>
+    </section>
+
+    <section class="content-block" id="domains" data-section-id="domains">
+      <h2>📚 เนื้อหาตามโดเมน</h2>
+      <div class="card-grid">
+        <a class="card" href="domains/domain1.html"><h3>Domain 1 <span class="badge domain-1">24%</span></h3><p>Security Principles — CIA, risk management, governance, controls, ethics</p></a>
+        <a class="card" href="domains/domain2.html"><h3>Domain 2 <span class="badge domain-2">17.3%</span></h3><p>Security Governance — GRC, BC/DR, awareness, metrics</p></a>
+        <a class="card" href="domains/domain3.html"><h3>Domain 3 <span class="badge domain-3">20%</span></h3><p>Identity And Access Management — lifecycle, PoLP, SoD, access models</p></a>
+        <a class="card" href="domains/domain4.html"><h3>Domain 4 <span class="badge domain-4">21.3%</span></h3><p>Networking and Cloud Security — OSI, firewalls, segmentation, cloud</p></a>
+        <a class="card" href="domains/domain5.html"><h3>Domain 5 <span class="badge domain-5">17.3%</span></h3><p>Security Operations and Incident Response — crypto, SIEM, IR, testing</p></a>
+      </div>
+    </section>
+
+    <section class="content-block" id="tools" data-section-id="tools">
+      <h2>🧰 เครื่องมือฝึกทำข้อสอบ</h2>
+      <div class="card-grid">
+        <a class="card" href="tools/mock-exam.html"><h3>Mock Exam</h3><p>100 ข้อ 2 ชั่วโมง สุ่มตามน้ำหนักโดเมน พร้อมเฉลยและวิเคราะห์จุดอ่อน</p></a>
+        <a class="card" href="tools/quiz.html"><h3>Quiz รายโดเมน</h3><p>เฉลยทันทีพร้อมคำอธิบายว่าทำไมถูกและทำไมตัวเลือกอื่นผิด</p></a>
+        <a class="card" href="tools/flashcards.html"><h3>Flashcards</h3><p>≥200 ใบ พลิกการ์ด กรองตามโดเมน ทบทวนเฉพาะที่ยังไม่แน่ใจ</p></a>
+        <a class="card" href="tools/glossary.html"><h3>Glossary A–Z</h3><p>≥150 คำ ค้นหาได้ + hover ดูความหมายในเนื้อหา</p></a>
+        <a class="card" href="tools/cheatsheet.html"><h3>Cheat Sheet</h3><p>สรุป 1–2 หน้า พิมพ์ได้ ตัวเลขสำคัญและ mnemonic</p></a>
+        <a class="card" href="reference/references.html"><h3>แหล่งอ้างอิง</h3><p>ลิงก์ทางการ ISC2 ทั้งหมด พร้อมวันที่ตรวจสอบ</p></a>
+      </div>
+    </section>
+
+    <section class="content-block" id="ai-in-cc" data-section-id="ai-in-cc">
+      <h2>🤖 AI ใน CC Exam Outline ปี 2026</h2>
+      <p>outline ฉบับใหม่ <strong>ไม่มีโดเมน AI แยก</strong> แต่ฝัง AI ไว้ในทุกโดเมน — สิ่งที่ผู้สอบต้องเข้าใจคร่าว ๆ ก่อนเริ่มอ่านเนื้อหา:</p>
+      <ul>
+        <li><strong>D1</strong> AI ส่งผลต่อ CIA triad และ non-repudiation อย่างไร (เช่น AI สร้าง/ปลอมแปลงเนื้อหา ทำให้ยืนยันความถูกต้องของข้อมูลยากขึ้น)</li>
+        <li><strong>D2</strong> AI กับ BC/DR — model drift และการพึ่งพา AI เป็นความเสี่ยงด้านความต่อเนื่องที่ต้องอยู่ในแผน</li>
+        <li><strong>D3</strong> AI bots / service accounts ภายใต้ identity lifecycle และ least privilege; MFA ที่ตรวจจับ anomaly เช่น impossible travel</li>
+        <li><strong>D4</strong> AI-aware network monitoring, การแยก segmentation ของ AI development environment, shared responsibility ของ AI workloads บน cloud</li>
+        <li><strong>D5</strong> AI ใน SIEM และ alert triage; data handling สำหรับ public AI services; AI assets ใน asset lifecycle; red/blue/purple team ตรวจสอบ AI controls</li>
+      </ul>
+      <div class="callout def"><div class="callout-title">Definition — ทำไมต้องสนใจ</div>
+        outline 2026 ระบุเป้าหมายคือให้ผู้สอบระดับเริ่มต้น “มองเห็น AI assets ในองค์กร, รู้เท่าทันภัยคุกคามอัตโนมัติ และสนับสนุน governance framework ได้” — กล่าวคือเน้นความเข้าใจระดับความเสี่ยงและการควบคุม ไม่ใช่การสร้างโมเดล AI</div>
+    </section>
+  </main>
+</div>
+
+<footer class="disclaimer-footer">
+  <p><strong>Disclaimer:</strong> เว็บไซต์นี้เป็นสื่อการเรียนแบบไม่เป็นทางการ (Unofficial practice material) <strong>ไม่ใช่เอกสารทางการของ ISC2</strong> และไม่รับประกันผลการสอบ — ISC2 CC® เป็นเครื่องหมายการค้าของ International Information System Security Certification Consortium, Inc.</p>
+  <p>ข้อมูลข้อสอบบนหน้านี้ตรวจสอบกับแหล่งทางการล่าสุดเมื่อ 2026-11-20 · <a href="reference/references.html">แหล่งอ้างอิง</a> · outline อ้างอิง: <a href="reference/CC_Exam_Outline_2026-09-01.pdf">CC Exam Outline v01/2026 (PDF)</a></p>
+</footer>
+
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

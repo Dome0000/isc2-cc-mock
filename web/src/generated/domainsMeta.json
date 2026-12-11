@@ -1,0 +1,204 @@
+[
+  {
+    "id": 1,
+    "title": "Security Principles",
+    "weight": 24,
+    "estimatedMinutes": 64,
+    "sections": [
+      {
+        "id": "1-1a",
+        "sectionId": "1.1a",
+        "title": "1.1a CIA Triad (Confidentiality · Integrity · Availability)",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "1-1b",
+        "sectionId": "1.1b",
+        "title": "1.1b AAA, Non-repudiation & Privacy",
+        "estimatedMinutes": 11
+      },
+      {
+        "id": "1-2",
+        "sectionId": "1.2",
+        "title": "1.2 Risk Management Concepts",
+        "estimatedMinutes": 11
+      },
+      {
+        "id": "1-3",
+        "sectionId": "1.3",
+        "title": "1.3 Governance — Laws, Frameworks, Policies & Procedures",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "1-4",
+        "sectionId": "1.4",
+        "title": "1.4 Cybersecurity Controls",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "1-5",
+        "sectionId": "1.5",
+        "title": "1.5 Professional & Ethical Conduct (ISC2 Code of Ethics)",
+        "estimatedMinutes": 12
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Security Governance",
+    "weight": 17.3,
+    "estimatedMinutes": 56,
+    "sections": [
+      {
+        "id": "2-1",
+        "sectionId": "2.1",
+        "title": "2.1 Plan Governance, Risk, and Compliance (GRC)",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "2-2-bc",
+        "sectionId": "2.2bc",
+        "title": "2.2a Business Continuity (BC) & BIA",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "2-2-dr",
+        "sectionId": "2.2dr",
+        "title": "2.2b Disaster Recovery (DR)",
+        "estimatedMinutes": 12
+      },
+      {
+        "id": "2-3",
+        "sectionId": "2.3",
+        "title": "2.3 Security Awareness & Organizational Culture",
+        "estimatedMinutes": 13
+      },
+      {
+        "id": "2-4",
+        "sectionId": "2.4",
+        "title": "2.4 Measure Cybersecurity Effectiveness",
+        "estimatedMinutes": 11
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Identity And Access Management (IAM) Concepts",
+    "weight": 20,
+    "estimatedMinutes": 37,
+    "sections": [
+      {
+        "id": "3-1",
+        "sectionId": "3.1",
+        "title": "3.1 Identity Life Cycle Management",
+        "estimatedMinutes": 12
+      },
+      {
+        "id": "3-2a",
+        "sectionId": "3.2a",
+        "title": "3.2a Logical Access Control Models (PoLP · SoD · DAC/MAC/RBAC/ABAC)",
+        "estimatedMinutes": 11
+      },
+      {
+        "id": "3-2b",
+        "sectionId": "3.2b",
+        "title": "3.2b Authentication & Access (IAAA · MFA · Federation · PAM · Biometrics)",
+        "estimatedMinutes": 14
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Networking and Cloud Security Concepts",
+    "weight": 21.3,
+    "estimatedMinutes": 53,
+    "sections": [
+      {
+        "id": "4-1a",
+        "sectionId": "4.1a",
+        "title": "4.1a OSI & TCP/IP Models + IPv4/IPv6",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "4-1b",
+        "sectionId": "4.1b",
+        "title": "4.1b Ports, Protocols, Firewalls & Security Devices",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "4-1c",
+        "sectionId": "4.1c",
+        "title": "4.1c VPN, Wireless, Embedded (ICS) & IoT",
+        "estimatedMinutes": 8
+      },
+      {
+        "id": "4-1d",
+        "sectionId": "4.1d",
+        "title": "4.1d Network Attacks & Malware",
+        "estimatedMinutes": 8
+      },
+      {
+        "id": "4-2",
+        "sectionId": "4.2",
+        "title": "4.2 Network Security Architecture — Segmentation, Defense in Depth & Zero Trust",
+        "estimatedMinutes": 8
+      },
+      {
+        "id": "4-3",
+        "sectionId": "4.3",
+        "title": "4.3 Cloud Security — Characteristics, Models & Shared Responsibility",
+        "estimatedMinutes": 9
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Security Operations and Incident Response",
+    "weight": 17.3,
+    "estimatedMinutes": 67,
+    "sections": [
+      {
+        "id": "5-1a",
+        "sectionId": "5.1a",
+        "title": "5.1a Data Handling (Classification · Labeling · Sanitization)",
+        "estimatedMinutes": 11
+      },
+      {
+        "id": "5-1b",
+        "sectionId": "5.1b",
+        "title": "5.1b Cryptography (Symmetric · Asymmetric · Hashing · PKI)",
+        "estimatedMinutes": 11
+      },
+      {
+        "id": "5-2a",
+        "sectionId": "5.2a",
+        "title": "5.2a Logging, Monitoring & Security Event Triage",
+        "estimatedMinutes": 8
+      },
+      {
+        "id": "5-2b",
+        "sectionId": "5.2b",
+        "title": "5.2b Threat Actors, Motivations & Cyber Threat Intelligence (CTI)",
+        "estimatedMinutes": 8
+      },
+      {
+        "id": "5-3",
+        "sectionId": "5.3",
+        "title": "5.3 Incident Response (IRP · Evidence · Exercises)",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "5-4",
+        "sectionId": "5.4",
+        "title": "5.4 Asset Protection, Hardening & Change Management",
+        "estimatedMinutes": 10
+      },
+      {
+        "id": "5-5",
+        "sectionId": "5.5",
+        "title": "5.5 Security Testing & Physical Penetration Testing",
+        "estimatedMinutes": 9
+      }
+    ]
+  }
+]

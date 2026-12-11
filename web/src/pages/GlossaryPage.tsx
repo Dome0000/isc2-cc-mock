@@ -3,13 +3,24 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DomainBadge } from '../components/DomainBadge';
 import { DOMAINS_META } from '../constants/domains';
-import { glossaryData } from '../lib/data';
+import { loadGlossary, type GlossaryItem } from '../lib/data';
 
 export function GlossaryPage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [glossary, setGlossary] = useState<GlossaryItem[] | null>(null);
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
   const [letter, setLetter] = useState('ALL');
   const [domainFilter, setDomainFilter] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadGlossary().then((items) => {
+      if (!cancelled) setGlossary(items);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const qParam = searchParams.get('q');
@@ -20,15 +31,15 @@ export function GlossaryPage() {
 
   const letters = useMemo(() => {
     const set = new Set<string>();
-    for (const g of glossaryData) {
+    for (const g of glossary ?? []) {
       if (g.letter) set.add(g.letter.toUpperCase());
     }
     return ['ALL', ...Array.from(set).sort()];
-  }, []);
+  }, [glossary]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return glossaryData.filter((g) => {
+    return (glossary ?? []).filter((g) => {
       if (domainFilter > 0 && g.domain !== domainFilter) return false;
       if (letter !== 'ALL' && g.letter.toUpperCase() !== letter) return false;
       if (q) {
@@ -40,7 +51,7 @@ export function GlossaryPage() {
       }
       return true;
     });
-  }, [query, letter, domainFilter]);
+  }, [glossary, query, letter, domainFilter]);
 
   const handleQueryChange = (val: string) => {
     setQuery(val);
@@ -51,20 +62,29 @@ export function GlossaryPage() {
     }
   };
 
+  if (!glossary) {
+    return (
+      <div className="mx-auto max-w-5xl space-y-4" role="status" aria-label="กำลังโหลดคำศัพท์">
+        <div className="h-32 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+        <div className="h-64 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-5xl min-w-0 space-y-6">
       <div className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h1 className="text-2xl font-extrabold text-[var(--text)]">
-              Glossary A–Z ({glossaryData.length} คำศัพท์)
+              Glossary A–Z ({glossary.length} คำศัพท์)
             </h1>
             <p className="mt-1 text-sm text-[var(--muted)]">
               พจนานุกรมคำศัพท์ Cybersecurity สำหรับเตรียมสอบ ISC2 CC พร้อมคำแปลและคำอธิบายภาษาไทย
             </p>
           </div>
-          <span className="font-mono text-xs font-semibold text-[var(--brand)]">
-            แสดง {filtered.length} / {glossaryData.length} คำ
+          <span className="font-mono text-xs font-semibold text-[var(--brand-strong)] dark:text-[var(--brand)]">
+            แสดง {filtered.length} / {glossary.length} คำ
           </span>
         </div>
 

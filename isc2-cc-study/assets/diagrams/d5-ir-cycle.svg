@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-labelledby="d5-ir-title d5-ir-desc" style="font-family:var(--font-sans)">
+  <title id="d5-ir-title">วงจร Incident Response 6 ขั้นตามลำดับ ISC2 และลำดับความผันผวนของหลักฐานดิจิทัล</title>
+  <desc id="d5-ir-desc">แผนภาพวงจรการตอบสนองเหตุการณ์ 6 ขั้น ได้แก่ Life Safety First ตามด้วย 1 Preparation, 2 Detection and Analysis, 3 Containment, 4 Eradication, 5 Recovery, 6 Lessons Learned พร้อมลูกศรวนกลับไปปรับปรุงแผนในขั้นที่ 1 และแถบ Order of Volatility จาก RAM ไปยัง Disk และ Backup</desc>
+  <defs>
+    <marker id="d5-ir-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-muted)"/>
+    </marker>
+    <marker id="d5-ir-arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-accent-4)"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="712" height="312" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Life Safety Banner -->
+  <rect x="110" y="16" width="500" height="30" rx="15" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.6"/>
+  <text x="360" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-4)">⚠ Life Safety First — ความปลอดภัยของชีวิตคนมาก่อนทุกขั้นตอนเสมอ</text>
+
+  <!-- 6 Phases Clockwise -->
+  <g text-anchor="middle">
+    <!-- 1. Preparation -->
+    <rect x="28" y="64" width="186" height="58" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.6"/>
+    <text x="121" y="86" font-size="12.5" font-weight="700" fill="var(--diag-text)">1. Preparation</text>
+    <text x="121" y="103" font-size="10.2" fill="var(--diag-muted)">สร้าง IRP · ตั้ง CSIRT · ซ้อมแผน</text>
+    <text x="121" y="116" font-size="9.2" font-weight="600" fill="var(--diag-accent-1)">เตรียมพร้อมก่อนเกิดเหตุ</text>
+
+    <!-- 2. Detection & Analysis -->
+    <rect x="267" y="64" width="186" height="58" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.6"/>
+    <text x="360" y="86" font-size="12.5" font-weight="700" fill="var(--diag-text)">2. Detection &amp; Analysis</text>
+    <text x="360" y="103" font-size="10.2" fill="var(--diag-muted)">ยืนยันเหตุ · Triage · ประเมินขอบเขต</text>
+    <text x="360" y="116" font-size="9.2" font-weight="600" fill="var(--diag-accent-2)">Event → Alert → Incident</text>
+
+    <!-- 3. Containment -->
+    <rect x="506" y="64" width="186" height="58" rx="10" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.8"/>
+    <text x="599" y="86" font-size="12.5" font-weight="700" fill="var(--diag-text)">3. Containment</text>
+    <text x="599" y="103" font-size="10.2" fill="var(--diag-muted)">Isolate VLAN · หยุดการลาม</text>
+    <text x="599" y="116" font-size="9.2" font-weight="700" fill="var(--diag-accent-4)">เก็บหลักฐาน + Legal Hold</text>
+
+    <!-- 4. Eradication -->
+    <rect x="506" y="160" width="186" height="58" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.6"/>
+    <text x="599" y="182" font-size="12.5" font-weight="700" fill="var(--diag-text)">4. Eradication</text>
+    <text x="599" y="199" font-size="10.2" fill="var(--diag-muted)">กำจัด Root Cause · Patch · Reset</text>
+    <text x="599" y="212" font-size="9.2" font-weight="600" fill="var(--diag-accent-3)">ถอนมัลแวร์/ช่องโหว่ให้หมด</text>
+
+    <!-- 5. Recovery -->
+    <rect x="267" y="160" width="186" height="58" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.6"/>
+    <text x="360" y="182" font-size="12.5" font-weight="700" fill="var(--diag-text)">5. Recovery</text>
+    <text x="360" y="199" font-size="10.2" fill="var(--diag-muted)">Restore Backup · Verify · Monitor</text>
+    <text x="360" y="212" font-size="9.2" font-weight="600" fill="var(--diag-accent-1)">คืนบริการอย่างปลอดภัย</text>
+
+    <!-- 6. Lessons Learned -->
+    <rect x="28" y="160" width="186" height="58" rx="10" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.6"/>
+    <text x="121" y="182" font-size="12.5" font-weight="700" fill="var(--diag-text)">6. Lessons Learned</text>
+    <text x="121" y="199" font-size="10.2" fill="var(--diag-muted)">Blameless Review · อัปเดต IRP</text>
+    <text x="121" y="212" font-size="9.2" font-weight="600" fill="var(--diag-accent-5)">ป้องกันไม่ให้เกิดซ้ำ</text>
+  </g>
+
+  <!-- Directional Arrows -->
+  <g fill="none" stroke="var(--diag-muted)" stroke-width="1.8" marker-end="url(#d5-ir-arr)">
+    <path d="M214 93H264"/>
+    <path d="M453 93H503"/>
+    <path d="M506 189H456"/>
+    <path d="M267 189H217"/>
+    <path d="M121 160V125" stroke-dasharray="4 3"/>
+  </g>
+  <path d="M599 122V157" fill="none" stroke="var(--diag-accent-4)" stroke-width="2" marker-end="url(#d5-ir-arr-w)"/>
+
+  <text x="610" y="144" font-size="10" font-weight="700" fill="var(--diag-accent-4)" text-anchor="start">กักก่อนถอน!</text>
+  <text x="132" y="145" font-size="10" font-weight="600" fill="var(--diag-accent-5)" text-anchor="start">วนปรับปรุง IRP</text>
+
+  <!-- Bottom Order of Volatility Strip -->
+  <rect x="28" y="238" width="664" height="62" rx="10" fill="var(--diag-node)" stroke="var(--diag-stroke)" stroke-width="1.4"/>
+  <text x="360" y="257" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--diag-text)">Order of Volatility (RFC 3227) — เก็บหลักฐานที่หายเร็วที่สุดก่อน (อย่าดึงปลั๊ก!)</text>
+  <text x="360" y="276" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--diag-accent-2)">1. CPU Cache / Registers  →  2. RAM (Memory)  →  3. Network / Processes  →  4. Local Disk (HDD/SSD)  →  5. Remote Logs / Backups</text>
+  <text x="360" y="292" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">บันทึก Chain of Custody ทุกมือที่จับหลักฐาน + ทำ Forensic Image ผ่าน Write-Blocker พร้อมค่า Hash</text>
+</svg>

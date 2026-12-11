@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="d4-ids-title d4-ids-desc" font-family="var(--font-sans)">
+  <title id="d4-ids-title">Network Security Devices Topology — IPS (Inline), IDS (Passive TAP), Proxy/WAF และ NAC</title>
+  <desc id="d4-ids-desc">แผนภาพแสดงตำแหน่งวางอุปกรณ์ความปลอดภัยเครือข่าย: Reverse Proxy/WAF และ IPS แบบ Inline (บล็อกได้), IDS แบบ Passive TAP ส่งต่อไป SIEM (แจ้งเตือนอย่างเดียว) และ NAC 802.1X แยก Corporate VLAN กับ Quarantine VLAN</desc>
+  <defs>
+    <marker id="d4-ids-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-stroke)"/>
+    </marker>
+    <marker id="d4-ids-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent-1)"/>
+    </marker>
+    <marker id="d4-ids-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent-5)"/>
+    </marker>
+    <marker id="d4-ids-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent-4)"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="756" height="396" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+  <text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-text)">Network Security Devices: Inline IPS vs Passive IDS, Proxy/WAF &amp; NAC</text>
+
+  <!-- Inline Path Banner -->
+  <rect x="18" y="44" width="724" height="128" rx="10" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="32" y="64" font-size="10.5" font-weight="700" fill="var(--diag-accent-2)">INBOUND TRAFFIC PATH (INLINE CONTROLS)</text>
+
+  <!-- Internet -->
+  <rect x="30" y="84" width="90" height="58" rx="28" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1.4"/>
+  <text x="75" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Internet</text>
+  <text x="75" y="126" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">Untrusted</text>
+
+  <line x1="120" y1="113" x2="148" y2="113" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d4-ids-arr)"/>
+
+  <!-- WAF / Reverse Proxy -->
+  <rect x="152" y="76" width="142" height="74" rx="8" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.5"/>
+  <text x="223" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Reverse Proxy / WAF</text>
+  <text x="223" y="113" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">L7 HTTP/TLS Offload</text>
+  <text x="223" y="128" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">กรอง SQLi, XSS, ซ่อนเซิร์ฟเวอร์</text>
+
+  <line x1="294" y1="113" x2="322" y2="113" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d4-ids-arr)"/>
+
+  <!-- IPS Inline -->
+  <rect x="326" y="76" width="144" height="74" rx="8" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.6"/>
+  <text x="398" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-5)">IPS (Inline)</text>
+  <text x="398" y="113" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diag-text)">Preventive Control</text>
+  <text x="398" y="128" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">ตรวจจับ + บล็อก/ตัดทราฟฟิกทันที</text>
+
+  <line x1="470" y1="113" x2="498" y2="113" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d4-ids-arr)"/>
+
+  <!-- Core Switch / TAP -->
+  <rect x="502" y="76" width="114" height="74" rx="8" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1.4"/>
+  <text x="559" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Core Switch</text>
+  <text x="559" y="114" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">SPAN / Network TAP</text>
+  <text x="559" y="130" text-anchor="middle" font-size="9.5" fill="var(--diag-accent-4)">สำเนาทราฟฟิก ↓</text>
+
+  <line x1="616" y1="113" x2="642" y2="113" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d4-ids-arr)"/>
+
+  <!-- Internal Servers -->
+  <rect x="646" y="84" width="84" height="58" rx="8" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.4"/>
+  <text x="688" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Internal</text>
+  <text x="688" y="125" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">App / DB</text>
+
+  <!-- TAP dashed line down to Passive IDS -->
+  <line x1="559" y1="150" x2="559" y2="210" stroke="var(--diag-accent-4)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#d4-ids-arr-a)"/>
+
+  <!-- Bottom Left: NAC 802.1X Admission -->
+  <rect x="18" y="188" width="398" height="142" rx="10" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="32" y="208" font-size="10.5" font-weight="700" fill="var(--diag-accent-2)">NETWORK ACCESS CONTROL (NAC · 802.1X / RADIUS)</text>
+
+  <rect x="30" y="232" width="88" height="62" rx="8" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1.2"/>
+  <text x="74" y="259" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Endpoint</text>
+  <text x="74" y="275" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">Laptop / BYOD</text>
+
+  <line x1="118" y1="263" x2="142" y2="263" stroke="var(--diag-stroke)" stroke-width="1.8" marker-end="url(#d4-ids-arr)"/>
+
+  <rect x="146" y="226" width="114" height="74" rx="8" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.4"/>
+  <text x="203" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">NAC Check</text>
+  <text x="203" y="264" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">802.1X Auth +</text>
+  <text x="203" y="279" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">Posture / Patch</text>
+
+  <!-- Pass / Fail branches -->
+  <path d="M 260 248 L 292 234" fill="none" stroke="var(--diag-accent-1)" stroke-width="1.8" marker-end="url(#d4-ids-arr-g)"/>
+  <path d="M 260 278 L 292 292" fill="none" stroke="var(--diag-accent-5)" stroke-width="1.8" marker-end="url(#d4-ids-arr-r)"/>
+
+  <rect x="296" y="216" width="108" height="40" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="350" y="233" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Corporate VLAN</text>
+  <text x="350" y="247" text-anchor="middle" font-size="9" fill="var(--diag-muted)">Pass ✓ อนุญาตเข้า</text>
+
+  <rect x="296" y="270" width="108" height="42" rx="6" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="350" y="288" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-5)">Quarantine VLAN</text>
+  <text x="350" y="302" text-anchor="middle" font-size="9" fill="var(--diag-muted)">Fail ✗ กักแก้แพตช์</text>
+
+  <!-- Bottom Right: Passive IDS -> SIEM -->
+  <rect x="432" y="188" width="310" height="142" rx="10" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="446" y="208" font-size="10.5" font-weight="700" fill="var(--diag-accent-4)">OUT-OF-BAND MONITORING (PASSIVE)</text>
+
+  <rect x="446" y="216" width="144" height="84" rx="8" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.5"/>
+  <text x="518" y="237" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">IDS (Passive / TAP)</text>
+  <text x="518" y="254" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diag-accent-4)">Detective Control</text>
+  <text x="518" y="270" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">แจ้งเตือนอย่างเดียว (ไม่บล็อก)</text>
+  <text x="518" y="285" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">ไม่หน่วงเครือข่าย (Zero latency)</text>
+
+  <line x1="590" y1="258" x2="616" y2="258" stroke="var(--diag-accent-4)" stroke-width="1.8" marker-end="url(#d4-ids-arr-a)"/>
+
+  <rect x="620" y="226" width="108" height="64" rx="8" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.3"/>
+  <text x="674" y="252" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">SIEM / SOC</text>
+  <text x="674" y="269" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">Correlation &amp; Alert</text>
+
+  <!-- Bottom Summary -->
+  <rect x="18" y="344" width="724" height="40" rx="8" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1"/>
+  <text x="380" y="361" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Exam Rule: IDS = Passive/Alert (Detective) · IPS = Inline/Block (Preventive) · Forward Proxy = ขาออกผู้ใช้ · Reverse Proxy = ขาเข้าเซิร์ฟเวอร์</text>
+  <text x="380" y="376" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">Jump/Bastion Host = ประตูทางเข้าเครื่องเดียวที่ hardened เข้มข้น สำหรับแอดมินต่อรีโมต (เช่น RDP/SSH) เข้าโซนภายใน</text>
+</svg>

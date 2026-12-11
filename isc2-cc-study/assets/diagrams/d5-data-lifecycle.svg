@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img" aria-labelledby="d5-dl-title d5-dl-desc" style="font-family:var(--font-sans)">
+  <title id="d5-dl-title">วงจรชีวิตข้อมูล 6 ขั้นและแผนภาพตัดสินใจ NIST SP 800-88 Sanitization</title>
+  <desc id="d5-dl-desc">แผนภาพแสดงวงจรชีวิตข้อมูล 6 ขั้น ได้แก่ Create, Store (Data at Rest), Use (Data in Use), Share (Data in Transit), Archive และ Destroy พร้อมแถบตัดสินใจวิธีทำลายสื่อตาม NIST SP 800-88 ระหว่าง Clear, Purge และ Destroy สำหรับ HDD, SSD และ Tape</desc>
+  <defs>
+    <marker id="d5-dl-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-muted)"/>
+    </marker>
+    <marker id="d5-dl-arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-accent-1)"/>
+    </marker>
+  </defs>
+
+  <!-- Outer background -->
+  <rect x="4" y="4" width="752" height="382" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Section 1 Header -->
+  <text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-text)">Data Lifecycle (วงจรชีวิตข้อมูล 6 ขั้น) &amp; Data States</text>
+  <text x="380" y="48" text-anchor="middle" font-size="11" fill="var(--diag-muted)">Data Owner กำหนด Classification · Data Custodian บังคับใช้มาตรการตลอดทั้ง 6 ขั้น</text>
+
+  <!-- 6 Lifecycle Nodes in 2x3 clockwise ring -->
+  <g text-anchor="middle">
+    <!-- 1. Create -->
+    <rect x="28" y="64" width="206" height="58" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.6"/>
+    <text x="131" y="85" font-size="12.5" font-weight="700" fill="var(--diag-text)">1. Create (สร้างข้อมูล)</text>
+    <text x="131" y="102" font-size="10.5" fill="var(--diag-muted)">Classify + Label ทันที</text>
+    <text x="131" y="116" font-size="9.5" font-weight="600" fill="var(--diag-accent-1)">Data Owner กำหนดชั้น</text>
+
+    <!-- 2. Store -->
+    <rect x="277" y="64" width="206" height="58" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.6"/>
+    <text x="380" y="85" font-size="12.5" font-weight="700" fill="var(--diag-text)">2. Store (จัดเก็บ)</text>
+    <text x="380" y="102" font-size="10.5" fill="var(--diag-muted)">Data at Rest · AES-256</text>
+    <text x="380" y="116" font-size="9.5" font-weight="600" fill="var(--diag-accent-2)">Access Control + Backup</text>
+
+    <!-- 3. Use -->
+    <rect x="526" y="64" width="206" height="58" rx="10" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.6"/>
+    <text x="629" y="85" font-size="12.5" font-weight="700" fill="var(--diag-text)">3. Use (ประมวลผล)</text>
+    <text x="629" y="102" font-size="10.5" fill="var(--diag-muted)">Data in Use (RAM / CPU)</text>
+    <text x="629" y="116" font-size="9.5" font-weight="600" fill="var(--diag-accent-5)">Masking · Tokenization · PoLP</text>
+
+    <!-- 4. Share -->
+    <rect x="526" y="148" width="206" height="58" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.6"/>
+    <text x="629" y="169" font-size="12.5" font-weight="700" fill="var(--diag-text)">4. Share (ส่งต่อ/แลกเปลี่ยน)</text>
+    <text x="629" y="186" font-size="10.5" fill="var(--diag-muted)">Data in Transit · TLS / VPN</text>
+    <text x="629" y="200" font-size="9.5" font-weight="600" fill="var(--diag-accent-3)">Network DLP &amp; Egress Monitor</text>
+
+    <!-- 5. Archive -->
+    <rect x="277" y="148" width="206" height="58" rx="10" fill="var(--diag-node)" stroke="var(--diag-stroke)" stroke-width="1.6"/>
+    <text x="380" y="169" font-size="12.5" font-weight="700" fill="var(--diag-text)">5. Archive (เก็บถาวร)</text>
+    <text x="380" y="186" font-size="10.5" fill="var(--diag-muted)">ตาม Retention Policy</text>
+    <text x="380" y="200" font-size="9.5" font-weight="600" fill="var(--diag-muted)">Encrypted · Legal Hold</text>
+
+    <!-- 6. Destroy -->
+    <rect x="28" y="148" width="206" height="58" rx="10" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.8"/>
+    <text x="131" y="169" font-size="12.5" font-weight="700" fill="var(--diag-text)">6. Destroy (ทำลายเมื่อพ้นอายุ)</text>
+    <text x="131" y="186" font-size="10.5" fill="var(--diag-muted)">NIST SP 800-88 Sanitization</text>
+    <text x="131" y="200" font-size="9.5" font-weight="600" fill="var(--diag-accent-4)">ออก Certificate of Destruction</text>
+  </g>
+
+  <!-- Arrows for Lifecycle -->
+  <g fill="none" stroke="var(--diag-muted)" stroke-width="1.8" marker-end="url(#d5-dl-arr)">
+    <path d="M234 93H274"/>
+    <path d="M483 93H523"/>
+    <path d="M629 122V145"/>
+    <path d="M526 177H486"/>
+    <path d="M277 177H237"/>
+  </g>
+
+  <!-- Divider -->
+  <line x1="28" y1="224" x2="732" y2="224" stroke="var(--diag-muted-stroke)" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+  <!-- Section 2: NIST SP 800-88 Sanitization Decision Bar -->
+  <text x="380" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="var(--diag-text)">NIST SP 800-88 Sanitization Decision — เลือกวิธีตาม “ปลายทางของสื่อ” และ “ชนิดสื่อ”</text>
+
+  <!-- Clear Card -->
+  <rect x="28" y="260" width="222" height="108" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.5"/>
+  <text x="139" y="281" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-1)">CLEAR (ใช้ซ้ำภายในองค์กร)</text>
+  <text x="139" y="300" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">เขียนทับข้อมูล (Logical Overwrite)</text>
+  <text x="139" y="317" text-anchor="middle" font-size="10" fill="var(--diag-muted)">ป้องกันการกู้ด้วยซอฟต์แวร์ทั่วไป</text>
+  <text x="139" y="336" text-anchor="middle" font-size="10" font-weight="600" fill="var(--diag-text)">สื่อ: HDD (ใช้ซ้ำภายใน) · Reset เครื่อง</text>
+  <text x="139" y="354" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">✗ ไม่ใช่แค่ Delete / Quick Format</text>
+
+  <!-- Purge Card -->
+  <rect x="269" y="260" width="222" height="108" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.5"/>
+  <text x="380" y="281" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-3)">PURGE (ส่งสื่อออกนอกองค์กร)</text>
+  <text x="380" y="300" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">กู้คืนไม่ได้แม้ในห้องแล็บ</text>
+  <text x="380" y="317" text-anchor="middle" font-size="10" fill="var(--diag-text)">HDD / Tape: Degauss · Overwrite เข้ม</text>
+  <text x="380" y="334" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diag-accent-2)">SSD: Crypto-shred / ATA Secure Erase</text>
+  <text x="380" y="354" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--diag-accent-4)">⚠ ห้าม Degauss SSD (ไม่มีสนามแม่เหล็ก!)</text>
+
+  <!-- Destroy Card -->
+  <rect x="510" y="260" width="222" height="108" rx="10" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.5"/>
+  <text x="621" y="281" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-4)">DESTROY (พังถาวร / ลับที่สุด)</text>
+  <text x="621" y="300" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">ทำลายสภาพกายภาพทั้งหมด</text>
+  <text x="621" y="317" text-anchor="middle" font-size="10" fill="var(--diag-muted)">Shred (บด) · Crush (อัด) · Incinerate (เผา)</text>
+  <text x="621" y="336" text-anchor="middle" font-size="10" font-weight="600" fill="var(--diag-text)">สื่อ: HDD/SSD ชำรุด · ข้อมูล Restricted</text>
+  <text x="621" y="354" text-anchor="middle" font-size="9.5" fill="var(--diag-accent-4)">✓ สูงสุดด้านความปลอดภัย ใช้ซ้ำไม่ได้</text>
+</svg>

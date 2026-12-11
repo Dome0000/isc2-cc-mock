@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="d1-ethics-title d1-ethics-desc" font-family="var(--font-sans)">
+  <title id="d1-ethics-title">ลำดับความสำคัญ ISC2 Code of Ethics 4 Canons และขั้นตอนการรายงานเหตุผิดจริยธรรม</title>
+  <desc id="d1-ethics-desc">ด้านซ้ายแสดงลำดับความสำคัญของ ISC2 Code of Ethics ทั้ง 4 Canons จาก Canon 1 สูงสุดลงมาถึง Canon 4 ด้านขวาแสดงผังลำดับการยกระดับรายงานเหตุผิดจริยธรรมตั้งแต่ตรวจสอบข้อเท็จจริง ช่องทางภายใน คณะกรรมการตรวจสอบ จนถึงหน่วยงานภายนอกตามกฎหมาย</desc>
+
+  <!-- Canvas background -->
+  <rect x="2" y="2" width="876" height="426" rx="16" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Left Panel Title -->
+  <text x="24" y="32" font-size="14" font-weight="700" fill="var(--diag-text)">ISC2 Code of Ethics — ลำดับความสำคัญ (1 ชนะ 2, 3, 4)</text>
+
+  <!-- Priority Arrow on Far Left -->
+  <line x1="42" y1="62" x2="42" y2="348" stroke="var(--diag-accent-1)" stroke-width="3"/>
+  <polygon points="42,50 35,64 49,64" fill="var(--diag-accent-1)"/>
+  <text x="42" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-muted)">รองลงมา</text>
+  <text x="42" y="46" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-1)">สูงสุด</text>
+
+  <!-- Canon 1 -->
+  <rect x="66" y="48" width="414" height="68" rx="12" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2.5"/>
+  <text x="82" y="70" font-size="13" font-weight="800" fill="var(--diag-accent-1)">Canon 1: Protect Society &amp; Infrastructure (สำคัญที่สุด)</text>
+  <text x="82" y="89" font-size="11.5" fill="var(--diag-text)">ปกป้องสังคม ประโยชน์สาธารณะ ความเชื่อมั่น และโครงสร้างพื้นฐาน</text>
+  <text x="82" y="106" font-size="11" fill="var(--diag-muted)">✓ ชนะคำสั่งนายจ้าง (Canon 3) เสมอเมื่อเกิดความขัดแย้ง</text>
+
+  <!-- Canon 2 -->
+  <rect x="66" y="128" width="414" height="68" rx="12" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2"/>
+  <text x="82" y="150" font-size="13" font-weight="700" fill="var(--diag-accent-2)">Canon 2: Act Honorably, Honestly &amp; Legally</text>
+  <text x="82" y="169" font-size="11.5" fill="var(--diag-text)">ปฏิบัติด้วยเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย</text>
+  <text x="82" y="186" font-size="11" fill="var(--diag-muted)">✓ เปิดเผย Conflict of Interest (Disclose) ไม่ปลอมหลักฐาน</text>
+
+  <!-- Canon 3 -->
+  <rect x="66" y="208" width="414" height="68" rx="12" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="2"/>
+  <text x="82" y="230" font-size="13" font-weight="700" fill="var(--diag-accent-3)">Canon 3: Diligent &amp; Competent Service to Principals</text>
+  <text x="82" y="249" font-size="11.5" fill="var(--diag-text)">ให้บริการผู้ว่าจ้าง/องค์กรอย่างขยันขันแข็งและมีความสามารถ</text>
+  <text x="82" y="266" font-size="11" fill="var(--diag-muted)">✓ ไม่รับงานเกินความสามารถ ไม่นำข้อมูลลับลูกค้าใส่ Public AI</text>
+
+  <!-- Canon 4 -->
+  <rect x="66" y="288" width="414" height="68" rx="12" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="2"/>
+  <text x="82" y="310" font-size="13" font-weight="700" fill="var(--diag-accent-5)">Canon 4: Advance &amp; Protect the Profession</text>
+  <text x="82" y="329" font-size="11.5" fill="var(--diag-text)">ยกระดับ แบ่งปันความรู้ และปกป้องชื่อเสียงของวิชาชีพ</text>
+  <text x="82" y="346" font-size="11" fill="var(--diag-muted)">✓ สนับสนุนรุ่นน้อง เรียนรู้ต่อเนื่อง ไม่ทำให้วิชาชีพเสื่อมเสีย</text>
+
+  <!-- Vertical Divider -->
+  <line x1="500" y1="20" x2="500" y2="366" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Right Panel Title -->
+  <text x="520" y="32" font-size="14" font-weight="700" fill="var(--diag-text)">ขั้นตอนการรายงานเมื่อพบเหตุผิดจริยธรรม (FIRST?)</text>
+
+  <!-- Escalation Step 1 -->
+  <rect x="520" y="48" width="336" height="60" rx="10" fill="var(--diag-node)" stroke="var(--diag-stroke)" stroke-width="1.8"/>
+  <text x="536" y="71" font-size="12.5" font-weight="700" fill="var(--diag-text)">ขั้นที่ 1: ตรวจสอบข้อเท็จจริงและเก็บหลักฐาน</text>
+  <text x="536" y="92" font-size="11" fill="var(--diag-muted)">ยึดหลักฐานจาก Personal Knowledge ไม่ใช้ข่าวลือหรือกล่าวหาลอย ๆ</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="688" y1="108" x2="688" y2="124" stroke="var(--diag-muted-stroke)" stroke-width="2"/>
+  <polygon points="688,128 683,120 693,120" fill="var(--diag-muted-stroke)"/>
+
+  <!-- Escalation Step 2 -->
+  <rect x="520" y="130" width="336" height="60" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2"/>
+  <text x="536" y="153" font-size="12.5" font-weight="700" fill="var(--diag-accent-2)">ขั้นที่ 2: รายงานช่องทางภายในก่อน (FIRST)</text>
+  <text x="536" y="174" font-size="11" fill="var(--diag-text)">Line Manager · CISO · Ethics Hotline (ตามสายบังคับบัญชา)</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="688" y1="190" x2="688" y2="206" stroke="var(--diag-muted-stroke)" stroke-width="2"/>
+  <polygon points="688,210 683,202 693,202" fill="var(--diag-muted-stroke)"/>
+
+  <!-- Escalation Step 3 -->
+  <rect x="520" y="212" width="336" height="60" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="2"/>
+  <text x="536" y="235" font-size="12.5" font-weight="700" fill="var(--diag-accent-3)">ขั้นที่ 3: ยกระดับสู่ Governance ระดับสูง</text>
+  <text x="536" y="256" font-size="11" fill="var(--diag-text)">หากผู้บริหารเกี่ยวข้อง → รายงาน Audit Committee / Board</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="688" y1="272" x2="688" y2="288" stroke="var(--diag-muted-stroke)" stroke-width="2"/>
+  <polygon points="688,292 683,284 693,284" fill="var(--diag-muted-stroke)"/>
+
+  <!-- Escalation Step 4 -->
+  <rect x="520" y="294" width="336" height="62" rx="10" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="2"/>
+  <text x="536" y="316" font-size="12.5" font-weight="700" fill="var(--diag-accent-4)">ขั้นที่ 4: ช่องทางกฎหมาย/Whistleblowing (ขั้นสุดท้าย)</text>
+  <text x="536" y="336" font-size="11" fill="var(--diag-text)">เมื่อช่องทางภายในล้มเหลวและมีอันตรายต่อสาธารณะชัดเจน</text>
+
+  <!-- Bottom Guardrail Strip -->
+  <rect x="24" y="376" width="832" height="36" rx="10" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+  <text x="440" y="399" text-anchor="middle" font-size="12" fill="var(--diag-text)">
+    <tspan font-weight="700" fill="var(--diag-accent-4)">ข้อควรจำ:</tspan>
+    <tspan> การปฏิบัติตาม Code of Ethics เป็นเงื่อนไขการคงสถานะใบรับรอง ISC2 · ชีวิตและความปลอดภัยคน (Life Safety) มาก่อนเสมอ</tspan>
+  </text>
+</svg>

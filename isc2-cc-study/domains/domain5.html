@@ -50,10 +50,11 @@ try {
       <li><a href="#5-2a">5.2a Logging &amp; Triage</a></li>
       <li><a href="#5-2b">5.2b Threat Actors &amp; CTI</a></li>
       <li><a href="#5-3">5.3 Incident Response</a></li>
-      <li><a href="#5-4-5">5.4+5.5 Asset &amp; Testing</a></li>
+      <li><a href="#5-4">5.4 Asset &amp; Change Mgmt</a></li>
+      <li><a href="#5-5">5.5 Security Testing</a></li>
     </ul>
     <div class="domain-progress" data-progress-domain="5">
-      <div class="progress-label"><span>ความคืบหน้าโดเมนนี้</span><span class="progress-count">0/6</span></div>
+      <div class="progress-label"><span>ความคืบหน้าโดเมนนี้</span><span class="progress-count">0/7</span></div>
       <div class="progressbar" role="progressbar" aria-label="ความคืบหน้า Domain 5"><span></span></div>
     </div>
     <h2>ลิงก์ด่วน</h2>
@@ -69,27 +70,31 @@ try {
     </nav>
 
     <h1>Domain 5: Security Operations and Incident Response <span class="badge domain-5">น้ำหนัก 17.3%</span></h1>
- <span class="lead" style="font-size:.85rem">💡 คำศัพท์ที่ขีดเส้นใต้ — hover หรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยาม</span>
-    <p class="lead">โดเมนที่รวมงานปฏิบัติการความปลอดภัยและการรับมือเหตุการณ์ — ตั้งแต่การจัดการข้อมูล การเข้ารหัส การเฝ้าระวัง ภัยคุกคาม ไปจนถึง incident response และการทดสอบความพร้อม อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
+    <p class="lead">💡 คำศัพท์ที่ขีดเส้นใต้ — คลิกหรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยามทันที</p>
+    <p class="lead">โดเมนที่รวมงานปฏิบัติการความปลอดภัยและการรับมือเหตุการณ์ ตั้งแต่การจัดการข้อมูล การเข้ารหัส การเฝ้าระวัง ภัยคุกคาม Incident Response การดูแลทรัพย์สิน ไปจนถึงการทดสอบความพร้อม อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
 
+    <!-- =================================================================== -->
+    <!-- 5.1a Data Handling -->
+    <!-- =================================================================== -->
     <section class="content-block" id="5-1a" data-section-id="5.1a">
-      <h2>5.1 Data Handling (Classification · Labeling · Sanitization)</h2>
+      <h2>5.1a Data Handling (Classification · Labeling · Sanitization)</h2>
       <p><strong>Outline:</strong> 5.1 Understand data security — <em>Data handling (e.g., classification, labeling, masking, and sanitization)</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>อธิบายระดับการจัดชั้นข้อมูล (public / internal / confidential / restricted) พร้อมตัวอย่างมาตรการของแต่ละระดับ</li>
-        <li>เลือกวิธี labeling และการจัดการข้อมูลระหว่างส่ง ระหว่างพัก และระหว่างใช้งานให้ตรงกับระดับความลับ</li>
-        <li>อธิบายความต่างระหว่าง masking กับ tokenization และเลือกใช้กับสถานการณ์ได้</li>
-        <li>เลือกวิธี sanitization (clearing / purging / physical destruction) ให้ตรงกับสื่อ HDD, SSD, tape และปลายทางของสื่อ</li>
-        <li>วางแผน data retention และการทำลายข้อมูลเมื่อหมดอายุ (end of life) พร้อมตอบโจทย์เรื่อง AI services</li>
+        <li>อธิบายระดับการจัดชั้นข้อมูล (Public / Internal / Confidential / Restricted) และบทบาท Data Owner vs Data Custodian</li>
+        <li>แยกมาตรการป้องกันตามสถานะข้อมูลทั้ง 3 สถานะ: Data at Rest, Data in Transit และ Data in Use</li>
+        <li>อธิบายความต่างระหว่าง Data Masking กับ Tokenization และบทบาทของ DLP (Endpoint / Network / Cloud)</li>
+        <li>เลือกวิธี Sanitization ตามมาตรฐาน NIST SP 800-88 (Clear / Purge / Destroy) ให้ตรงกับสื่อ HDD, SSD และ Tape</li>
+        <li>วางแผน Data Lifecycle, Retention และหลักการจัดการข้อมูลกับบริการ AI สาธารณะ</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — Data handling</div>
-        Data handling (การจัดการข้อมูล) คือชุดวิธีปฏิบัติในการดูแลข้อมูลตลอดวงจรชีวิต — ตั้งแต่สร้าง จัดเก็บ ใช้งาน แชร์ เก็บถาวร จนถึงทำลาย — โดยเริ่มจากการจัดชั้นข้อมูล (<strong>data classification</strong>) แล้วผูกมาตรการความปลอดภัยตามระดับนั้น</div>
+      <div class="callout def"><div class="callout-title">Definition — Data Handling</div>
+        <strong>Data Handling (การจัดการข้อมูล)</strong> คือชุดวิธีปฏิบัติดูแลข้อมูลตลอดวงจรชีวิต — ตั้งแต่สร้าง จัดเก็บ ใช้งาน แชร์ เก็บถาวร จนถึงทำลาย — โดยเริ่มจาก <button type="button" class="term" data-term="Data Classification">Data Classification</button> แล้วผูกมาตรการความปลอดภัยให้เหมาะกับระดับความสำคัญ
+      </div>
 
-      <p>มองภาพรวมก่อน: ก่อนจะปกป้องข้อมูลได้ องค์กรต้องรู้ก่อนว่าข้อมูลชิ้นไหนสำคัญแค่ไหน จึงเกิดการจัดชั้นข้อมูล แล้วค่อยผูกมาตรการ (เข้ารหัส คุมสิทธิ์ ทำลาย) ตามระดับ — ชื่อและจำนวนชั้นขึ้นกับแต่ละองค์กร โมเดล 4 ระดับด้านล่างเป็นเพียง “ตัวอย่างโมเดลที่พบบ่อย” ไม่ใช่ชื่อมาตรฐานสากล ข้อสอบถามที่หลักการ ไม่ใช่ชื่อชั้น</p>
+      <p>ก่อนจะปกป้องข้อมูลได้ องค์กรต้องรู้ก่อนว่าข้อมูลแต่ละชุดสำคัญแค่ไหน ชื่อและจำนวนชั้นขึ้นกับบริบทของแต่ละองค์กร โมเดล 4 ระดับด้านล่างคือตัวอย่างที่พบบ่อยในภาคธุรกิจ โดยข้อสอบ ISC2 วัดที่ <em>หลักการจัดการ</em> ไม่ใช่ชื่อชั้นตายตัว</p>
 
       <div class="table-wrap"><table>
         <thead><tr><th>ระดับ (ตัวอย่าง)</th><th>ตัวอย่างข้อมูล</th><th>การจัดการขั้นต่ำ</th></tr></thead>
@@ -101,90 +106,124 @@ try {
         </tbody>
       </table></div>
 
-      <p><strong>Labeling (การติดฉลาก)</strong> ทำให้คนและระบบรู้ระดับชั้นของข้อมูลโดยไม่ต้องเดา เช่น หัว/ท้ายเอกสาร (header/footer), watermark, ป้ายกำกับอีเมล (เช่น “[CONFIDENTIAL]”), metadata tags ในไฟล์ หรือ DLP (Data Loss Prevention) label — ระบบ DLP อ่านฉลากแล้วบังคับนโยบาย เช่น ห้ามส่งไฟล์ Restricted ออกอีเมลภายนอก</p>
+      <h4>บทบาทการกำกับข้อมูล (Data Roles — จุดออกสอบบ่อย)</h4>
+      <ul>
+        <li><strong>Data Owner (เจ้าของข้อมูล):</strong> ผู้บริหารหรือเจ้าของกระบวนการธุรกิจ มีอำนาจกำหนดระดับ <em>classification</em>, นโยบายการเข้าถึง และระยะเวลา retention</li>
+        <li><strong>Data Custodian (ผู้ดูแลระบบข้อมูล):</strong> ฝ่าย IT/Security ที่นำนโยบายไปปฏิบัติจริง เช่น ตั้งค่า encryption, สำรองข้อมูล, ทำ sanitization และดูแลสิทธิ์ตามคำสั่งเจ้าของข้อมูล</li>
+        <li><strong>Data Steward (ผู้ดูแลคุณภาพข้อมูล):</strong> ดูแลความถูกต้อง มาตรฐาน metadata และความสอดคล้องของข้อมูลในระดับปฏิบัติการประจำวัน</li>
+      </ul>
 
-      <p><strong>Handling by level</strong> — ยิ่งชั้นสูง ยิ่งเข้ม: การเข้ารหัส at rest/in transit, การจำกัดสิทธิ์ (access control), การส่งข้อมูล (transmission) ตามช่องทางที่อนุญาต, ห้ามพิมพ์แล้ววางทิ้ง, การบันทึก audit ทุกการเข้าถึง/ส่งต่อ</p>
+      <h4>3 สถานะของข้อมูล (Data States)</h4>
+      <ul>
+        <li><strong>Data at Rest (ข้อมูลขณะจัดเก็บ):</strong> ข้อมูลที่อยู่ในดิสก์ ฐานข้อมูล หรือสื่อสำรอง — ป้องกันด้วย Full-Disk/Database Encryption (เช่น AES-256) และการคุมสิทธิ์ไฟล์</li>
+        <li><strong>Data in Transit / Motion (ข้อมูลขณะส่งผ่าน):</strong> ข้อมูลที่วิ่งผ่านเครือข่ายหรืออีเมล — ป้องกันด้วย TLS, VPN/IPsec และ Network DLP</li>
+        <li><strong>Data in Use (ข้อมูลขณะประมวลผล):</strong> ข้อมูลที่ถูกเปิดอยู่ใน RAM, CPU หรือหน้าจอแอป — ป้องกันด้วย Access Control, Memory Encryption / Confidential Computing และ Masking บนหน้าจอ</li>
+      </ul>
 
-      <p><strong>Masking vs Tokenization</strong> — <strong>Data masking</strong> (การปิดบัง) ซ่อนบางส่วนของข้อมูล เช่น แสดงเลขบัตรเป็น ****1234 เหมาะกับหน้าจอ/รายงาน และมักย้อนกลับไม่ได้ · <strong>Tokenization</strong> (การแทนที่ด้วยโทเค็น) แทนค่าจริงด้วยโทเค็นที่ไม่มีความหมาย เก็บค่าจริงไว้ใน vault แยก ระบบใช้โทเค็นทำงานต่อได้โดยไม่เห็นข้อมูลจริง — ใช้มากในระบบชำระเงิน เพราะลดขอบเขตการปฏิบัติตาม PCI DSS</p>
+      <h4>Labeling, DLP, Masking และ Tokenization</h4>
+      <ul>
+        <li><strong>Labeling (การติดฉลาก):</strong> ระบุชั้นความลับผ่าน header/footer, watermark, แท็กอีเมล <code>[CONFIDENTIAL]</code> หรือ metadata เพื่อไม่ให้คนและระบบต้องเดา</li>
+        <li><strong><button type="button" class="term" data-term="Data Loss Prevention (DLP)">DLP (Data Loss Prevention)</button>:</strong> อ่านฉลากและเนื้อหา (เช่น เลขบัตร/<button type="button" class="term" data-term="PII">PII</button>) เพื่อบล็อกการรั่วไหล แบ่งเป็น <strong>Endpoint DLP</strong> (กันก๊อปลง USB/พิมพ์), <strong>Network DLP</strong> (ตรวจจับ traffic ขาออก/อีเมล) และ <strong>Cloud/Storage DLP</strong> (สแกนไฟล์บน SaaS/Cloud)</li>
+        <li><strong><button type="button" class="term" data-term="Data Masking">Data Masking</button>:</strong> ปิดบังบางส่วนของข้อมูล เช่น แสดงเลขบัตรเป็น <code>****-****-****-1234</code> เหมาะกับหน้าจอ รายงาน หรือชุดข้อมูลทดสอบ และมักย้อนกลับไม่ได้</li>
+        <li><strong><button type="button" class="term" data-term="Tokenization">Tokenization</button>:</strong> แทนค่าจริงด้วยโทเค็นที่ไม่มีความหมาย ส่วนค่าจริงเก็บแยกไว้ใน Token Vault ที่ปลอดภัยสูง นิยมใช้ในระบบชำระเงินเพื่อลดขอบเขตการตรวจ <button type="button" class="term" data-term="PCI DSS">PCI DSS</button></li>
+      </ul>
 
-      <p><strong>Sanitization &amp; destruction</strong> (การล้าง/ทำลายข้อมูล) 3 ระดับ: <strong>Clearing</strong> = เขียนทับแบบ logic (overwrite) ป้องกันกู้คืนด้วยเครื่องมือทั่วไป — ใช้กับสื่อที่จะนำกลับมาใช้ <em>ภายใน</em>องค์กร · <strong>Purging</strong> = ทำให้กู้คืนแม้ในห้องแล็บไม่ได้ เช่น degaussing (ทำลายสนามแม่เหล็ก), ATA Secure Erase, cryptographic erase (ทำลาย key ทิ้ง) — ใช้กับสื่อที่จะออกนอกองค์กร · <strong>Physical destruction</strong> = ทำลายสภาพกายภาพ (shred / crush / incinerate) — ใช้กับสื่อชำรุดหรือข้อมูลลับสูงสุด</p>
+      <figure class="diagram-figure" data-diagram="d5-data-lifecycle">
+        <img src="../assets/diagrams/d5-data-lifecycle.svg" alt="แผนภาพวงจรชีวิตข้อมูล 6 ขั้น Create ถึง Destroy และแถบตัดสินใจวิธีทำลายสื่อตาม NIST SP 800-88" loading="lazy" />
+        <figcaption><strong>แผนภาพ 5.1a:</strong> วงจรชีวิตข้อมูล 6 ขั้น (Data Lifecycle) ควบคู่กับสถานะข้อมูลทั้ง 3 แบบ และเกณฑ์เลือกวิธีทำลายสื่อตามมาตรฐาน NIST SP 800-88</figcaption>
+      </figure>
+
+      <h4>Sanitization &amp; Disposal ตามมาตรฐาน NIST SP 800-88</h4>
+      <p><button type="button" class="term" data-term="Sanitization">Sanitization</button> คือการล้างหรือทำลายข้อมูลเมื่อพ้นกำหนด <strong>Retention Policy</strong> (ต้องเก็บตามกฎหมาย/ธุรกิจเท่าที่จำเป็นแล้วทำลายพร้อมออก <em>Certificate of Destruction</em>) แบ่งเป็น 3 ระดับตามปลายทางของสื่อ:</p>
+      <ul>
+        <li><strong>Clearing:</strong> เขียนทับแบบ logic (overwrite) กันการกู้คืนด้วยเครื่องมือทั่วไป — ใช้กับสื่อที่จะ<strong>นำกลับมาใช้ซ้ำภายในองค์กร</strong></li>
+        <li><strong>Purging:</strong> ทำให้กู้คืนไม่ได้แม้ในห้องแล็บ เช่น <button type="button" class="term" data-term="Degaussing">Degaussing</button> (ทำลายสนามแม่เหล็ก), ATA Secure Erase หรือ <button type="button" class="term" data-term="Crypto-shredding">Crypto-shredding</button> (ทำลายคีย์เข้ารหัสทิ้ง) — ใช้กับสื่อที่จะ<strong>ส่งออกนอกองค์กร</strong></li>
+        <li><strong>Physical Destruction:</strong> ทำลายสภาพกายภาพ (shred / crush / incinerate) — ใช้กับสื่อที่ชำรุดหรือเคยเก็บข้อมูลลับสูงสุด</li>
+      </ul>
 
       <div class="table-wrap"><table>
-        <thead><tr><th>สื่อ</th><th>วิธีที่เหมาะสม</th><th>หมายเหตุ</th></tr></thead>
+        <thead><tr><th>สื่อจัดเก็บ</th><th>วิธีที่เหมาะสม</th><th>หมายเหตุสำคัญสำหรับข้อสอบ</th></tr></thead>
         <tbody>
-          <tr><td>HDD (จานแม่เหล็ก)</td><td>Overwrite, degauss, ทำลายกายภาพ</td><td>degauss ได้ผล เพราะข้อมูลอยู่บนโดเมนแม่เหล็ก</td></tr>
-          <tr><td>SSD (flash)</td><td>Cryptographic erase / ATA Secure Erase / ทำลายกายภาพ</td><td><strong>degauss ไม่ได้ผล</strong> — ไม่มีโดเมนแม่เหล็ก และ wear leveling ทำให้ overwrite ไม่ครอบคลุมทุกเซลล์</td></tr>
-          <tr><td>Tape</td><td>Degauss, shred</td><td>นิยม degauss แล้วนำไปทำลายกายภาพตามนโยบาย</td></tr>
+          <tr><td><strong>HDD</strong> (จานแม่เหล็ก)</td><td>Overwrite (Clear), Degauss (Purge), ทำลายกายภาพ</td><td>Degauss ได้ผลเพราะบันทึกข้อมูลบนโดเมนแม่เหล็ก</td></tr>
+          <tr><td><strong>SSD</strong> (Flash memory)</td><td>Crypto-shredding / ATA Secure Erase / ทำลายกายภาพ</td><td><strong>Degauss ไม่ได้ผล!</strong> ไม่มีโดเมนแม่เหล็ก และ wear leveling ทำให้ overwrite ทั่วไปอาจไม่ครบทุกเซลล์</td></tr>
+          <tr><td><strong>Tape</strong> (เทปแม่เหล็ก)</td><td>Degauss, Shred / Incinerate</td><td>นิยม degauss แล้วทำลายกายภาพตามนโยบาย retention</td></tr>
         </tbody>
       </table></div>
 
-      <p><strong>Retention &amp; EOL disposal</strong> — เก็บข้อมูลเท่าที่จำเป็นตาม retention policy (กฎหมาย/ธุรกิจกำหนด เช่น เอกสารบัญชี 7 ปี) เมื่อพ้นกำหนดต้องทำลายด้วยวิธีที่กำหนดไว้ พร้อมบันทึก/ใบรับรองการทำลาย (certificate of destruction) เพื่อพิสูจน์ภายหลัง · <strong>Data lifecycle:</strong> create → store → use → share → archive → destroy — ความปลอดภัยต้องคุมทุกช่วง ไม่ใช่เฉพาะตอนจัดเก็บ</p>
-
-      <div class="callout ex"><div class="callout-title">Example — เปรียบเทียบกับโรงแรม</div>
-        ล็อบบี้โรงแรมใครเดินได้ (<strong>Public</strong>) → โซนหลังบ้านเฉพาะพนักงาน (<strong>Internal</strong>) → เซฟในห้องพักสำหรับของมีค่า (<strong>Confidential</strong>) → ห้องนิรภัยของธนาคารที่โรงแรมให้เช่า (<strong>Restricted</strong>) · กุญแจห้องคือ access control, ป้ายบนประตูคือ labeling, ตอนรื้อห้องต้องทิ้งเอกสารแขกทุกแผ่น (sanitization) — ชั้นยิ่งสูง กุญแจยิ่งพิเศษ คนยิ่งน้อย
+      <div class="callout analogy"><div class="callout-title">Analogy — เปรียบเทียบกับโรงแรม</div>
+        ล็อบบี้ใครก็เดินเข้าได้ (<strong>Public</strong>) → โซนหลังบ้านเฉพาะพนักงาน (<strong>Internal</strong>) → ตู้เซฟในห้องพัก (<strong>Confidential</strong>) → ห้องนิรภัยธนาคาร (<strong>Restricted</strong>) · ป้ายหน้าประตูคือ <em>Labeling</em>, เจ้าของโรงแรมกำหนดกฎห้องคือ <em>Data Owner</em>, แม่บ้าน/รปภ. ที่ล็อกกุญแจและทำลายเอกสารแขกเก่าคือ <em>Data Custodian</em>
       </div>
 
-      <div class="callout tip"><div class="callout-title">AI note — Data handling กับ public AI services</div>
-        ห้ามใส่ PII (ข้อมูลระบุตัวบุคคล) หรือข้อมูลลับขององค์กรลงเครื่องมือ AI สาธารณะโดยไม่ได้รับอนุมัติ — ข้อมูลอาจถูกนำไปฝึกโมเดลหรือรั่วไหลโดยไม่รู้ตัว องค์กรควรมี policy ชัดเจน ใช้ enterprise/private AI ที่มีสัญญาคุ้มครองข้อมูล และใช้ DLP ตรวจจับการส่งข้อมูลลับออกไปยังบริการเหล่านี้
+      <div class="callout scenario"><div class="callout-title">Real-World Scenario — ป้องกันข้อมูลรั่วจากแผนกการเงิน</div>
+        พนักงานเผลอแนบไฟล์สเปรดชีตเงินเดือนที่มีแท็ก <code>[RESTRICTED]</code> ส่งไปอีเมลส่วนตัว — <strong>Network DLP</strong> อ่าน metadata ฉลากและบล็อกอีเมลขาออกอัตโนมัติพร้อมแจ้งเตือน SOC เป็นการทำงานร่วมกันระหว่าง Classification + Labeling + DLP Enforcement
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note — Data Handling กับ Public AI Services</div>
+        ห้ามคัดลอก PII หรือข้อมูลลับขององค์กรวางลงเครื่องมือ AI สาธารณะโดยไม่ได้รับอนุมัติ เพราะข้อมูลอาจถูกนำไปฝึกโมเดลหรือรั่วไหล องค์กรควรกำหนดนโยบายชัดเจน ใช้ Enterprise/Private AI ที่มีสัญญาไม่นำข้อมูลไปเทรน และเปิด Endpoint/Network DLP ตรวจจับการส่งข้อมูลลับออกไปยังโดเมน AI
       </div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — คิดว่ามาตรฐานกำหนดชื่อชั้นข้อมูลไว้ตายตัว</div>
-        ไม่มี — แต่ละองค์กรกำหนดจำนวนและชื่อชั้นเอง (อาจ 3–5 ชั้น) ข้อสอบถามที่ “หลักการและสิ่งที่ควรทำตามระดับ” ไมใช่ชื่อชั้นเฉพาะ อ่านโจทย์ตามบริบทที่ให้มา
+      <div class="callout trap"><div class="callout-title">Trap 1 — คิดว่ามาตรฐานกำหนดชื่อชั้นข้อมูลไว้ตายตัว</div>
+        ไม่มี — แต่ละองค์กรกำหนดจำนวนและชื่อชั้นเอง (3–5 ชั้น) ข้อสอบถามที่ “หลักการและสิ่งที่ควรทำตามระดับ” ไม่ใช่ชื่อชั้นเฉพาะ และจำให้แม่นว่า <strong>Data Owner</strong> คือผู้จัดชั้นข้อมูล ไม่ใช่ Data Custodian
       </div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า degauss SSD ได้เสมอ</div>
-        ไม่ได้ — SSD เก็บข้อมูลในเซลล์ flash ไม่ใช่สื่อแม่เหล็ก ต้องใช้ ATA Secure Erase, cryptographic erase หรือทำลายกายภาพ
+      <div class="callout trap"><div class="callout-title">Trap 2 — คิดว่า Degauss ใช้ล้าง SSD ได้เสมอ</div>
+        ไม่ได้ — SSD เก็บข้อมูลในเซลล์ flash ไม่ใช่จานแม่เหล็ก จึงต้องใช้ <strong>Crypto-shredding</strong>, <strong>ATA Secure Erase</strong> หรือทำลายกายภาพเท่านั้น
       </div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — ลบไฟล์ / format = ทำลายข้อมูลแล้ว</div>
-        ผิด — การลบหรือ format ปกติเพียงซ่อน pointer ข้อมูลยังกู้คืนได้ ต้องใช้ clearing / purging / physical destruction ตามปลายทางของสื่อเท่านั้น
+      <div class="callout trap"><div class="callout-title">Trap 3 — ลบไฟล์หรือ Quick Format = ทำลายข้อมูลแล้ว</div>
+        ผิด — การลบหรือ format ปกติแค่ลบ pointer ข้อมูลยังกู้คืนได้ ต้องทำ Clear / Purge / Destroy ตามปลายทางของสื่อตามมาตรฐาน NIST SP 800-88
       </div>
 
       <h3>💡 Mnemonics</h3>
       <div class="callout remember"><div class="callout-title">Remember — “Clear–Purge–Destroy”</div>
-        <strong>Clear</strong> = ใช้ซ้ำ <em>ภายใน</em> · <strong>Purge</strong> = ปล่อย <em>ออกนอก</em>องค์กร · <strong>Destroy</strong> = <em>พังถาวร</em><br>
-        ไทย: <strong>“ใช้ซ้ำ–ออกนอก–พัง”</strong> — สามคำถามก่อนทิ้งสื่อ: ใครนำไปใช้ต่อ? คำตอบกำหนดวิธีเสมอ
+        <strong>Clear</strong> = ใช้ซ้ำ<em>ภายใน</em> · <strong>Purge</strong> = ปล่อย<em>ออกนอก</em>องค์กร · <strong>Destroy</strong> = <em>พังถาวร</em><br>
+        ไทย: <strong>“ใช้ซ้ำ–ออกนอก–พัง”</strong> — ถามตัวเองทุกครั้งก่อนทิ้งสื่อว่า “ใครจะเป็นคนถือสื่อนี้ต่อ?”
       </div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>โจทย์ถาม “วิธีทำลายที่เหมาะสม<strong>ที่สุด (BEST)</strong>” ให้ตอบตามปลายทางของสื่อ: ใช้ซ้ำใน → clearing · ออกนอกองค์กร → purging · ชำรุด/ลับสูงสุด → ทำลายกายภาพ</li>
-        <li>แยก masking กับ tokenization ให้ชัด: masking = เห็นบางส่วน ปกติย้อนกลับไม่ได้ · tokenization = แทนที่ด้วยโทเค็น ย้อนกลับผ่าน vault ได้ — โจทย์ “ชำระเงินโดยไม่ให้ระบบเห็นเลขบัตร” ตอบ tokenization</li>
-        <li>Life safety มาก่อนทุกมาตรการข้อมูล — ถ้าโจทย์มีคนตกอยู่ในอันตราย เลือกคำตอบที่ปกป้องชีวิตก่อน แล้วค่อยคิดเรื่องข้อมูล</li>
-        <li>AI note (outline 2026): ประเด็น “ข้อมูลอะไรห้ามใส่ public AI” เป็นแนวคำถามใหม่ — จำหลัก: ข้อมูลลับ/PII ต้องมีอนุมัติและใช้บริการ AI แบบ enterprise/private เท่านั้น</li>
+        <li>โจทย์ถามวิธีทำลายที่เหมาะสม<strong>ที่สุด (BEST)</strong> ให้ดูปลายทางสื่อ + ชนิดสื่อ: ใช้ซ้ำใน → Clear · ออกนอกองค์กร → Purge (SSD ห้ามตอบ Degauss!) · ชำรุด/ลับสุด → Destroy</li>
+        <li>แยก Masking กับ Tokenization ให้ชัด: แสดงผลหน้าจอ/รายงาน → Masking · ชำระเงินลดขอบเขต PCI DSS และย้อนกลับผ่าน vault ได้ → Tokenization</li>
+        <li>โจทย์ถาม <em>“ใครเป็นคนกำหนดระดับความลับของข้อมูล?”</em> ตอบ <strong>Data Owner</strong> · <em>“ใครตั้งค่า backup/encryption?”</em> ตอบ <strong>Data Custodian</strong></li>
+        <li>AI note (Outline 2026): ข้อมูลลับ/PII ห้ามป้อนเข้า Public AI — ต้องใช้ Enterprise AI ที่ได้รับอนุมัติพร้อม DLP คุมเสมอ</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
       <div class="quickcheck">
         <details>
           <summary>Q1. An organization decommissions SSDs that held Restricted data and will sell them to an external vendor. Describe the MOST appropriate sanitization approach.</summary>
-          <div class="answer"><strong>เฉลย: ATA Secure Erase / cryptographic erase หรือทำลายกายภาพ — ไม่ใช่ degauss</strong> — SSD ไม่มีโดเมนแม่เหล็ก degauss จึงไม่ทำให้ข้อมูลหาย และ overwrite ปกติอาจไม่ครอบคลุมทุกเซลล์ (wear leveling) การนำสื่อออกนอกองค์กรต้องทำระดับ purging ขึ้นไป</div>
+          <div class="answer"><strong>เฉลย: Crypto-shredding / ATA Secure Erase หรือทำลายกายภาพ — ไม่ใช่ Degauss</strong> — SSD ไม่มีโดเมนแม่เหล็ก Degauss จึงไม่ได้ผล และสื่อจะออกนอกองค์กรจึงต้องทำระดับ Purging ขึ้นไป</div>
         </details>
         <details>
-          <summary>Q2. Which classification level best fits information whose unauthorized disclosure would cause severe harm to the organization?</summary>
-          <div class="answer"><strong>เฉลย: Restricted (ลับที่สุด)</strong> — นิยามชั้นสูงสุดตามโมเดลตัวอย่าง: ความเสียหายรุนแรง เข้าถึงเฉพาะที่อนุมัติ เข้ารหัสเสมอ มี audit trail ข้อสอบมักใช้คำว่า “severe harm” เป็นสัญญาณของชั้นสูงสุด</div>
+          <summary>Q2. Who is primarily responsible for assigning the classification level to a new customer database, and who implements the encryption controls?</summary>
+          <div class="answer"><strong>เฉลย: Data Owner กำหนด classification · Data Custodian เป็นผู้ติดตั้งและดูแล encryption</strong> — ข้อสอบ CC ชอบสลับสองบทบาทนี้</div>
         </details>
         <details>
           <summary>Q3. What is the key difference between data masking and tokenization?</summary>
-          <div class="answer"><strong>เฉลย: Masking ซ่อนบางส่วนเพื่อแสดงผล (มักย้อนกลับไม่ได้) · Tokenization แทนที่ค่าจริงด้วยโทเค็นที่ย้อนกลับผ่าน vault ได้</strong> — ระบบชำระเงินใช้ tokenization เพราะต้องเห็นเลขบัตรจริงตอนเรียกเก็บ แต่ไม่ต้องการให้แอปหน้าบ้านถือข้อมูลจริง</div>
+          <div class="answer"><strong>เฉลย: Masking ซ่อนบางส่วนเพื่อแสดงผล (มักย้อนกลับไม่ได้) · Tokenization แทนค่าจริงด้วยโทเค็นที่ย้อนกลับผ่าน vault ได้</strong> — ระบบชำระเงินนิยมใช้ tokenization เพื่อลดขอบเขต PCI DSS</div>
         </details>
         <details>
-          <summary>Q4. An employee deletes a file and empties the recycle bin before returning a laptop. Is the data destroyed? What should have been done?</summary>
-          <div class="answer"><strong>เฉลย: ยังไม่ถูกทำลาย</strong> — การลบ/empty recycle bin เป็นเพียงลบ pointer ข้อมูลกู้คืนได้ด้วยเครื่องมือทั่วไป ก่อนนำ laptop ออกนอกองค์กรต้องทำ purging (ATA Secure Erase / crypto erase) หรือทำลายสื่อตามนโยบาย + บันทึก certificate of destruction</div>
+          <summary>Q4. An employee deletes a file and empties the recycle bin before returning a laptop. Is the data destroyed?</summary>
+          <div class="answer"><strong>เฉลย: ยังไม่ถูกทำลาย</strong> — การลบแค่ซ่อน pointer ข้อมูลยังกู้คืนได้ ต้องทำ Purging (ATA Secure Erase / Crypto-shredding) หรือทำลายสื่อตามนโยบายพร้อมออก Certificate of Destruction</div>
         </details>
         <details>
-          <summary>Q5. A DLP system blocks an outbound email containing the tag “[CONFIDENTIAL]” and an attached spreadsheet of customer records. Which two controls worked together here?</summary>
-          <div class="answer"><strong>เฉลย: Data labeling + DLP enforcement</strong> — labeling ทำให้ระบบรู้ระดับชั้นของเนื้อหา ส่วน DLP บังคับนโยบายตามฉลาก เป็นตัวอย่างการนำ classification มาปฏิบัติจริง (handling by level) ไม่ใช่แค่เขียนนโยบายไว้บนกระดาษ</div>
+          <summary>Q5. Which data state describes sensitive financial numbers actively being calculated inside server RAM?</summary>
+          <div class="answer"><strong>เฉลย: Data in Use</strong> — ต่างจาก Data at Rest (บนดิสก์) และ Data in Transit (ระหว่างส่งผ่านเครือข่าย) ป้องกันได้ด้วย Access Control, Memory Encryption และ Confidential Computing</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":5,"sectionId":"5-1a","keywords":["classification","sanitization","masking","tokenization","dlp","degauss","retention","owner","custodian"]}'>
+        <p class="muted"><strong>Inline Exam Drill:</strong> แบบฝึกหัดสุ่ม 2 ข้อจากคลังข้อสอบ Domain 5.1a (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>จัดชั้นข้อมูลก่อนเสมอ (public → internal → confidential → restricted) — มาตรการทุกอย่างผูกกับระดับชั้น ไม่ใช่ชื่อไฟล์</li>
-        <li>Labeling + DLP คือกลไกบังคับใช้ classification ในทางปฏิบัติ</li>
-        <li>Sanitization เลือกตามปลายทางสื่อ: reuse ใน → clear · ออกนอก → purge · พังถาวร → destroy — SSD ใช้ degauss ไม่ได้</li>
-        <li>Data lifecycle (create → … → destroy) ต้องคุมความปลอดภัยทุกช่วง + ทำลายเมื่อพ้น retention</li>
-        <li>AI note: ห้าม PII/ข้อมูลลับเข้า public AI services โดยไม่อนุมัติ — แนวคำถามใหม่ของ outline 2026</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">Key Takeaways — 5.1a</div>
+        <ul>
+          <li>Data Owner กำหนดชั้นข้อมูล (Public → Restricted) · Data Custodian ลงมือป้องกันทั้ง Data at Rest, in Transit และ in Use</li>
+          <li>Labeling + DLP (Endpoint / Network / Cloud) คือกลไกบังคับใช้ Classification ในทางปฏิบัติ</li>
+          <li>NIST SP 800-88: ใช้ซ้ำภายใน → Clear · ออกนอกองค์กร → Purge · พัง/ลับสุด → Destroy (SSD ใช้ Degauss ไม่ได้!)</li>
+          <li>ห้ามป้อน PII/ข้อมูลลับเข้า Public AI Services โดยไม่ได้รับอนุมัติ</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-5-1a" class="section-done-toggle" data-section-id="5.1a">
@@ -192,109 +231,163 @@ try {
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 5.1b Cryptography -->
+    <!-- =================================================================== -->
     <section class="content-block" id="5-1b" data-section-id="5.1b">
-      <h2>5.1 Cryptography (Symmetric · Asymmetric · Hashing · <button type="button" class="term" data-term="PKI">PKI</button>)</h2>
+      <h2>5.1b Cryptography (Symmetric · Asymmetric · Hashing · PKI)</h2>
       <p><strong>Outline:</strong> 5.1 Understand data security — <em>Encryption (e.g., symmetric, asymmetric, hashing, quantum resistant cryptography)</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>เปรียบเทียบ symmetric กับ asymmetric encryption ด้านความเร็ว จำนวนคีย์ และปัญหาการกระจายคีย์ (key distribution)</li>
-        <li>อธิบาย hashing (SHA-256) ความแตกต่างจาก encryption และทำไมเก็บรหัสผ่านด้วย hash + salt</li>
-        <li>อธิบาย digital signature ว่าให้ integrity + authentication + non-repudiation โดยลงนามด้วย private key</li>
-        <li>อธิบายโครงสร้าง PKI: CA, certificate lifecycle, การเพิกถอน (CRL/OCSP) และ chain of trust + หลักการ <button type="button" class="term" data-term="TLS">TLS</button> handshake</li>
-        <li>เข้าใจภัยของ quantum computing (Shor’s algorithm) และแนวคิด quantum-resistant cryptography</li>
+        <li>เปรียบเทียบ Symmetric กับ Asymmetric Encryption ด้านความเร็ว สูตรจำนวนคีย์ และปัญหาการกระจายคีย์</li>
+        <li>อธิบาย Hashing, Salt และ Key Stretching (PBKDF2/bcrypt/Argon2) ว่าเหตุใดจึงใช้เก็บรหัสผ่านแทน Encryption</li>
+        <li>อธิบาย Digital Signature (Integrity + Authentication + Non-repudiation) และระบุคีย์ที่ใช้ Sign vs Encrypt ได้ถูกต้อง</li>
+        <li>อธิบายโครงสร้าง PKI (CA, CSR, Chain of Trust, CRL/OCSP), บทบาท HSM และขั้นตอน TLS Hybrid Handshake</li>
+        <li>เข้าใจภัยควอนตัม (Shor's vs Grover's algorithm), “Harvest Now, Decrypt Later” และมาตรฐาน NIST PQC (FIPS 203/204/205)</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — Encryption</div>
-        Encryption (การเข้ารหัส) คือการแปลง plaintext (ข้อความชัด) ให้เป็น ciphertext (ข้อความเข้ารหัส) ด้วยอัลกอริทึมและคีย์ เพื่อให้เฉพาะผู้ถือคีย์ที่ถูกต้องเท่านั้นถอดกลับมาอ่านได้ — ต่างจาก hashing ตรงที่ encryption ออกแบบให &quot;ย้อนกลับได้&quot; ด้วยคีย์</div>
+        <button type="button" class="term" data-term="Encryption">Encryption (การเข้ารหัส)</button> คือการแปลง <em>plaintext</em> เป็น <em>ciphertext</em> ด้วยอัลกอริทึมและคีย์ เพื่อให้เฉพาะผู้ถือคีย์ที่ถูกต้องถอดกลับมาอ่านได้ ต่างจาก Hashing ตรงที่ Encryption ออกแบบให้ “ย้อนกลับได้” ด้วยคีย์
+      </div>
 
-      <p>จุดเริ่มที่สำคัญ: ความท้าทายของยุคสมมาตรคือ “ส่งคีย์ให้กันอย่างไรไม่ให้ใครขโมยระหว่างทาง” — asymmetric cryptography เกิดมาแก้ปัญหานี้โดยเฉพาะ ส่วนข้อมูลปริมาณมากจริง ๆ ยังใช้ symmetric เพราะเร็วกว่ามาก จึงเกิดรูปแบบ hybrid ที่ใช้ทั้งสองแบบร่วมกัน (นี่คือสิ่งที่ TLS ทำ)</p>
+      <p>โจทย์คลาสสิกของระบบสมมาตรคือ “จะส่งกุญแจลับให้คู่สนทนาอย่างไรไม่ให้ถูกดักฟังระหว่างทาง?” — Asymmetric Cryptography เกิดมาแก้ปัญหานี้โดยเฉพาะ ส่วนการส่งข้อมูลปริมาณมากยังใช้ Symmetric เพราะเร็วกว่าหลายเท่า จึงเกิดรูปแบบ <strong>Hybrid Encryption</strong> ที่ใช้ทั้งสองแบบร่วมกัน (เช่นใน <button type="button" class="term" data-term="TLS">TLS</button>)</p>
 
       <div class="table-wrap"><table>
         <thead><tr><th>หัวข้อ</th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
         <tbody>
-          <tr><td>คีย์</td><td>คีย์ลับดอกเดียว (shared secret) ทั้งสองฝั่งใช้ร่วมกัน</td><td>คู่คีย์ public / private — public แจกได้ ส่วน private เก็บเงียบ</td></tr>
-          <tr><td>ความเร็ว</td><td>เร็วมาก เหมาะกับข้อมูลปริมาณมาก</td><td>ช้ากว่า symmetric มาก (หลายเท่า)</td></tr>
-          <tr><td>ปัญหาหลัก</td><td>การกระจายคีย์ (key distribution) + การจัดการคีย์เมื่อหลายฝั่ง (n คน ต้องการคีย์ ~n²/2 คู่)</td><td>ความเร็ว/ภาระประมวลผล ไม่เหมาะกับ bulk data</td></tr>
-          <tr><td>ตัวอย่าง</td><td>AES (มาตรฐานปัจจุบัน), 3DES/DES (เก่า เลิกใช้)</td><td>RSA, ECC (Elliptic Curve — คีย์เล็ก เร็วกว่า เหมาะกับมือถือ)</td></tr>
-          <tr><td>การใช้หลัก</td><td>เข้ารหัสข้อมูลจำนวนมาก (at rest / in transit)</td><td>แลกคีย์ (key exchange), digital signature, certificates</td></tr>
+          <tr><td><strong>กุญแจ (Key)</strong></td><td>กุญแจลับดอกเดียว (shared secret) ใช้ร่วมกันทั้งสองฝั่ง</td><td>คู่กุญแจ Public / Private — Public แจกได้, Private เก็บเป็นความลับ</td></tr>
+          <tr><td><strong>ความเร็ว</strong></td><td>เร็วมาก เหมาะกับข้อมูลปริมาณใหญ่ (bulk data)</td><td>ช้ากว่ามาก กินทรัพยากร CPU สูง</td></tr>
+          <tr><td><strong>สูตรจำนวนคีย์ (n คน)</strong></td><td>โตเร็วมาก: <strong><code>n(n−1)/2</code></strong> ดอก (10 คน = 45 คีย์)</td><td>จัดการง่ายกว่า: <strong><code>2n</code></strong> คีย์ (n คู่ — 10 คน = 20 คีย์)</td></tr>
+          <tr><td><strong>ตัวอย่างอัลกอริทึม</strong></td><td>AES (มาตรฐานปัจจุบัน), 3DES/DES (เก่า เลิกใช้)</td><td>RSA, ECC (คีย์สั้นกว่า เร็วกว่า เหมาะกับอุปกรณ์พกพา), Diffie-Hellman</td></tr>
+          <tr><td><strong>การใช้งานหลัก</strong></td><td>เข้ารหัสไฟล์/ฐานข้อมูล/เซสชัน (at rest / in transit)</td><td>แลกคีย์ (key exchange), Digital Signature, Certificates</td></tr>
         </tbody>
       </table></div>
 
-      <p><strong>Hashing (ฟังก์ชันแฮช)</strong> แปลงข้อมูลใด ๆ เป็นค่าคงที่ขนาดคงที่ (เช่น SHA-256 = 256 บิต) เป็นฟังก์ชัน<strong>ทางเดียว (one-way)</strong> — ย้อนกลับไม่ได้ และเปลี่ยน 1 บิตก็ได้ hash ต่างกันทั้งหมด (avalanche effect) ใช้ตรวจ integrity (เทียบ checksum ของไฟล์ที่ดาวน์โหลด) และการเก็บรหัสผ่าน: เก็บ hash + <strong>salt</strong> (ค่าสุ่มที่ใส่ก่อนแฮช) แทนรหัสจริง — กัน rainbow table และทำให้รหัสเดียวกันของคนละคนได้ hash ต่างกัน หมายเหตุ: SHA-1 ถือว่าเสื่อมแล้ว ห้ามใช้กับลายเซ็น/รหัสผ่านใหม่</p>
+      <figure class="diagram-figure" data-diagram="d5-crypto-key-flow">
+        <img src="../assets/diagrams/d5-crypto-key-flow.svg" alt="แผนภาพ 4 รูปแบบการใช้กุญแจ Symmetric, Asymmetric Confidentiality, Digital Signature และ Hybrid TLS" loading="lazy" />
+        <figcaption><strong>แผนภาพ 5.1b:</strong> เปรียบเทียบการไหลของกุญแจทั้ง 4 รูปแบบ — จุดสำคัญคือแยก “เข้ารหัสเพื่อความลับ (Public Key ผู้รับ)” ออกจาก “ลงนามดิจิทัล (Private Key ผู้ส่ง)”</figcaption>
+      </figure>
 
-      <p><strong>Digital signature (ลายเซ็นดิจิทัล)</strong> ทำงานดังนี้: ผู้ส่ง hash ข้อความ → เข้ารหัส hash ด้วย <strong>private key</strong> ของตน = ลายเซ็น → ผู้รับถอดลายเซ็นด้วย <strong>public key</strong> ของผู้ส่ง แล้วเทียบกับ hash ที่คำนวณเอง ถ้าตรงกันแสดงว่า (1) เนื้อหาไม่ถูกแก้ (<strong>integrity</strong>) (2) มาจากเจ้าของคีย์จริง (<strong>authentication</strong>) (3) ผู้ส่งปฏิเสธไม่ได้ (<strong>non-repudiation</strong>) — ลายเซ็นไม่ได้ทำให้เนื้อหาลับ (ไม่ใช่ encryption เพื่อความลับ)</p>
-
-      <p><strong>PKI (Public Key Infrastructure)</strong> คือระบบและนโยบายที่ผูกตัวตนเข้ากับ public key โดยมี <strong>CA (Certificate Authority)</strong> เป็นผู้ออก certificate · <strong>Lifecycle:</strong> ขอออก cert (CSR) → CA ตรวจตัวตน → ออก cert → ใช้งาน → หมดอายุ/ต่ออายุ/เพิกถอน · <strong>เพิกถอน (revocation)</strong> ก่อนหมดอายุ ตรวจสอบผ่าน CRL (Certificate Revocation List — รายชื่อ cert ที่ถูกเพิกถอน) หรือ OCSP (สอบถามสถานะแบบ real-time เร็วกว่า) · <strong>Chain of trust:</strong> Root CA (เชื่อถือในตัว ฝังใน OS/browser) → Intermediate CA → End-entity cert — การตรวจสอบทำย้อนขึ้นไปจนถึง root ที่เชื่อถือได้ · <strong>TLS handshake (แนวคิด):</strong> client hello → server ส่ง certificate → client ตรวจ chain of trust → แลกคีย์ (asymmetric/ECDHE) → ได้ session key → คุยกันด้วย symmetric encryption ทั้งเซสชัน (เร็ว + แก้ key distribution ครบในครั้งเดียว)</p>
-
-      <p><strong>Quantum-resistant cryptography (การเข้ารหัสกันควอนตัม)</strong> — Shor’s algorithm บน quantum computer ขนาดใหญ่จะทำลายความแข็งของ RSA และ ECC (โจทย์แยกตัวประกอบ/discrete log) ได้ในเวลาพหุนาม แต่ symmetric (เช่น AES-256) ได้ผลกระทบน้อยกว่ามาก · ภัยที่เรียกว่า <strong>“harvest now, decrypt later”</strong> คือผู้โจมตีเก็บ ciphertext ไว้วันนี้ รอวันที่ถอดได้ — จึงเป็นเหตุผลให้ NIST ประกาศมาตรฐาน post-quantum cryptography ชุดแรกในปี 2024 (เช่นตระกูล ML-KEM/ML-DSA) และอุตสาหกรรมเริ่มย้ายระบบ · รายละเอียดเชิงลึกของมาตรฐาน PQC เกินขอบเขต CC — จำระดับแนวคิดนี้ก็พอ หากต้องการรายละเอียดเชิงเทคนิคให้ดู NIST [ต้องตรวจสอบรายละเอียดล่าสุดจากแหล่งทางการ]</p>
-
-      <div class="callout ex"><div class="callout-title">Example — เปรียบเทียบกับตู้ไปรษณีย์</div>
-        <strong>Symmetric</strong> = กุญแจดอกล็อกดอกเดียว ทั้งสองฝั่งใช้ร่วมกัน — เร็วแต่ต้องหาทางส่งกุญแจให้กันไม่ให้หายระหว่างทาง · <strong>Asymmetric</strong> = ตู้ไปรษณีย์ที่มีช่องหยอดจดหมายเปิดให้ทุกคน (public key) แต่มีกุญแจไขเปิดใบเดียว (private key) — ใครส่งของให้คุณก็ได้ แต่มีแค่คุณเปิดอ่าน · <strong>Hashing</strong> = ลายนิ้วมือของเอกสาร — แตะนิดเดียวลายนิ้วมือเปลี่ยนทั้งหมด · <strong>Digital signature</strong> = ตราประทับส่วนตัวที่ปิดท้ายเอกสาร ใครก็เทียบกับตราต้นแบบได้ แต่ปลอมไม่ได้
+      <div class="widget-slot" data-widget="crypto-key-flow">
+        <p class="muted"><strong>Interactive Visualizer:</strong> จำลองการใช้กุญแจ Symmetric / Asymmetric / Digital Signature / Hash+Salt (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
       </div>
 
-      <div class="callout tip"><div class="callout-title">AI note — AI กับ cryptanalysis</div>
-        AI ถูกใช้ในงานวิจัย cryptanalysis (เช่นค้นหารูปแบบ/เร่งการวิเคราะห์เชิง differentiad) และใช้สร้างการโจมตีที่ซับซ้อนขึ้น มุมมองข้อสอบ CC: ให้จำว่า quantum กระทบ asymmetric (RSA/ECC) ก่อนเสมอ และ “harvest now, decrypt later” คือเหตุผลที่ต้องเริ่มวางแผน migration วันนี้ ไม่ใช่วันที่ quantum computer พร้อมใช้งาน
+      <h4>Hashing, Salt และ Key Stretching</h4>
+      <ul>
+        <li><strong><button type="button" class="term" data-term="Hashing">Hashing</button> (ทางเดียว / One-Way):</strong> แปลงข้อมูลขนาดใดก็ได้เป็นค่าความยาวคงที่ (เช่น SHA-256 = 256 บิต) เปลี่ยนเพียง 1 บิตผลลัพธ์เปลี่ยนทั้งหมด (avalanche effect) — <em>MD5 และ SHA-1 ถือว่าเสื่อมสภาพแล้ว</em> เพราะเกิด collision ได้</li>
+        <li><strong><button type="button" class="term" data-term="Salt">Salt</button>:</strong> ค่าสุ่มเฉพาะตัวที่ผสมกับรหัสผ่านก่อนแฮช เพื่อป้องกัน <em>Rainbow Table</em> และทำให้รหัสผ่านเดียวกันของคนละบัญชีได้ค่า hash ต่างกัน</li>
+        <li><strong><button type="button" class="term" data-term="Key Stretching">Key Stretching</button>:</strong> อัลกอริทึมแฮชรหัสผ่านที่จงใจทำให้คำนวณช้าลง (เช่น <strong>PBKDF2</strong>, <strong>bcrypt</strong>, <strong>Argon2</strong>) เพื่อถ่วงการโจมตีแบบ brute force</li>
+      </ul>
+
+      <h4>Digital Signature (ลายเซ็นดิจิทัล)</h4>
+      <p><button type="button" class="term" data-term="Digital Signature">Digital Signature</button> ทำงาน 3 ขั้น: (1) ผู้ส่งแฮชข้อความ → (2) เข้ารหัสค่าแฮชด้วย <strong>Private Key ของผู้ส่ง</strong> → (3) ผู้รับถอดด้วย <strong>Public Key ของผู้ส่ง</strong> แล้วเทียบกับแฮชที่คำนวณเอง</p>
+      <ul>
+        <li>ให้คุณสมบัติ 3 อย่าง: <strong>Integrity</strong> (ไม่ถูกแก้), <strong>Authentication</strong> (รู้ว่าใครส่ง) และ <strong><button type="button" class="term" data-term="Non-repudiation">Non-repudiation</button></strong> (ปฏิเสธไม่ได้ — อ่านเพิ่มเติมใน <a href="domain1.html#1-1b">Domain 1 §1.1b Non-repudiation</a>)</li>
+        <li><strong>ไม่ให้ Confidentiality:</strong> ลายเซ็นไม่ได้ซ่อนเนื้อหา หากต้องการทั้งความลับและลายเซ็นต้องทำทั้ง Sign และ Encrypt แยกกัน</li>
+      </ul>
+
+      <h4>PKI, HSM และ TLS Handshake</h4>
+      <p><button type="button" class="term" data-term="PKI">PKI (Public Key Infrastructure)</button> คือโครงสร้างพื้นฐานที่ผูกตัวตนเข้ากับ Public Key เพื่อให้มั่นใจว่ากุญแจสาธารณะนั้นเป็นของเจ้าของตัวจริง:</p>
+      <ul>
+        <li><strong>CA &amp; Certificate Lifecycle:</strong> ผู้ขอส่ง <strong>CSR</strong> (Certificate Signing Request) → <strong>CA (Certificate Authority)</strong> ตรวจตัวตนและออกใบรับรอง → ใช้งาน → ต่ออายุหรือเพิกถอน</li>
+        <li><strong>Chain of Trust:</strong> OS/Browser เชื่อถือ <strong>Root CA</strong> → Root รับรอง <strong>Intermediate CA</strong> → ออกใบรับรองให้เว็บไซต์ (End-entity)</li>
+        <li><strong>การเพิกถอน (Revocation):</strong> ตรวจสอบว่าใบรับรองถูกยกเลิกก่อนหมดอายุหรือไม่ผ่าน <strong>CRL</strong> (รายการอัปเดตเป็นรอบ) หรือ <strong>OCSP</strong> (สอบถามสถานะรายใบแบบ real-time เร็วกว่า)</li>
+        <li><strong><button type="button" class="term" data-term="Hardware Security Module (HSM)">HSM (Hardware Security Module)</button>:</strong> อุปกรณ์ฮาร์ดแวร์เฉพาะทางป้องกันการแกะงัด (tamper-resistant) สำหรับสร้าง จัดเก็บ และประมวลผล Private Key ระดับสำคัญ เช่น คีย์ของ Root CA</li>
+        <li><strong>TLS Handshake (Hybrid):</strong> Client ทักทาย → Server ส่ง Certificate → Client ตรวจ Chain of Trust → ใช้ Asymmetric / Diffie-Hellman (ECDHE) แลก <strong>Session Key</strong> → คุยกันด้วย <strong>Symmetric (AES)</strong> ตลอดเซสชัน</li>
+      </ul>
+
+      <h4>Quantum-Resistant Cryptography (PQC)</h4>
+      <p><button type="button" class="term" data-term="Post-Quantum Cryptography">Post-Quantum Cryptography (PQC)</button> ถูกพัฒนาขึ้นเพื่อรับมือคอมพิวเตอร์ควอนตัม: <strong>Shor's algorithm</strong> จะทำลาย RSA และ ECC ได้โดยตรง ขณะที่ <strong>Grover's algorithm</strong> ลดความแข็งของ Symmetric ลงครึ่งหนึ่ง (AES-256 จึงยังคงแข็งแกร่งระดับ 128-bit)</p>
+      <p>ภัยเร่งด่วนคือ <strong>“Harvest Now, Decrypt Later”</strong> (ผู้โจมตีดักเก็บ ciphertext วันนี้เพื่อรอถอดในอนาคต) NIST จึงประกาศมาตรฐาน PQC ชุดแรกในเดือนสิงหาคม 2024 ได้แก่ <strong>FIPS 203 (ML-KEM)</strong> สำหรับการแลกกุญแจ, <strong>FIPS 204 (ML-DSA)</strong> และ <strong>FIPS 205 (SLH-DSA)</strong> สำหรับลายเซ็นดิจิทัล องค์กรจึงต้องวางแผน <strong>Crypto-agility</strong> ให้สลับอัลกอริทึมได้เร็ว</p>
+
+      <div class="callout analogy"><div class="callout-title">Analogy — ตู้ไปรษณีย์ &amp; ระบบพาสปอร์ต</div>
+        <strong>Symmetric</strong> = กุญแจบ้านดอกเดียวที่ต้องนัดส่งให้กันอย่างลับๆ · <strong>Asymmetric</strong> = ตู้ไปรษณีย์ที่ทุกคนหยอดจดหมายได้ (Public Key) แต่มีเจ้าของคนเดียวที่มีกุญแจไขเปิด (Private Key) · <strong>PKI</strong> = ระบบออกพาสปอร์ตที่ <em>CA</em> คือกรมการกงสุลรับรองตัวตน และ <em>CRL/OCSP</em> คือระบบเช็กพาสปอร์ตถูกยกเลิก
+      </div>
+
+      <div class="callout compare"><div class="callout-title">Compare — Encrypt for Confidentiality vs Sign for Non-repudiation</div>
+        <div class="compare-grid">
+          <div>
+            <strong>🔒 เข้ารหัสส่งความลับ (Alice → Bob)</strong><br>
+            • เข้ารหัสด้วย: <strong>Bob's Public Key</strong><br>
+            • ถอดรหัสด้วย: <strong>Bob's Private Key</strong><br>
+            • ได้ผลลัพธ์: <strong>Confidentiality</strong> เท่านั้น
+          </div>
+          <div>
+            <strong>✍️ ลงนามดิจิทัล (Alice เซ็นส่ง Bob)</strong><br>
+            • ลงนามด้วย: <strong>Alice's Private Key</strong><br>
+            • ตรวจสอบด้วย: <strong>Alice's Public Key</strong><br>
+            • ได้ผลลัพธ์: <strong>Integrity + Auth + Non-repudiation</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note — AI กับ Cryptanalysis</div>
+        AI ถูกใช้ในงานวิจัย <button type="button" class="term" data-term="Cryptanalysis">Cryptanalysis</button> (เช่น ค้นหารูปแบบและเร่งการวิเคราะห์เชิง differential) มุมมองข้อสอบ CC ให้จำว่าคอมพิวเตอร์ควอนตัมกระทบ Asymmetric (RSA/ECC) ก่อนเสมอ และ “Harvest Now, Decrypt Later” คือเหตุผลที่ต้องวางแผน Crypto-agility ตั้งแต่วันนี้
       </div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — คิดว่า hash = encrypt รหัสผ่านได้</div>
-        ไม่ใช่ — hashing เป็น one-way ย้อนกลับไม่ได้ ระบบที่ดีจึง “ไม่รู้รหัสผ่านของคุณ” มีแค่ hash ไว้เทียบตอน login ถ้าโจทย์ถาม “เก็บรหัสผ่านอย่างไร” ตอบ hash + salt ไม่ใช่ encryption
+      <div class="callout trap"><div class="callout-title">Trap 1 — คิดว่าเก็บรหัสผ่านด้วยการ Encrypt</div>
+        ผิด — รหัสผ่านต้องเก็บด้วย <strong>Hashing + Salt (+ Key Stretching)</strong> ซึ่งเป็น one-way เท่านั้น ระบบที่ดีต้องไม่สามารถถอดรหัสผ่านของผู้ใช้กลับมาอ่านได้
       </div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า digital signature ให้ confidentiality</div>
-        ผิด — ลายเซ็นพิสูจน์ integrity / authentication / non-repudiation เท่านั้น ถ้าต้องการความลับต้องเข้ารหัสเนื้อหาแยกต่างหาก (เช่น sign + encrypt)
+      <div class="callout trap"><div class="callout-title">Trap 2 — คิดว่า Digital Signature ให้ Confidentiality</div>
+        ผิด — ลายเซ็นพิสูจน์ Integrity, Authentication และ Non-repudiation เท่านั้น ไม่ได้ซ่อนข้อความ หากต้องการความลับต้องเข้ารหัสเนื้อหาเพิ่ม
       </div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — ลงนามด้วย public key / ตรวจด้วย private key</div>
-        กลับด้าน — ลงนาม (sign) ด้วย <strong>private key</strong> ของผู้ส่ง ตรวจสอบ (verify) ด้วย <strong>public key</strong> ของผู้ส่ง · ขณะที่เข้ารหัสเนื้อหาส่งหาคนอื่น ใช้ <strong>public key ของผู้รับ</strong> เข้ารหัส และผู้รับใช้ private key ของตนถอด
+      <div class="callout trap"><div class="callout-title">Trap 3 — สลับคีย์ระหว่าง Encrypt กับ Sign</div>
+        จำสลับไม่ได้เด็ดขาด: ส่งความลับใช้ <strong>Public Key ของผู้รับ</strong> · ลงนามใช้ <strong>Private Key ของผู้ส่ง</strong>
       </div>
 
       <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — “เข้ารหัสด้วยของเขา ลงนามด้วยของเรา”</div>
-        <strong>Encrypt with THEIR public key</strong> (ส่งหาใครก็เข้ารหัสด้วย public key ของเขา) · <strong>Sign with YOUR private key</strong> (ลงนามด้วย private key ของตัวเอง)<br>
-        ไทย: <strong>“รับเข้ารหัส ตัวเองเซ็น”</strong> — ถ้าข้อสอบถาม “ใช้คีย์ใด” ให้ถามตัวเองก่อนว่า “กำลังทำอะไร: เก็บความลับ หรือ พิสูจน์ตัวตน?”
+      <div class="callout remember"><div class="callout-title">Remember — “รับเข้ารหัส ตัวเองเซ็น”</div>
+        <strong>Encrypt with THEIR Public Key</strong> (ส่งให้ใครใช้ Public Key ของคนนั้น) · <strong>Sign with YOUR Private Key</strong> (ลงนามใช้ Private Key ของตัวเองเสมอ)
       </div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li><strong>BEST</strong> non-repudiation = digital signature เสมอ (hashing อย่างเดียวให้แค่ integrity) · ถาม “key distribution problem” = asymmetric (หรือ hybrid/TLS)</li>
-        <li>TLS = asymmetric แลกคีย์ + symmetric ส่งข้อมูล (hybrid) — โจทย์มักถาม “ทำไมใช้ทั้งสองแบบ” ตอบ: ความเร็วของ symmetric + การกระจายคีย์ของ asymmetric</li>
-        <li><strong>MOST</strong> important reason for salt = กัน rainbow table / ทำให้รหัสเดียวกันของคนละคนได้ hash ต่างกัน ไม่ใช่ “ทำให้ hash ยาวขึ้น”</li>
-        <li>AI note (outline 2026): คาดหวังคำถามประยุกต์เรื่อง quantum threat และแนวทาง migration ขององค์กร — จำ “harvest now, decrypt later” ให้ขึ้นใจ</li>
+        <li>ถาม <strong>BEST</strong> สำหรับ Non-repudiation = <strong>Digital Signature</strong> เสมอ (Hashing อย่างเดียวให้แค่ Integrity)</li>
+        <li>ถามเหตุผลที่ TLS ใช้ Hybrid = ความเร็วของ Symmetric (AES) + แก้ปัญหา Key Distribution ด้วย Asymmetric</li>
+        <li>ถาม <strong>MOST</strong> important reason for Salt = ป้องกัน Rainbow Table และแยกรหัสผ่านซ้ำของคนละผู้ใช้ให้ได้ hash ต่างกัน</li>
+        <li>ถามเก็บรักษา Private Key ของ CA ให้ปลอดภัยสุด = <strong>HSM (Hardware Security Module)</strong></li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
       <div class="quickcheck">
         <details>
           <summary>Q1. A partner needs to receive a 4 GB database export encrypted. Which approach is MOST efficient, and why?</summary>
-          <div class="answer"><strong>เฉลย: Hybrid — asymmetric เพื่อแลก session key, แล้ว symmetric (AES) เข้ารหัสข้อมูลจริง</strong> — asymmetric ช้ามากกับข้อมูลปริมาณใหญ่ symmetric เร็วแต่มีปัญหา key distribution การใช้คู่กันได้ทั้งสองอย่าง (นี่คือหลักการทำงานของ TLS)</div>
+          <div class="answer"><strong>เฉลย: Hybrid Encryption — ใช้ Asymmetric แลก Session Key แล้วใช้ Symmetric (AES) เข้ารหัสไฟล์ 4 GB</strong> — เพราะ Symmetric เร็วกับข้อมูลใหญ่ ส่วน Asymmetric แก้ปัญหาการส่งคีย์อย่างปลอดภัย</div>
         </details>
         <details>
-          <summary>Q2. Why are salts added before hashing passwords?</summary>
-          <div class="answer"><strong>เฉลย: เพื่อต้าน rainbow table และแยกรหัสเดียวกันของคนละคนออกจากกัน</strong> — salt คือค่าสุ่มเฉพาะตัวที่ต่อ/ผสมกับรหัสก่อนแฮช ทำให้ตาราง hash สำเร็จรูปใช้ไม่ได้ และบังคับให้ผู้โจมตีต้อง brute force ทีละคน</div>
+          <summary>Q2. Why are salts and key stretching (e.g., Argon2, bcrypt) used when storing passwords?</summary>
+          <div class="answer"><strong>เฉลย: Salt กัน Rainbow Table และแยกรหัสซ้ำของแต่ละคน ส่วน Key Stretching ถ่วงเวลา Brute Force</strong> — ทั้งคู่เสริม Hashing แบบ one-way โดยไม่เก็บรหัสผ่านจริง</div>
         </details>
         <details>
-          <summary>Q3. A digital signature primarily provides which THREE security properties? Which one does it NOT provide?</summary>
-          <div class="answer"><strong>เฉลย: Integrity, authentication, non-repudiation — ไม่ให้ confidentiality</strong> — ลายเซ็นพิสูจน์ว่าเนื้อหาไม่ถูกแก้และผู้ส่งเป็นใคร แต่เนื้อหายังอ่านได้ ถ้าต้องการความลับต้องเข้ารหัสแยก</div>
+          <summary>Q3. A digital signature provides which THREE properties, and which ONE does it NOT provide?</summary>
+          <div class="answer"><strong>เฉลย: ให้ Integrity, Authentication และ Non-repudiation — แต่ไม่ให้ Confidentiality</strong> — หากต้องการซ่อนเนื้อหาต้องเข้ารหัสแยกต่างหาก</div>
         </details>
         <details>
-          <summary>Q4. In PKI, what problem do CRLs and OCSP solve, and how do they differ?</summary>
-          <div class="answer"><strong>เฉลย: ทั้งคู่ตอบปัญหา “cert นี้ยังใช้ได้อยู่ไหม” (revocation status)</strong> — CRL คือรายการ cert เพิกถอนแบบเป็นชุด (อาจไม่ real-time) ส่วน OCSP สอบถามสถานะแบบ online ต่อใบ (real-time กว่า) — ใช้ตรวจเมื่อ CA เพิกถอน cert ก่อนหมดอายุ เช่น key รั่วหรือพนักงานออก</div>
+          <summary>Q4. In PKI, how do CRL and OCSP differ when checking certificate revocation?</summary>
+          <div class="answer"><strong>เฉลย: CRL เป็นบัญชีรายชื่อใบรับรองที่ถูกเพิกถอนอัปเดตเป็นรอบ ส่วน OCSP ถามสถานะรายใบแบบ real-time</strong> — OCSP จึงทันสมัยและเบากว่าการดาวน์โหลดทั้งรายการ</div>
         </details>
         <details>
-          <summary>Q5. What is “harvest now, decrypt later”, and which algorithm class is most relevant?</summary>
-          <div class="answer"><strong>เฉลย: ผู้โจมตีเก็บ ciphertext วันนี้เพื่อถอดในอนาคตเมื่อมี quantum computer — กระทบ asymmetric (RSA/ECC ผ่าน Shor’s algorithm) เป็นหลัก</strong> — เป็นเหตุผลที่ NIST ประกาศมาตรฐาน PQC ชุดแรก (2024) และองค์กรควรวางแผน crypto-agility/migration ของข้อมูลอายุยาว</div>
+          <summary>Q5. What is “harvest now, decrypt later”, and which cryptography class is most threatened by Shor's algorithm?</summary>
+          <div class="answer"><strong>เฉลย: ผู้โจมตีเก็บ ciphertext ไว้วันนี้รอถอดเมื่อมีควอนตัม — กระทบ Asymmetric (RSA/ECC) มากที่สุด</strong> — NIST จึงออกมาตรฐาน PQC (FIPS 203/204/205) และองค์กรต้องเตรียม Crypto-agility</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":5,"sectionId":"5-1b","keywords":["symmetric","asymmetric","hash","salt","digital signature","pki","tls","quantum","crl","ocsp"]}'>
+        <p class="muted"><strong>Inline Exam Drill:</strong> แบบฝึกหัดสุ่ม 2 ข้อจากคลังข้อสอบ Domain 5.1b (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Symmetric = เร็ว/คีย์เดียว/ปัญหากระจายคีย์ · Asymmetric = คู่คีย์/แก้การกระจายคีย์/ช้า — TLS ใช้ทั้งคู่แบบ hybrid</li>
-        <li>Hashing = one-way ตรวจ integrity · เก็บรหัสผ่านด้วย hash + salt เสมอ (ไม่ใช่ encryption)</li>
-        <li>Digital signature = integrity + authentication + non-repudiation (ไม่ใช่ confidentiality)</li>
-        <li>PKI = CA + certificate lifecycle + CRL/OCSP + chain of trust (root → intermediate → end-entity)</li>
-        <li>Quantum: Shor ทำลาย RSA/ECC — “harvest now, decrypt later” — NIST PQC ประกาศชุดแรกแล้ว เริ่มวางแผน migration</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">Key Takeaways — 5.1b</div>
+        <ul>
+          <li>Symmetric = เร็ว/คีย์เดียว/<code>n(n−1)/2</code> · Asymmetric = คู่คีย์/<code>2n</code>/ช้า → TLS ใช้แบบ Hybrid</li>
+          <li>รหัสผ่านต้องเก็บด้วย Hash + Salt + Key Stretching (ไม่ใช่ Encryption)</li>
+          <li>Digital Signature = Integrity + Authentication + Non-repudiation (ลงนามด้วย Private Key ผู้ส่ง)</li>
+          <li>PKI = CA + Chain of Trust + CRL/OCSP + HSM · Quantum = Shor ทำลาย RSA/ECC → ย้ายสู่ NIST PQC</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-5-1b" class="section-done-toggle" data-section-id="5.1b">
@@ -302,100 +395,147 @@ try {
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 5.2a Logging, Monitoring & Security Event Triage -->
+    <!-- =================================================================== -->
     <section class="content-block" id="5-2a" data-section-id="5.2a">
-      <h2>5.2 Logging, Monitoring &amp; Security Event Triage</h2>
+      <h2>5.2a Logging, Monitoring &amp; Security Event Triage</h2>
       <p><strong>Outline:</strong> 5.2 Understand security operations — <em>Logging and monitoring security events · Security event triage (e.g., incident use cases, prioritization, correlation)</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>บอกได้ว่าอะไรบ้างที่ควร log (authentication, admin actions, network flows) และทำไม NTP time sync เป็นรากฐานของงาน log</li>
-        <li>อธิบายหน้าที่ของ <button type="button" class="term" data-term="SIEM">SIEM</button>: aggregation, correlation rules, baseline และปัญหา alert fatigue</li>
-        <li>จัดลำดับเหตุการณ์ (triage) ตาม impact × urgency กำหนด escalation criteria และรับมือ false positives</li>
-        <li>เข้าใจ metric สำคัญ <button type="button" class="term" data-term="MTTD">MTTD</button> / <button type="button" class="term" data-term="MTTR">MTTR</button> และบทบาทของ SOAR ในการอัตโนมัติงาน SOC</li>
-        <li>เชื่อมโยง AI เข้ากับการตรวจจับความผิดปกติและการคัดกรอง alert</li>
+        <li>ระบุเหตุการณ์ที่ต้องบันทึก Log, เหตุผลของ Centralized WORM Logging และความสำคัญของ NTP Time Sync</li>
+        <li>แยกบทบาทของ SIEM vs SOAR, EDR vs XDR, FIM และ Egress Monitoring ในศูนย์ปฏิบัติการ SOC</li>
+        <li>จัดลำดับเหตุการณ์ (Triage) ตาม Impact × Urgency × Asset Criticality และแยก False Positive vs False Negative</li>
+        <li>เข้าใจตัวชี้วัด MTTD และ MTTR ในมุม SOC เทียบกับงานฮาร์ดแวร์ พร้อมความเสี่ยงของ Automation Bias จาก AI</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — Logging &amp; Monitoring</div>
-        <strong>Logging</strong> คือการบันทึกเหตุการณ์ที่เกิดขึ้นในระบบให้เป็นหลักฐาน · <strong>Monitoring</strong> คือการเฝ้าดูเหตุการณ์แบบใกล้ real-time เพื่อจับสัญญาณผิดปกติ · <strong>Security event triage</strong> คือกระบวนการคัดแยก ประเมิน และจัดลำดับเหตุการณ์ว่าอะไรสำคัญ ต้องตอบสนองก่อน</div>
+      <div class="callout def"><div class="callout-title">Definition — Logging, Monitoring &amp; Triage</div>
+        <button type="button" class="term" data-term="Log">Logging</button> คือการบันทึกกิจกรรมในระบบเป็นหลักฐาน · <strong>Monitoring</strong> คือการเฝ้าตรวจแบบใกล้ real-time เพื่อจับสัญญาณผิดปกติ · <strong>Security Event Triage</strong> คือการคัดแยก ประเมิน และจัดลำดับเหตุการณ์ว่าเรื่องใดต้องรับมือก่อน
+      </div>
 
-      <p>เริ่มจากสิ่งที่ต้อง log: <strong>Authentication events</strong> (ล็อกอินสำเร็จ/ล้มเหลว MFA challenges), <strong>Authorization &amp; admin actions</strong> (การใช้สิทธิ์ระดับสูง การเปลี่ยน config การสร้าง/ลบ account), <strong>Network flows</strong> (firewall/proxy/DNS/VPN/NetFlow) และ application/endpoint events — log ควรส่งไปเก็บที่ส่วนกลาง (centralized logging) แบบป้องกันการแก้ไข (append-only / WORM) เพราะผู้โจมตีที่ฉลาดจะพยายามลบ log ทิ้ง</p>
+      <h4>รากฐานของการเก็บ Log ที่ดี</h4>
+      <ul>
+        <li><strong>สิ่งที่ต้อง Log:</strong> Authentication (ล็อกอินสำเร็จ/ล้มเหลว, MFA), Privileged/Admin Actions (เปลี่ยนสิทธิ์/config), Network Flows (Firewall/Proxy/DNS/VPN) และ Endpoint/App Events</li>
+        <li><strong>Centralized &amp; Integrity-Protected:</strong> ส่ง log จากทุกเครื่องผ่านโปรโตคอลเช่น <code>Syslog</code> มารวมที่ส่วนกลางแบบแก้ไขไม่ได้ (append-only / WORM) เพราะผู้โจมตีมักลบ log บนเครื่องที่ยึดได้เป็นสิ่งแรก</li>
+        <li><strong><button type="button" class="term" data-term="NTP">NTP</button> Time Sync:</strong> ทุกระบบต้องซิงค์เวลาจากแหล่งเดียวกัน (UTC) มิฉะนั้นการ correlate ข้ามระบบและ forensic timeline จะเรียงลำดับผิดทันที</li>
+        <li><strong>Log Hygiene:</strong> ห้ามบันทึก plaintext password, session token หรือ PII เกินจำเป็นลงในไฟล์ log</li>
+      </ul>
 
-      <p><strong>NTP time sync สำคัญเพราะอะไร</strong> — เหตุการณ์ในองค์กรเกิดข้ามระบบ (firewall, server, app, laptop) ถ้านาฬิกาไม่ตรงกัน correlation และ forensic timeline จะผิดพลาดทันที การเรียงลำดับว่า “ใครทำอะไรก่อนหลัง” ใช้ไม่ได้ — log ที่เวลาต่างกันแม้ไม่กี่วินาทีก็ทำให้ investigation สายไปได้ไกล ทุกระบบจึงต้อง sync เวลาจาก NTP source เดียวกันและมี timezone เดียวกัน</p>
+      <h4>เครื่องมือเฝ้าระวังหลักใน SOC</h4>
+      <ul>
+        <li><strong><button type="button" class="term" data-term="SIEM">SIEM</button> (Security Information and Event Management):</strong> ทำ 4 ขั้นตอน — <em>Aggregate</em> (รวม log) → <em>Normalize</em> (จัดรูปแบบเดียว) → <em>Correlate</em> (เชื่อมหลายแหล่งให้เห็น attack chain) → <em>Alert</em> โดยเทียบกับ <strong>Baseline</strong> และต้องทำ <strong>Tuning</strong> สม่ำเสมอเพื่อกัน <strong>Alert Fatigue</strong></li>
+        <li><strong><button type="button" class="term" data-term="SOAR">SOAR</button> (Security Orchestration, Automation and Response):</strong> รัน Playbook อัตโนมัติเมื่อเกิด alert เช่น enrich IP, ระงับบัญชีที่ถูก brute force หรือบล็อก IP อันตราย เพื่อลดงานซ้ำของ analyst</li>
+        <li><strong><button type="button" class="term" data-term="EDR">EDR</button> vs <button type="button" class="term" data-term="XDR">XDR</button>:</strong> <strong>EDR</strong> เฝ้าตรวจพฤติกรรมและตอบสนองบนเครื่องปลายทาง (endpoint) เหนือกว่า Antivirus แบบ signature · <strong>XDR</strong> (Extended Detection &amp; Response) ขยายการมองเห็นเชื่อม telemetry ข้าม Endpoint + Network + Cloud + Email ในมุมมองเดียว</li>
+        <li><strong><button type="button" class="term" data-term="FIM">FIM</button> &amp; Egress Monitoring:</strong> <strong>FIM</strong> ตรวจจับการแก้ไขไฟล์ระบบสำคัญด้วยค่า hash · <strong>Egress Monitoring</strong> เฝ้าตรวจทราฟฟิก<em>ขาออก</em>เพื่อจับการขโมยข้อมูล (data exfiltration) หรือการติดต่อ C2 ของมัลแวร์</li>
+      </ul>
 
-      <p><strong>SIEM (Security Information and Event Management)</strong> คือแพลตฟอร์มที่ (1) <em>aggregate</em> — รวบรวม log จากทุกแหล่ง (2) <em>normalize</em> — แปลงเป็นรูปแบบเดียว (3) <em>correlate</em> — ใช้ correlation rules เชื่อมเหตุการณ์หลายแหล่งเข้าด้วยกัน เช่น “ล็อกอินล้มเหลว 20 ครั้ง + สำเร็จจากประเทศแปลก + download ข้อมูลจำนวนมาก” = เหตุการณ์เดียวที่ร้ายแรง ไม่ใช่ 3 alert ปกติ (4) <em>alert</em> — ส่งสัญญาณให้ analyst พร้อม context · SIEM ที่ดีต้องมี <strong>baseline</strong> (พฤติกรรมปกติของระบบ/ผู้ใช้) เพื่อตรวจจับสิ่งผิดปกติ (anomaly) และต้องมีการ <strong>tuning</strong> ไม่งั้นจะเกิด <strong>alert fatigue</strong> — alert ท่วมจน analyst มองข้ามเหตุการณ์จริง (false negatives ในทางปฏิบัติ)</p>
+      <div class="callout compare"><div class="callout-title">Compare — SIEM vs SOAR และ EDR vs XDR</div>
+        <div class="compare-grid">
+          <div>
+            <strong>SIEM vs SOAR</strong><br>
+            • <strong>SIEM</strong> = “ตาและสมองวิเคราะห์” รวม log, correlate, แจ้งเตือน<br>
+            • <strong>SOAR</strong> = “มืออัตโนมัติ” รัน playbook บล็อก/แยกเครื่อง/เปิด ticket ลด MTTR
+          </div>
+          <div>
+            <strong>EDR vs XDR</strong><br>
+            • <strong>EDR</strong> = เฝ้าระวังและกักกันเฉพาะระดับ <em>Endpoint</em> (Laptop/Server)<br>
+            • <strong>XDR</strong> = เชื่อมสัญญาณข้าม <em>Endpoint + Network + Cloud + Identity</em>
+          </div>
+        </div>
+      </div>
 
+      <h4>Triage, False Positives และ SOC Metrics</h4>
       <div class="table-wrap"><table>
         <thead><tr><th>ระดับ (ตัวอย่าง)</th><th>ตัวอย่างเหตุการณ์</th><th>แนวทางการจัดการ</th></tr></thead>
         <tbody>
-          <tr><td>P1 — Critical</td><td><button type="button" class="term" data-term="Ransomware">Ransomware</button> ระบาด, data exfiltration กำลังเกิด</td><td>ตอบสนองทันที ปลุกทีม IR/ผู้บริหาร พิจารณา isolate</td></tr>
-          <tr><td>P2 — High</td><td>ล็อกอินสำเร็จผิดปกติของ privileged account</td><td>ตรวจสอบภายในไม่กี่ชั่วโมง escalation ตามเกณฑ์</td></tr>
-          <tr><td>P3 — Medium</td><td>Malware signature เดี่ยวบน workstation</td><td>triaging ในวันเดียวกัน ปิดเมื่อครบขั้นตอน</td></tr>
-          <tr><td>P4 — Low / Informational</td><td>policy violation เล็กน้อย, scan ภายใน</td><td>บันทึกไว้ trend analysis tuning rule</td></tr>
+          <tr><td><strong>P1 — Critical</strong></td><td><button type="button" class="term" data-term="Ransomware">Ransomware</button> ระบาด, Data Exfiltration กำลังเกิด</td><td>ตอบสนองทันที ปลุกทีม IR/ผู้บริหาร พิจารณา isolate</td></tr>
+          <tr><td><strong>P2 — High</strong></td><td>ล็อกอินสำเร็จผิดปกติของ Privileged Account</td><td>ตรวจสอบภายในไม่กี่ชั่วโมง Escalate ตามเกณฑ์</td></tr>
+          <tr><td><strong>P3 — Medium</strong></td><td>Malware signature เดี่ยวบน Workstation</td><td>Triage ในวันเดียวกัน และกักกัน/ตรวจสอบ</td></tr>
+          <tr><td><strong>P4 — Low / Info</strong></td><td>Policy violation เล็กน้อย, Scan ภายใน</td><td>บันทึกเพื่อวิเคราะห์แนวโน้มและ tune rule</td></tr>
         </tbody>
       </table></div>
 
-      <p><strong>Triage</strong> คือการตัดสินใจ “อะไรก่อน อะไรหลัง” — จัดลำดับตาม <strong>impact (ผลกระทบ) × urgency (ความเร่งด่วน)</strong> และความสำคัญของทรัพย์สิน (asset criticality) ไม่ใช่ลำดับการมาถึงของ alert · <strong>Escalation criteria</strong> กำหนดชัดว่าเมื่อไหร่ต้องส่งต่อ (เช่น เกี่ยวกับ PII, ระบบ production หยุด, สงสัย breach ที่ต้องแจ้ง regulator) · <strong>False positive</strong> ต้องป้อนกลับเข้ากระบวนการ tuning — วัดด้วยอัตราส่วน FP/FN และเวลาเฉลี่ยต่อ alert · <strong>Metrics:</strong> <strong>MTTD</strong> (Mean Time To Detect — เวลากลางในการตรวจพบ) และ <strong>MTTR</strong> (Mean Time To Respond/Remediate — เวลากลางในการตอบสนอง/แก้ไข) เป็นตัววัดประสิทธิภาพ SOC ที่ข้อสอบถามบ่อย · <strong>SOAR (Security Orchestration, Automation and Response)</strong> ทำ playbook อัตโนมัติ เช่น ปิด account ที่ถูก brute force สำเร็จ หรือ block IP อัตโนมัติ ลดภาระ analyst ให้โฟกัสงานยาก</p>
+      <ul>
+        <li><strong>Triage Prioritization:</strong> จัดคิวตาม <strong>Impact × Urgency × Asset Criticality</strong> ไม่ใช่ลำดับการมาถึง พร้อม <strong>Escalation Criteria</strong> ชัดเจน (เช่น กระทบ PII, production ล่ม, เข้าข่าย breach)</li>
+        <li><strong>FP vs FN:</strong> <strong>False Positive (FP)</strong> = เตือนผิด (ก่อ alert fatigue) · <strong>False Negative (FN)</strong> = หลุดภัยจริง (อันตรายที่สุด) — หากไม่ tune กฎ FP ที่ท่วมจอจะทำให้ analyst พลาดเหตุจริงจนกลายเป็น FN</li>
+        <li><strong><button type="button" class="term" data-term="MTTD">MTTD</button> &amp; <button type="button" class="term" data-term="MTTR">MTTR</button>:</strong> <strong>MTTD</strong> = เวลาเฉลี่ยในการตรวจพบ (Mean Time To Detect) · <strong>MTTR</strong> = เวลาเฉลี่ยในการตอบสนอง/แก้ไข (Mean Time To Respond/Remediate ในบริบท SOC — ต่างจาก MTTR ด้านฮาร์ดแวร์ที่หมายถึง Mean Time To Repair; ดูตัวชี้วัดภาพรวมใน <a href="domain2.html#2-4">Domain 2 §2.4 Metrics</a>)</li>
+      </ul>
 
-      <div class="callout ex"><div class="callout-title">Example — เปรียบเทียบกับห้องควบคุม CCTV โรงพยาบาล</div>
-        Log = เทปบันทึกทุกกล้อง · SIEM = จอรวมทุกกล้อง + กฎเตือนอัตโนมัติ (เช่น “มีคนเปิดประตูห้องยาตอนตีสอง”) · Triage = เจ้าหน้าที่ตัดสินว่าสัญญาณไหนต้องวิ่งไปดูก่อน — ห้องผ่าตัดมีคนแปลกหน้า ก่อนล็อบบี้ที่ใบไม้ไหว · Alert fatigue = กล้องที่เตือนทุกครั้งที่แอร์ทำงาน — ถ้าทุกอย่างเตือน สุดท้ายไม่มีอะไรเตือนจริง</div>
+      <div class="callout analogy"><div class="callout-title">Analogy — ห้องควบคุม CCTV โรงพยาบาล</div>
+        Log = ภาพจากทุกกล้อง · SIEM = จอรวมพร้อมกฎเตือนอัตโนมัติ (เช่น “เปิดประตูห้องยาตอนตีสอง”) · Triage = ตัดสินใจวิ่งไปห้องผ่าตัดก่อนล็อบบี้ที่ใบไม้ไหว · Alert Fatigue = กล้องที่ร้องทุกครั้งที่แอร์ทำงานจนสุดท้ายไม่มีใครสนใจเสียงเตือนจริง
+      </div>
 
-      <div class="callout tip"><div class="callout-title">AI note — AI ใน SIEM และ anomaly detection</div>
-        AI/ML ช่วยจัดกลุ่ม alert ลดความซ้ำซ้อน ตรวจจับ anomaly (เช่น UEBA — User and Entity Behavior Analytics) ที่ rule แข็ง ๆ จับไม่ได้ และสรุป context ให้ analyst · แต่ต้องระวัง <strong>automation bias</strong> — AI สรุปผิดแล้วคนเชื่อตาม การตัดสินใจปิดระบบจริงยังควรมี human-in-the-loop เสมอ</div>
+      <div class="callout scenario"><div class="callout-title">Real-World Scenario — SIEM Correlation จับ Attack Chain</div>
+        เหตุการณ์เดี่ยวอย่าง “ล็อกอินล้มเหลว 15 ครั้ง” อาจดูปกติ แต่เมื่อ SIEM correlate ร่วมกับ “ล็อกอินสำเร็จจากต่างประเทศใน 2 นาทีต่อมา” + “Egress Monitoring พบการอัปโหลดไฟล์ 8 GB ออกนอกองค์กร” ระบบจะยกระดับเป็น P1 Alert ทันที และให้ SOAR ระงับบัญชีอัตโนมัติ
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note — AI ใน SIEM, UEBA และ Automation Bias</div>
+        AI/ML ช่วยจัดกลุ่ม alert ลดความซ้ำซ้อน ตรวจจับความผิดปกติเชิงพฤติกรรม (UEBA) และสรุป context ให้ analyst ลด MTTD ได้มาก แต่ต้องระวัง <strong>Automation Bias</strong> (เชื่อผลสรุป AI โดยไม่ตรวจทาน) การสั่งปิดระบบ production ยังต้องมี <strong>Human-in-the-loop</strong> เสมอ
+      </div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — “เก็บ log ไว้ที่เครื่องเดิม” ก็พอ</div>
-        ไม่พอ — ผู้โจมตีเมื่อยึดเครื่องได้จะแก้/ลบ log เป็นลำดับแรก ต้องส่งเข้า central server ที่คุมความถูกต้อง (integrity protection) และมี retention ตามนโยบาย/กฎหมาย</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — NTP ไม่ตรงกันไม่เป็นไร เดี๋ยวดูด้วยมือก็ได้</div>
-        ผิด — correlation ข้ามระบบ, forensic reconstruction และหลักฐานในคดี ล้วนพังถ้า timestamp ไม่ตรงกัน NTP sync คือพื้นฐานที่สุดของ logging</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — alert ยิ่งเยอะ ยิ่งปลอดภัย</div>
-        ไม่จริง — alert ท่วม (alert fatigue) ทำให้ analyst พลาดเหตุการณ์จริง คุณภาพของ rule + tuning + triage สำคัญกว่าปริมาณ</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — เก็บ Log ไว้เฉพาะบนเครื่องเดิมก็พอ</div>
+        ไม่พอ — ผู้โจมตีที่ยึดเครื่องได้จะลบหรือแก้ log ทันที ต้องส่งเข้า centralized server แบบป้องกันการแก้ไข (WORM/append-only)
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — ไม่ซิงค์เวลา NTP เดี๋ยวค่อยไล่เทียบด้วยมือ</div>
+        ผิด — Correlation ข้ามระบบและหลักฐานในชั้นศาลพังทันทีหาก timestamp ไม่ตรงกัน NTP Sync คือรากฐานอันดับหนึ่งของงาน Logging
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — Alert ยิ่งเยอะยิ่งปลอดภัย</div>
+        ไม่จริง — Alert ท่วมก่อ Alert Fatigue จนพลาดเหตุการณ์จริง การแก้ที่ถูกคือ SIEM Tuning + Correlation + Baseline ไม่ใช่แค่เพิ่มจำนวนคน
+      </div>
 
       <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — “เจอเร็ว แก้ไว” (MTTD / MTTR)</div>
-        <strong>MTTD</strong> = Mean Time To <strong>Detect</strong> — ตรวจพบเฉลี่ยกี่นาที/ชั่วโมง · <strong>MTTR</strong> = Mean Time To <strong>Respond/Remediate</strong> — ตอบสนอง/แก้ไขเฉลี่ยกี่นาที/ชั่วโมง<br>
-        ไทย: <strong>“เจอเร็ว–แก้ไว”</strong> — สองตัวนี้คือตัวเลขที่ผู้บริหารถาม SOC เสมอ และโจทย์ CC ชอบถามนิยาม</div>
+      <div class="callout remember"><div class="callout-title">Remember — “เจอเร็ว–แก้ไว” (MTTD / MTTR)</div>
+        <strong>MTTD</strong> = Mean Time To <strong>Detect</strong> (เจอเร็วแค่ไหน) · <strong>MTTR</strong> = Mean Time To <strong>Respond/Remediate</strong> (แก้ไวแค่ไหน) — ยิ่งตัวเลขต่ำ SOC ยิ่งมีประสิทธิภาพ
+      </div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li><strong>FIRST</strong> เมื่อพบเหตุการณ์จริง = ความปลอดภัยของชีวิตคน (life safety) แล้วจึง triage/assess ก่อน containment — ห้ามเริ่มจากการไล่ผู้โจมตีหรือแก้ระบบทันที</li>
-        <li>ถามว่า “ลด false positive / ลด alert noise ด้วยอะไร” → SIEM tuning + correlation + baseline (ไม่ใช่ “เพิ่มคน”)</li>
-        <li><strong>MOST</strong> important logging control = centralized, integrity-protected, time-synced logs — ถ้าโจทย์มี “NTP/time sync” ในตัวเลือก มักเป็นคำตอบสำหรับคำถามเรื่อง correlation</li>
-        <li>AI note (outline 2026): AI-assisted triage ลด MTTD ได้ แต่โจทย์มักวัดว่า “จุดตัดสินใจสุดท้ายยังเป็นมนุษย์” — ตอบมุม human oversight เสมอ</li>
+        <li>โจทย์ถาม <em>“ลด False Positive / Alert Noise ด้วยอะไร?”</em> → ตอบ <strong>SIEM Tuning + Correlation + Baseline</strong></li>
+        <li>โจทย์ถามเรื่อง Correlation ข้ามหลายระบบหรือ Forensic Timeline → มองหา <strong>NTP / Time Synchronization</strong></li>
+        <li>แยก MTTD (ตรวจพบ) vs MTTR (ตอบสนอง/แก้ไข) โดยอ่านคำกริยาในโจทย์ให้ชัด (detect vs respond/remediate)</li>
+        <li>AI note (Outline 2026): AI ช่วยลด MTTD แต่จุดตัดสินใจสำคัญยังต้องมี <strong>Human Oversight</strong> เสมอ</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
       <div class="quickcheck">
         <details>
           <summary>Q1. Why is NTP time synchronization considered a foundational control for log analysis?</summary>
-          <div class="answer"><strong>เฉลย: เพราะ correlation ข้ามระบบและ forensic timeline ต้องการ timestamp ที่ตรงกัน</strong> — ถ้า firewall, server และ endpoint ชี้เวลาต่างกัน ลำดับเหตุการณ์จะผิด หลักฐานเสียความน่าเชื่อถือ และการตรวจจับ attack chain ล้มเหลว</div>
+          <div class="answer"><strong>เฉลย: เพราะ Correlation ข้ามระบบและ Forensic Timeline ต้องใช้ Timestamp ที่ตรงกัน</strong> — หากนาฬิกาต่างกัน ลำดับเหตุการณ์จะคลาดเคลื่อนและหลักฐานเสียความน่าเชื่อถือ</div>
         </details>
         <details>
-          <summary>Q2. A SOC receives 50,000 alerts per day and analysts missed a real intrusion buried in the noise. What is this called, and name two fixes?</summary>
-          <div class="answer"><strong>เฉลย: Alert fatigue — แก้ด้วย tuning correlation rules/baselines และ SOAR automation</strong> — จัดกลุ่ม/ระงับ alert ซ้ำ ปรับ threshold ตาม environment จริง และให้ SOAR จัดการขั้นตอนซ้ำ (enrich, block, disable) เพื่อให้ analyst โฟกัสเหตุการณ์วิกฤต</div>
+          <summary>Q2. A SOC receives 50,000 alerts per day and analysts miss a real intrusion buried in the noise. What is this called, and name two fixes?</summary>
+          <div class="answer"><strong>เฉลย: Alert Fatigue — แก้ด้วย SIEM Rule/Baseline Tuning และ SOAR Automation</strong> — เพื่อตัดเสียงรบกวนและให้ระบบอัตโนมัติจัดการงานซ้ำ</div>
         </details>
         <details>
           <summary>Q3. Which metric measures the average time required to identify that a security incident occurred?</summary>
-          <div class="answer"><strong>เฉลย: MTTD (Mean Time To Detect)</strong> — ต่างจาก MTTR ที่วัดเวลาในการตอบสนอง/แก้ไข — โจทย์ CC ชอบให้สลับสองตัวนี้ อ่านคำกริยาในโจทย์ให้ครบ (detect vs respond/remediate/repair)</div>
+          <div class="answer"><strong>เฉลย: MTTD (Mean Time To Detect)</strong> — ต่างจาก MTTR ที่วัดเวลาเฉลี่ยในการตอบสนองหรือแก้ไข</div>
         </details>
         <details>
-          <summary>Q4. During triage, should alerts be handled in the order they arrive? What should drive prioritization instead?</summary>
-          <div class="answer"><strong>เฉลย: ไม่ — จัดลำดับตาม impact × urgency และ asset criticality</strong> — ข้อมูล PII บน production database ที่กำลังถูก exfiltrate ต้องมาก่อน policy violation ของเครื่อง test แม้จะมาทีหลัง และต้องมี escalation criteria ชัดเจน (PII, production downtime, suspected breach)</div>
+          <summary>Q4. How does XDR extend the capabilities of traditional EDR?</summary>
+          <div class="answer"><strong>เฉลย: EDR โฟกัสที่ Endpoint เป็นหลัก ส่วน XDR ผสาน Telemetry ข้าม Endpoint, Network, Cloud และ Email</strong> — ทำให้เห็นภาพ attack chain แบบองค์รวมเร็วขึ้น</div>
         </details>
         <details>
-          <summary>Q5. What is the PRIMARY benefit of correlating events from multiple log sources in a SIEM?</summary>
-          <div class="answer"><strong>เฉลย: เปลี่ยนเหตุการณ์เล็ก ๆ ที่ดูปกติให้เป็นภาพรวมที่เห็น attack chain — และลด false positives</strong> — เช่น failed logins + impossible travel + ปริมาณ download ผิดปกติ เมื่อรวมกันคือเหตุการณ์เดียวที่ต้องตอบสนองทันที</div>
+          <summary>Q5. What is the purpose of Egress Monitoring in security operations?</summary>
+          <div class="answer"><strong>เฉลย: ตรวจจับทราฟฟิกขาออกที่ผิดปกติ เช่น การขโมยข้อมูล (Data Exfiltration) หรือการสื่อสารกับ C2 Server</strong> — เสริมการป้องกันแนวรับขาเข้าแบบดั้งเดิม</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":5,"sectionId":"5-2a","keywords":["siem","soar","log","ntp","triage","mttd","mttr","edr","xdr","alert fatigue","egress"]}'>
+        <p class="muted"><strong>Inline Exam Drill:</strong> แบบฝึกหัดสุ่ม 2 ข้อจากคลังข้อสอบ Domain 5.2a (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Log ที่ดี = ครบ (auth / admin / network) + ส่วนกลาง + ป้องกันแก้ + เวลาตรงกัน (NTP)</li>
-        <li>SIEM = aggregate → normalize → correlate → alert; baseline ทำให้จับ anomaly ได้</li>
-        <li>Triage = impact × urgency × asset criticality — ไม่ใช่ลำดับการมาถึง; ระวัง alert fatigue</li>
-        <li>MTTD = ตรวจพบเร็วแค่ไหน · MTTR = แก้ไวแค่ไหน · SOAR = automation ของ playbook</li>
-        <li>AI note: AI ช่วยลด MTTD แต่ human-in-the-loop ยังเป็นจุดตัดสินใจสุดท้าย</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">Key Takeaways — 5.2a</div>
+        <ul>
+          <li>Log ที่ดี = ครบ (Auth/Admin/Network) + Centralized (WORM) + NTP Sync + ไม่เก็บ plaintext รหัสผ่าน</li>
+          <li>SIEM (รวม/วิเคราะห์/แจ้งเตือน) + SOAR (Playbook อัตโนมัติ) + EDR/XDR + FIM + Egress Monitoring</li>
+          <li>Triage จัดคิวด้วย Impact × Urgency × Asset Criticality และต้อง tune เพื่อลด FP/Alert Fatigue</li>
+          <li>MTTD = เวลาเฉลี่ยตรวจพบ · MTTR = เวลาเฉลี่ยตอบสนอง/แก้ไข (SOC) · AI ต้องมี Human-in-the-loop</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-5-2a" class="section-done-toggle" data-section-id="5.2a">
@@ -403,104 +543,147 @@ try {
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 5.2b Threat Actors & CTI -->
+    <!-- =================================================================== -->
     <section class="content-block" id="5-2b" data-section-id="5.2b">
-      <h2>5.2 Threat Actors, Motivations &amp; Cyber Threat Intelligence (CTI)</h2>
+      <h2>5.2b Threat Actors, Motivations &amp; Cyber Threat Intelligence (CTI)</h2>
       <p><strong>Outline:</strong> 5.2 Understand security operations — <em>Threat actors (e.g., types, motivations) · Cyber threat intelligence · Threat frameworks</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>จับคู่ threat actor types กับ motivation และผลกระทบต่อการเลือกมาตรการป้องกัน</li>
-        <li>อธิบาย CTI: IOC vs TTP, tactical / operational / strategic intelligence</li>
-        <li>อธิบาย threat intelligence lifecycle (collect → process → analyze → disseminate → feedback) และการแชร์ผ่าน ISAC</li>
-        <li>รู้จัก threat frameworks: MITRE ATT&amp;CK, Cyber Kill Chain และ NIST CSF (ในมุมของ threat management)</li>
-        <li>อธิบายแนวโน้มภัยที่ขับเคลื่อนด้วย AI (AI-driven detection, AI-generated attacks)</li>
+        <li>จำแนกประเภท Threat Actors กับแรงจูงใจหลัก (Motivation) และเลือกรับมือให้ตรงกลุ่ม</li>
+        <li>อธิบายความต่างระหว่าง IOC กับ TTP รวมถึงระดับของ CTI (Tactical / Operational / Strategic)</li>
+        <li>อธิบายวงจร CTI Lifecycle, การแบ่งปันข้อมูลผ่าน ISAC และมาตรฐาน STIX/TAXII</li>
+        <li>เปรียบเทียบ Threat Frameworks: MITRE ATT&amp;CK, Cyber Kill Chain และ NIST CSF</li>
+        <li>เข้าใจบทบาทของ AI ทั้งฝั่งป้องกัน (Defense) และฝั่งโจมตี (Deepfake / AI-generated Phishing)</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — Threat actor &amp; CTI</div>
-        <strong>Threat actor</strong> (ผู้ดำเนินภัยคุกคาม) คือบุคคล กลุ่ม หรือรัฐที่อยู่เบื้องหลังการโจมตี · <strong>Cyber Threat Intelligence (CTI)</strong> คือข้อมูลเกี่ยวกับภัยคุกคามที่ถูกเก็บรวบรวม วิเคราะห์ และนำเสนอในรูปที่ตัดสินใจได้ — ช่วยให้ป้องกันเชิงรุก ไม่ใช่รอโดนก่อนแล้วค่อยแก้</div>
+      <div class="callout def"><div class="callout-title">Definition — Threat Actor &amp; CTI</div>
+        <button type="button" class="term" data-term="Threat Actor">Threat Actor</button> คือบุคคล กลุ่ม หรือรัฐที่อยู่เบื้องหลังการโจมตี · <button type="button" class="term" data-term="CTI">CTI (Cyber Threat Intelligence)</button> คือข้อมูลภัยคุกคามที่ผ่านการวิเคราะห์ให้พร้อมตัดสินใจ เพื่อเปลี่ยนจากการตั้งรับเชิงรับเป็นเชิงรุก
+      </div>
 
       <div class="table-wrap"><table>
-        <thead><tr><th>Threat actor</th><th>Motivation หลัก</th><th>ลักษณะสำคัญ</th></tr></thead>
+        <thead><tr><th>Threat Actor</th><th>Motivation หลัก</th><th>ลักษณะสำคัญ</th></tr></thead>
         <tbody>
-          <tr><td>Nation-state (APT)</td><td>espionage (จารกรรม), disruption (ก่อกวน/ทำลาย), ความมั่นคงของชาติ</td><td>ทรัพยากรสูงมาก stealth ระยะยาว เล็งเป้าหมายเชิงยุทธศาสตร์</td></tr>
-          <tr><td>Cybercriminal</td><td>financial gain (ผลประโยชน์ทางการเงิน)</td><td>ransomware, carding, fraud-as-a-service — เป็นมืออาชีพ มีตลาดมืด</td></tr>
-          <tr><td>Hacktivist</td><td>ideology / political cause (อุดมการณ์)</td><td>DDoS, deface, leak data เพื่อสร้างประเด็นสาธารณะ</td></tr>
-          <tr><td>Insider</td><td>ผสม — financial, revenge, negligence (พลั้งเผลอ)</td><td>มีสิทธิ์อยู่แล้ว ตรวจจับยากที่สุด ทั้งมุ่งร้ายและไม่ตั้งใจ</td></tr>
-          <tr><td>Script kiddie</td><td>notoriety / curiosity (ชื่อเสียง ความอยากรู้)</td><td>ใช้เครื่องมือสำเร็จรูป ไม่เข้าใจลึก แต่โจมตีได้ถ้าไม่ patch</td></tr>
-          <tr><td>Competitor</td><td>competitive advantage (ความได้เปรียบทางธุรกิจ)</td><td>corporate espionage — ขโมยความลับการค้า แผนงาน ลูกค้า</td></tr>
+          <tr><td><strong>Nation-state (APT)</strong></td><td>Espionage (จารกรรม), Disruption, ความมั่นคงของชาติ</td><td>ทรัพยากรสูงมาก ซ่อนตัวระยะยาว เล็งเป้าหมายเชิงยุทธศาสตร์</td></tr>
+          <tr><td><strong>Cybercriminal</strong></td><td>Financial gain (เงิน)</td><td>Ransomware, fraud-as-a-service ทำงานเป็นขบวนการมีตลาดมืด</td></tr>
+          <tr><td><strong>Hacktivist</strong></td><td>Ideology / Political cause (อุดมการณ์)</td><td>DDoS, deface, ปล่อยข้อมูลหลุดเพื่อสร้างกระแสสาธารณะ</td></tr>
+          <tr><td><strong>Insider</strong></td><td>การเงิน, แก้แค้น, พลั้งเผลอ (negligence) หรือถูกยึดบัญชี</td><td>มีสิทธิ์เข้าถึงอยู่แล้ว ตรวจจับยากสุด ครอบคลุมทั้งตั้งใจและไม่ตั้งใจ</td></tr>
+          <tr><td><strong>Script Kiddie</strong></td><td>Notoriety / Curiosity (ชื่อเสียง/อยากลอง)</td><td>ใช้เครื่องมือสำเร็จรูป แต่สร้างความเสียหายได้หากระบบไม่แพตช์</td></tr>
+          <tr><td><strong>Competitor</strong></td><td>Competitive advantage (ได้เปรียบทางธุรกิจ)</td><td>Corporate espionage ขโมยสูตรสินค้า แผนธุรกิจ หรือรายชื่อลูกค้า</td></tr>
         </tbody>
       </table></div>
 
-      <p><strong>IOC vs TTP</strong> — <strong>IOC (Indicator of Compromise)</strong> คือสิ่งที่พบหลังการโจมตี เช่น IP ของ C2, hash ของมัลแวร์, domain — ใช้ตรวจจับ แต่“เปลี่ยนง่ายและล้าสมัยเร็ว” (attacker เปลี่ยน IP ได้ในไม่กี่นาที) · <strong>TTP (Tactics, Techniques, and Procedures)</strong> คือ “วิธีการ” ของผู้โจมตี เช่น phishing → credential dumping → lateral movement — <strong>ทนทานกว่า IOC มาก</strong> เพราะพฤติกรรมเปลี่ยนยากกว่า infrastructure · งาน CTI ที่ดีจึงเน้น TTP เป็นหลัก</p>
+      <h4>IOC vs TTP และระดับของ CTI</h4>
+      <div class="callout compare"><div class="callout-title">Compare — IOC vs TTP (หลักการ Pyramid of Pain)</div>
+        <div class="compare-grid">
+          <div>
+            <strong>IOC (Indicator of Compromise)</strong><br>
+            ร่องรอยเฉพาะจุด เช่น IP ของ C2, Hash มัลแวร์, Domain — <em>เปลี่ยนง่ายและล้าสมัยเร็ว</em> (ระดับล่างของ Pyramid of Pain) ใช้คู่กับ <button type="button" class="term" data-term="YARA Rules">YARA Rules</button> เพื่อสแกน pattern ไฟล์ต้องสงสัย
+          </div>
+          <div>
+            <strong>TTP (Tactics, Techniques &amp; Procedures)</strong><br>
+            “รูปแบบพฤติกรรมและวิธีการ” เช่น Spearphishing → Credential Dumping → Lateral Movement — <em>เปลี่ยนยากและทนทานกว่า IOC มาก</em> (ยอด Pyramid of Pain)
+          </div>
+        </div>
+      </div>
 
-      <p><strong>ระดับของ intelligence:</strong> <em>Operational intelligence</em> = รายละเอียดเชิงแคมเปญ/เทคนิคของกลุ่มเฉพาะ ใช้กับ SOC/IR เพื่อป้องกันและตรวจจับ · <em>Strategic intelligence</em> = ภาพรวมแนวโน้มภัย ภูมิรัฐศาสตร์ แรงจูงใจ ใช้กับผู้บริหารวางกลยุทธ์ (ไม่ใช่สำหรับ analyst รายวัน) · (หลายตำราเพิ่ม <em>tactical intelligence</em> = IOC รายตัวสำหรับเครื่องมืออัตโนมัติ)</p>
+      <ul>
+        <li><strong>Tactical CTI:</strong> ข้อมูล IOC รายตัวสำหรับป้อนให้ Firewall/EDR/SIEM บล็อกแบบอัตโนมัติ</li>
+        <li><strong>Operational CTI:</strong> รายละเอียดแคมเปญและ TTP ของกลุ่มโจมตีเฉพาะ เพื่อให้ทีม SOC/IR วางกฎตรวจจับ</li>
+        <li><strong>Strategic CTI:</strong> ภาพรวมแนวโน้มภัย ภูมิรัฐศาสตร์ และความเสี่ยงธุรกิจ สำหรับผู้บริหารวางงบประมาณและกลยุทธ์</li>
+      </ul>
 
-      <p><strong>Threat intelligence lifecycle:</strong> <strong>Collect</strong> (เก็บจากภายใน — log, incident, และภายนอก — feed, OSINT, ISAC) → <strong>Process</strong> (ทำความสะอาด จัดรูปแบบ — เช่น STIX/TAXII) → <strong>Analyze</strong> (เติมบริบท ประเมินความเกี่ยวข้องกับองค์กร) → <strong>Disseminate</strong> (ส่งต่อให้ผู้ใช้ — SOC, IR, executives — ในรูปที่เหมาะสม) → <strong>Feedback</strong> (รับคำติชม ปรับปรุงรอบถัดไป) · <strong>ISAC (Information Sharing and Analysis Center)</strong> คือศูนย์แบ่งปันข้อมูลภัยคุกคามตามภาคธุรกิจ (เช่นการเงิน สาธารณสุข) ให้คู่แข่ง/คู่ค้าช่วยกันเห็นภัยเร็วขึ้น</p>
+      <h4>CTI Lifecycle, ISAC และ STIX/TAXII</h4>
+      <ul>
+        <li><strong>CTI Lifecycle (5 ขั้น):</strong> <em>Collect</em> (เก็บจาก log, OSINT — Open-Source Intelligence, ISAC) → <em>Process</em> (จัดรูปแบบมาตรฐาน) → <em>Analyze</em> (เติมบริบทให้ตรงองค์กร) → <em>Disseminate</em> (แจกจ่ายให้ SOC/ผู้บริหาร) → <em>Feedback</em> (ปรับปรุงรอบถัดไป)</li>
+        <li><strong>ISAC (Information Sharing and Analysis Center):</strong> ศูนย์แบ่งปันข่าวกรองภัยคุกคามเฉพาะกลุ่มอุตสาหกรรม (เช่น FS-ISAC ภาคการเงิน, H-ISAC สาธารณสุข)</li>
+        <li><strong><button type="button" class="term" data-term="STIX/TAXII">STIX/TAXII</button>:</strong> คู่มาตรฐานการแลกเปลี่ยน CTI อัตโนมัติ — <strong>STIX</strong> คือภาษา/โครงสร้างข้อมูลภัยคุกคาม ส่วน <strong>TAXII</strong> คือโปรโตคอลรับส่งข้อมูล STIX ระหว่างองค์กร</li>
+      </ul>
 
-      <p><strong>Threat frameworks:</strong> <strong>MITRE ATT&amp;CK</strong> — คลังพฤติกรรมของผู้โจมตีจริง จัดเป็น matrix ของ tactics (เป้าหมาย เช่น initial access) และ techniques (วิธีการ เช่น T1566 phishing) — ใช้ map detection coverage และ red team scope · <strong>Cyber Kill Chain</strong> (Lockheed Martin) — ลำดับ 7 ขั้นของการโจมตี: reconnaissance → weaponization → delivery → exploitation → installation → command &amp; control → actions on objectives — ใช้เข้าใจว่าควร“ตัดลำดับไหน” · <strong>NIST CSF</strong> — กรอบบริหารความเสี่ยงเชิงกว้าง (Govern, Identify, Protect, Detect, Respond, Recover) ใช้วางโปรแกรมความปลอดภัยภาพรวม ไม่ใช่รายการเทคนิคโจมตี</p>
+      <h4>Threat Frameworks ที่ต้องแยกให้ขาด</h4>
+      <ul>
+        <li><strong><button type="button" class="term" data-term="MITRE ATT&amp;CK">MITRE ATT&amp;CK</button>:</strong> ฐานความรู้พฤติกรรมผู้โจมตีจริง แบ่งเป็น <em>Tactics</em> (เป้าหมาย เช่น Initial Access) และ <em>Techniques</em> (วิธีทำ เช่น T1566 Phishing) — ใช้วัดช่องว่างการตรวจจับของ SOC</li>
+        <li><strong><button type="button" class="term" data-term="Cyber Kill Chain">Cyber Kill Chain</button> (Lockheed Martin):</strong> ลำดับ 7 ขั้นของ<em>ผู้โจมตี</em> (Reconnaissance → Weaponization → Delivery → Exploitation → Installation → Command &amp; Control → Actions on Objectives) — ตัดขั้นใดได้ก่อนถึงขั้นสุดท้าย การโจมตีจะไม่สำเร็จ</li>
+        <li><strong><button type="button" class="term" data-term="NIST CSF">NIST CSF</button>:</strong> กรอบบริหารความเสี่ยงภาพรวมขององค์กร (Govern, Identify, Protect, Detect, Respond, Recover) ไม่ใช่คลังเทคนิคโจมตี</li>
+      </ul>
 
-      <div class="callout ex"><div class="callout-title">Example — เปรียบเทียบกับงานตำรวจ</div>
-        Threat actors = ประเภทผู้ร้าย (มือปืน มือลักโจรญวน ตำรวจปลอม) · CTI = แฟ้มทะเบียนราษฎร์ + สมุด “วิธีก่อเหตุ” ที่สถานีทุกแห่งแชร์กัน · IOC = ทะเบียนรถ/ลายนิ้วมือที่ส่งวิทยุเมื่อกี้ (หมดอายุเร็ว) · TTP = “วิธีที่แก๊งนี้ขึ้นบ้าน” — เล็งชั้นสองตอนเจ้าของไม่อยู่ (คงอยู่ยาวนาน) · ATT&amp;CK = ซีดี playbook พฤติกรรมผู้ร้ายที่ปีหน่วยงานร่วมกันเขียน · Kill Chain = เส้นทางจากสอดแนมบ้านจนขนของออก</div>
+      <div class="callout analogy"><div class="callout-title">Analogy — งานสืบสวนของตำรวจ</div>
+        Threat Actors = ประเภทผู้ก่อเหตุ (มือปืนรับจ้าง โจรลักทรัพย์ สายลับต่างชาติ) · CTI = แฟ้มประวัติอาชญากรที่สถานีทุกแห่งแชร์กัน · IOC = ทะเบียนรถล่าสุด (เปลี่ยนรถก็จบ) · TTP = พฤติการณ์ประจำแก๊ง เช่น งัดชั้นสองตอนตีสอง (เปลี่ยนยากกว่า) · ATT&amp;CK = ฐานข้อมูลพฤติกรรมผู้ร้ายที่หลายหน่วยงานร่วมกันรวบรวม · Kill Chain = เส้นทางตั้งแต่ดูลาดเลาจนขนของหนี
+      </div>
 
-      <div class="callout tip"><div class="callout-title">AI note — AI กับภัยคุกคาม</div>
-        สองด้านของเหรียญ: (1) AI ช่วย defense — anomaly detection, alert triage, threat hunting อัตโนมัติ (2) AI ช่วย offense — deepfake voice หลอก CEO fraud, อีเมล phishing ที่เขียนได้แบบมนุษย์, malware ที่ mutate ตัวเองหลบ signature · ข้อสอบเริ่มถามเรื่อง “AI-generated attacks” — จำว่าผู้โจมตีก็มี AI เหมือนกัน
+      <div class="callout scenario"><div class="callout-title">Real-World Scenario — แชร์ภัยข้ามธนาคารผ่าน ISAC</div>
+        ธนาคาร A ตรวจพบแคมเปญมัลแวร์ใหม่และส่งโครงสร้าง TTP/IOC รูปแบบ <strong>STIX</strong> ผ่านโปรโตคอล <strong>TAXII</strong> เข้า FS-ISAC ทำให้ธนาคาร B และ C อัปเดตกฎ SIEM และ EDR ป้องกันได้ก่อนถูกโจมตีจริง
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note — AI ทั้งสองด้านของสนามรบ</div>
+        AI ช่วยฝั่งป้องกัน (UEBA, alert triage, threat hunting) แต่ผู้โจมตีก็ใช้ AI สร้างอีเมล phishing ภาษาธรรมชาติ, <strong>Deepfake Voice</strong> หลอก CEO Fraud และมัลแวร์ที่ปรับรูปหลบ signature — มาตรการสำคัญสำหรับคำสั่งโอนเงินคือ <strong>Out-of-Band Verification</strong> (โทรยืนยันผ่านเบอร์ทางการแยกช่องทาง)
       </div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — ไล่ตาม IOC อย่างเดียว (block IP/hash ทั้งวัน)</div>
-        IOC ล้าสมัยเร็วและเปลี่ยนง่าย การ defense ที่ยั่งยืนต้องเข้าใจ TTP และปิดเทคนิค (เช่น patch, MFA, segmentation) — ไม่ใช่เล่นตีตัวตุ่น block ทีละ IP</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — สับสน Kill Chain กับ IR phases</div>
-        Kill Chain คือลำดับของ “ผู้โจมตี” (reconnaissance → … → actions on objectives) ส่วน IR phases คือลำดับของ “ผู้ตั้งรับ” (preparation → … → lessons learned) — ข้อสอบถาม “ใครทำขั้นตอนไหน” ต้องอ่านให้ครบ</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — คิดว่า insider คือพนักงานทุจริตเสมอ</div>
-        ไม่ใช่ — insider ส่วนใหญ่ที่สร้างเหตุการณ์คือ <strong>ความพลั้งเผลอ</strong> (ส่งผิด, คลิกลิงก์) ดังนั้นมาตรการต้องครอบทั้ง negligence (อบรม, DLP) และ malicious (PoLP, SoD, monitoring)</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — เน้นไล่บล็อก IOC อย่างเดียว</div>
+        IOC เปลี่ยนง่ายและหมดอายุเร็ว การป้องกันที่ยั่งยืนต้องโฟกัสที่ <strong>TTP</strong> (ผ่าน MITRE ATT&amp;CK) เช่น ปิดช่องทาง phishing, เปิด MFA และทำ segmentation
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — สับสน Cyber Kill Chain กับ IR Phases</div>
+        <strong>Cyber Kill Chain</strong> คือลำดับการบุกของ<em>ผู้โจมตี</em> (Recon → Act) ส่วน <strong>IR Phases</strong> คือลำดับการรับมือของ<em>ผู้ตั้งรับ</em> (Preparation → Lessons Learned)
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — คิดว่า Insider Threat คือคนโกงเสมอ</div>
+        ไม่ใช่ — Insider จำนวนมากเกิดจาก<strong>ความพลั้งเผลอ (Negligence)</strong> หรือถูกขโมยบัญชี มาตรการจึงต้องครอบทั้งอบรม/DLP และ PoLP/SoD/Monitoring
+      </div>
 
       <h3>💡 Mnemonics</h3>
       <div class="callout remember"><div class="callout-title">Remember — Cyber Kill Chain 7 ขั้น</div>
-        <strong>R</strong>econ → <strong>W</strong>eaponize → <strong>D</strong>eliver → <strong>E</strong>xploit → <strong>I</strong>nstall → <strong>C</strong>2 → <strong>A</strong>ct — อ่านไทย: <strong>“สอดแนม สร้างอาวุธ ส่ง เจาะ ฝัง สั่งการ ลงมือ”</strong><br>
-        จำแบบตัด Kill Chain: ที่ไหนก็ได้ที่ตัดได้ก่อนถึง “ลงมือ” ผู้โจมตียังไม่สำเร็จ — ป้องกันเชิงลึกทุกชั้น
+        <strong>R</strong>econ → <strong>W</strong>eaponize → <strong>D</strong>eliver → <strong>E</strong>xploit → <strong>I</strong>nstall → <strong>C</strong>2 → <strong>A</strong>ct<br>
+        ไทย: <strong>“สอดแนม สร้างอาวุธ ส่ง เจาะ ฝัง สั่งการ ลงมือ”</strong> — ตัดให้ขาดก่อนถึง “ลงมือ”
       </div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>โจทย์ให้ scenario แล้วถาม motivation — แปลเป็นคำใบ้: เงิน = cybercriminal · ความลับ/อำนาจรัฐ = nation-state · อุดมการณ์ = hacktivist · ได้เปรียบธุรกิจ = competitor · การเงิน/แค้น/พลั้ง = insider</li>
-        <li>ถาม “AB/ framework ไหน map พฤติกรรมผู้โจมตีเป็น techniques” = <strong>MITRE ATT&amp;CK</strong> · ถาม “ลำดับขั้นการโจมตี” = <strong>Cyber Kill Chain</strong> · ถาม “กรอบบริหารโปรแกรมความเสี่ยง” = <strong>NIST CSF</strong></li>
-        <li><strong>BEST</strong> มาตรการลด insider threat = least privilege + แยกหน้าที่ (SoD) + monitoring/UBA + access review — ไม่ใช่ “ติดตั้ง firewall เพิ่ม”</li>
-        <li>AI note (outline 2026): deepfake/voice-clone ใช้กับ CEO fraud — คำตอบที่ถูกมักมี “out-of-band verification / callback” ในตัวเลือก</li>
+        <li>จับคู่คำใบ้ Motivation: เงิน = Cybercriminal · ความลับรัฐ = Nation-state · อุดมการณ์ = Hacktivist · คู่แข่งธุรกิจ = Competitor · พลั้ง/แค้น = Insider</li>
+        <li>ถาม “Framework ไหน map พฤติกรรมผู้โจมตีเป็น Tactics/Techniques?” = <strong>MITRE ATT&amp;CK</strong> · “ลำดับขั้นการโจมตี 7 ขั้น?” = <strong>Cyber Kill Chain</strong> · “กรอบบริหารโปรแกรม?” = <strong>NIST CSF</strong></li>
+        <li>ถาม “มาตรฐานภาษา + โปรโตคอลแลกเปลี่ยน CTI” = <strong>STIX</strong> (รูปแบบข้อมูล) + <strong>TAXII</strong> (ช่องทางส่ง)</li>
+        <li>AI note (Outline 2026): Deepfake เสียงผู้บริหารสั่งโอนเงินด่วน → ตอบ <strong>Out-of-band Verification / Callback</strong></li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
       <div class="quickcheck">
         <details>
-          <summary>Q1. A semiconductor company finds that a rival hired a consulting firm that quietly exfiltrated fabrication designs over 8 months. Which threat actor and motivation best describe this?</summary>
-          <div class="answer"><strong>เฉลย: Competitor — competitive advantage (corporate espionage)</strong> — ระยะเวลายาวและเป้าหมายเฉพาะเจาะจงไม่ได้แปลว่า nation-state เสมอ คำใบ้คือ “rival/competitor” และผลประโยชน์ทางธุรกิจ</div>
+          <summary>Q1. A rival hires a firm to quietly steal chip designs over 8 months. Which threat actor and motivation fit BEST?</summary>
+          <div class="answer"><strong>เฉลย: Competitor — Competitive Advantage (Corporate Espionage)</strong> — คำใบ้ชัดเจนคือ “rival” และผลประโยชน์ทางธุรกิจ</div>
         </details>
         <details>
-          <summary>Q2. What distinguishes a TTP from an IOC, and which is more durable for detection engineering?</summary>
-          <div class="answer"><strong>เฉลย: TTP = วิธีการ/พฤติกรรม (เช่น spearphishing → LSASS dumping) · IOC = artifact (IP/hash/domain) — TTP ทนทานกว่า</strong> — attacker เปลี่ยน IP ได้ทันที แต่การเปลี่ยนขั้นตอนหลักของการโจมตียากกว่ามาก การ map detection บน ATT&amp;CK จึงยั่งยืนกว่า block list</div>
+          <summary>Q2. Why are TTPs more durable than IOCs for long-term detection engineering?</summary>
+          <div class="answer"><strong>เฉลย: ผู้โจมตีเปลี่ยน IOC (IP/Hash/Domain) ได้ในไม่กี่นาที แต่เปลี่ยน TTP (วิธีการและพฤติกรรม) ยากกว่ามาก</strong> — การวางกฎบน ATT&amp;CK จึงยั่งยืนกว่า blocklist</div>
         </details>
         <details>
-          <summary>Q3. Which framework catalogues real-world adversary behaviors as tactics and techniques (e.g., T1566 Phishing)?</summary>
-          <div class="answer"><strong>เฉลย: MITRE ATT&amp;CK</strong> — matrix ของ tactics/techniques จาก incident จริง ใช้วิเคราะห์ coverage ของ detection และ scope ของ purple/red team exercise (ต่างจาก Kill Chain ที่เรียงลำดับขั้น และต่างจาก NIST CSF ที่เป็นกรอบบริหารความเสี่ยง)</div>
+          <summary>Q3. What is the difference between STIX and TAXII in threat intelligence sharing?</summary>
+          <div class="answer"><strong>เฉลย: STIX คือมาตรฐานโครงสร้างข้อมูล CTI ส่วน TAXII คือโปรโตคอลสำหรับรับส่งข้อมูล STIX</strong> — ทำงานคู่กันเพื่อให้เครื่องมือแลกเปลี่ยนข้อมูลอัตโนมัติ</div>
         </details>
         <details>
-          <summary>Q4. Your industry shares anonymized threat indicators with peer organizations through a formal sector-specific body. What is this body called?</summary>
-          <div class="answer"><strong>เฉลย: ISAC (Information Sharing and Analysis Center)</strong> — ศูนย์แบ่งปันข้อมูลภัยคุกคามเฉพาะกลุ่มอุตสาหกรรม เช่น FS-ISAC (การเงิน) H-ISAC (สุขภาพ) ช่วยให้ทั้งภาคส่วนเห็นภัยเร็วขึ้น</div>
+          <summary>Q4. Which body enables peer organizations in the same sector (e.g., finance) to share threat intelligence?</summary>
+          <div class="answer"><strong>เฉลย: ISAC (Information Sharing and Analysis Center)</strong> — เช่น FS-ISAC หรือ H-ISAC</div>
         </details>
         <details>
-          <summary>Q5. In the threat intelligence lifecycle, during which phase are detection rules and reports returned to stakeholders, and what happens next?</summary>
-          <div class="answer"><strong>เฉลย: Disseminate — จากนั้นคือ Feedback ที่ปิดลูป</strong> — ผล intelligence ต้องถูกส่งในรูปที่ผู้ใช้แต่ละระดับนำไปทำต่อได้ (SOC → detection rule, executives → กลยุทธ์) และรับ feedback เพื่อปรับปรุงรอบเก็บข้อมูลถัดไป</div>
+          <summary>Q5. Which framework maps real-world adversary behaviors into tactics and techniques (e.g., T1566 Phishing)?</summary>
+          <div class="answer"><strong>เฉลย: MITRE ATT&amp;CK</strong> — ต่างจาก Cyber Kill Chain ที่เป็นลำดับ 7 ขั้น และ NIST CSF ที่เป็นกรอบบริหารความเสี่ยง</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":5,"sectionId":"5-2b","keywords":["threat actor","cti","ioc","ttp","att&ck","kill chain","isac","stix","taxii","nation-state","insider"]}'>
+        <p class="muted"><strong>Inline Exam Drill:</strong> แบบฝึกหัดสุ่ม 2 ข้อจากคลังข้อสอบ Domain 5.2b (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Actor ↔ motivation: nation-state (espionage) · cybercriminal (financial) · hacktivist (ideology) · insider (ผสม) · script kiddie (notoriety) · competitor (advantage)</li>
-        <li>IOC เปลี่ยนง่าย — TTP ทนนาน — ออกแบบ defense บน TTP/ATT&amp;CK</li>
-        <li>Lifecycle: collect → process → analyze → disseminate → feedback — แชร์ผ่าน ISAC ตามภาคธุรกิจ</li>
-        <li>Kill Chain = ลำดับผู้โจมตี · IR phases = ลำดับผู้ตั้งรับ · NIST CSF = กรอบโปรแกรม — ห้ามสับสน</li>
-        <li>AI note: AI ทั้งช่วย defense (UEBA/triage) และช่วย offense (deepfake/BEC) — ต้องตรวจสอบคำสั่งเงิน/โอนด้วย out-of-band channel</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">Key Takeaways — 5.2b</div>
+        <ul>
+          <li>Threat Actors ต่างกันที่ Motivation (เงิน / จารกรรมรัฐ / อุดมการณ์ / คู่แข่ง / Insider ทั้งตั้งใจและพลั้งเผลอ)</li>
+          <li>IOC เปลี่ยนง่าย · TTP ทนทานกว่า → สร้าง detection บน MITRE ATT&amp;CK และแชร์ข้ามองค์กรผ่าน ISAC ด้วย STIX/TAXII</li>
+          <li>Cyber Kill Chain = ลำดับผู้บุก · IR Phases = ลำดับผู้รับ · NIST CSF = กรอบบริหารความเสี่ยง</li>
+          <li>รับมือ AI Deepfake / BEC ด้วยการยืนยันตัวตนแยกช่องทาง (Out-of-Band Verification)</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-5-2b" class="section-done-toggle" data-section-id="5.2b">
@@ -508,119 +691,141 @@ try {
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 5.3 Incident Response -->
+    <!-- =================================================================== -->
     <section class="content-block" id="5-3" data-section-id="5.3">
-      <h2>5.3 Incident Response (IRP · IRP exercises)</h2>
+      <h2>5.3 Incident Response (IRP · Evidence · Exercises)</h2>
       <p><strong>Outline:</strong> 5.3 Understand Incident Response (IR) — <em>Data handling policy implementing Incident Response Plan (IRP) · Incident Response (IR) exercises (e.g., testing, tabletop)</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>เรียงลำดับ IRP phases ตาม ISC2: preparation → detection &amp; analysis → containment → eradication → recovery → lessons learned (และทำไม life safety มาก่อนเสมอ)</li>
-        <li>อธิบายการจัดการหลักฐานดิจิทัล: forensic imaging, <button type="button" class="term" data-term="Chain of Custody">chain of custody</button>, legal hold และบทบาทของ data handling policy ในการ implement IRP</li>
-        <li>แยกความต่างของ IR exercises: tabletop vs walkthrough vs simulation/red team และบอกความถี่ที่เหมาะสม</li>
-        <li>ร่าง communication plan ทั้งภายใน (ผู้บริหาร/กฎหมาย/HR) และภายนอก (ลูกค้า/PR/regulator/law enforcement)</li>
-        <li>อธิบาย eradication vs recovery และขั้นตอน post-incident review</li>
+        <li>เรียงลำดับ IRP 6 ขั้นตาม ISC2 และอธิบายหลัก <strong>Life Safety First</strong> กับ <strong>Containment ก่อน Eradication</strong></li>
+        <li>แยกความต่างระหว่าง Event, Alert และ Incident รวมถึงการเชื่อมต่อ IRP เข้ากับ BCP/DRP</li>
+        <li>อธิบายการจัดการหลักฐานดิจิทัล: Order of Volatility, Forensic Imaging, Chain of Custody และ Legal Hold</li>
+        <li>เปรียบเทียบการซ้อมแผน IR Exercises: Tabletop vs Walkthrough vs Simulation / Red Team</li>
+        <li>วางแผนการสื่อสารภายใน/ภายนอก (Communication Plan) และทำ Post-Incident Review แบบ Blameless</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — Incident Response Plan (IRP)</div>
-        <strong>IRP</strong> คือแผนที่กำหนดไว้ล่วงหน้าว่าเมื่อเกิด security incident องค์กรจะตรวจจับ วิเคราะห์ กักกัน กำจัด ฟื้นคืน และเรียนรู้อย่างไร — เป้าหมายสูงสุดเรียงตามลำดับ: <strong>ความปลอดภัยของชีวิตคน → หยุดยั้งความเสียหาย → ฟื้นบริการ → เรียนรู้และป้องกันซ้ำ</strong></div>
+        <button type="button" class="term" data-term="Incident Response Plan">IRP (Incident Response Plan)</button> คือแผนเตรียมพร้อมว่าเมื่อเกิดเหตุความปลอดภัย องค์กรจะตรวจจับ วิเคราะห์ กักกัน กำจัด ฟื้นคืน และเรียนรู้อย่างไร โดยมีลำดับความสำคัญสูงสุดคือ: <strong>ความปลอดภัยของชีวิตคน → หยุดความเสียหาย → ฟื้นบริการ → เรียนรู้ป้องกันซ้ำ</strong>
+      </div>
+
+      <p>แยกนิยามพื้นฐานก่อนเริ่ม: <strong>Event</strong> คือเหตุการณ์ใดๆ ที่สังเกตได้ในระบบ · <strong>Alert</strong> คือสัญญาณเตือนว่าอาจมีความผิดปกติ · <strong>Incident</strong> คือเหตุการณ์ที่<em>ยืนยันแล้ว</em>ว่ากระทบ CIA หรือละเมิดนโยบาย หากเหตุการณ์ขยายวงจนธุรกิจหยุดชะงักจะส่งไม้ต่อไปยังแผนความต่อเนื่องและกู้คืนระบบ (ดู <a href="domain2.html#2-2-bc">Domain 2 §2.2 BCP/DRP</a>)</p>
+
+      <figure class="diagram-figure illustration-figure">
+        <img src="../assets/images/d5-soc-ir-command.webp" alt="ภาพประกอบศูนย์ปฏิบัติการความปลอดภัยไซเบอร์และกระบวนการรับมือเหตุการณ์" loading="lazy" />
+        <figcaption><strong>ภาพประกอบ 5.3:</strong> กระบวนการทำงานของ SOC และการรับมือเหตุการณ์ (Monitor → Triage → Isolate/Contain → Forensics → Recover)</figcaption>
+      </figure>
 
       <div class="table-wrap"><table>
         <thead><tr><th>IR Phase (ISC2)</th><th>กิจกรรมหลัก</th><th>ตัวอย่าง</th></tr></thead>
         <tbody>
-          <tr><td>1. Preparation</td><td>สร้าง/ทบทวน IRP, ตั้งทีม (CSIRT), เก็บ contact list, เครื่องมือ,อบรม</td><td>เก็บหมายเลข emergency ของทุก stakeholder ในแผ่น laminated</td></tr>
-          <tr><td>2. Detection &amp; Analysis</td><td>ยืนยันว่าเป็น incident จริงไหม, ขอบเขต, ความรุนแรง, triage</td><td>SIEM alert → analyst ตรวจสอบ → ยกระดับเป็น P2 incident</td></tr>
-          <tr><td>3. Containment</td><td>จำกัดความเสียหาย (short-term: isolate VLAN/เครื่อง · long-term: แก้ระบบชั่วคราวให้ทำงานต่อได้)</td><td>disconnect เครื่องที่ติด ransomware ออกจากเครือข่าย</td></tr>
-          <tr><td>4. Eradication</td><td>กำจัด root cause ทั้งหมด (มัลแวร์, backdoor, account ที่ถูกขโมย, ช่องโหว่)</td><td>patch ช่องโหว่ + reset credential ที่สงสัยทั้งหมด</td></tr>
-          <tr><td>5. Recovery</td><td>คืนบริการกลับมาทำงาน — restore จาก backup, verify, monitor เข้มงวด</td><td>เปิดระบบทีละ service + monitor 72 ชม. ก่อน declare normal</td></tr>
-          <tr><td>6. Lessons learned</td><td>post-incident review — timeline, root cause, gap, อัปเดต IRP/controls</td><td>ประชุมหลัง incident ภายใน 1–2 สัปดาห์ เขียนรายงาน blameless</td></tr>
+          <tr><td><strong>1. Preparation</strong></td><td>สร้าง/ทบทวน IRP, ตั้งทีม (CSIRT), เตรียม contact list, เครื่องมือ, อบรม</td><td>เตรียมรายชื่อผู้ติดต่อฉุกเฉินแบบออฟไลน์และชุด forensic kit</td></tr>
+          <tr><td><strong>2. Detection &amp; Analysis</strong></td><td>ยืนยันว่าเป็น Incident จริงไหม, ประเมินขอบเขต, จัดลำดับ (Triage)</td><td>SIEM alert → analyst ยืนยันการเจาะ → ประกาศ P2 incident</td></tr>
+          <tr><td><strong>3. Containment</strong></td><td>จำกัดความเสียหาย (<em>Short-term:</em> isolate เครื่อง/VLAN ทันที · <em>Long-term:</em> วางมาตรการชั่วคราวให้ระบบหลักเดินต่อ)</td><td>ตัดเครื่องที่ติด ransomware ออกจากเครือข่ายโดยไม่ดึงปลั๊ก</td></tr>
+          <tr><td><strong>4. Eradication</strong></td><td>กำจัด root cause ทั้งหมด (มัลแวร์, backdoor, ช่องโหว่, บัญชีที่รั่ว)</td><td>แพตช์ช่องโหว่ + รีเซ็ต credential ที่สงสัยทั้งหมด</td></tr>
+          <tr><td><strong>5. <button type="button" class="term" data-term="Recovery">Recovery</button></strong></td><td>คืนบริการจาก backup ที่สะอาด, ยืนยันผล, เฝ้าระวังเข้มงวด</td><td>เปิดระบบทีละ service + monitor พิเศษ 72 ชม.</td></tr>
+          <tr><td><strong>6. Lessons Learned</strong></td><td>ทบทวนหลังเหตุ (Blameless Post-Incident Review) และอัปเดต IRP/Controls</td><td>ประชุมสรุป timeline และ root cause ภายใน 1–2 สัปดาห์</td></tr>
         </tbody>
       </table></div>
 
-      <p><strong>Life safety มาก่อนเสมอ</strong> — ถ้า incident เกี่ยวกับภัยทางกายภาพ (ไฟไหม้ แก๊สรั่ว ผู้บุกรุกลักทรัพย์ที่ยังอยู่ในอาคาร) ให้อพยพ/เรียกหน่วยกู้ภัยก่อนทำ forensic ใด ๆ · <strong>Containment ก่อน eradication</strong> — ถ้าถอนรากก่อนกักกัน ผู้โจมตียังคง exfiltrate ข้อมูลและทำลายหลักฐานต่อได้ การกักกันจึงมาก่อนการทำความสะอาดเสมอ (ยกเว้นชีวิตคน ซึ่งมาก่อนทุกอย่าง)</p>
+      <figure class="diagram-figure" data-diagram="d5-ir-cycle">
+        <img src="../assets/diagrams/d5-ir-cycle.svg" alt="แผนภาพวงจร Incident Response 6 ขั้นตามลำดับ ISC2 พร้อมแถบ Life Safety First และ Order of Volatility" loading="lazy" />
+        <figcaption><strong>แผนภาพ 5.3:</strong> วงจร Incident Response 6 ขั้นตามลำดับ ISC2 พร้อมกฎ Life Safety First, กักก่อนถอน และลำดับการเก็บหลักฐานตาม Order of Volatility</figcaption>
+      </figure>
 
-      <p><strong>Data handling policy ในการ implement IRP</strong> — การตอบสนอง incident คือการ “จัดการข้อมูลที่เป็นหลักฐาน”: <strong>Forensic imaging</strong> ถ่ายสำเนาแบบ bit-for-bit (ใช้ write-blocker) แล้ว hash ตรวจสอบ · <strong>Chain of custody</strong> คือบันทึกเป็นลายลักษณ์อักษรว่า evidence อยู่กับใคร เมื่อไหร่ ที่ไหน ทำอะไรกับมัน ทุกขั้น — ขาดสิ่งนี้หลักฐานอาจใช้ในชั้นศาลไม่ได้ · <strong>Legal hold</strong> คือการสั่งระงับการลบ/แก้ไขข้อมูลที่เกี่ยวกับคดี (log, email, chat) เมื่อคาดว่าจะมีคดีความ · data classification ยังกำหนดด้วยว่า incident แบบไหนต้องแจ้งใคร (เช่น PII breach → regulator ภายในเวลาที่กฎหมายกำหนด)</p>
+      <h4>การจัดการหลักฐานดิจิทัล (Data Handling ใน IRP)</h4>
+      <ul>
+        <li><strong>Order of Volatility (RFC 3227):</strong> เก็บหลักฐานที่หายเร็วที่สุดก่อนเสมอ — <em>CPU Cache/Registers → RAM → Network State/Processes → Local Disk → Remote Logs → Backup</em> (เหตุผลที่ไม่ควรดึงปลั๊กทันที)</li>
+        <li><strong>Forensic Imaging &amp; <button type="button" class="term" data-term="Sandbox">Sandbox</button>:</strong> ถ่ายสำเนา bit-for-bit ผ่าน <strong>Write-Blocker</strong> พร้อมคำนวณค่า Hash เพื่อยืนยันความครบถ้วน และวิเคราะห์ไฟล์ต้องสงสัยใน Sandbox แยก</li>
+        <li><strong><button type="button" class="term" data-term="Chain of Custody">Chain of Custody</button>:</strong> เอกสารบันทึกทุกมือที่ถือครอง ส่งต่อ และกระทำกับหลักฐาน (ใคร เมื่อไร ที่ไหน อย่างไร) หากขาดตอน หลักฐานอาจถูกปัดตกในชั้นศาล</li>
+        <li><strong>Legal Hold:</strong> คำสั่งระงับการลบหรือแก้ไข log, อีเมล และเอกสารที่เกี่ยวกับเหตุการณ์ทันทีที่คาดว่าจะมีคดีความหรือการสอบสวน</li>
+      </ul>
 
-      <p><strong>IR exercises (การซ้อมแผน)</strong> — <strong>Tabletop</strong> = อภิปรายสถานการณ์จำลองรอบโต๊ะ (ไม่ลงมือจริง) เหมาะกับผู้บริหาร/stakeholder — ทดสอบความเข้าใจแผนและการตัดสินใจ · <strong>Walkthrough</strong> = เดินตามขั้นตอนจริงทีละขั้น (ตรวจ contact list, เครื่องมือ, สิทธิ์เข้าถึง) · <strong>Simulation / Red team</strong> = จำลองการโจมตีจริง บางกรณีไม่แจ้งทีมรับมือ — วัดประสิทธิภาพจริงของระบบและคน · ควรทดสอบ<strong>สม่ำเสมอ</strong> (เช่นอย่างน้อยปีละครั้ง) และหลังมีการเปลี่ยนแปลงใหญ่ พร้อมบันทึก lessons learned กลับเข้าแผน</p>
+      <h4>IR Exercises &amp; Communication Plan</h4>
+      <ul>
+        <li><strong><button type="button" class="term" data-term="Tabletop Exercise">Tabletop Exercise</button>:</strong> ประชุมอภิปรายสถานการณ์จำลองรอบโต๊ะโดยไม่แตะระบบจริง — เหมาะกับผู้บริหารและทีมสื่อสาร ทดสอบการตัดสินใจด้วยต้นทุนต่ำ</li>
+        <li><strong>Walkthrough:</strong> ไล่ตรวจสอบขั้นตอน รายชื่อติดต่อ สิทธิ์เข้าถึง และเครื่องมือจริงทีละขั้น</li>
+        <li><strong>Simulation / Red Team:</strong> จำลองการโจมตีจริง (บางครั้งไม่แจ้งล่วงหน้า) วัดความพร้อมทั้งคน กระบวนการ และเทคโนโลยี — ควรซ้อมสม่ำเสมออย่างน้อยปีละครั้งและหลังเปลี่ยนแปลงใหญ่</li>
+        <li><strong>Communication Plan:</strong> แยกแผนสื่อสาร<em>ภายใน</em> (ผู้บริหาร/Legal/HR/IT) และ<em>ภายนอก</em> (ลูกค้า/Regulator ตามกรอบเวลากฎหมาย/ตำรวจ/PR โดยกำหนด <strong>Spokesperson เพียงคนเดียว</strong> พร้อม template ข่าวล่วงหน้า)</li>
+      </ul>
 
-      <p><strong>Communication plan</strong> — <em>ภายใน</em>: ผู้บริหาร (decision maker), legal/counsel, HR, PR, IT/security team, หน่วยงานอื่นที่เกี่ยวข้อง · <em>ภายนอก</em>: ลูกค้า/คู่ค้า, media/PR (กำหนด spokesperson คนเดียวเท่านั้น), regulator (breach notification ตามกรอบเวลาที่กฎหมายกำหนด), law enforcement (เมื่อเป็นอาชญากรรม), insurer · เตรียม <strong>template ข่าวสารล่วงหน้า</strong> จะได้ไม่ต้องร่างตอนวิกฤต — ข้อมูลที่ปล่อยออกมาไม่ตรงกันหรือไม่เป็นทางการทำลายความเชื่อมั่นอย่างถาวร</p>
-
-      <div class="callout ex"><div class="callout-title">Example — เปรียบเทียบกับเหตุไฟไหม้อาคาร</div>
-        <strong>Life safety</strong> = อพยพคนก่อนทุกสิ่ง · <strong>Containment</strong> = ตัดไฟฟ้า/กั้นเพลิงไม่ให้ลามชั้นอื่น · <strong>Eradication</strong> = ดับไฟ ถอนเชื้อเพลิงออกหมด · <strong>Recovery</strong> = ตรวจโครงสร้าง แล้วเปิดให้กลับเข้าใช้อาคาร · <strong>Lessons learned</strong> = สอบสวนสาเหตุ (ไฟฟ้าลัดวงจร?) แล้วแก้ระบบป้องกันก่อนเกิดซ้ำ — จำ: ห้ามดับไฟก่อนคนออก, ห้ามรื้อถอนก่อนกันเพลิง
+      <div class="callout analogy"><div class="callout-title">Analogy — เปรียบเทียบกับเหตุไฟไหม้อาคาร</div>
+        <strong>Life Safety</strong> = ช่วยคนให้ปลอดภัยก่อน · <strong>Containment</strong> = ปิดประตูกันไฟและตัดวงจรไม่ให้ลามชั้นอื่น · <strong>Eradication</strong> = ดับต้นเพลิงและเอาเชื้อเพลิงออกให้หมด · <strong>Recovery</strong> = ตรวจโครงสร้างแล้วเปิดใช้งาน · <strong>Lessons Learned</strong> = สอบสวนสาเหตุและปรับปรุงระบบป้องกันไฟ
       </div>
 
-      <div class="callout tip"><div class="callout-title">AI note — AI ใน Incident Response</div>
-        AI ช่วย triage alert, สรุป timeline อัตโนมัติ, เสนอ playbook (ผ่าน SOAR), และตรวจ log ปริมาณมากในไม่กี่วินาที · แต่การตัดสินใจวิกฤต — เช่น isolate ระบบ production ทั้งโซน, แจ้ง regulator, แถลงข่าว — ยังต้องเป็นมนุษย์ที่มีอำนาจตามแผน อย่ามอบอำนาจเต็มให้ automation โดยไม่มี human oversight
+      <div class="callout scenario"><div class="callout-title">Real-World Scenario — Ransomware ในโรงพยาบาล</div>
+        เซิร์ฟเวอร์เวชระเบียนถูกเข้ารหัสขณะมีผู้ป่วยรักษาตัวอยู่ — ทีมตอบสนองต้องคุ้มครอง<strong>ชีวิตผู้ป่วยก่อน</strong>ด้วยการเปิดใช้แผน <em>clinical downtime / ขั้นตอนดูแลผู้ป่วยแบบแมนนวล</em> แจ้งแพทย์ทันที แล้วจึง <strong>Contain</strong> ด้วยการ isolate VLAN เพื่อหยุดการลามและรักษาหลักฐานใน RAM
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note — AI ใน Incident Response</div>
+        AI ช่วยเร่งการ triage alert, ร่าง timeline อัตโนมัติ และแนะนำ playbook ผ่าน SOAR แต่การตัดสินใจที่มีผลกระทบสูง — เช่น ปิดระบบ production ทั้งโซน แจ้ง regulator หรือแถลงข่าว — ต้องอยู่ภายใต้การอนุมัติของมนุษย์ตาม IRP เสมอ
       </div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — เริ่มจาก eradication ทันที (ลบไฟล์มัลแวร์ก่อน)</div>
-        ผิดลำดับ — ต้อง containment ก่อนเพื่อหยุดความเสียหายและเก็บหลักฐาน การลบก่อนมักทำลาย evidence และผู้โจมตียังไม่ถูกขับออกจากช่องทางอื่น</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — ปิดเครื่อง/ดึงปลั๊กทันทีเมื่อพบมัลแวร์</div>
-        อาจทำลาย volatile evidence (RAM) และข้อมูลชั่วคราวสำคัญ — วิธีมาตรฐานคือ isolate (ตัดเครือข่าย/ย้าย VLAN) ไม่ใช่ปิดเครื่อง ยกเว้นกรณี life safety หรือแผนกำหนดไว้ชัดเจน</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — ทำ exercise ครั้งเดียวแล้วจบ และไม่มี legal hold</div>
-        exercise ต้องทำสม่ำเสมอ + บันทึกผลเข้าแผน · และถ้า incident อาจเกี่ยวคดี ต้องสั่ง legal hold ทันทีที่สงสัย — ห้าม “เคลียร์ log ให้เรียบร้อย” ก่อนทีมกฎหมายอนุญาต</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — รีบ Eradication (ลบมัลแวร์) ก่อน Containment</div>
+        ผิดลำดับ — ต้องกักกัน (Isolate) ก่อนเสมอเพื่อหยุดความเสียหายและเก็บหลักฐาน หากรีบลบก่อนผู้โจมตียังอยู่ในช่องทางอื่นและหลักฐานอาจถูกทำลาย
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — ดึงปลั๊กปิดเครื่องทันทีเมื่อพบมัลแวร์</div>
+        ทำลายหลักฐานชั่วคราวใน RAM (volatile evidence) วิธีมาตรฐานคือตัดการเชื่อมต่อเครือข่าย (Isolate VLAN) ยกเว้นมีอันตรายต่อชีวิตหรือแผนกำหนดไว้ชัดเจน
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — ลืม Legal Hold หรือปล่อยให้ทุกคนให้ข่าวเอง</div>
+        หากเหตุการณ์อาจเกี่ยวคดีต้องสั่ง Legal Hold ทันทีห้ามล้าง log และการแถลงข่าวภายนอกต้องทำผ่าน Spokesperson ที่ได้รับมอบหมายเท่านั้น
+      </div>
 
-      
-      <p style="text-align:center">
-        <svg viewBox="0 0 360 150" width="360" height="150" role="img" aria-label="วงจร Incident Response 6 ขั้น">
-          <g font-size="11" text-anchor="middle">
-            <rect x="10" y="55" width="100" height="34" rx="8" fill="var(--brand-soft)" stroke="var(--d1)"/><text x="60" y="76" font-weight="700" fill="var(--text)">1 Preparation</text>
-            <rect x="130" y="15" width="100" height="34" rx="8" fill="var(--surface-2)" stroke="var(--d2)"/><text x="180" y="36" fill="var(--text)">2 Detection</text>
-            <rect x="250" y="55" width="100" height="34" rx="8" fill="var(--surface-2)" stroke="var(--d3)"/><text x="300" y="76" fill="var(--text)">3 Containment</text>
-            <rect x="130" y="105" width="100" height="34" rx="8" fill="var(--warn-bg)" stroke="var(--d5)"/><text x="180" y="126" font-weight="700" fill="var(--text)">4 Eradication</text>
-            <rect x="10" y="105" width="100" height="34" rx="8" fill="var(--surface-2)" stroke="var(--d4)"/><text x="60" y="126" fill="var(--text)">5 Recovery</text>
-            <rect x="250" y="105" width="100" height="34" rx="8" fill="var(--tip-bg)" stroke="var(--tip-bd)"/><text x="300" y="126" fill="var(--text)">6 Lessons</text>
-            <path d="M110 72h18M230 72h18M180 49v54" stroke="var(--muted)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
-          </g>
-        </svg>
-      </p>
-<h3>💡 Mnemonics</h3>
+      <h3>💡 Mnemonics</h3>
       <div class="callout remember"><div class="callout-title">Remember — “เตรียม จับ กัก ถอน กู้ เรียน”</div>
-        <strong>เตรียม</strong> (Preparation) → <strong>จับได้</strong> (Detection &amp; Analysis) → <strong>กัก</strong> (Containment) → <strong>ถอน</strong> (Eradication) → <strong>กู้</strong> (Recovery) → <strong>เรียน</strong> (Lessons learned)<br>
-        ทริคชีวิตจริง: ชีวิตคน &gt; กัก &gt; ถอน &gt; กู้ — ข้อสอบถาม “ก่อน/หลัง” ให้วัดจากสามค่านี้อย่างแรก
+        <strong>เตรียม</strong> (Preparation) → <strong>จับ</strong> (Detection &amp; Analysis) → <strong>กัก</strong> (Containment) → <strong>ถอน</strong> (Eradication) → <strong>กู้</strong> (Recovery) → <strong>เรียน</strong> (Lessons Learned)<br>
+        กฎลำดับ: <strong>ชีวิตคน &gt; กัก &gt; ถอน &gt; กู้</strong>
       </div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li><strong>FIRST</strong> = life safety เสมอ (อพยพ/เรียกหน่วยกู้ภัย) — <strong>BEST</strong> = ตามลำดับ IRP phases; containment ก่อน eradication เสมอ ยกเว้นเรื่องชีวิตคน</li>
-        <li>ถาม “หลัง containment ต้องทำอะไรต่อ” = <strong>Eradication</strong> (ถอนราก) ไม่ใช่ recovery — recovery หลัง root cause หายหมดแล้ว</li>
-        <li>หลักฐานที่ใช้ในศาล = chain of custody + forensic imaging (ไม่ใช่ “เปิดเครื่องดูไฟล์”) · legal hold = ห้ามลบ log/email ที่เกี่ยวคดี</li>
-        <li>Tabletop = ผู้บริหารอภิปรายสถานการณ์ · Simulation/Red team = โจมตีจำลองจริงวัดประสิทธิภาพ · แถลงข่าว = spokesperson ตามแผนเท่านั้น · AI note: AI ช่วย triage แต่ไม่ตัดสินใจแทนคนในการแจ้ง/แถลง</li>
+        <li><strong>FIRST</strong> = Life Safety เสมอ · <strong>BEST</strong> = ทำตามลำดับ 6 ขั้น โดย Containment ต้องมาก่อน Eradication</li>
+        <li>ถาม <em>“หลัง Isolate / Contain แล้วทำอะไรต่อ?”</em> ตอบ <strong>Eradication</strong> (กำจัด root cause) ไม่ใช่ Recovery</li>
+        <li>ถามเรื่องหลักฐานใช้ในศาลได้ = <strong>Chain of Custody + Forensic Imaging (Write-Blocker + Hash)</strong> · ระงับการลบ log = <strong>Legal Hold</strong></li>
+        <li>ถามซ้อมแผนโดยไม่แตะระบบจริงสำหรับผู้บริหาร = <strong>Tabletop Exercise</strong></li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
       <div class="quickcheck">
         <details>
           <summary>Q1. Ransomware is actively encrypting a hospital’s patient records servers while staff are in the building. What should happen FIRST?</summary>
-          <div class="answer"><strong>เฉลย: ปกป้องชีวิตคนก่อน — อพยพ/แจ้งเจ้าหน้าที่ตามแผนฉุกเฉิน แล้วจึง contain (isolate เครือข่าย)</strong> — ชีวิตมนุษย์มาก่อนข้อมูลทุกชนิดเสมอ หลังจากความปลอดภัยแน่ชัดแล้วจึง isolate เครื่องที่ติดและหยุดการลาม ก่อนเริ่ม eradication</div>
+          <div class="answer"><strong>เฉลย: ปกป้องชีวิตผู้ป่วยก่อน — เปิดใช้แผน clinical downtime / ขั้นตอนดูแลผู้ป่วยแบบแมนนวลตามแผนฉุกเฉิน พร้อมแจ้งทีมแพทย์ทันที แล้วจึง contain (isolate เครือข่ายที่ติดเชื้อ)</strong> — ชีวิตมนุษย์มาก่อนระบบ IT เสมอ (เคส ransomware ไม่ใช่ภัยไฟไหม้จึงไม่ต้องอพยพคนออกจากอาคาร แต่ต้องมั่นใจว่าการดูแลผู้ป่วยไม่หยุดชะงักก่อน isolate ระบบ)</div>
         </details>
         <details>
           <summary>Q2. What is “chain of custody” and why does it matter in an incident involving law enforcement?</summary>
-          <div class="answer"><strong>เฉลย: บันทึกที่เป็นลายลักษณ์อักษรว่าใครถือครอง evidence เมื่อไหร่ ที่ไหน ทำอะไร — ขาดสิ่งนี้หลักฐานถูกโต้แย้งได้ว่าถูกแก้ไข/ปลอม</strong> — ทุกการยืม/ส่งมอบต้องลงลายเซ็น+timestamp ระบบที่ดี hash evidence ตั้งแต่แรกและเก็บใน sealed storage</div>
+          <div class="answer"><strong>เฉลย: บันทึกลายลักษณ์อักษรว่าใครถือครองและส่งต่อหลักฐานเมื่อไร ที่ไหน ทำอะไร</strong> — ขาดสิ่งนี้หลักฐานอาจถูกโต้แย้งว่าถูกแก้ไขและใช้ในชั้นศาลไม่ได้</div>
         </details>
         <details>
-          <summary>Q3. Executives spend two hours walking through a ransomware scenario at a round table and discussing decisions — without touching any systems. Which IR exercise is this?</summary>
-          <div class="answer"><strong>เฉลย: Tabletop exercise</strong> — เป็น discussion-based เหมาะกับการทดสอบความเข้าใจแผนและการตัดสินใจของผู้บริหาร/สื่อสาร ต่างจาก walkthrough (เดินตามขั้นตอนจริง) และ simulation/red team (โจมตีจำลองจริง)</div>
+          <summary>Q3. Executives spend two hours discussing a ransomware scenario around a table without touching live systems. Which IR exercise is this?</summary>
+          <div class="answer"><strong>เฉลย: Tabletop Exercise</strong> — เป็นการซ้อมเชิงอภิปรายเพื่อตรวจช่องว่างของแผนและการตัดสินใจโดยไม่กระทบระบบจริง</div>
         </details>
         <details>
-          <summary>Q4. A company contained a compromised web server by placing it in an isolated VLAN. What is the correct NEXT phase, and what happens there?</summary>
-          <div class="answer"><strong>เฉลย: Eradication — กำจัด root cause ทั้งหมด (เว็บ shell, ช่องโหว่ที่ถูกใช้, credentials ที่รั่ว, backdoor ทุกจุด)</strong> — การคืนบริการ (recovery) จะเกิดหลัง root cause ถูกกำจัดและ verify แล้วเท่านั้น ไม่งั้นผู้โจมตีกลับเข้ามาซ้ำทันที</div>
+          <summary>Q4. A compromised web server was placed into an isolated VLAN. What is the correct NEXT phase?</summary>
+          <div class="answer"><strong>เฉลย: Eradication</strong> — กำจัด root cause ทั้งหมด (web shell, ช่องโหว่, credentials ที่รั่ว) ให้หมดก่อนเข้าสู่ Recovery</div>
         </details>
         <details>
-          <summary>Q5. During a breach affecting customer PII, who should speak to the press, and what must exist beforehand?</summary>
-          <div class="answer"><strong>เฉลย: spokesperson ที่กำหนดใน communication plan (ปกติ PR/executive ร่วมกับ legal) เท่านั้น — ต้องมี pre-approved templates และ escalation list</strong> — และต้องประสาน legal เรื่อง breach notification ต่อ regulator ตามกรอบเวลาที่กฎหมายกำหนด พร้อมบันทึกทุกอย่างเพื่อใช้ในคดี</div>
+          <summary>Q5. Why should responders isolate a compromised host from the network instead of pulling the power plug?</summary>
+          <div class="answer"><strong>เฉลย: เพื่อรักษาหลักฐานที่ผันผวนสูง (Volatile Evidence) ใน RAM และสถานะเครือข่าย</strong> — ตามหลัก Order of Volatility (RFC 3227)</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":5,"sectionId":"5-3","keywords":["incident response","irp","containment","eradication","recovery","chain of custody","tabletop","legal hold","volatility"]}'>
+        <p class="muted"><strong>Inline Exam Drill:</strong> แบบฝึกหัดสุ่ม 2 ข้อจากคลังข้อสอบ Domain 5.3 (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>ลำดับ ISC2: Preparation → Detection &amp; Analysis → Containment → Eradication → Recovery → Lessons learned</li>
-        <li>Life safety มาก่อนทุกมาตรการ — Containment มาก่อน Eradication เสมอ</li>
-        <li>Evidence = forensic imaging + chain of custody + legal hold — บันทึกทุกขั้น ไม่งั้นศาลไม่รับ</li>
-        <li>Tabletop (อภิปราย) → walkthrough (เดินตามจริง) → simulation/red team (โจมตีจริง) — ซ้อมสม่ำเสมอ</li>
-        <li>Communication plan: ภายใน + ภายนอก + spokesperson เดียว + templates ล่วงหน้า · Post-incident review = blameless</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">Key Takeaways — 5.3</div>
+        <ul>
+          <li>6 ขั้น ISC2: Preparation → Detection &amp; Analysis → Containment → Eradication → Recovery → Lessons Learned</li>
+          <li>Life Safety มาก่อนเสมอ · Containment มาก่อน Eradication · อย่าดึงปลั๊กถ้ายังไม่เก็บ RAM (Order of Volatility)</li>
+          <li>หลักฐานที่ใช้ในศาลต้องมี Write-Blocker Imaging + Hash + Chain of Custody + Legal Hold</li>
+          <li>ซ้อมแผนสม่ำเสมอ (Tabletop → Walkthrough → Simulation) และสื่อสารภายนอกผ่าน Spokesperson คนเดียว</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-5-3" class="section-done-toggle" data-section-id="5.3">
@@ -628,108 +833,304 @@ try {
       </div>
     </section>
 
-    <section class="content-block" id="5-4-5" data-section-id="5.45.5">
-      <h2>5.4+5.5 Asset Protection &amp; Security Testing</h2>
-      <p><strong>Outline:</strong> 5.4 Understand asset protection — <em>Asset lifecycle management (e.g., End Of Life (EOL) software and devices) · Configuration and change management</em> &nbsp;+&nbsp; 5.5 Understand security testing — <em>Security readiness testing (e.g., blue teaming, purple teaming, red teaming) · Application testing (e.g., <button type="button" class="term" data-term="Vulnerability Scanning">vulnerability scanning</button>, static analysis, dynamic analysis, <button type="button" class="term" data-term="Threat Modeling">threat modeling</button>) · Physical penetration testing (e.g., phishing, tailgating, impersonation)</em></p>
+    <!-- =================================================================== -->
+    <!-- 5.4 Asset Protection, Hardening & Change Management -->
+    <!-- =================================================================== -->
+    <section class="content-block" id="5-4" data-section-id="5.4">
+      <h2>5.4 Asset Protection, Hardening &amp; Change Management</h2>
+      <p><strong>Outline:</strong> 5.4 Understand asset protection — <em>Asset lifecycle management (e.g., End Of Life (EOL) software and devices) · Configuration and change management</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>อธิบาย asset lifecycle management (acquire → deploy → maintain → EOL/EOS) และความเสี่ยงของ EOL software/อุปกรณ์ พร้อมวิธี secure decommission</li>
-        <li>อธิบาย configuration &amp; change management: baselines, hardening, patch cadence, Change Control Board และ emergency change</li>
-        <li>เปรียบเทียบ red team / blue team / purple team และบทบาทของแต่ละทีม</li>
-        <li>แยก application testing แต่ละแบบ: vulnerability scanning, SAST, DAST, threat modeling (STRIDE)</li>
-        <li>อธิบาย physical penetration testing (phishing simulation, tailgating, impersonation) และ remediation verification</li>
+        <li>อธิบายวงจรชีวิตทรัพย์สิน (Asset Lifecycle) และจัดการความเสี่ยงของระบบที่หมดอายุสนับสนุน (EOL / EOS)</li>
+        <li>ประยุกต์ใช้ Secure Baseline, System Hardening Checklist และการตรวจจับ Configuration Drift</li>
+        <li>วางรอบ Patch Management ตามระดับความเสี่ยงและรับมือช่องโหว่ Zero-day</li>
+        <li>อธิบายกระบวนการ Change Management ครบวงจร: RFC → Impact Assessment → Test → CAB/CCB → Deploy → Verify/Rollback และกฎของ Emergency Change</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — Asset &amp; Asset lifecycle</div>
-        <strong>Asset</strong> คือสิ่งที่มีคุณค่าต่อองค์กร — hardware, software, data, people และรวมถึง AI models/training data ด้วย · <strong>Asset lifecycle management</strong> คือการจัดการ asset ตั้งแต่จัดซื้อ ติดตั้ง บำรุงรักษา จนถึงเลิกใช้และทำลายอย่างปลอดภัย</div>
+      <div class="callout def"><div class="callout-title">Definition — Asset &amp; Asset Lifecycle Management</div>
+        <strong>Asset (ทรัพย์สิน)</strong> คือสิ่งที่มีคุณค่าต่อองค์กร ทั้งฮาร์ดแวร์ ซอฟต์แวร์ ข้อมูล บุคลากร รวมถึง <em>AI models และ training data</em> · <strong>Asset Lifecycle Management</strong> คือการควบคุมดูแลทรัพย์สินตั้งแต่จัดซื้อ ติดตั้ง บำรุงรักษา จนถึงปลดระวางอย่างปลอดภัย
+      </div>
 
-      <p><strong>Asset lifecycle:</strong> <strong>Acquire</strong> (ประเมินก่อนซื้อ — risk assessment, supply-chain/vendor check, ใครเป็นเจ้าของ) → <strong>Deploy</strong> (ติดตั้งตาม baseline, ลงทะเบียน inventory) → <strong>Maintain</strong> (patch, monitor, ทบทวน configuration) → <strong>End of Life / End of Support</strong> (vendor หยุดขาย/หยุด support → หมด security patches) → <strong>Disposal</strong> (secure decommission — ลบ/ทำลายข้อมูล ใช้วิธีจากหัวข้อ 5.1, ออกจาก inventory, เก็บหลักฐาน)</p>
+      <h4>วงจรชีวิตทรัพย์สิน (Asset Lifecycle) และความเสี่ยง EOL / EOS</h4>
+      <ul>
+        <li><strong>1. Acquire:</strong> ประเมินความเสี่ยงและผู้ขาย (supply-chain check) พร้อมระบุเจ้าของ (asset owner) ก่อนจัดซื้อ</li>
+        <li><strong>2. Deploy:</strong> ติดตั้งตาม Secure Baseline และขึ้นทะเบียนใน <strong>Asset Inventory</strong> (สิ่งที่ไม่อยู่ใน inventory คือสิ่งที่คุณปกป้องไม่ได้)</li>
+        <li><strong>3. Maintain:</strong> อัปเดตแพตช์ เฝ้าระวัง และตรวจทบทวน configuration สม่ำเสมอ</li>
+        <li><strong>4. <button type="button" class="term" data-term="EOL / EOS">EOL / EOS</button> (End of Life / End of Support):</strong> ผู้ผลิตหยุดออก security patch ช่องโหว่ใหม่จะสะสมโดยไม่มีทางอุด — ต้องวางแผน <em>migrate/แทนที่ล่วงหน้า</em> หรือใช้ <em>compensating controls</em> (แยก VLAN/จำกัดสิทธิ์) ระหว่างรอเปลี่ยน</li>
+        <li><strong>5. Secure Disposal:</strong> ล้างหรือทำลายข้อมูลตามหลัก Sanitization (หัวข้อ 5.1a), ถอดออกจาก inventory และเก็บ Certificate of Destruction</li>
+      </ul>
 
-      <p><strong>EOL/EOS risk คืออะไร</strong> — ซอฟต์แวร์/อุปกรณ์ที่เลิก support จะไม่ได้รับ security patch อีก ช่องโหว่ใหม่ ๆ ค้างสะสมโดยไม่มีใครปิด เช่น Windows/OS เก่า, router หมดรุ่น, library ที่เลิกพัฒนา — มาตรการ: วางแผน migrate/แทนที่ล่วงหน้า, isolate (แยก VLAN/compensating controls), และ disposal อย่างปลอดภัย ไม่อย่างนั้น asset “zombie” จะกลายเป็นจุดเข้าของผู้โจมตี</p>
+      <h4>System Hardening Checklist &amp; Configuration Management</h4>
+      <p><strong>Baseline Configuration</strong> คือค่าตั้งต้นมาตรฐานที่ผ่านการรับรองว่าปลอดภัย (เช่น <strong>CIS Benchmarks</strong>) ทุกเครื่องควรเริ่มจาก baseline เดียวกันและเฝ้าตรวจ <strong>Configuration Drift</strong> (ค่าที่ค่อยๆ เพี้ยนไปจากมาตรฐาน)</p>
+      <p><strong><button type="button" class="term" data-term="Hardening">System Hardening</button></strong> คือการลด Attack Surface ตามหลัก <em>Principle of Least Functionality</em> โดยมีเช็กลิสต์หลักดังนี้:</p>
+      <ul>
+        <li>ปิดพอร์ต โปรโตคอล และบริการ (services) ที่ไม่จำเป็นทั้งหมด</li>
+        <li>เปลี่ยนรหัสผ่านเริ่มต้น (default credentials) และปิด/ลบ default accounts</li>
+        <li>ถอนซอฟต์แวร์เกินจำเป็น (bloatware) และจำกัดสิทธิ์ติดตั้งแอป (application allowlisting)</li>
+        <li>เปิด Host Firewall, EDR, Full-Disk Encryption และล็อกค่า BIOS/UEFI รวมถึงปิดพอร์ต USB ที่ไม่ใช้</li>
+      </ul>
 
-      <p><strong>Configuration &amp; change management</strong> — <strong>Baseline configuration</strong> คือการตั้งค่ามาตรฐานที่รู้ว่าปลอดภัย (เช่น benchmark ที่ industry ยอมรับ) — ทุกเครื่องต้องเริ่มจาก baseline เดียวกัน · <strong>Hardening</strong> = ปิดสิ่งที่ไม่ใช้ (services, ports, default accounts) · <strong>Patch management cadence</strong> = กำหนดรอบแพตช์ตาม risk (critical patch รีบ, อื่น ๆ ตามรอบ) — ขาด patch คือสาเหตุอันดับต้นของการโดนโจมตี · <strong>Change management:</strong> request → security impact assessment → อนุมัติโดย <strong>Change Control Board (CCB)</strong> → implement (maintenance window + rollback plan) → verify · <strong>Emergency change</strong> = ช่องทางเร่งด่วนสำหรับกรณีฉุกเฉิน (เช่น patch ที่กำลังถูก exploit) — เร่ง approval ได้ แต่ <strong>ไม่ข้าม control</strong>: ต้องมี documentation และ retroactive review (อนุมัติย้อนหลัง) เสมอ</p>
+      <h4>Patch Management &amp; Change Management</h4>
+      <p><strong><button type="button" class="term" data-term="Patch Management">Patch Management</button></strong> กำหนดรอบการอัปเดตตามระดับความเสี่ยง: แพตช์วิกฤตหรือ <button type="button" class="term" data-term="Zero-day">Zero-day</button> ที่กำลังถูกโจมตีให้เร่งด่วนผ่าน Emergency Change ส่วนแพตช์ทั่วไปทดสอบใน staging แล้วติดตั้งตามรอบปกติ</p>
+      <p>การแก้ไขระบบ production ทุกครั้งต้องผ่านกระบวนการ <strong>Change Management</strong> เพื่อป้องกันระบบล่มและคงหลัก <em>Separation of Duties (SoD)</em>:</p>
+      <ol>
+        <li><strong><button type="button" class="term" data-term="Request for Change (RFC)">Request for Change (RFC)</button>:</strong> ยื่นคำขอระบุเหตุผล ขอบเขต และระบบที่กระทบ</li>
+        <li><strong>Security Impact &amp; Risk Analysis:</strong> ประเมินผลกระทบด้านความปลอดภัยและความต่อเนื่อง พร้อมร่าง <strong>Rollback / Backout Plan</strong></li>
+        <li><strong>Test (Staging / UAT):</strong> ทดสอบในสภาพแวดล้อมจำลองเพื่อตรวจผลข้างเคียงก่อนขึ้นระบบจริง</li>
+        <li><strong><button type="button" class="term" data-term="Change Advisory Board (CAB)">Change Advisory Board (CAB)</button> / CCB Approval:</strong> คณะกรรมการพิจารณาอนุมัติ (แยกผู้ขอกับผู้อนุมัติ)</li>
+        <li><strong>Deploy in Maintenance Window:</strong> ติดตั้งในช่วงเวลาบำรุงรักษาที่กระทบผู้ใช้น้อยสุด (หลีกเลี่ยงช่วง <em>Change Freeze</em>) หากผิดพลาดให้ทำ <strong>Rollback</strong> ทันที</li>
+        <li><strong>Verify &amp; Document:</strong> ยืนยันการทำงาน อัปเดต baseline/inventory และปิดเอกสารให้ครบถ้วน</li>
+      </ol>
 
-      <div class="table-wrap"><table>
-        <thead><tr><th>ทีม</th><th>บทบาท</th><th>เป้าหมาย/ผลลัพธ์</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Red team</strong><br>(ผู้โจมตี)</td><td>จำลองการโจมตีจริง (external/internal) แบบไม่แจ้ง</td><td>หาช่องโหว่จริง ทดสอบว่าตรวจจับและตอบสนองทันไหม</td></tr>
-          <tr><td><strong>Blue team</strong><br>(ผู้ตั้งรับ)</td><td>ฝ่ายป้องกัน — monitoring, detection, response, hardening</td><td>ปิดช่องโหว่ที่พบ ปรับ detection/incident handling</td></tr>
-          <tr><td><strong>Purple team</strong><br>(ร่วมมือ)</td><td>red + blue ทำงานร่วมกันแบบ real-time feedback</td><td>ถ่ายโอนบทเรียนทันที ยกระดับ capability ทั้งสองฝั่ง</td></tr>
-        </tbody>
-      </table></div>
+      <figure class="diagram-figure" data-diagram="d5-change-mgmt">
+        <img src="../assets/diagrams/d5-change-mgmt.svg" alt="แผนภาพขั้นตอน Change Management ตั้งแต่ RFC ถึง CAB, Deploy, Rollback และ Emergency Change" loading="lazy" />
+        <figcaption><strong>แผนภาพ 5.4:</strong> กระบวนการ Change Management 6 ขั้น (RFC → Assess → Test → CAB/CCB → Deploy → Verify) พร้อมเส้นทาง Rollback และกฎของ Emergency Change</figcaption>
+      </figure>
 
-      <p><strong>Application testing:</strong> <strong>Vulnerability scanning</strong> — สแกนอัตโนมัติหาช่องโหว่ที่รู้จัก (CVE) — เร็ว ครอบคลุม แต่มี false positives และ <em>ไม่ exploit</em> (ต่างจาก pentest) · <strong>SAST (Static Application Security Testing)</strong> — วิเคราะห์ source code โดยไม่รันโปรแกรม (white-box) — พบเร็วตั้งแต่ dev (shift-left) · <strong>DAST (Dynamic AST)</strong> — ทดสอบแอปที่กำลังทำงาน (black-box) — พบปัญหา runtime/config/auth ที่ SAST มองไม่เห็น · <strong>Threat modeling</strong> — วิเคราะห์ภัยจาก <em>การออกแบบ</em> ก่อนเขียนโค้ด — กรอบที่ใช้บ่อยคือ <strong>STRIDE</strong> (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege) · <strong>Penetration testing</strong> = การ exploit จริงโดยผู้เชี่ยวชาญภายใต้ rules of engagement</p>
+      <div class="callout compare"><div class="callout-title">Compare — Standard vs Normal vs Emergency Change</div>
+        <div class="compare-grid">
+          <div>
+            <strong>Standard &amp; Normal Change</strong><br>
+            • <strong>Standard:</strong> เสี่ยงต่ำ ทำซ้ำบ่อย ผ่านการอนุมัติล่วงหน้า (pre-approved) เช่น รีเซ็ตรหัสผ่าน<br>
+            • <strong>Normal:</strong> ต้องผ่าน RFC → Test → CAB เต็มรูปแบบ
+          </div>
+          <div>
+            <strong>Emergency Change</strong><br>
+            • ใช้เมื่อฉุกเฉิน เช่น Zero-day ที่กำลังถูกโจมตีจริง<br>
+            • เร่งขั้นตอนอนุมัติได้ (Emergency CAB) แต่<strong>ห้ามข้าม</strong> Documentation, Rollback Plan และ <strong>Retroactive Review</strong>
+          </div>
+        </div>
+      </div>
 
-      <p><strong>Physical penetration testing</strong> — จำลองการบุกรุกทางกายภาพ: <strong>phishing simulation</strong> (ส่งอีเมลหลอกวัด click rate + อบรมซ้ำ), <strong>tailgating</strong> (ตามพนักงานผ่านประตูโดยไม่ใช้บัตร), <strong>impersonation</strong> (ปลอมตัวเป็นช่าง/พนักงานส่งของ/IT support) — ทุก exercise ต้องมี <strong>authorization และ scope เป็นลายลักษณ์อักษร</strong> เสมอ</p>
+      <div class="callout analogy"><div class="callout-title">Analogy — การต่อเติมและซ่อมบำรุงบ้าน</div>
+        Asset Lifecycle = ตรวจมาตรฐานก่อนซื้อของเข้าบ้าน → ล็อกประตูหน้าต่าง (Hardening) → ซ่อมบำรุงตามระยะ (Patch) → ทิ้งของที่เลิกผลิตอะไหล่ (EOL) · Change Management = จะทุบผนังต้องขออนุญาตทั้งบ้าน (CAB) พร้อมแผนซ่อมกลับ (Rollback) · Emergency Change = ท่อประปาแตกซ่อมก่อนได้ แต่ต้องรายงานและบันทึกย้อนหลังเสมอ
+      </div>
 
-      <p><strong>Remediation verification</strong> — หลังแก้ช่องโหว่ ต้อง <strong>rescan/retest</strong> ยืนยันว่าปิดจริง บันทึกหลักฐาน ปิด ticket พร้อม metrics (mean time to remediate) — “แก้แล้ว” ที่ไม่ verify คือยังไม่ปิดจริง · Assets ทุกชิ้นรวมถึง <strong>AI model assets</strong> (model weights, training data, prompts/config) ต้องอยู่ใน inventory และผ่าน lifecycle เดียวกัน</p>
+      <div class="callout scenario"><div class="callout-title">Real-World Scenario — แพตช์ช่องโหว่ Zero-day นอกเวลา</div>
+        วันศุกร์เย็นพบช่องโหว่ระดับ Critical บน VPN Gateway ที่กำลังถูกโจมตีจริง ทีม Security ยื่น <strong>Emergency RFC</strong> ขอ Emergency CAB อนุมัติเร่งด่วน สำรอง config เพื่อทำ <strong>Rollback</strong> ได้ทันที ติดตั้งแพตช์ ยืนยันผล แล้วนำเอกสารเข้า <strong>Retroactive Review</strong> ในการประชุม CAB วันจันทร์
+      </div>
 
-      <div class="callout ex"><div class="callout-title">Example — เปรียบเทียบกับการดูแลบ้าน</div>
-        Asset lifecycle = ซื้อของเข้าบ้าน (ตรวจก่อนซื้อ) → ติดตั้ง/ล็อกประตูหน้าต่าง → ซ่อมบำรุงตามระยะ → ของเก่าที่ผู้ผลิตเลิกผลิตอะไหล่ (EOL) ต้องทิ้ง — อย่าลืมล้างข้อมูลในฮาร์ดไดรฟ์ก่อนทิ้งคอมเก่า · Change management = จะทุบกำแพงต้องขออนุญาตทั้งบ้าน + มีแผน rollback · Emergency change = ท่อน้ำแตก ซ่อมก่อน เอกสารทีหลังได้ แต่ต้องรายงานย้อนหลัง</div>
-
-      <div class="callout tip"><div class="callout-title">AI note — AI ใน asset &amp; vulnerability management</div>
-        AI ช่วยจัดลำดับความสำคัญของช่องโหว่ (risk-based prioritization ตาม exploit likelihood/บริบท asset) และจัดกลุ่ม findings อัตโนมัติ · ข้อควรจำ: <strong>AI model, training data, prompt library ล้วนเป็น assets</strong> — ต้องอยู่ใน inventory, มีเจ้าของ, มี EOL plan และผ่านการ testing เหมือน asset อื่น องค์กรที่หลุดจุดนี้คือ “asset ที่มองไม่เห็น” ที่โจมตีได้ง่าย</div>
+      <div class="callout tip"><div class="callout-title">AI Note — AI Models &amp; Training Data คือ Assets</div>
+        AI ช่วยจัดลำดับความสำคัญของแพตช์ตามความเสี่ยงจริง (risk-based prioritization) ขณะเดียวกันองค์กรต้องไม่ลืมว่า <strong>AI model weights, training datasets และ prompt templates ล้วนเป็น Assets</strong> ที่ต้องขึ้นทะเบียน Inventory, มีเจ้าของ, ผ่าน Change Management และมีแผน EOL เหมือนซอฟต์แวร์ทั่วไป
+      </div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — “ยังใช้งานได้อยู่ ไม่ต้องเปลี่ยน” (EOL)</div>
-        EOL/EOS หมายถึงไม่มี security patch อีกต่อไป — ความเสี่ยงสะสมทุกวันที่ผ่านไป คำตอบที่ถูกต้องคือ วางแผน migrate/แทนที่/isolate เสมอ ไม่ใช่ปล่อยไว้เพราะ “ยังทำงานอยู่”</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — SAST กับ DAST สลับกัน</div>
-        <strong>SAST</strong> = อ่าน source code โดย<strong>ไม่รัน</strong> (white-box) · <strong>DAST</strong> = ทดสอบแอปที่<strong>กำลังทำงาน</strong> (black-box) — วิธีจำ: S = Static = ไม่ขยับ, D = Dynamic = ขยับ/รันจริง</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — Emergency change = ข้าม approval ได้เลย</div>
-        ไม่ใช่ — emergency change เร่งขั้นตอน approval ได้ (เช่น verbal/emergency board) แต่ยังต้องมี documentation และ <strong>retroactive review</strong> ภายหลังเสมอ — ไม่เคยข้าม control อย่างสิ้นเชิง</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — “เครื่อง EOL ยังทำงานได้ปกติ ไม่ต้องทำอะไร”</div>
+        ผิด — EOL/EOS แปลว่าหมด security patch ความเสี่ยงสะสมทุกวัน คำตอบที่ถูกคือประเมินความเสี่ยง วางแผน migrate/แทนที่ และใช้ compensating controls (เช่น isolate VLAN) ระหว่างรอเปลี่ยน
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — Emergency Change แปลว่าข้าม Control ทั้งหมดได้</div>
+        ผิด — Emergency Change แค่<em>เร่งการอนุมัติ</em>ได้ แต่ยังต้องมี Rollback Plan, Documentation และ <strong>Retroactive Review</strong> ภายหลังเสมอ
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — ติดตั้งแพตช์บน Production ทันทีโดยไม่ทดสอบ</div>
+        เสี่ยงทำระบบล่ม — แพตช์ต้องผ่านการทดสอบใน Staging/Test Environment ก่อนและมีแผน Rollback เสมอ (ยกเว้นความเสี่ยงฉุกเฉินระดับ Emergency ที่ผ่านการอนุมัติ)
+      </div>
 
       <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — STRIDE</div>
-        <strong>S</strong>poofing (สวมรอยตัวตน) · <strong>T</strong>ampering (แก้ไขข้อมูล) · <strong>R</strong>epudiation (ปฏิเสธการกระทำ) · <strong>I</strong>nformation disclosure (ข้อมูลรั่ว) · <strong>D</strong>enial of service (ทำให้ล่ม) · <strong>E</strong>levation of privilege (ยกสิทธิ์)<br>
-        ไทย: <strong>“สวมรอย–แก้ไข–ปฏิเสธ–รั่ว–ล่ม–ยกสิทธิ์”</strong> — ใช้ตอนออกแบบระบบ (threat modeling) เพื่อไล่ครบ 6 มุมก่อนเริ่มเขียนโค้ด
+      <div class="callout remember"><div class="callout-title">Remember — “ขอ–เช็ก–ลอง–เซ็น–ลง–จด” (Change Management)</div>
+        <strong>ขอ</strong> (RFC) → <strong>เช็ก</strong> (Impact/Rollback) → <strong>ลอง</strong> (Test) → <strong>เซ็น</strong> (CAB/CCB) → <strong>ลง</strong> (Deploy in Maintenance Window) → <strong>จด</strong> (Verify &amp; Document)
       </div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li><strong>BEST</strong> จุดตรวจจับช่องโหว่เร็วและถูกที่สุด = SAST ตั้งแต่ development (shift-left) · ถาม “แอปที่รันอยู่” = DAST · ถาม “หาช่องโหว่ที่รู้แล้วด้วย CVE” = vulnerability scan</li>
-        <li><strong>FIRST</strong> สำหรับ EOL software = ประเมิน risk + วางแผนแทนที่ (หรือ isolate) — ไม่ใช่ “ทิ้งทันที” และไม่ใช่ “ปล่อยต่อแบบไม่วางแผน”</li>
-        <li>Purple team = ไม่ใช่ทีมใหม่แยกออก แต่คือ <strong>collaboration mode</strong> ของ red + blue ที่ให้ feedback ทันที — ข้อสอบชอบถามความต่างคำจำกัดความ</li>
-        <li>AI note (outline 2026): คำถามแนว “AI model assets อยู่ใน inventory ไหม” และ “AI ช่วยจัดลำดับ patch อย่างไร” เริ่มปรากฏ — ตอบในกรอบ risk-based + inventory เสมอ</li>
+        <li>โจทย์ถาม <strong>FIRST</strong> สำหรับระบบ EOL/EOS → ประเมินความเสี่ยงและวางแผนแทนที่/แยกเครือข่าย (ไม่ถอดปลั๊กทันทีโดยไม่วางแผน และไม่ปล่อยเฉย)</li>
+        <li>เห็นคำว่า <strong>RFC</strong>, <strong>CAB/CCB</strong>, <strong>Rollback Plan</strong>, <strong>Maintenance Window</strong> → นึกถึง Change Management ทันที</li>
+        <li>ถาม <em>“สิ่งใดยังต้องทำเสมอใน Emergency Change?”</em> → <strong>Documentation + Retroactive Approval/Review</strong></li>
+        <li>ถามวิธีป้องกันไม่ให้เซิร์ฟเวอร์ตั้งค่าเพี้ยนจากมาตรฐาน → <strong>Secure Baseline (CIS Benchmarks) + Configuration Drift Monitoring</strong></li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
       <div class="quickcheck">
         <details>
-          <summary>Q1. A legacy server runs an operating system that no longer receives security updates. What is the MOST appropriate immediate step?</summary>
-          <div class="answer"><strong>เฉลย: ประเมิน risk แล้ววางแผน migrate/แทนที่ (หรือ isolate ด้วย compensating controls) ทันที</strong> — EOL ไม่ได้แปลว่าทิ้งทันทีแต่แปลว่า “ห้ามนิ่งเฉย” — ต้องมีแผน risk-based กับ asset นั้น และวางแผน disposal/replacement ที่ชัดเจน</div>
+          <summary>Q1. A legacy server runs an OS that reached End of Support (EOS). What is the MOST appropriate action?</summary>
+          <div class="answer"><strong>เฉลย: ประเมินความเสี่ยง วางแผน migrate/แทนที่ และแยกเครือข่ายด้วย compensating controls ระหว่างรอเปลี่ยน</strong> — เพราะระบบ EOS จะไม่ได้รับ security patch อีกต่อไป</div>
         </details>
         <details>
-          <summary>Q2. Which application testing method analyzes source code WITHOUT executing the program, and at which stage is it most effective?</summary>
-          <div class="answer"><strong>เฉลย: SAST — ได้ผลดีสุดในช่วง development (shift-left)</strong> — พบช่องโหว่ตั้งแต่ในโค้ด ต้นทุนแก้ถูกกว่า production มาก ต่างจาก DAST ที่ทดสอบแอปที่รันอยู่ และต่างจาก vulnerability scanning ที่เทียบกับฐานข้อมูล CVE</div>
+          <summary>Q2. During an emergency zero-day patch deployment, which governance steps can NEVER be permanently skipped?</summary>
+          <div class="answer"><strong>เฉลย: การบันทึกเอกสาร (Documentation), แผน Rollback และ Retroactive Review โดย CAB</strong> — Emergency Change เร่งอนุมัติได้แต่ไม่ยกเลิกความรับผิดชอบ</div>
         </details>
         <details>
-          <summary>Q3. Which team approach has red and blue teams working together with immediate feedback, rather than competing separately?</summary>
-          <div class="answer"><strong>เฉลย: Purple team</strong> — ไม่ใช่ทีมที่สาม แต่เป็นรูปแบบความร่วมมือ: red แสดงเทคนิค → blue ตรวจจับ/ตอบสนองทันที → ปรับ detection rules รอบต่อไป — เป้าหมายคือยกระดับทั้งสองฝั่งอย่างเร็ว</div>
+          <summary>Q3. What is the primary purpose of a Change Advisory Board (CAB)?</summary>
+          <div class="answer"><strong>เฉลย: ประเมินผลกระทบและความเสี่ยงของ RFC เพื่อพิจารณาอนุมัติการเปลี่ยนแปลงอย่างรอบคอบ</strong> — ลดความเสี่ยงระบบล่มและรักษาหลัก Separation of Duties</div>
         </details>
         <details>
-          <summary>Q4. After a penetration test, a critical finding is marked “fixed” by the dev team. What MUST happen before the finding is closed?</summary>
-          <div class="answer"><strong>เฉลย: Remediation verification — rescan/retest ยืนยันว่าแก้ได้ผลจริง พร้อมเอกสารหลักฐานก่อนปิด ticket</strong> — “แก้แล้ว” โดยไม่ verify ไม่เท่ากับ “ปิดช่องโหว่แล้ว” และ metrics อย่าง MTTR ต้องนับจาก verify จริง</div>
+          <summary>Q4. Which hardening principle requires disabling unused ports, services, and software on a new server?</summary>
+          <div class="answer"><strong>เฉลย: Principle of Least Functionality</strong> — ยิ่งปิดสิ่งที่ไม่จำเป็นมากเท่าไร Attack Surface ก็ยิ่งเล็กลง</div>
         </details>
         <details>
-          <summary>Q5. During an authorized phishing simulation, a department shows a 45% click rate. What is the BEST next step?</summary>
-          <div class="answer"><strong>เฉลย: Targeted security retraining + re-test หลังอบรม ไม่ใช่ punishment</strong> — phishing simulation มีไว้ “วัดและสอน” การลงโทษทำให้คนซ่อนปัญหา แนวทางที่ถูก: อบรมเฉพาะจุด ตามด้วย simulation รอบใหม่เพื่อวัดพัฒนาการ</div>
+          <summary>Q5. Why must an organization include AI models and training datasets in its formal asset inventory?</summary>
+          <div class="answer"><strong>เฉลย: เพราะเป็นทรัพย์สินสำคัญที่ต้องมีเจ้าของ ควบคุมสิทธิ์ ป้องกันการแก้ไข และผ่าน lifecycle/EOL management เช่นเดียวกับระบบ IT อื่น</strong></div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":5,"sectionId":"5-4","keywords":["asset","eol","hardening","baseline","patch","change management","cab","rfc","rollback","configuration"]}'>
+        <p class="muted"><strong>Inline Exam Drill:</strong> แบบฝึกหัดสุ่ม 2 ข้อจากคลังข้อสอบ Domain 5.4 (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Asset lifecycle: acquire → deploy → maintain → EOL/EOS → secure disposal — EOL = ไม่มี patch อีก ต้องมีแผนเสมอ</li>
-        <li>Baseline + hardening + patch cadence + CCB (และ emergency change ต้องมี retroactive review)</li>
-        <li>Red = โจมตี · Blue = ป้องกัน · Purple = ร่วมมือแบบ real-time</li>
-        <li>SAST = อ่าน code (ไม่รัน) · DAST = แอปที่รันอยู่ · Scan = CVE ที่รู้จัก · STRIDE = threat modeling</li>
-        <li>AI note: AI model + training data คือ assets — ต้อง inventory + lifecycle + testing เหมือน asset อื่น</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">Key Takeaways — 5.4</div>
+        <ul>
+          <li>Asset Lifecycle: Acquire → Deploy (Inventory) → Maintain → EOL/EOS (วางแผนแทนที่/แยกโซน) → Secure Disposal</li>
+          <li>Hardening = Secure Baseline (CIS Benchmarks) + Least Functionality + ปิดพอร์ต/เปลี่ยนรหัสเริ่มต้น + ตรวจ Configuration Drift</li>
+          <li>Change Management: RFC → Impact/Rollback → Test → CAB/CCB → Maintenance Window Deploy → Verify/Document</li>
+          <li>Emergency Change เร่งอนุมัติได้ แต่ต้องมี Documentation และ Retroactive Review เสมอ</li>
+        </ul>
+      </div>
 
       <div class="done-row">
-        <input type="checkbox" id="done-5-4-5" class="section-done-toggle" data-section-id="5.45.5">
-        <label for="done-5-4-5">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+        <input type="checkbox" id="done-5-4" class="section-done-toggle" data-section-id="5.4">
+        <label for="done-5-4">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5.5 Security Testing & Physical Penetration Testing -->
+    <!-- =================================================================== -->
+    <section class="content-block" id="5-5" data-section-id="5.5">
+      <h2>5.5 Security Testing &amp; Physical Penetration Testing</h2>
+      <p><strong>Outline:</strong> 5.5 Understand security testing — <em>Security readiness testing (e.g., blue teaming, purple teaming, red teaming) · Application testing (e.g., vulnerability scanning, static analysis, dynamic analysis, threat modeling) · Physical penetration testing (e.g., phishing, tailgating, impersonation)</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>เปรียบเทียบบทบาทของ Red Team, Blue Team และ Purple Team ในการทดสอบความพร้อมด้านความปลอดภัย</li>
+        <li>แยกความต่างระหว่าง Vulnerability Scanning (Authenticated vs Unauthenticated, CVE/CVSS) กับ Penetration Testing (RoE)</li>
+        <li>เปรียบเทียบ Application Testing: SAST vs DAST vs IAST และใช้กรอบ STRIDE ทำ Threat Modeling</li>
+        <li>อธิบายการทดสอบ Physical Penetration Testing (Phishing Simulation, Tailgating vs Piggybacking, Impersonation) และความจำเป็นของ Authorization เป็นลายลักษณ์อักษร</li>
+        <li>อธิบายขั้นตอน Remediation Verification หลังแก้ไขช่องโหว่ก่อนปิด Ticket</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — Security Testing</div>
+        <strong>Security Testing</strong> คือการทดสอบเชิงรุกเพื่อค้นหาช่องโหว่และพิสูจน์ว่ามาตรการป้องกัน ตรวจจับ และตอบสนองทำงานได้จริง ทั้งในระดับซอฟต์แวร์ เครือข่าย บุคลากร และกายภาพ โดย<em>ต้องได้รับอนุญาตและกำหนดขอบเขต (Rules of Engagement — RoE) เป็นลายลักษณ์อักษรก่อนเสมอ</em>
+      </div>
+
+      <h4>Security Readiness Testing: Red · Blue · Purple Team</h4>
+      <div class="table-wrap"><table>
+        <thead><tr><th>ทีม</th><th>บทบาทหลัก</th><th>เป้าหมายและผลลัพธ์</th></tr></thead>
+        <tbody>
+          <tr><td><strong><button type="button" class="term" data-term="Red Team">Red Team</button></strong><br>(ฝ่ายจำลองการโจมตี)</td><td>จำลองผู้โจมตีจริง (adversary emulation) ทั้งเทคนิคและกายภาพ</td><td>หาช่องโหว่จริงและทดสอบว่าฝ่ายรับตรวจจับ/ตอบสนองได้ทันหรือไม่</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Blue Team">Blue Team</button></strong><br>(ฝ่ายตั้งรับ)</td><td>ทีมป้องกัน — monitoring, detection, response, hardening</td><td>ปิดช่องโหว่ ปรับปรุงกฎ SIEM/EDR และขั้นตอนรับมือเหตุการณ์</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Purple Team">Purple Team</button></strong><br>(โหมดความร่วมมือ)</td><td>Red + Blue ทำงานร่วมกันพร้อมแลกเปลี่ยน feedback แบบ real-time</td><td>เร่งการถ่ายทอดบทเรียนและยกระดับความสามารถตรวจจับของ Blue Team ทันที</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4>Vulnerability Scanning vs Penetration Testing</h4>
+      <ul>
+        <li><strong><button type="button" class="term" data-term="Vulnerability Scanning">Vulnerability Scanning</button>:</strong> สแกนอัตโนมัติเพื่อเทียบหาช่องโหว่ที่รู้จักในฐานข้อมูล <strong>CVE</strong> (Common Vulnerabilities and Exposures) และจัดระดับความรุนแรงด้วย <strong>CVSS</strong> (0–10) — ทำได้บ่อย ครอบคลุม แต่<em>ไม่ exploit จริง</em> (แบ่งเป็น <em>Authenticated/Credentialed Scan</em> ที่ตรวจลึกจากภายในเครื่อง vs <em>Unauthenticated Scan</em> ที่มองจากภายนอก)</li>
+        <li><strong>Penetration Testing (Pentest):</strong> ผู้เชี่ยวชาญพยายาม <em>exploit ช่องโหว่จริง</em> ภายใต้ <strong>Rules of Engagement (RoE)</strong> เพื่อพิสูจน์ผลกระทบทางธุรกิจ แบ่งมุมมองเป็น <em>Black-box</em> (ไม่รู้อะไรเลย), <em>Gray-box</em> (รู้ข้อมูลบางส่วน) และ <em>White-box</em> (รู้โครงสร้าง/โค้ดทั้งหมด)</li>
+      </ul>
+
+      <h4>Application Testing: SAST · DAST · IAST · Threat Modeling</h4>
+      <div class="callout compare"><div class="callout-title">Compare — SAST vs DAST</div>
+        <div class="compare-grid">
+          <div>
+            <strong><button type="button" class="term" data-term="SAST">SAST</button> (Static AST — White-Box)</strong><br>
+            • วิเคราะห์ <strong>Source Code โดยไม่รันแอป</strong><br>
+            • ใช้ตั้งแต่ช่วง Development (<em>Shift-Left</em>) แก้ถูกและเร็วที่สุด<br>
+            • มองไม่เห็นปัญหา runtime หรือ config จริง
+          </div>
+          <div>
+            <strong><button type="button" class="term" data-term="DAST">DAST</button> (Dynamic AST — Black-Box)</strong><br>
+            • ทดสอบ <strong>แอปที่กำลังรันอยู่จริง</strong> จากภายนอก<br>
+            • เจอปัญหา runtime, authentication และ server config<br>
+            • ไม่เห็นบรรทัดโค้ดต้นตอโดยตรง
+          </div>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong><button type="button" class="term" data-term="IAST">IAST</button> (Interactive AST) &amp; SCA:</strong> <strong>IAST</strong> ผสานจุดแข็งของ SAST/DAST โดยวางตัวตรวจจับภายในแอปขณะรันทดสอบ · <strong>SCA (Software Composition Analysis)</strong> ตรวจหาช่องโหว่ใน open-source libraries ที่นำมาใช้</li>
+        <li><strong><button type="button" class="term" data-term="Threat Modeling">Threat Modeling</button>:</strong> วิเคราะห์ความเสี่ยงตั้งแต่ขั้นตอน<em>ออกแบบระบบ</em>ก่อนเริ่มเขียนโค้ด กรอบยอดนิยมคือ <strong>STRIDE</strong> (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege)</li>
+        <li><strong>Remediation Verification:</strong> หลังทีมพัฒนาแก้ไขช่องโหว่แล้ว <strong>ต้อง Rescan / Retest เพื่อยืนยันว่าปิดจริง</strong> พร้อมแนบหลักฐานก่อนปิด Ticket</li>
+      </ul>
+
+      <h4>Physical Penetration Testing &amp; Social Engineering Assessment</h4>
+      <p>เป็นการทดสอบความพร้อมของบุคลากรและแนวป้องกันกายภาพ (อ่านแนวป้องกันกายภาพฉบับเต็มที่ <a href="domain1.html#1-4">Domain 1 §1.4 Physical Controls</a> และรายละเอียดกลลวง <button type="button" class="term" data-term="Social Engineering">Social Engineering</button> ทั้งหมดที่ <a href="domain2.html#2-3">Domain 2 §2.3 Social Engineering</a>):</p>
+      <ul>
+        <li><strong>Phishing Simulation:</strong> ส่งอีเมลจำลองที่ได้รับอนุมัติเพื่อวัด click rate แล้วนำผลมา<strong>อบรมเฉพาะจุด (Targeted Retraining)</strong> ไม่ใช่ลงโทษ</li>
+        <li><strong><button type="button" class="term" data-term="Tailgating">Tailgating</button> vs <button type="button" class="term" data-term="Piggybacking">Piggybacking</button>:</strong> <strong>Tailgating</strong> = แอบเดินตามเข้าประตูโดยเจ้าของบัตร<em>ไม่รู้ตัว/ไม่ยินยอม</em> · <strong>Piggybacking</strong> = หลอกขอให้เจ้าของบัตร<em>ช่วยเปิดหรือจับประตูให้</em> (เจ้าตัวยินยอมโดยหลงเชื่อ)</li>
+        <li><strong>Impersonation:</strong> ปลอมตัวเป็นช่างซ่อมบำรุง พนักงานส่งของ หรือ IT Support เพื่อขอเข้าพื้นที่หวงห้ามหรือขอสิทธิ์ระบบ — ป้องกันด้วยระบบตรวจสอบตัวตนและ Visitor Escort</li>
+      </ul>
+
+      <div class="callout analogy"><div class="callout-title">Analogy — การตรวจความปลอดภัยตึกก่อนเปิดใช้งาน</div>
+        <strong>Threat Modeling</strong> = ตรวจพิมพ์เขียวมองหาจุดบอดก่อนก่อสร้าง · <strong>SAST</strong> = ตรวจคุณภาพเหล็กและปูนขณะสร้าง · <strong>DAST</strong> = ทดลองเขย่าประตูหน้าต่างหลังสร้างเสร็จ · <strong>Red Team</strong> = จ้างผู้เชี่ยวชาญลองงัดเข้าตึกจริง · <strong>Purple Team</strong> = ผู้เชี่ยวชาญงัดไปอธิบายจุดอ่อนให้ รปภ. (Blue Team) ปรับกล้องและกลอนประตูไปพร้อมกัน
+      </div>
+
+      <div class="callout scenario"><div class="callout-title">Real-World Scenario — จบวงจร Remediation Verification</div>
+        หลังผล DAST พบช่องโหว่ SQL Injection บนหน้าเว็บ ทีมพัฒนาแก้โค้ดและแจ้งว่า “เสร็จแล้ว” — ทีม Security จะยังไม่ปิด ticket จนกว่าจะรัน <strong>Retest / Rescan</strong> ยืนยันว่า exploit ไม่ได้อีกต่อไปและบันทึกหลักฐานลงระบบ
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note — Red Teaming ระบบ AI และ Prompt Injection</div>
+        องค์กรที่นำ LLM มาใช้ต้องเพิ่มการทดสอบ <strong>AI Red Teaming</strong> โดยเฉพาะการโจมตีแบบ <button type="button" class="term" data-term="Prompt Injection">Prompt Injection</button> (หลอกสั่งให้โมเดลข้ามกฎความปลอดภัยหรือคายข้อมูลลับ), Data Leakage และ Model Abuse ควบคู่ไปกับ SAST/DAST แบบเดิม
+      </div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สลับ SAST กับ DAST</div>
+        <strong>S</strong>tatic = อ่านโค้ด<em>ไม่รัน</em> (White-box, ช่วง Dev) · <strong>D</strong>ynamic = ทดสอบแอป<em>ที่รันอยู่</em> (Black-box, หาปัญหา Runtime)
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — สับสน Tailgating กับ Piggybacking หรือสับสน Scan กับ Pentest</div>
+        <strong>Tailgating</strong> = แอบตามโดยเจ้าตัวไม่รู้ · <strong>Piggybacking</strong> = เจ้าตัวยินยอมเปิดให้เพราะหลงเชื่อ · ส่วน <strong>Vulnerability Scan</strong> แค่สแกนหา CVE (ไม่ exploit) ต่างจาก <strong>Pentest</strong> ที่ exploit จริงภายใต้ RoE
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — ลงโทษพนักงานที่คลิกลิงก์ Phishing Simulation</div>
+        ผิดหลัก ISC2 — Phishing Simulation มีไว้เพื่อ<em>วัดผลและอบรมซ้ำ (Targeted Retraining + Retest)</em> การลงโทษทำให้พนักงานกลัวและปกปิดเมื่อโดนหลอกจริง
+      </div>
+
+      <h3>💡 Mnemonics</h3>
+      <div class="callout remember"><div class="callout-title">Remember — STRIDE (Threat Modeling)</div>
+        <strong>S</strong>poofing (สวมรอย) · <strong>T</strong>ampering (แก้ไข) · <strong>R</strong>epudiation (ปฏิเสธ) · <strong>I</strong>nformation Disclosure (รั่วไหล) · <strong>D</strong>enial of Service (ล่ม) · <strong>E</strong>levation of Privilege (ยกสิทธิ์)<br>
+        ไทย: <strong>“สวมรอย–แก้ไข–ปฏิเสธ–รั่ว–ล่ม–ยกสิทธิ์”</strong> — ไล่เช็กให้ครบตั้งแต่ขั้นตอนออกแบบระบบ
+      </div>
+
+      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <ul>
+        <li>ถาม <strong>BEST</strong> วิธีเจอช่องโหว่เร็วและต้นทุนถูกสุด = <strong>SAST (Shift-Left)</strong> หรือ <strong>Threat Modeling</strong> ตอนออกแบบ</li>
+        <li>ถาม <em>“Red + Blue ทำงานร่วมกันแบบ Real-time Feedback”</em> = <strong>Purple Team</strong> (เป็นรูปแบบความร่วมมือ ไม่ใช่ทีมที่ 3 แยกขาด)</li>
+        <li>ถาม <em>“ก่อนเริ่ม Pentest หรือ Physical Test ต้องมีอะไรเป็นสิ่งแรก?”</em> = <strong>Written Authorization &amp; Rules of Engagement (RoE)</strong></li>
+        <li>ถาม <em>“หลัง Dev แก้ช่องโหว่แล้วต้องทำอะไรก่อนปิด Ticket?”</em> = <strong>Remediation Verification (Rescan / Retest)</strong></li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>Q1. Which application testing method inspects source code WITHOUT executing the application, and when is it most effective?</summary>
+          <div class="answer"><strong>เฉลย: SAST — ได้ผลและประหยัดต้นทุนที่สุดในช่วง Development (Shift-Left)</strong> — ต่างจาก DAST ที่ทดสอบแอปขณะรันอยู่จริง</div>
+        </details>
+        <details>
+          <summary>Q2. Which testing approach combines Red and Blue teams working collaboratively with immediate feedback?</summary>
+          <div class="answer"><strong>เฉลย: Purple Team</strong> — Red จำลองเทคนิคแล้ว Blue ตรวจจับและปรับกฎ SIEM/EDR ทันที</div>
+        </details>
+        <details>
+          <summary>Q3. How does a Vulnerability Scan differ from a Penetration Test?</summary>
+          <div class="answer"><strong>เฉลย: Vulnerability Scan ตรวจหาช่องโหว่ที่รู้จัก (CVE) แบบอัตโนมัติโดยไม่ exploit ส่วน Pentest ทดลอง exploit จริงภายใต้ RoE เพื่อพิสูจน์ผลกระทบ</strong></div>
+        </details>
+        <details>
+          <summary>Q4. After a penetration test, developers mark a critical SQL injection finding as “fixed.” What MUST happen before closing the ticket?</summary>
+          <div class="answer"><strong>เฉลย: Remediation Verification — ต้องทำ Rescan/Retest ยืนยันว่าช่องโหว่ถูกปิดจริงพร้อมแนบหลักฐาน</strong></div>
+        </details>
+        <details>
+          <summary>Q5. During an authorized phishing simulation, a department records a 45% click rate. What is the BEST next step?</summary>
+          <div class="answer"><strong>เฉลย: จัด Targeted Security Retraining เฉพาะจุดแล้วทดสอบซ้ำ — ไม่ใช่การลงโทษ</strong> — เพื่อสร้างวัฒนธรรมการรายงานเหตุอย่างโปร่งใส</div>
+        </details>
+      </div>
+
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":5,"sectionId":"5-5","keywords":["sast","dast","vulnerability scanning","penetration","red team","blue team","purple team","stride","threat modeling","tailgating","phishing"]}'>
+        <p class="muted"><strong>Inline Exam Drill:</strong> แบบฝึกหัดสุ่ม 2 ข้อจากคลังข้อสอบ Domain 5.5 (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
+
+      <h3>✅ Key takeaways</h3>
+      <div class="callout takeaway"><div class="callout-title">Key Takeaways — 5.5</div>
+        <ul>
+          <li>Red = โจมตีจำลอง · Blue = ป้องกัน/ตรวจจับ · Purple = ร่วมมือแลกเปลี่ยนผลแบบ real-time</li>
+          <li>SAST = อ่านโค้ด (ไม่รัน) · DAST = แอปรันจริง · Scan = หา CVE (ไม่ exploit) · Pentest = exploit ภายใต้ RoE · STRIDE = Threat Modeling</li>
+          <li>Physical Pentest (Phishing / Tailgating vs Piggybacking / Impersonation) ต้องมี Written Authorization เสมอ</li>
+          <li>หลังแก้ช่องโหว่ต้องทำ Remediation Verification (Rescan/Retest) ทุกครั้ง และเพิ่ม AI Red Teaming (Prompt Injection)</li>
+        </ul>
+      </div>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-5-5" class="section-done-toggle" data-section-id="5.5">
+        <label for="done-5-5">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
       </div>
     </section>
 

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" role="img" aria-labelledby="d3-jml-title d3-jml-desc" font-family="var(--font-sans)">
+  <title id="d3-jml-title">วงจรชีวิตตัวตน Identity Life Cycle Management (JML Framework)</title>
+  <desc id="d3-jml-desc">แผนภาพวงจรชีวิตตัวตน 4 ขั้นตอน ได้แก่ Roles Definition, Joiner Provision, Mover Review และ Leaver Deprovision พร้อมกับดัก Privilege Creep, Dormant vs Orphaned Account และแนวทางจัดการ Non-Human และ AI Identities</desc>
+
+  <defs>
+    <marker id="d3-jml-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-stroke)"/>
+    </marker>
+    <marker id="d3-jml-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-accent-2)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="2" y="2" width="836" height="426" rx="14" fill="var(--diag-bg)" stroke="var(--diag-muted-stroke)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="420" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="var(--diag-text)">วงจรชีวิตตัวตน — Identity Life Cycle Management (JML Framework)</text>
+  <text x="420" y="54" text-anchor="middle" font-size="12" fill="var(--diag-muted)">ครอบคลุมทั้งตัวตนมนุษย์ (User / Admin) และตัวตนที่ไม่ใช่มนุษย์ (Service Account / API Key / AI Bot)</text>
+
+  <!-- Periodic Review curved loop over Stage 3 -->
+  <path d="M 556 90 C 556 64, 484 64, 484 86" fill="none" stroke="var(--diag-accent-2)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#d3-jml-arrow-accent)"/>
+  <text x="520" y="70" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--diag-accent-2)">Recertification ทุก 3–12 เดือน</text>
+
+  <!-- Stage 1: Roles & Proofing -->
+  <g>
+    <rect x="24" y="92" width="180" height="140" rx="12" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="2"/>
+    <rect x="24" y="92" width="180" height="32" rx="12" fill="var(--diag-accent-5)"/>
+    <rect x="24" y="112" width="180" height="12" fill="var(--diag-accent-5)"/>
+    <text x="114" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-bg)">1. Roles &amp; Proofing</text>
+    <text x="36" y="145" font-size="11.5" font-weight="600" fill="var(--diag-text)">นิยามบทบาท + พิสูจน์ตน</text>
+    <text x="36" y="165" font-size="11" fill="var(--diag-muted)">• กำหนด Role Baseline</text>
+    <text x="36" y="183" font-size="11" fill="var(--diag-muted)">• Identity Proofing ก่อนออกสิทธิ์</text>
+    <text x="36" y="201" font-size="11" fill="var(--diag-muted)">• แยก User / Admin / Service</text>
+    <text x="36" y="219" font-size="11" fill="var(--diag-muted)">• ห้ามใช้ Shared Account</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="204" y1="162" x2="226" y2="162" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-jml-arrow)"/>
+
+  <!-- Stage 2: JOINER - Provision -->
+  <g>
+    <rect x="230" y="92" width="180" height="140" rx="12" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2"/>
+    <rect x="230" y="92" width="180" height="32" rx="12" fill="var(--diag-accent-1)"/>
+    <rect x="230" y="112" width="180" height="12" fill="var(--diag-accent-1)"/>
+    <text x="320" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-bg)">2. JOINER — Provision</text>
+    <text x="242" y="145" font-size="11.5" font-weight="600" fill="var(--diag-text)">ให้สิทธิ์แรกเข้า (Onboarding)</text>
+    <text x="242" y="165" font-size="11" fill="var(--diag-muted)">• Unique ID ต่อคน/ต่อบริการ</text>
+    <text x="242" y="183" font-size="11" fill="var(--diag-muted)">• ตั้งตาม Least Privilege</text>
+    <text x="242" y="201" font-size="11" fill="var(--diag-muted)">• ต้องมี Manager Approval</text>
+    <text x="242" y="219" font-size="11" fill="var(--diag-muted)">• อัตโนมัติข้ามระบบด้วย SCIM</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="410" y1="162" x2="432" y2="162" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-jml-arrow)"/>
+
+  <!-- Stage 3: MOVER - Review -->
+  <g>
+    <rect x="436" y="92" width="180" height="140" rx="12" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2"/>
+    <rect x="436" y="92" width="180" height="32" rx="12" fill="var(--diag-accent-2)"/>
+    <rect x="436" y="112" width="180" height="12" fill="var(--diag-accent-2)"/>
+    <text x="526" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-bg)">3. MOVER — Review</text>
+    <text x="448" y="145" font-size="11.5" font-weight="600" fill="var(--diag-text)">ทบทวน &amp; ปรับสิทธิ์</text>
+    <text x="448" y="165" font-size="11" fill="var(--diag-muted)">• Manager/Owner รับรองสิทธิ์</text>
+    <text x="448" y="183" font-size="11" fill="var(--diag-muted)">• ย้ายแผนก → ถอนสิทธิ์เก่าทันที</text>
+    <text x="448" y="201" font-size="11" fill="var(--diag-muted)">• กัน Privilege Creep สะสม</text>
+    <text x="448" y="219" font-size="11" fill="var(--diag-muted)">• ตรวจ Dormant (&gt;90 วัน)</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="616" y1="162" x2="638" y2="162" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-jml-arrow)"/>
+
+  <!-- Stage 4: LEAVER - Deprovision -->
+  <g>
+    <rect x="642" y="92" width="174" height="140" rx="12" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="2"/>
+    <rect x="642" y="92" width="174" height="32" rx="12" fill="var(--diag-accent-4)"/>
+    <rect x="642" y="112" width="174" height="12" fill="var(--diag-accent-4)"/>
+    <text x="729" y="113" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-bg)">4. LEAVER — Deprovision</text>
+    <text x="654" y="145" font-size="11.5" font-weight="600" fill="var(--diag-text)">ถอนสิทธิ์ทันที (Offboarding)</text>
+    <text x="654" y="165" font-size="11" fill="var(--diag-muted)">• ตัดสิทธิ์ทันทีเมื่อลาออก</text>
+    <text x="654" y="183" font-size="11" fill="var(--diag-muted)">• Disable → Retention → Delete</text>
+    <text x="654" y="201" font-size="11" fill="var(--diag-muted)">• รักษา Audit Trail ไว้ตรวจ</text>
+    <text x="654" y="219" font-size="11" fill="var(--diag-muted)">• กัน Orphaned Account</text>
+  </g>
+
+  <!-- Feedback line from Stage 4 back to Stage 1 -->
+  <path d="M 729 232 L 729 252 L 114 252 L 114 236" fill="none" stroke="var(--diag-muted-stroke)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#d3-jml-arrow)"/>
+  <rect x="290" y="242" width="260" height="20" rx="10" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="420" y="256" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--diag-muted)">Audit Logs &amp; Review Evidence → ปรับปรุง Role Baseline</text>
+
+  <!-- Bottom Left Card: Exam Traps -->
+  <g>
+    <rect x="24" y="276" width="388" height="132" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-3)" stroke-width="1.8"/>
+    <rect x="24" y="276" width="8" height="132" rx="4" fill="var(--diag-accent-3)"/>
+    <text x="46" y="300" font-size="13" font-weight="700" fill="var(--diag-accent-3)">จุดแยกคำศัพท์ออกสอบบ่อย (Exam Traps)</text>
+    <text x="46" y="323" font-size="11.5" fill="var(--diag-text)"><tspan font-weight="700">• Dormant Account:</tspan> บัญชีที่ยังอยู่แต่ไม่ใช้งานเกินกำหนด (เช่น 90 วัน)</text>
+    <text x="46" y="343" font-size="11.5" fill="var(--diag-text)"><tspan font-weight="700">• Orphaned Account:</tspan> เจ้าของลาออก/จบงานแล้ว แต่บัญชียังเปิดค้าง</text>
+    <text x="46" y="363" font-size="11.5" fill="var(--diag-text)"><tspan font-weight="700">• Privilege Creep:</tspan> สิทธิ์สะสมจากการย้ายแผนกโดยไม่ถอนสิทธิ์เดิม</text>
+    <text x="46" y="388" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">กฎเหล็ก Offboard: Disable ก่อน → รอ Retention → ค่อย Delete</text>
+  </g>
+
+  <!-- Bottom Right Card: Non-Human & AI Identities -->
+  <g>
+    <rect x="428" y="276" width="388" height="132" rx="12" fill="var(--diag-node-alt)" stroke="var(--diag-accent-5)" stroke-width="1.8"/>
+    <rect x="428" y="276" width="8" height="132" rx="4" fill="var(--diag-accent-5)"/>
+    <text x="450" y="300" font-size="13" font-weight="700" fill="var(--diag-accent-5)">Non-Human &amp; AI Identities + เครื่องมือหลัก</text>
+    <text x="450" y="323" font-size="11.5" fill="var(--diag-text)"><tspan font-weight="700">• Service Account / API Key / AI Bot:</tspan> ต้องมี Owner และวันหมดอายุ</text>
+    <text x="450" y="343" font-size="11.5" fill="var(--diag-text)"><tspan font-weight="700">• ห้าม Interactive Login:</tspan> ล็อกไม่ให้คนล็อกอินตรงด้วย Service Account</text>
+    <text x="450" y="363" font-size="11.5" fill="var(--diag-text)"><tspan font-weight="700">• Shadow AI:</tspan> Key ที่พนักงานสร้างเองนอก IT → ระบุเจ้าของ/ปิดทันที</text>
+    <text x="450" y="388" font-size="11.5" font-weight="600" fill="var(--diag-accent-1)">Tools: AD/LDAP · IdP · SCIM (Provision) · PAM (Vault &amp; JIT)</text>
+  </g>
+</svg>

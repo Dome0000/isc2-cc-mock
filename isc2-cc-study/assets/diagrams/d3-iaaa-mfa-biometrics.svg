@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" role="img" aria-labelledby="d3-iaaa-title d3-iaaa-desc" font-family="var(--font-sans)">
+  <title id="d3-iaaa-title">ขั้นตอน IAAA, บันไดความแข็งแรง MFA และกราฟ Biometrics FAR/FRR/CER</title>
+  <desc id="d3-iaaa-desc">แผนภาพ 2 ส่วน: ด้านบนแสดงขั้นตอน Identification, Authentication, Authorization และ Accounting พร้อมระดับความแข็งแรงของ MFA จาก SMS OTP ไปจนถึง FIDO2/Passkeys; ด้านล่างแสดงกราฟ Biometrics เปรียบเทียบเส้น FAR และ FRR พร้อมจุดตัด CER (EER)</desc>
+
+  <defs>
+    <marker id="d3-iaaa-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-stroke)"/>
+    </marker>
+    <marker id="d3-iaaa-arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="836" height="556" rx="14" fill="var(--diag-bg)" stroke="var(--diag-muted-stroke)" stroke-width="1.5"/>
+
+  <!-- PANEL A: IAAA + MFA Strength Ladder -->
+  <rect x="18" y="16" width="804" height="246" rx="12" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1.2"/>
+  <text x="34" y="40" font-size="14.5" font-weight="700" fill="var(--diag-text)">Panel A: กระบวนการ IAAA และระดับความแข็งแรงของ MFA</text>
+
+  <!-- 4 IAAA Boxes -->
+  <g>
+    <!-- Identification -->
+    <rect x="34" y="54" width="176" height="72" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.8"/>
+    <text x="122" y="75" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-2)">1. Identification</text>
+    <text x="122" y="94" text-anchor="middle" font-size="11" font-weight="600" fill="var(--diag-text)">“อ้างว่าคุณคือใคร?”</text>
+    <text x="122" y="112" text-anchor="middle" font-size="10.2" fill="var(--diag-muted)">Username · User ID · เลขบัตร</text>
+
+    <line x1="210" y1="90" x2="232" y2="90" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-iaaa-arrow)"/>
+
+    <!-- Authentication -->
+    <rect x="236" y="54" width="176" height="72" rx="10" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.8"/>
+    <text x="324" y="75" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-5)">2. Authentication</text>
+    <text x="324" y="94" text-anchor="middle" font-size="11" font-weight="600" fill="var(--diag-text)">“พิสูจน์ว่าใช่จริงไหม?”</text>
+    <text x="324" y="112" text-anchor="middle" font-size="10.2" fill="var(--diag-muted)">Know · Have · Are (MFA)</text>
+
+    <line x1="412" y1="90" x2="434" y2="90" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-iaaa-arrow)"/>
+
+    <!-- Authorization -->
+    <rect x="438" y="54" width="176" height="72" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.8"/>
+    <text x="526" y="75" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-1)">3. Authorization</text>
+    <text x="526" y="94" text-anchor="middle" font-size="11" font-weight="600" fill="var(--diag-text)">“ทำอะไรได้บ้าง?”</text>
+    <text x="526" y="112" text-anchor="middle" font-size="10.2" fill="var(--diag-muted)">PoLP · RBAC / ABAC / MAC</text>
+
+    <line x1="614" y1="90" x2="636" y2="90" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-iaaa-arrow)"/>
+
+    <!-- Accounting -->
+    <rect x="640" y="54" width="166" height="72" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.8"/>
+    <text x="723" y="75" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-3)">4. Accounting</text>
+    <text x="723" y="94" text-anchor="middle" font-size="11" font-weight="600" fill="var(--diag-text)">“ทำอะไรไปบ้าง?”</text>
+    <text x="723" y="112" text-anchor="middle" font-size="10.2" fill="var(--diag-muted)">Audit Log · Non-repudiation</text>
+  </g>
+
+  <!-- MFA Strength Ladder -->
+  <text x="34" y="152" font-size="12.5" font-weight="700" fill="var(--diag-text)">ระดับความแข็งแรงของ MFA (จากอ่อน → แข็งแรงที่สุด):</text>
+  <g>
+    <!-- Tier 1: SMS OTP -->
+    <rect x="34" y="164" width="176" height="82" rx="10" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.6"/>
+    <text x="122" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">ระดับ 1 · SMS OTP</text>
+    <text x="122" y="203" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">อ่อนที่สุด</text>
+    <text x="122" y="220" text-anchor="middle" font-size="10" fill="var(--diag-muted)">เสี่ยง SIM Swap / SS7</text>
+    <text x="122" y="236" text-anchor="middle" font-size="10" fill="var(--diag-muted)">และหลอกกรอกผ่าน Phishing</text>
+
+    <line x1="210" y1="205" x2="232" y2="205" stroke="var(--diag-stroke)" stroke-width="1.8" marker-end="url(#d3-iaaa-arrow)"/>
+
+    <!-- Tier 2: Push Notification -->
+    <rect x="236" y="164" width="176" height="82" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.6"/>
+    <text x="324" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-3)">ระดับ 2 · Push App</text>
+    <text x="324" y="203" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">สะดวก แต่ระวัง Fatigue</text>
+    <text x="324" y="220" text-anchor="middle" font-size="10" fill="var(--diag-muted)">เสี่ยง Push Bombing</text>
+    <text x="324" y="236" text-anchor="middle" font-size="10" fill="var(--diag-muted)">แก้ด้วย Number Matching</text>
+
+    <line x1="412" y1="205" x2="434" y2="205" stroke="var(--diag-stroke)" stroke-width="1.8" marker-end="url(#d3-iaaa-arrow)"/>
+
+    <!-- Tier 3: TOTP / Hardware Token -->
+    <rect x="438" y="164" width="176" height="82" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.6"/>
+    <text x="526" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-2)">ระดับ 3 · TOTP / Token</text>
+    <text x="526" y="203" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">แข็งแรง (Offline OTP)</text>
+    <text x="526" y="220" text-anchor="middle" font-size="10" fill="var(--diag-muted)">Authenticator App / HOTP</text>
+    <text x="526" y="236" text-anchor="middle" font-size="10" fill="var(--diag-muted)">กัน SIM Swap ได้ (ยังโดน AiTM)</text>
+
+    <line x1="614" y1="205" x2="636" y2="205" stroke="var(--diag-stroke)" stroke-width="1.8" marker-end="url(#d3-iaaa-arrow)"/>
+
+    <!-- Tier 4: FIDO2 / Passkeys -->
+    <rect x="640" y="164" width="166" height="82" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2"/>
+    <text x="723" y="184" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-1)">ระดับ 4 · FIDO2 / Passkey</text>
+    <text x="723" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Phishing-Resistant!</text>
+    <text x="723" y="220" text-anchor="middle" font-size="10" fill="var(--diag-muted)">Public-Key ผูกกับ Domain</text>
+    <text x="723" y="236" text-anchor="middle" font-size="10" fill="var(--diag-muted)">เว็บปลอมแอบอ้างไม่ได้</text>
+  </g>
+
+  <!-- PANEL B: Biometrics FAR / FRR / CER Curve -->
+  <rect x="18" y="276" width="804" height="266" rx="12" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1.2"/>
+  <text x="34" y="302" font-size="14.5" font-weight="700" fill="var(--diag-text)">Panel B: กราฟ Biometrics — FAR vs FRR และจุดตัด CER (Crossover Error Rate)</text>
+
+  <!-- Plot Area -->
+  <rect x="74" y="320" width="444" height="176" rx="8" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+
+  <!-- Subtle horizontal grid lines -->
+  <line x1="74" y1="364" x2="518" y2="364" stroke="var(--diag-muted-stroke)" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="74" y1="408" x2="518" y2="408" stroke="var(--diag-muted-stroke)" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="74" y1="452" x2="518" y2="452" stroke="var(--diag-muted-stroke)" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- Axes -->
+  <line x1="74" y1="496" x2="74" y2="324" stroke="var(--diag-muted)" stroke-width="1.8" marker-end="url(#d3-iaaa-arrow-axis)"/>
+  <line x1="74" y1="496" x2="514" y2="496" stroke="var(--diag-muted)" stroke-width="1.8" marker-end="url(#d3-iaaa-arrow-axis)"/>
+
+  <!-- Axis Labels -->
+  <text x="48" y="410" text-anchor="middle" font-size="11" font-weight="600" fill="var(--diag-muted)" transform="rotate(-90 48 410)">อัตราความผิดพลาด (Error %)</text>
+  <text x="296" y="532" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">ความเข้มงวดของเกณฑ์ตัดสิน (Sensitivity / Threshold)</text>
+  <text x="82" y="514" font-size="10.5" fill="var(--diag-accent-4)">← ผ่อนปรน (High Convenience)</text>
+  <text x="510" y="514" text-anchor="end" font-size="10.5" fill="var(--diag-accent-2)">เข้มงวดสูง (High Security) →</text>
+
+  <!-- FAR Curve (Red: High on Left -> Low on Right) -->
+  <path d="M 88 338 C 165 344, 232 390, 296 426 C 360 462, 428 482, 502 486" fill="none" stroke="var(--diag-accent-4)" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="102" y="358" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">FAR (Type II Error)</text>
+  <text x="102" y="373" font-size="10" fill="var(--diag-muted)">ยอมรับตัวปลอม (อันตราย!)</text>
+
+  <!-- FRR Curve (Blue: Low on Left -> High on Right) -->
+  <path d="M 88 486 C 162 482, 232 462, 296 426 C 360 390, 428 344, 502 338" fill="none" stroke="var(--diag-accent-2)" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="498" y="358" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--diag-accent-2)">FRR (Type I Error)</text>
+  <text x="498" y="373" text-anchor="end" font-size="10" fill="var(--diag-muted)">ปฏิเสธตัวจริง (หงุดหงิด)</text>
+
+  <!-- CER Intersection Guides + Dot -->
+  <line x1="296" y1="426" x2="296" y2="496" stroke="var(--diag-accent-1)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="74" y1="426" x2="296" y2="426" stroke="var(--diag-accent-1)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="296" cy="426" r="6.5" fill="var(--diag-accent-1)" stroke="var(--diag-bg)" stroke-width="2"/>
+
+  <!-- CER Badge -->
+  <rect x="218" y="384" width="156" height="28" rx="8" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.5"/>
+  <text x="296" y="402" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-1)">CER / EER (FAR = FRR)</text>
+
+  <!-- Right-side Exam Key Box -->
+  <g>
+    <rect x="536" y="320" width="270" height="206" rx="10" fill="var(--diag-node-alt)" stroke="var(--diag-accent-1)" stroke-width="1.6"/>
+    <text x="552" y="344" font-size="13" font-weight="700" fill="var(--diag-accent-1)">สรุปอ่านกราฟสำหรับห้องสอบ</text>
+
+    <text x="552" y="369" font-size="11.2" font-weight="700" fill="var(--diag-accent-4)">• FAR (False Acceptance — Type II):</text>
+    <text x="562" y="385" font-size="10.5" fill="var(--diag-muted)">ปล่อยคนนอกผ่าน → เสี่ยง Security ที่สุด</text>
+
+    <text x="552" y="408" font-size="11.2" font-weight="700" fill="var(--diag-accent-2)">• FRR (False Rejection — Type I):</text>
+    <text x="562" y="424" font-size="10.5" fill="var(--diag-muted)">ปฏิเสธคนจริง → กระทบ Usability/Availability</text>
+
+    <text x="552" y="447" font-size="11.2" font-weight="700" fill="var(--diag-accent-1)">• CER / EER (Crossover Error Rate):</text>
+    <text x="562" y="463" font-size="10.5" fill="var(--diag-muted)">จุดที่ FAR = FRR · ค่า CER ยิ่งต่ำ ยิ่งแม่นยำ</text>
+
+    <rect x="550" y="476" width="242" height="38" rx="8" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+    <text x="671" y="492" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-5)">ปรับเข้มงวดขึ้น → FAR ลด แต่ FRR พุ่ง</text>
+    <text x="671" y="507" text-anchor="middle" font-size="10.2" fill="var(--diag-text)">ระบบดีต้องมี Liveness Detection กัน Deepfake</text>
+  </g>
+</svg>

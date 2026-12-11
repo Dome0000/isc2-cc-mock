@@ -3,14 +3,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { QuestionCard } from '../components/QuestionCard';
 import { DOMAINS_META } from '../constants/domains';
-import { questionSetsData } from '../lib/data';
-import type { Question, QuestionOption } from '../types/exam';
+import { loadQuestionSets } from '../lib/data';
+import type { Question, QuestionOption, QuestionSet } from '../types/exam';
 import { cryptoShuffle, isQuestionCorrect } from '../utils/exam';
 
 export function QuizPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialDomain = Number(searchParams.get('domain')) || 0;
 
+  const [questionSets, setQuestionSets] = useState<QuestionSet[] | null>(null);
   const [domainFilter, setDomainFilter] = useState<number>(initialDomain);
   const [difficultyFilter, setDifficultyFilter] = useState<string>('all');
   const [scenarioFilter, setScenarioFilter] = useState<'all' | 'scenario' | 'concept'>('all');
@@ -21,6 +22,16 @@ export function QuizPage() {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
+    let cancelled = false;
+    loadQuestionSets().then((sets) => {
+      if (!cancelled) setQuestionSets(sets);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     const d = Number(searchParams.get('domain')) || 0;
     if (d !== domainFilter) {
       setDomainFilter(d);
@@ -29,9 +40,10 @@ export function QuizPage() {
 
   // Deduplicated pool across all loaded sets
   const allQuestions = useMemo(() => {
+    if (!questionSets) return [];
     const seen = new Set<string>();
     const list: Question[] = [];
-    for (const set of questionSetsData) {
+    for (const set of questionSets) {
       for (const q of set.questions) {
         if (seen.has(q.id)) continue;
         seen.add(q.id);
@@ -39,7 +51,7 @@ export function QuizPage() {
       }
     }
     return list;
-  }, []);
+  }, [questionSets]);
 
   const filteredQuestions = useMemo(() => {
     const base = allQuestions.filter((q) => {
@@ -118,6 +130,15 @@ export function QuizPage() {
   };
 
   const selectedForCurrent = currentQuestion ? answers[currentQuestion.id] ?? [] : [];
+
+  if (!questionSets) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4" role="status" aria-label="กำลังโหลดคลังข้อสอบ">
+        <div className="h-32 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+        <div className="h-72 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+      </div>
+    );
+  }
   const isCurrentRevealed = currentQuestion ? Boolean(revealed[currentQuestion.id]) : false;
 
   return (

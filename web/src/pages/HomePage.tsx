@@ -20,12 +20,12 @@ import {
   STUDY_PLAN_WEEKS,
 } from '../constants/domains';
 import { useAppState } from '../context/AppStateContext';
-import { domainsData, TOTAL_DOMAIN_SECTIONS } from '../lib/data';
+import { domainsMeta, TOTAL_DOMAIN_SECTIONS } from '../lib/data';
 
 export function HomePage() {
   const { readSections, studyPlan, toggleStudyPlanWeek, mockHistory } = useAppState();
 
-  const completedSections = domainsData.reduce(
+  const completedSections = domainsMeta.reduce(
     (sum, d) => sum + d.sections.filter((s) => Boolean(readSections[s.id])).length,
     0,
   );
@@ -156,7 +156,7 @@ export function HomePage() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {DOMAINS_META.map((dm) => {
-            const domainObj = domainsData.find((d) => d.id === dm.id);
+            const domainObj = domainsMeta.find((d) => d.id === dm.id);
             const total = domainObj?.sections.length ?? 0;
             const done =
               domainObj?.sections.filter((s) => Boolean(readSections[s.id])).length ?? 0;

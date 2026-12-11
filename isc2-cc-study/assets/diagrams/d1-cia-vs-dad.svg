@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-labelledby="d1-cia-title d1-cia-desc" font-family="var(--font-sans)">
+  <title id="d1-cia-title">CIA Triad vs DAD Triad และสถานะข้อมูลทั้ง 3 แบบ</title>
+  <desc id="d1-cia-desc">แผนภาพเปรียบเทียบหลักการ CIA Triad (Confidentiality, Integrity, Availability) กับภัยคุกคามตรงข้าม DAD Triad (Disclosure, Alteration, Destruction) พร้อมสถานะข้อมูล Data at Rest, Data in Transit และ Data in Use</desc>
+
+  <!-- Canvas background -->
+  <rect x="2" y="2" width="876" height="406" rx="16" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Column headers -->
+  <rect x="24" y="18" width="366" height="36" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.5"/>
+  <text x="207" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-1)">CIA Triad — เป้าหมายการปกป้อง (Protect)</text>
+
+  <text x="440" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--diag-muted)">VS</text>
+
+  <rect x="490" y="18" width="366" height="36" rx="10" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.5"/>
+  <text x="673" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-4)">DAD Triad — ภัยคุกคามตรงข้าม (Threat)</text>
+
+  <!-- Row 1: Confidentiality vs Disclosure -->
+  <rect x="24" y="70" width="366" height="74" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-1)" stroke-width="2"/>
+  <circle cx="58" cy="107" r="19" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.5"/>
+  <text x="58" y="113" text-anchor="middle" font-size="16" font-weight="800" fill="var(--diag-accent-1)">C</text>
+  <text x="90" y="96" font-size="14" font-weight="700" fill="var(--diag-text)">Confidentiality (การรักษาความลับ)</text>
+  <text x="90" y="116" font-size="12" fill="var(--diag-muted)">เฉพาะผู้มีสิทธิ์เท่านั้นที่เข้าถึงข้อมูลได้</text>
+  <text x="90" y="134" font-size="11.5" font-weight="600" fill="var(--diag-accent-1)">มาตรการ: Encryption · Access Control · Classification</text>
+
+  <line x1="398" y1="107" x2="482" y2="107" stroke="var(--diag-muted-stroke)" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="396,107 404,102 404,112" fill="var(--diag-accent-1)"/>
+  <polygon points="484,107 476,102 476,112" fill="var(--diag-accent-4)"/>
+  <text x="440" y="98" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--diag-muted)">ตรงข้าม</text>
+
+  <rect x="490" y="70" width="366" height="74" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-4)" stroke-width="2"/>
+  <circle cx="524" cy="107" r="19" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.5"/>
+  <text x="524" y="113" text-anchor="middle" font-size="16" font-weight="800" fill="var(--diag-accent-4)">D</text>
+  <text x="556" y="96" font-size="14" font-weight="700" fill="var(--diag-text)">Disclosure (การรั่วไหลเปิดเผย)</text>
+  <text x="556" y="116" font-size="12" fill="var(--diag-muted)">ผู้ไม่มีสิทธิ์อ่านหรือขโมยข้อมูลลับออกไป</text>
+  <text x="556" y="134" font-size="11.5" font-weight="600" fill="var(--diag-accent-4)">ตัวอย่าง: Data Breach · Eavesdropping · Phishing</text>
+
+  <!-- Row 2: Integrity vs Alteration -->
+  <rect x="24" y="158" width="366" height="74" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-2)" stroke-width="2"/>
+  <circle cx="58" cy="195" r="19" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.5"/>
+  <text x="58" y="201" text-anchor="middle" font-size="16" font-weight="800" fill="var(--diag-accent-2)">I</text>
+  <text x="90" y="184" font-size="14" font-weight="700" fill="var(--diag-text)">Integrity (ความถูกต้องครบถ้วน)</text>
+  <text x="90" y="204" font-size="12" fill="var(--diag-muted)">ข้อมูลถูกต้อง ไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต</text>
+  <text x="90" y="222" font-size="11.5" font-weight="600" fill="var(--diag-accent-2)">มาตรการ: Hashing (SHA-256) · Digital Signature · FIM</text>
+
+  <line x1="398" y1="195" x2="482" y2="195" stroke="var(--diag-muted-stroke)" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="396,195 404,190 404,200" fill="var(--diag-accent-2)"/>
+  <polygon points="484,195 476,190 476,200" fill="var(--diag-accent-3)"/>
+  <text x="440" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--diag-muted)">ตรงข้าม</text>
+
+  <rect x="490" y="158" width="366" height="74" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-3)" stroke-width="2"/>
+  <circle cx="524" cy="195" r="19" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.5"/>
+  <text x="524" y="201" text-anchor="middle" font-size="16" font-weight="800" fill="var(--diag-accent-3)">A</text>
+  <text x="556" y="184" font-size="14" font-weight="700" fill="var(--diag-text)">Alteration (การแก้ไขปลอมแปลง)</text>
+  <text x="556" y="204" font-size="12" fill="var(--diag-muted)">ข้อมูลถูกดัดแปลงระหว่างทางหรือบนเครื่อง</text>
+  <text x="556" y="222" font-size="11.5" font-weight="600" fill="var(--diag-accent-3)">ตัวอย่าง: MitM Tampering · Malware · Deepfake</text>
+
+  <!-- Row 3: Availability vs Destruction -->
+  <rect x="24" y="246" width="366" height="74" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-5)" stroke-width="2"/>
+  <circle cx="58" cy="283" r="19" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.5"/>
+  <text x="58" y="289" text-anchor="middle" font-size="16" font-weight="800" fill="var(--diag-accent-5)">A</text>
+  <text x="90" y="272" font-size="14" font-weight="700" fill="var(--diag-text)">Availability (ความพร้อมใช้งาน)</text>
+  <text x="90" y="292" font-size="12" fill="var(--diag-muted)">ผู้มีสิทธิ์เข้าถึงระบบและข้อมูลได้เมื่อต้องการ</text>
+  <text x="90" y="310" font-size="11.5" font-weight="600" fill="var(--diag-accent-5)">มาตรการ: Redundancy · Backup · Failover · UPS</text>
+
+  <line x1="398" y1="283" x2="482" y2="283" stroke="var(--diag-muted-stroke)" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="396,283 404,278 404,288" fill="var(--diag-accent-5)"/>
+  <polygon points="484,283 476,278 476,288" fill="var(--diag-accent-4)"/>
+  <text x="440" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--diag-muted)">ตรงข้าม</text>
+
+  <rect x="490" y="246" width="366" height="74" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-4)" stroke-width="2"/>
+  <circle cx="524" cy="283" r="19" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.5"/>
+  <text x="524" y="289" text-anchor="middle" font-size="16" font-weight="800" fill="var(--diag-accent-4)">D</text>
+  <text x="556" y="272" font-size="14" font-weight="700" fill="var(--diag-text)">Destruction (การทำลาย/หยุดชะงัก)</text>
+  <text x="556" y="292" font-size="12" fill="var(--diag-muted)">ระบบล่มหรือไฟล์ถูกลบ/ล็อกจนใช้งานไม่ได้</text>
+  <text x="556" y="310" font-size="11.5" font-weight="600" fill="var(--diag-accent-4)">ตัวอย่าง: DDoS · Ransomware · Hardware Failure</text>
+
+  <!-- Bottom Strip: Data States -->
+  <rect x="24" y="336" width="832" height="56" rx="10" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+  <text x="42" y="369" font-size="12.5" font-weight="700" fill="var(--diag-text)">CIA ต้องคุ้มครองครบ 3 สถานะข้อมูล:</text>
+
+  <rect x="274" y="346" width="182" height="36" rx="8" fill="var(--diag-node)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="365" y="362" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-1)">Data at Rest (จัดเก็บ)</text>
+  <text x="365" y="376" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">AES-256 · BitLocker · Backup</text>
+
+  <rect x="468" y="346" width="182" height="36" rx="8" fill="var(--diag-node)" stroke="var(--diag-accent-2)" stroke-width="1.2"/>
+  <text x="559" y="362" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-2)">Data in Transit (ส่งผ่าน)</text>
+  <text x="559" y="376" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">TLS 1.3 · HTTPS · IPsec VPN</text>
+
+  <rect x="662" y="346" width="182" height="36" rx="8" fill="var(--diag-node)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="753" y="362" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-5)">Data in Use (ประมวลผล)</text>
+  <text x="753" y="376" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">Access Control · Masking · Enclave</text>
+</svg>

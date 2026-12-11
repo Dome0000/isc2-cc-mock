@@ -34,7 +34,7 @@ import { DomainBadge } from '../components/DomainBadge';
 import { QuestionCard } from '../components/QuestionCard';
 import { DOMAINS_META, getDomainMeta } from '../constants/domains';
 import { useAppState } from '../context/AppStateContext';
-import { questionSetsData } from '../lib/data';
+import { loadQuestionSets } from '../lib/data';
 import type { Question, QuestionOption, QuestionSet } from '../types/exam';
 import {
   buildWeightedMix,
@@ -78,12 +78,26 @@ export function MockExamPage() {
   const { recordMockResult } = useAppState();
 
   const [stage, setStage] = useState<Stage>('setup');
+  const [questionSets, setQuestionSets] = useState<QuestionSet[] | null>(null);
 
   // Setup state
   const [sourceKind, setSourceKind] = useState<SourceKind>('weighted');
-  const [selectedSetId, setSelectedSetId] = useState<string>(
-    questionSetsData[0]?.id ?? 'set-001',
-  );
+  const [selectedSetId, setSelectedSetId] = useState<string>('set-001');
+
+  useEffect(() => {
+    let cancelled = false;
+    loadQuestionSets().then((sets) => {
+      if (!cancelled) {
+        setQuestionSets(sets);
+        if (sets[0]?.id) {
+          setSelectedSetId((prev) => prev || sets[0].id);
+        }
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [customSets, setCustomSets] = useState<QuestionSet[]>([]);
   const [pasteJson, setPasteJson] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
@@ -119,8 +133,8 @@ export function MockExamPage() {
   const [reviewFilter, setReviewFilter] = useState<'all' | 'missed' | 'flagged'>('all');
 
   const allAvailableSets = useMemo(
-    () => [...questionSetsData, ...customSets],
-    [customSets],
+    () => [...(questionSets ?? []), ...customSets],
+    [questionSets, customSets],
   );
 
   // Persist active session for auto-save & resume
@@ -285,8 +299,9 @@ export function MockExamPage() {
   };
 
   const handleStartFromSetup = () => {
+    if (!questionSets) return;
     if (sourceKind === 'weighted') {
-      const mixed = buildWeightedMix(questionSetsData, 100);
+      const mixed = buildWeightedMix(questionSets, 100);
       startSession(
         'weighted-100',
         'Weighted 100-Q Mix (D1 24% · D2 17% · D3 20% · D4 22% · D5 17%)',
@@ -515,9 +530,17 @@ export function MockExamPage() {
   // STAGE 1: SETUP
   // =========================================================================
   if (stage === 'setup') {
+    if (!questionSets) {
+      return (
+        <div className="mx-auto max-w-5xl space-y-4" role="status" aria-label="กำลังโหลดคลังข้อสอบ Mock Exam">
+          <div className="h-32 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+          <div className="h-80 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+        </div>
+      );
+    }
     const selectedSet = allAvailableSets.find((s) => s.id === selectedSetId);
     const totalUniquePool = new Set(
-      questionSetsData.flatMap((s) => s.questions.map((q) => q.id)),
+      questionSets.flatMap((s) => s.questions.map((q) => q.id)),
     ).size;
 
     return (

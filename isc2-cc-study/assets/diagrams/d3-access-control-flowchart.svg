@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 490" role="img" aria-labelledby="d3-ac-title d3-ac-desc" font-family="var(--font-sans)">
+  <title id="d3-ac-title">ผังตัดสินใจเลือกโมเดลควบคุมสิทธิ์ DAC, MAC, RBAC, ABAC และ RuBAC</title>
+  <desc id="d3-ac-desc">Decision flowchart สำหรับเลือกโมเดลควบคุมสิทธิ์เชิงตรรกะ เริ่มจากแยก Discretionary (DAC) กับ Non-Discretionary (MAC, ABAC, RBAC, RuBAC) ตามป้ายชั้นความลับ คุณลักษณะตามบริบท บทบาทหน้าที่ และกฎสากลของระบบ</desc>
+
+  <defs>
+    <marker id="d3-ac-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-stroke)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="836" height="486" rx="14" fill="var(--diag-bg)" stroke="var(--diag-muted-stroke)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="420" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="var(--diag-text)">ผังตัดสินใจเลือกโมเดลควบคุมสิทธิ์ — Access Control Decision Flowchart</text>
+  <text x="420" y="53" text-anchor="middle" font-size="12" fill="var(--diag-muted)">ไล่ถาม 4 ขั้นเพื่อจับคู่โจทย์ ISC2 CC ให้ตรงโมเดล: DAC · MAC · ABAC · RBAC · RuBAC</text>
+
+  <!-- Q1 Root -->
+  <rect x="245" y="68" width="350" height="52" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-5)" stroke-width="2"/>
+  <text x="420" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="var(--diag-text)">Q1: ใครเป็นผู้กำหนดสิทธิ์เข้าถึง?</text>
+  <text x="420" y="109" text-anchor="middle" font-size="11" fill="var(--diag-muted)">เจ้าของทรัพยากรเลือกเอง vs ระบบ/องค์กรบังคับส่วนกลาง</text>
+
+  <!-- Q1 -> Left (Discretionary -> DAC) -->
+  <path d="M 245 94 L 114 94 L 114 146" fill="none" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-ac-arrow)"/>
+  <rect x="78" y="81" width="144" height="22" rx="11" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.2"/>
+  <text x="150" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-3)">Discretionary (เจ้าของเลือก)</text>
+
+  <!-- DAC Result Card -->
+  <g>
+    <rect x="24" y="150" width="180" height="156" rx="12" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="2"/>
+    <rect x="24" y="150" width="180" height="32" rx="12" fill="var(--diag-accent-3)"/>
+    <rect x="24" y="170" width="180" height="12" fill="var(--diag-accent-3)"/>
+    <text x="114" y="171" text-anchor="middle" font-size="13" font-weight="700" fill="var(--diag-bg)">DAC</text>
+    <text x="114" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Discretionary Access Control</text>
+    <text x="36" y="222" font-size="11" fill="var(--diag-muted)">• เจ้าของไฟล์/โฟลเดอร์ตั้งเอง</text>
+    <text x="36" y="240" font-size="11" fill="var(--diag-muted)">• กลไกหลัก: ACL</text>
+    <text x="36" y="258" font-size="11" fill="var(--diag-muted)">• ยืดหยุ่น แต่คุมส่วนกลางยาก</text>
+    <text x="36" y="280" font-size="10.5" font-weight="700" fill="var(--diag-accent-3)">คีย์เวิร์ด: Owner decides, ACL</text>
+  </g>
+
+  <!-- Q1 -> Right (Non-Discretionary -> Q2) -->
+  <path d="M 595 94 L 680 94 L 680 146" fill="none" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-ac-arrow)"/>
+  <rect x="606" y="81" width="166" height="22" rx="11" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="689" y="96" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-5)">Non-Discretionary (ส่วนกลาง)</text>
+
+  <!-- Q2: Labels / Clearance? -->
+  <rect x="470" y="150" width="346" height="52" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-4)" stroke-width="2"/>
+  <text x="643" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-text)">Q2: ระบบบังคับด้วย Security Labels + Clearance?</text>
+  <text x="643" y="191" text-anchor="middle" font-size="11" fill="var(--diag-muted)">ผู้ใช้หรือเจ้าของข้อมูลก็ override ไม่ได้ (เช่น ลับมาก/ทหาร)</text>
+
+  <!-- Q2 -> YES -> MAC -->
+  <path d="M 470 176 L 315 176 L 315 216" fill="none" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-ac-arrow)"/>
+  <rect x="374" y="164" width="44" height="22" rx="11" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="396" y="179" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-4)">ใช่</text>
+
+  <!-- MAC Result Card -->
+  <g>
+    <rect x="225" y="220" width="180" height="156" rx="12" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="2"/>
+    <rect x="225" y="220" width="180" height="32" rx="12" fill="var(--diag-accent-4)"/>
+    <rect x="225" y="240" width="180" height="12" fill="var(--diag-accent-4)"/>
+    <text x="315" y="241" text-anchor="middle" font-size="13" font-weight="700" fill="var(--diag-bg)">MAC</text>
+    <text x="315" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Mandatory Access Control</text>
+    <text x="237" y="292" font-size="11" fill="var(--diag-muted)">• เทียบ Label vs Clearance</text>
+    <text x="237" y="310" font-size="11" fill="var(--diag-muted)">• เข้มงวดสุด ห้าม override</text>
+    <text x="237" y="328" font-size="11" fill="var(--diag-muted)">• ทหาร / รัฐ / Classified</text>
+    <text x="237" y="350" font-size="10.5" font-weight="700" fill="var(--diag-accent-4)">คีย์เวิร์ด: Labels, Clearance</text>
+  </g>
+
+  <!-- Q2 -> NO -> Q3 -->
+  <line x1="643" y1="202" x2="643" y2="238" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-ac-arrow)"/>
+  <rect x="652" y="208" width="44" height="20" rx="10" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="674" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-muted)">ไม่ใช่</text>
+
+  <!-- Q3: Dynamic Attributes / Context? -->
+  <rect x="470" y="242" width="346" height="52" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-5)" stroke-width="2"/>
+  <text x="643" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-text)">Q3: ประเมินบริบทแบบไดนามิก (Attributes)?</text>
+  <text x="643" y="283" text-anchor="middle" font-size="11" fill="var(--diag-muted)">เช่น เวลา, พิกัด, สุขภาพอุปกรณ์, แผนก + ระดับความเสี่ยง</text>
+
+  <!-- Q3 -> YES -> ABAC -->
+  <path d="M 470 268 L 424 268 L 424 388 L 434 388" fill="none" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-ac-arrow)"/>
+  <rect x="424" y="256" width="38" height="22" rx="11" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="443" y="271" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-5)">ใช่</text>
+
+  <!-- Q3 -> NO -> Q4 -->
+  <line x1="643" y1="294" x2="643" y2="316" stroke="var(--diag-stroke)" stroke-width="2" marker-end="url(#d3-ac-arrow)"/>
+  <rect x="652" y="295" width="44" height="18" rx="9" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="674" y="308" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diag-muted)">ไม่ใช่</text>
+
+  <!-- Q4: Role vs System-Wide Static Rule -->
+  <rect x="498" y="320" width="318" height="36" rx="10" fill="var(--diag-node)" stroke="var(--diag-accent-1)" stroke-width="1.8"/>
+  <text x="657" y="343" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-text)">Q4: อิง “ตำแหน่งหน้าที่” หรือ “กฎตายตัวทุกคน”?</text>
+
+  <!-- Q4 -> RBAC & RuBAC -->
+  <path d="M 578 356 L 578 366 L 566 366 L 566 374" fill="none" stroke="var(--diag-stroke)" stroke-width="1.8" marker-end="url(#d3-ac-arrow)"/>
+  <path d="M 736 356 L 736 374" fill="none" stroke="var(--diag-stroke)" stroke-width="1.8" marker-end="url(#d3-ac-arrow)"/>
+
+  <!-- Bottom 3 Cards: ABAC, RBAC, RuBAC -->
+  <!-- ABAC Card -->
+  <g>
+    <rect x="438" y="378" width="122" height="62" rx="10" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.8"/>
+    <text x="499" y="397" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-5)">ABAC</text>
+    <text x="499" y="414" text-anchor="middle" font-size="10.2" fill="var(--diag-text)">ตามคุณลักษณะ/บริบท</text>
+    <text x="499" y="429" text-anchor="middle" font-size="9.8" fill="var(--diag-muted)">Cloud · Zero Trust</text>
+  </g>
+
+  <!-- RBAC Card -->
+  <g>
+    <rect x="568" y="378" width="122" height="62" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.8"/>
+    <text x="629" y="397" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-1)">RBAC</text>
+    <text x="629" y="414" text-anchor="middle" font-size="10.2" fill="var(--diag-text)">ตามบทบาทหน้าที่</text>
+    <text x="629" y="429" text-anchor="middle" font-size="9.8" fill="var(--diag-muted)">มาตรฐานองค์กรทั่วไป</text>
+  </g>
+
+  <!-- RuBAC Card -->
+  <g>
+    <rect x="698" y="378" width="118" height="62" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.8"/>
+    <text x="757" y="397" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-2)">RuBAC</text>
+    <text x="757" y="414" text-anchor="middle" font-size="10.2" fill="var(--diag-text)">กฎสากล (IF–THEN)</text>
+    <text x="757" y="429" text-anchor="middle" font-size="9.8" fill="var(--diag-muted)">Firewall · Time-of-Day</text>
+  </g>
+
+  <!-- Bottom Summary Banner -->
+  <rect x="24" y="450" width="792" height="28" rx="8" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="420" y="469" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">สรุปหลักจำ: Discretionary มีเพียง DAC ตัวเดียว · ส่วน MAC, RBAC, ABAC, RuBAC เป็น Non-Discretionary (องค์กร/ระบบบังคับส่วนกลาง) ทั้งหมด</text>
+</svg>

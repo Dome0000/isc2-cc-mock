@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="d4-osi-title d4-osi-desc" font-family="var(--font-sans)">
+  <title id="d4-osi-title">OSI 7 Layers, TCP/IP 4 Layers, Encapsulation และ TCP 3-Way Handshake</title>
+  <desc id="d4-osi-desc">แผนภาพเปรียบเทียบ OSI 7 ชั้นกับ TCP/IP 4 ชั้น พร้อม PDU การห่อหุ้มข้อมูล และลำดับ TCP 3-Way Handshake (SYN, SYN-ACK, ACK) เทียบกับ SYN Flood และ UDP</desc>
+  <defs>
+    <marker id="d4-osi-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent-2)"/>
+    </marker>
+    <marker id="d4-osi-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent-3)"/>
+    </marker>
+    <marker id="d4-osi-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent-1)"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="756" height="436" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Left Panel: OSI <-> TCP/IP -->
+  <rect x="16" y="16" width="420" height="408" rx="10" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="226" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--diag-text)">OSI 7 Layers ↔ TCP/IP 4 Layers</text>
+
+  <!-- Column headers -->
+  <text x="122" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-muted)">OSI Model (7 Layers)</text>
+  <text x="266" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-muted)">PDU</text>
+  <text x="368" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-muted)">TCP/IP (4)</text>
+
+  <!-- OSI L7..L1 -->
+  <rect x="26" y="64" width="192" height="36" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="36" y="80" font-size="11.5" font-weight="700" fill="var(--diag-text)">7 · Application</text>
+  <text x="36" y="94" font-size="9.5" fill="var(--diag-muted)">HTTP, HTTPS, DNS, SSH, SMTP</text>
+
+  <rect x="26" y="106" width="192" height="36" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="36" y="122" font-size="11.5" font-weight="700" fill="var(--diag-text)">6 · Presentation</text>
+  <text x="36" y="136" font-size="9.5" fill="var(--diag-muted)">TLS/SSL, Encryption, Encoding</text>
+
+  <rect x="26" y="148" width="192" height="36" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="36" y="164" font-size="11.5" font-weight="700" fill="var(--diag-text)">5 · Session</text>
+  <text x="36" y="178" font-size="9.5" fill="var(--diag-muted)">Session Setup / RPC / Keepalive</text>
+
+  <rect x="26" y="190" width="192" height="36" rx="6" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.2"/>
+  <text x="36" y="206" font-size="11.5" font-weight="700" fill="var(--diag-text)">4 · Transport</text>
+  <text x="36" y="220" font-size="9.5" fill="var(--diag-muted)">TCP, UDP, Port Numbers</text>
+
+  <rect x="26" y="232" width="192" height="36" rx="6" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.2"/>
+  <text x="36" y="248" font-size="11.5" font-weight="700" fill="var(--diag-text)">3 · Network</text>
+  <text x="36" y="262" font-size="9.5" fill="var(--diag-muted)">IP, ICMP, IPsec · Router</text>
+
+  <rect x="26" y="274" width="192" height="36" rx="6" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="36" y="290" font-size="11.5" font-weight="700" fill="var(--diag-text)">2 · Data Link</text>
+  <text x="36" y="304" font-size="9.5" fill="var(--diag-muted)">MAC, ARP, VLAN · Switch / WAP</text>
+
+  <rect x="26" y="316" width="192" height="36" rx="6" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="36" y="332" font-size="11.5" font-weight="700" fill="var(--diag-text)">1 · Physical</text>
+  <text x="36" y="346" font-size="9.5" fill="var(--diag-muted)">Cables, Fiber, RF · Hub</text>
+
+  <!-- PDU column -->
+  <rect x="228" y="64" width="76" height="120" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="266" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Data</text>
+
+  <rect x="228" y="190" width="76" height="36" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-accent-2)" stroke-width="1"/>
+  <text x="266" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Segments</text>
+
+  <rect x="228" y="232" width="76" height="36" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-accent-3)" stroke-width="1"/>
+  <text x="266" y="254" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Packets</text>
+
+  <rect x="228" y="274" width="76" height="36" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-accent-4)" stroke-width="1"/>
+  <text x="266" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Frames</text>
+
+  <rect x="228" y="316" width="76" height="36" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-accent-5)" stroke-width="1"/>
+  <text x="266" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Bits</text>
+
+  <!-- TCP/IP 4 Layers -->
+  <rect x="314" y="64" width="110" height="120" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="369" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Application</text>
+  <text x="369" y="136" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">(OSI 5–7)</text>
+
+  <rect x="314" y="190" width="110" height="36" rx="6" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.2"/>
+  <text x="369" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Transport</text>
+
+  <rect x="314" y="232" width="110" height="36" rx="6" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.2"/>
+  <text x="369" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Internet</text>
+
+  <rect x="314" y="274" width="110" height="78" rx="6" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="369" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Network</text>
+  <text x="369" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-text)">Access (1–2)</text>
+
+  <!-- Encapsulation Strip -->
+  <rect x="26" y="364" width="398" height="48" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1"/>
+  <text x="225" y="383" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Encapsulation (Sender ↓) · De-encapsulation (Receiver ↑)</text>
+  <text x="225" y="401" text-anchor="middle" font-size="10" fill="var(--diag-muted)">Data → [+TCP/UDP] Segment → [+IP] Packet → [+MAC/FCS] Frame → Bits</text>
+
+  <!-- Right Panel: TCP 3-Way Handshake -->
+  <rect x="448" y="16" width="296" height="408" rx="10" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="596" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--diag-text)">TCP 3-Way Handshake (L4)</text>
+
+  <!-- Client & Server nodes -->
+  <rect x="466" y="52" width="84" height="32" rx="6" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.3"/>
+  <text x="508" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Client</text>
+
+  <rect x="642" y="52" width="84" height="32" rx="6" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.3"/>
+  <text x="684" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-text)">Server</text>
+
+  <!-- Lifelines -->
+  <line x1="508" y1="84" x2="508" y2="278" stroke="var(--diag-muted-stroke)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="684" y1="84" x2="684" y2="278" stroke="var(--diag-muted-stroke)" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Step 1: SYN -->
+  <line x1="514" y1="118" x2="674" y2="132" stroke="var(--diag-accent-2)" stroke-width="2" marker-end="url(#d4-osi-arr-b)"/>
+  <text x="596" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-2)">1. SYN (Seq = x)</text>
+  <text x="596" y="142" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">Client ขอเปิดการเชื่อมต่อ</text>
+
+  <!-- Step 2: SYN-ACK -->
+  <line x1="678" y1="178" x2="518" y2="192" stroke="var(--diag-accent-3)" stroke-width="2" marker-end="url(#d4-osi-arr-p)"/>
+  <text x="596" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-3)">2. SYN-ACK (Ack = x+1)</text>
+  <text x="596" y="202" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">Server ตอบรับ + จอง half-open</text>
+
+  <!-- Step 3: ACK -->
+  <line x1="514" y1="238" x2="674" y2="252" stroke="var(--diag-accent-1)" stroke-width="2" marker-end="url(#d4-osi-arr-g)"/>
+  <text x="596" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-1)">3. ACK (Ack = y+1)</text>
+  <text x="596" y="264" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diag-text)">Connection ESTABLISHED</text>
+
+  <!-- Bottom Exam Callout -->
+  <rect x="462" y="290" width="268" height="122" rx="8" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="474" y="311" font-size="11.5" font-weight="700" fill="var(--diag-accent-5)">Exam Trap: SYN Flood &amp; UDP</text>
+  <text x="474" y="331" font-size="10" fill="var(--diag-text)">• SYN Flood (DoS): ผู้โจมตีส่ง SYN รัวๆ</text>
+  <text x="484" y="346" font-size="10" fill="var(--diag-muted)">แต่ไม่ส่ง ACK → ตาราง half-open เต็ม</text>
+  <text x="474" y="368" font-size="10" fill="var(--diag-text)">• TCP: Reliable, ordered (Web, SSH, Email)</text>
+  <text x="474" y="388" font-size="10" fill="var(--diag-text)">• UDP: Connectionless, no handshake</text>
+  <text x="484" y="403" font-size="10" fill="var(--diag-muted)">เร็ว/latency ต่ำ (VoIP, DNS, Streaming)</text>
+</svg>

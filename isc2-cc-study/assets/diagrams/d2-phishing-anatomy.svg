@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 465" role="img" aria-labelledby="d2-p-title d2-p-desc" font-family="var(--font-sans)">
+  <title id="d2-p-title">กายวิภาคอีเมล Phishing และ Business Email Compromise (BEC) พร้อม 6 จุดสังเกต</title>
+  <desc id="d2-p-desc">ภาพจำลองอีเมลปลอมจากผู้บริหารสั่งโอนเงินด่วน แสดงหมุดหมายเลข 1 ถึง 6 ชี้จุดสังเกตได้แก่ โดเมนผู้ส่งปลอม คำทักทายกว้าง ความเร่งด่วนกดดัน การข้ามขั้นตอนอนุมัติ ลิงก์และไฟล์แนบอันตราย และวิธีตรวจสอบผ่านช่องทางแยก Out-of-Band</desc>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="457" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="32" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--diag-text)">กายวิภาคอีเมล Phishing / BEC — จับสัญญาณอันตราย 6 จุด (หลัก URGENT)</text>
+  <text x="440" y="50" text-anchor="middle" font-size="11" fill="var(--diag-muted)">ยุค AI อีเมลหลอกลวงอาจไม่มีคำผิดไวยากรณ์แล้ว — ต้องตรวจโดเมน กระบวนการ และยืนยัน Out-of-Band เสมอ</text>
+
+  <!-- Left: Mock Email Client Frame -->
+  <rect x="24" y="64" width="494" height="378" rx="12" fill="var(--diag-node)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Email Chrome Topbar -->
+  <rect x="24" y="64" width="494" height="32" rx="12" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <circle cx="44" cy="80" r="5" fill="var(--diag-accent-4)"/>
+  <circle cx="60" cy="80" r="5" fill="var(--diag-accent-3)"/>
+  <circle cx="76" cy="80" r="5" fill="var(--diag-accent-1)"/>
+  <text x="96" y="84" font-size="11" font-weight="700" fill="var(--diag-muted)">Inbox — ข้อความด่วน (จำลองเพื่อการศึกษา)</text>
+
+  <!-- Email Header Fields -->
+  <rect x="38" y="106" width="466" height="30" rx="6" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="48" y="125" font-size="11" font-weight="700" fill="var(--diag-text)">From: CFO Somchai &lt;cfo@company-suppl1er.co&gt;</text>
+
+  <text x="48" y="154" font-size="11" fill="var(--diag-muted)">To: finance@company.com</text>
+  <text x="48" y="172" font-size="11.5" font-weight="700" fill="var(--diag-text)">Subject: [URGENT] โอนเงินให้ซัพพลายเออร์ด่วนภายใน 30 นาที!</text>
+  <line x1="38" y1="184" x2="504" y2="184" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+
+  <!-- Email Body -->
+  <rect x="38" y="194" width="210" height="24" rx="5" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1"/>
+  <text x="46" y="210" font-size="11" fill="var(--diag-text)">เรียน พนักงานบัญชี,</text>
+
+  <rect x="38" y="226" width="466" height="40" rx="6" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1"/>
+  <text x="46" y="242" font-size="11" fill="var(--diag-text)">ผมติดประชุมกับบอร์ด ห้ามโทรเข้า รีบโอนเงิน 850,000 บาท</text>
+  <text x="46" y="258" font-size="11" font-weight="700" fill="var(--diag-accent-4)">ภายใน 30 นาทีนี้ ไม่งั้นสัญญาคู่ค้าจะถูกยกเลิกทันที!</text>
+
+  <rect x="38" y="274" width="466" height="36" rx="6" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1"/>
+  <text x="46" y="290" font-size="11" fill="var(--diag-text)">รอบนี้ไม่ต้องรอใบ PO หรืออนุมัติในระบบ ทำรายการด่วนก่อน</text>
+  <text x="46" y="304" font-size="11" fill="var(--diag-text)">แล้วค่อยส่งเอกสารตามทีหลัง</text>
+
+  <!-- Suspicious Link & Attachment -->
+  <rect x="38" y="320" width="466" height="58" rx="8" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="48" y="338" font-size="11" font-weight="700" fill="var(--diag-accent-2)">🔗 pay-verify.company-suppl1er.co/wire-login (ไม่ใช่ HTTPS)</text>
+  <text x="48" y="356" font-size="10.5" fill="var(--diag-muted)">📎 แนบไฟล์: Invoice_Urgent_2026.pdf.exe (Double Extension!)</text>
+  <text x="48" y="371" font-size="10" fill="var(--diag-accent-4)">* URL โดเมนไม่ตรง + ไฟล์ลงท้าย .exe แฝงมัลแวร์</text>
+
+  <!-- Safe Action Bar Inside Email Card -->
+  <rect x="38" y="390" width="466" height="38" rx="8" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.5"/>
+  <text x="271" y="407" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-1)">✓ วิธีรับมือ: อย่าคลิก · โทรกลับเบอร์ CFO ที่รู้จัก (Out-of-Band)</text>
+  <text x="271" y="422" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">และกดรายงานอีเมลน่าสงสัยให้ทีม Security ทันที</text>
+
+  <!-- Pin Circles on Email -->
+  <circle cx="496" cy="121" r="11" fill="var(--diag-accent-4)"/>
+  <text x="496" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-bg)">1</text>
+
+  <circle cx="256" cy="206" r="11" fill="var(--diag-accent-3)"/>
+  <text x="256" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-bg)">2</text>
+
+  <circle cx="496" cy="246" r="11" fill="var(--diag-accent-4)"/>
+  <text x="496" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-bg)">3</text>
+
+  <circle cx="496" cy="292" r="11" fill="var(--diag-accent-3)"/>
+  <text x="496" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-bg)">4</text>
+
+  <circle cx="496" cy="349" r="11" fill="var(--diag-accent-4)"/>
+  <text x="496" y="353" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-bg)">5</text>
+
+  <circle cx="496" cy="409" r="11" fill="var(--diag-accent-1)"/>
+  <text x="496" y="413" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-bg)">6</text>
+
+  <!-- Connector Lines -->
+  <line x1="507" y1="121" x2="546" y2="95" stroke="var(--diag-accent-4)" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1="267" y1="206" x2="546" y2="156" stroke="var(--diag-accent-3)" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1="507" y1="246" x2="546" y2="217" stroke="var(--diag-accent-4)" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1="507" y1="292" x2="546" y2="278" stroke="var(--diag-accent-3)" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1="507" y1="349" x2="546" y2="339" stroke="var(--diag-accent-4)" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1="507" y1="409" x2="546" y2="404" stroke="var(--diag-accent-1)" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <!-- Right Panel: 6 Numbered Callout Cards -->
+  <!-- Card 1 -->
+  <rect x="546" y="68" width="310" height="52" rx="9" fill="var(--diag-node)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="558" y="88" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">① โดเมนผู้ส่งปลอม (Lookalike Domain)</text>
+  <text x="558" y="106" font-size="10.5" fill="var(--diag-text)">ชื่อแสดงเป็น CFO แต่โดเมน suppl1er.co ≠ องค์กร</text>
+
+  <!-- Card 2 -->
+  <rect x="546" y="129" width="310" height="52" rx="9" fill="var(--diag-node)" stroke="var(--diag-accent-3)" stroke-width="1.2"/>
+  <text x="558" y="149" font-size="11.5" font-weight="700" fill="var(--diag-accent-3)">② คำทักทายกว้าง / โทนผิดปกติ</text>
+  <text x="558" y="167" font-size="10.5" fill="var(--diag-text)">ไม่เรียกชื่อจริง และห้ามโทรหา (สกัดการตรวจสอบ)</text>
+
+  <!-- Card 3 -->
+  <rect x="546" y="190" width="310" height="52" rx="9" fill="var(--diag-node)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="558" y="210" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">③ กดดันเร่งด่วน (Urgency + Authority)</text>
+  <text x="558" y="228" font-size="10.5" fill="var(--diag-text)">อ้างอำนาจผู้บริหาร + บีบเวลาให้รีบทำโดยไม่คิด</text>
+
+  <!-- Card 4 -->
+  <rect x="546" y="251" width="310" height="52" rx="9" fill="var(--diag-node)" stroke="var(--diag-accent-3)" stroke-width="1.2"/>
+  <text x="558" y="271" font-size="11.5" font-weight="700" fill="var(--diag-accent-3)">④ สั่งข้ามขั้นตอนอนุมัติ (BEC Pattern)</text>
+  <text x="558" y="289" font-size="10.5" fill="var(--diag-text)">ขอโอนเงินโดยเลี่ยงใบ PO / ขั้นตอนตรวจสอบปกติ</text>
+
+  <!-- Card 5 -->
+  <rect x="546" y="312" width="310" height="52" rx="9" fill="var(--diag-node)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="558" y="332" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">⑤ ลิงก์หลอก &amp; ไฟล์แนบอันตราย</text>
+  <text x="558" y="350" font-size="10.5" fill="var(--diag-text)">HTTP ไม่ปลอดภัย โดเมนปลอม และไฟล์ .pdf.exe</text>
+
+  <!-- Card 6 -->
+  <rect x="546" y="373" width="310" height="68" rx="9" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.5"/>
+  <text x="558" y="394" font-size="11.5" font-weight="700" fill="var(--diag-accent-1)">⑥ ตอบข้อสอบ FIRST: Out-of-Band Verify</text>
+  <text x="558" y="412" font-size="10.5" fill="var(--diag-text)">ยืนยันผ่านช่องทางแยกที่รู้จัก (เบอร์ภายใน CFO)</text>
+  <text x="558" y="428" font-size="10.5" fill="var(--diag-text)">แล้ว Report ทันที — ใช้ได้กับ Deepfake Voice ด้วย</text>
+</svg>

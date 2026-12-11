@@ -2,7 +2,7 @@ import { BookOpen, BookText, Layers, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppState } from '../context/AppStateContext';
-import { searchIndexData, type SearchIndexItem } from '../lib/data';
+import { loadSearchIndex, type SearchIndexItem } from '../lib/data';
 import { DomainBadge } from './DomainBadge';
 
 type FilterKind = 'all' | 'domain' | 'glossary' | 'flashcard';
@@ -12,26 +12,46 @@ export function SearchModal() {
   const [query, setQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<FilterKind>('all');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [searchIndex, setSearchIndex] = useState<SearchIndexItem[] | null>(null);
+  const [loadingIndex, setLoadingIndex] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (isSearchOpen) {
-      setQuery('');
-      setActiveIndex(0);
+    if (!isSearchOpen) return;
+    setQuery('');
+    setActiveIndex(0);
+    if (!searchIndex) {
+      let cancelled = false;
+      setLoadingIndex(true);
+      loadSearchIndex()
+        .then((items) => {
+          if (!cancelled) setSearchIndex(items);
+        })
+        .finally(() => {
+          if (!cancelled) setLoadingIndex(false);
+        });
       const timer = window.setTimeout(() => {
         inputRef.current?.focus();
       }, 20);
-      return () => window.clearTimeout(timer);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
     }
-  }, [isSearchOpen]);
+    const timer = window.setTimeout(() => {
+      inputRef.current?.focus();
+    }, 20);
+    return () => window.clearTimeout(timer);
+  }, [isSearchOpen, searchIndex]);
 
   const results = useMemo(() => {
+    if (!searchIndex) return [];
     const q = query.trim().toLowerCase();
     const pool =
       kindFilter === 'all'
-        ? searchIndexData
-        : searchIndexData.filter((item) => item.kind === kindFilter);
+        ? searchIndex
+        : searchIndex.filter((item) => item.kind === kindFilter);
 
     if (!q) {
       return pool.slice(0, 12);
@@ -57,7 +77,7 @@ export function SearchModal() {
 
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 24).map((s) => s.item);
-  }, [query, kindFilter]);
+  }, [searchIndex, query, kindFilter]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -175,7 +195,11 @@ export function SearchModal() {
 
         {/* Results */}
         <div className="max-h-[55vh] overflow-y-auto divide-y divide-[var(--border)]" role="listbox">
-          {results.length === 0 ? (
+          {loadingIndex && !searchIndex ? (
+            <div className="px-6 py-10 text-center text-sm text-[var(--muted)]">
+              กำลังโหลดดัชนีค้นหา...
+            </div>
+          ) : results.length === 0 ? (
             <div className="px-6 py-10 text-center text-sm text-[var(--muted)]">
               ไม่พบผลลัพธ์สำหรับ “{query}” — ลองค้นด้วยคำภาษาอังกฤษ เช่น CIA, RBAC, SIEM, RTO
             </div>

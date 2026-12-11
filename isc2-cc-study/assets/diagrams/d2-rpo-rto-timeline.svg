@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" role="img" aria-labelledby="d2-t-title d2-t-desc" font-family="var(--font-sans)">
+  <title id="d2-t-title">ไทม์ไลน์การกู้คืน RPO, RTO, WRT และ MTD พร้อมขอบเขต BCP, DRP และ IRP</title>
+  <desc id="d2-t-desc">แผนภาพเส้นเวลารอบจุดเกิดเหตุ แสดง RPO นับย้อนหลังหาชุดสำรองข้อมูลล่าสุด ส่วน RTO บวก WRT นับไปข้างหน้าและต้องไม่เกิน MTD พร้อมแถบเปรียบเทียบขอบเขตของ BCP, DRP และ IRP</desc>
+
+  <defs>
+    <marker id="d2-t-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-accent-3)"/>
+    </marker>
+    <marker id="d2-t-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-accent-2)"/>
+    </marker>
+    <marker id="d2-t-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-accent-5)"/>
+    </marker>
+    <marker id="d2-t-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-accent-4)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="var(--diag-text)">ไทม์ไลน์การกู้คืน (Recovery Timeline): RPO · RTO · WRT ≤ MTD / MTPD</text>
+  <text x="440" y="54" text-anchor="middle" font-size="11.5" fill="var(--diag-muted)">RPO มองย้อนหลังหาจุดสำรองข้อมูล · RTO + WRT มองไปข้างหน้าและต้องไม่เกินเพดาน MTD</text>
+
+  <!-- Top Timeline Panel -->
+  <rect x="20" y="68" width="840" height="222" rx="12" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+
+  <!-- Baseline Axis -->
+  <line x1="56" y1="176" x2="836" y2="176" stroke="var(--diag-stroke)" stroke-width="2.5"/>
+
+  <!-- Incident Vertical Marker -->
+  <line x1="330" y1="92" x2="330" y2="274" stroke="var(--diag-accent-4)" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="260" y="76" width="140" height="28" rx="8" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.5"/>
+  <text x="330" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">⚡ จุดเกิดเหตุ (Incident)</text>
+
+  <!-- MTD Limit Vertical Marker -->
+  <line x1="802" y1="112" x2="802" y2="274" stroke="var(--diag-accent-4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="802" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-4)">เส้นตาย MTD</text>
+
+  <!-- RPO Span (Backward: Incident -> Last Backup) -->
+  <rect x="116" y="114" width="204" height="44" rx="8" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.2"/>
+  <text x="218" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-3)">← RPO (Data Loss)</text>
+  <text x="218" y="149" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">ข้อมูลที่ยอมสูญหายย้อนหลัง</text>
+  <line x1="322" y1="168" x2="122" y2="168" stroke="var(--diag-accent-3)" stroke-width="2.2" marker-end="url(#d2-t-arr-amber)"/>
+
+  <!-- RTO Span (Forward: Incident -> IT Restored) -->
+  <rect x="340" y="114" width="218" height="44" rx="8" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.2"/>
+  <text x="449" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-2)">RTO (IT Restore) →</text>
+  <text x="449" y="149" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">เวลากู้ฮาร์ดแวร์/ระบบ IT คืน</text>
+  <line x1="338" y1="168" x2="554" y2="168" stroke="var(--diag-accent-2)" stroke-width="2.2" marker-end="url(#d2-t-arr-blue)"/>
+
+  <!-- WRT Span (Forward: IT Restored -> Normal Ops) -->
+  <rect x="570" y="114" width="194" height="44" rx="8" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="667" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-5)">WRT (Verify) →</text>
+  <text x="667" y="149" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">ตรวจข้อมูลและเคลียร์งานค้าง</text>
+  <line x1="568" y1="168" x2="762" y2="168" stroke="var(--diag-accent-5)" stroke-width="2.2" marker-end="url(#d2-t-arr-purple)"/>
+
+  <!-- Key Milestone Nodes on Axis -->
+  <circle cx="116" cy="176" r="7" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2.2"/>
+  <text x="116" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-1)">Backup ล่าสุด</text>
+  <text x="116" y="214" text-anchor="middle" font-size="10" fill="var(--diag-muted)">(Last Good Copy)</text>
+
+  <circle cx="330" cy="176" r="8" fill="var(--diag-accent-4)" stroke="var(--diag-node)" stroke-width="2"/>
+  <text x="330" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-4)">ระบบหยุดชะงัก</text>
+  <text x="330" y="214" text-anchor="middle" font-size="10" fill="var(--diag-muted)">(t = 0)</text>
+
+  <circle cx="562" cy="176" r="7" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2.2"/>
+  <text x="562" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-2)">ระบบ IT ออนไลน์</text>
+  <text x="562" y="214" text-anchor="middle" font-size="10" fill="var(--diag-muted)">(IT Restored)</text>
+
+  <circle cx="770" cy="176" r="7" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2.2"/>
+  <text x="770" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-1)">ธุรกิจเดินปกติ</text>
+  <text x="770" y="214" text-anchor="middle" font-size="10" fill="var(--diag-muted)">(Normal Ops)</text>
+
+  <!-- MTD Master Bracket -->
+  <line x1="336" y1="242" x2="796" y2="242" stroke="var(--diag-accent-4)" stroke-width="2.2" marker-start="url(#d2-t-arr-red)" marker-end="url(#d2-t-arr-red)"/>
+  <rect x="424" y="250" width="286" height="28" rx="7" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="567" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-4)">สูตรหลัก: RTO + WRT ≤ MTD (MTPD)</text>
+
+  <!-- Bottom Strip: BCP vs DRP vs IRP Scope -->
+  <rect x="20" y="304" width="840" height="118" rx="12" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)" stroke-width="1.2"/>
+  <text x="36" y="325" font-size="12.5" font-weight="700" fill="var(--diag-text)">ขอบเขต 3 แผนที่ข้อสอบชอบหลอก: BCP vs DRP vs IRP</text>
+
+  <!-- BCP Outer Frame -->
+  <rect x="36" y="336" width="548" height="74" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.5"/>
+  <text x="52" y="356" font-size="12" font-weight="700" fill="var(--diag-accent-1)">BCP — Business Continuity Plan (ภาพใหญ่ทั้งองค์กร)</text>
+  <text x="52" y="373" font-size="10.5" fill="var(--diag-text)">รักษาธุรกิจให้เดินต่อได้: คน · กระบวนการสำรอง · อาคาร · สื่อสารวิกฤต</text>
+
+  <!-- DRP Nested Inside BCP -->
+  <rect x="348" y="346" width="224" height="54" rx="8" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.5"/>
+  <text x="460" y="366" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-2)">DRP (Subset ของ BCP)</text>
+  <text x="460" y="383" text-anchor="middle" font-size="10" fill="var(--diag-text)">กู้คืนระบบ IT / ข้อมูล / ไซต์สำรอง</text>
+  <text x="460" y="395" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">ตามเป้า RTO &amp; RPO</text>
+
+  <!-- IRP Bridge Box -->
+  <rect x="602" y="336" width="242" height="74" rx="10" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.5"/>
+  <text x="723" y="356" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-5)">IRP — Incident Response Plan</text>
+  <text x="723" y="374" text-anchor="middle" font-size="10.5" fill="var(--diag-text)">ตรวจจับ · กักกัน · กำจัดภัยไซเบอร์</text>
+  <text x="723" y="392" text-anchor="middle" font-size="10" fill="var(--diag-muted)">ทำงานคู่ขนานเมื่อถูกโจมตี (ดู Domain 5 §5.3)</text>
+
+  <!-- Connector between BCP/DRP and IRP -->
+  <line x1="584" y1="373" x2="602" y2="373" stroke="var(--diag-accent-5)" stroke-width="2" stroke-dasharray="3 2"/>
+</svg>

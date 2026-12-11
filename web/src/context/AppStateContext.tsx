@@ -46,9 +46,18 @@ function applyThemeToDom(theme: ThemeMode): void {
 
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
-  const [readSections, setReadSections] = useState<Record<string, boolean>>(() =>
-    readJsonStorage<Record<string, boolean>>(STORAGE_KEYS.readSections, {}),
-  );
+  const [readSections, setReadSections] = useState<Record<string, boolean>>(() => {
+    const raw = readJsonStorage<Record<string, boolean>>(STORAGE_KEYS.readSections, {});
+    if (raw['5-4-5']) {
+      const migrated: Record<string, boolean> = { ...raw };
+      if (!migrated['5-4']) migrated['5-4'] = true;
+      if (!migrated['5-5']) migrated['5-5'] = true;
+      delete migrated['5-4-5'];
+      writeJsonStorage(STORAGE_KEYS.readSections, migrated);
+      return migrated;
+    }
+    return raw;
+  });
   const [studyPlan, setStudyPlan] = useState<Record<string, boolean>>(() =>
     readJsonStorage<Record<string, boolean>>(STORAGE_KEYS.studyPlan, {}),
   );

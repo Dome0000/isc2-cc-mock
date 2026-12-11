@@ -46,7 +46,7 @@
     "domain": 1,
     "subtopic": "AAA",
     "front": "What does AAA stand for?",
-    "back": "Authentication, Authorization, Accounting (ไทย: ยืนยัน–อนุญาต–บันทึก)"
+    "back": "Authentication, Authorization, Accounting (ไทย: พิสูจน์ตัวตน–อนุญาต–บันทึก)"
   },
   {
     "id": "FC-D1-008",
@@ -753,7 +753,7 @@
     "domain": 3,
     "subtopic": "Authentication",
     "front": "What is FIDO2/passkey?",
-    "back": "Phishing-resistant phishing-resistant MFA using public-key crypto (no shared secret) (ไทย: คีย์คริปโตกราฟีกันฟิชชิ่ง)"
+    "back": "Phishing-resistant MFA using public-key crypto (no shared secret) (ไทย: คีย์คริปโตกราฟีกันฟิชชิ่ง)"
   },
   {
     "id": "FC-D3-024",
@@ -802,7 +802,7 @@
     "domain": 3,
     "subtopic": "Authentication",
     "front": "What is identity federation?",
-    "back": "Trust one identity provider across orgs/apps (SAML/OIDC) (ไทย: ยืนยันตัวตนข้ามองค์กร)"
+    "back": "Trust one identity provider across orgs/apps (SAML/OIDC) (ไทย: พิสูจน์ตัวตนข้ามองค์กร)"
   },
   {
     "id": "FC-D3-031",
@@ -1454,5 +1454,159 @@
     "subtopic": "Testing",
     "front": "What is threat modeling (STRIDE)?",
     "back": "Design-time analysis of attack surface — STRIDE: spoofing, tampering, repudiation, info disclosure, DoS, elevation (ไทย: คิดภัยก่อนสร้าง)"
+  },
+  {
+    "id": "FC-D1-046",
+    "domain": 1,
+    "subtopic": "AI Security",
+    "front": "What is Prompt Injection, and which CIA/security risk does it introduce?",
+    "back": "Crafted input tricks an LLM into ignoring safety rules or leaking sensitive data — threatens Confidentiality and Integrity (ไทย: การฉีดพรอมต์หลอก AI ฝ่าฝืนกฎความปลอดภัย)"
+  },
+  {
+    "id": "FC-D1-047",
+    "domain": 1,
+    "subtopic": "AI Security",
+    "front": "What is Training Data Poisoning in AI/ML systems?",
+    "back": "Attacker corrupts training datasets to implant backdoors or bias model outputs — violates data and model Integrity (ไทย: การวางยาข้อมูลฝึกโมเดลทำให้ผลลัพธ์บิดเบือน)"
+  },
+  {
+    "id": "FC-D1-048",
+    "domain": 1,
+    "subtopic": "AI Security",
+    "front": "Why is AI Hallucination a cybersecurity and governance concern?",
+    "back": "Generative AI fabricates plausible but false facts/code/citations — undermines Integrity and requires human-in-the-loop review (ไทย: อาการหลอนของ AI สร้างข้อมูลเท็จ ต้องให้มนุษย์ตรวจสอบ)"
+  },
+  {
+    "id": "FC-D2-041",
+    "domain": 2,
+    "subtopic": "AI Governance",
+    "front": "What is Shadow AI, and what is the primary governance control for it?",
+    "back": "Employees using unapproved AI tools — address with an AI Acceptable Use Policy, approved enterprise alternatives, and DLP monitoring (ไทย: Shadow AI — คุมด้วยนโยบาย AUP, เครื่องมือที่องค์กรอนุมัติ และ DLP)"
+  },
+  {
+    "id": "FC-D2-042",
+    "domain": 2,
+    "subtopic": "AI Governance",
+    "front": "How does Model Drift affect Business Continuity and risk management?",
+    "back": "Silent degradation of AI accuracy as real-world data shifts — requires continuous monitoring, validation baselines, and scheduled retraining (ไทย: โมเดลเสื่อมความแม่นยำเงียบ ๆ ต้องเฝ้าติดตามและฝึกใหม่)"
+  },
+  {
+    "id": "FC-D2-043",
+    "domain": 2,
+    "subtopic": "AI Social Engineering",
+    "front": "How do attackers use AI to escalate phishing and BEC attacks?",
+    "back": "Flawless localized emails, cloned executive voices (vishing), and deepfake video calls — defend with out-of-band verification and dual approval (ไทย: ฟิชชิ่ง/BEC เนียนขึ้นและปลอมเสียง-หน้า → ยืนยันข้ามช่องทาง + อนุมัติสองชั้น)"
+  },
+  {
+    "id": "FC-D2-044",
+    "domain": 2,
+    "subtopic": "AI Governance",
+    "front": "What are key pillars of an organizational AI Governance program?",
+    "back": "AI asset inventory, risk assessment, Acceptable Use Policy (AUP), data privacy guardrails, and vendor/model due diligence (ไทย: ทะเบียน AI, ประเมินความเสี่ยง, นโยบายใช้, คุ้มครองข้อมูล, ตรวจผู้ให้บริการ)"
+  },
+  {
+    "id": "FC-D3-041",
+    "domain": 3,
+    "subtopic": "AI & IAM",
+    "front": "How should AI agents and LLM API integrations be governed under IAM?",
+    "back": "Treat as non-human identities: apply Principle of Least Privilege, scoped short-lived tokens, separate service accounts, and audit logging (ไทย: คุม AI agent เหมือน non-human identity ด้วย Least Privilege และโทเค็นอายุสั้น)"
+  },
+  {
+    "id": "FC-D4-049",
+    "domain": 4,
+    "subtopic": "AI Network & Cloud",
+    "front": "Why must AI training pipelines and model repositories be network-segmented?",
+    "back": "Protects proprietary weights and sensitive training datasets from lateral movement, theft, and data poisoning (ไทย: แยกโซนเครือข่ายกันขโมยโมเดลและกันวางยาข้อมูลฝึก)"
+  },
+  {
+    "id": "FC-D4-050",
+    "domain": 4,
+    "subtopic": "AI Cloud Security",
+    "front": "Under Cloud Shared Responsibility, who is liable if staff paste customer PII into a public LLM?",
+    "back": "The customer organization — data classification, handling, and preventing unauthorized uploads remain the customer's responsibility (ไทย: องค์กรลูกค้ายังรับผิดชอบข้อมูล PII ที่พนักงานป้อนเข้า AI สาธารณะ)"
+  },
+  {
+    "id": "FC-D5-036",
+    "domain": 5,
+    "subtopic": "AI in SOC",
+    "front": "How does AI improve SOC/SIEM alert triage, and what risk remains?",
+    "back": "Correlates alerts faster and summarizes incidents to cut MTTD/MTTR, but false negatives/hallucinations require human analyst verification (ไทย: ช่วยคัดแยกและสรุปเหตุเร็วขึ้น แต่ต้องมีนักวิเคราะห์ตรวจสอบ)"
+  },
+  {
+    "id": "FC-D5-037",
+    "domain": 5,
+    "subtopic": "AI Data Handling",
+    "front": "What technical control best prevents employees from pasting PII or source code into public LLMs?",
+    "back": "Endpoint/Network DLP combined with web proxy/CASB policies and an approved private enterprise AI instance (ไทย: ใช้ DLP + Proxy/CASB ร่วมกับ AI ภายในองค์กรที่ได้รับอนุมัติ)"
+  },
+  {
+    "id": "FC-D5-038",
+    "domain": 5,
+    "subtopic": "Cryptography",
+    "front": "What are NIST's three Post-Quantum Cryptography (PQC) standards (FIPS 203, 204, 205)?",
+    "back": "FIPS 203 = ML-KEM (key encapsulation/exchange); FIPS 204 = ML-DSA (lattice digital signatures); FIPS 205 = SLH-DSA (stateless hash-based signatures) (ไทย: มาตรฐาน PQC ของ NIST ต้านคอมพิวเตอร์ควอนตัม)"
+  },
+  {
+    "id": "FC-D5-039",
+    "domain": 5,
+    "subtopic": "Change Management",
+    "front": "What roles do RFC, CAB, and a Rollback Plan play in Change Management?",
+    "back": "RFC submits the formal change request; CAB reviews risk and approves; Rollback Plan restores the prior state if the change fails (ไทย: RFC ยื่นคำขอ → CAB ประเมินและอนุมัติ → Rollback ย้อนกลับหากพลาด)"
+  },
+  {
+    "id": "FC-D5-040",
+    "domain": 5,
+    "subtopic": "Data Sanitization",
+    "front": "In NIST SP 800-88, when do you choose Clear vs Purge vs Destroy?",
+    "back": "Clear = overwrite for internal reuse; Purge = render recovery infeasible even in a lab (media reusable); Destroy = physically wreck media (cannot reuse) (ไทย: Clear ใช้ซ้ำภายใน · Purge กันกู้ระดับแล็บ · Destroy ทำลายสื่อถาวร)"
+  },
+  {
+    "id": "FC-D5-041",
+    "domain": 5,
+    "subtopic": "Data Sanitization",
+    "front": "Crypto-shredding vs Degaussing — which works on SSDs and cloud storage?",
+    "back": "Crypto-shredding (destroying the encryption key) works on SSDs and cloud; Degaussing uses strong magnets and ONLY works on magnetic media (HDD/tape) (ไทย: Crypto-shredding ใช้ได้กับ SSD/Cloud · Degaussing ใช้ได้เฉพาะสื่อแม่เหล็ก)"
+  },
+  {
+    "id": "FC-D5-042",
+    "domain": 5,
+    "subtopic": "Security Testing",
+    "front": "At which SDLC phase do you run SAST vs DAST, and how do their views differ?",
+    "back": "SAST = white-box code analysis early in coding/CI; DAST = black-box testing against a running app in QA/staging (ไทย: SAST ตรวจโค้ดแบบ white-box ช่วงพัฒนา · DAST ทดสอบแอปที่รันแบบ black-box)"
+  },
+  {
+    "id": "FC-D5-043",
+    "domain": 5,
+    "subtopic": "Security Testing",
+    "front": "How does a Purple Team exercise add value over running Red and Blue Teams separately?",
+    "back": "Red (attack) and Blue (defend) collaborate openly in real time to immediately close detection gaps and tune SIEM/EDR rules (ไทย: Red และ Blue ร่วมมือกันแบบเปิดเผยเพื่ออุดช่องว่างการตรวจจับทันที)"
+  },
+  {
+    "id": "FC-D5-044",
+    "domain": 5,
+    "subtopic": "Threat Intelligence",
+    "front": "What is the difference between STIX and TAXII in Cyber Threat Intelligence (CTI)?",
+    "back": "STIX is the structured language/format (JSON) describing threats/IOCs; TAXII is the transport protocol that exchanges STIX intelligence automatically (ไทย: STIX คือรูปแบบภาษาข้อมูลภัยคุกคาม · TAXII คือโปรโตคอลส่งต่ออัตโนมัติ)"
+  },
+  {
+    "id": "FC-D5-045",
+    "domain": 5,
+    "subtopic": "Digital Forensics",
+    "front": "How do responders preserve forensic integrity and Chain of Custody when collecting evidence?",
+    "back": "Use write-blockers, hash images immediately (SHA-256), seal/log every transfer (who, what, when, where, why) so evidence stays admissible in court (ไทย: ใช้ write-blocker, คำนวณ hash ทันที และบันทึกการส่งมอบทุกขั้นตอน)"
+  },
+  {
+    "id": "FC-D5-046",
+    "domain": 5,
+    "subtopic": "Incident Response",
+    "front": "A workstation shows active ransomware beaconing. Why must Containment happen BEFORE Eradication?",
+    "back": "Isolating the host first stops lateral spread and preserves volatile forensic evidence before wiping/rebuilding removes root-cause clues (ไทย: แยกกักกันก่อนเพื่อหยุดการลุกลามและรักษาหลักฐานก่อนลบระบบ)"
+  },
+  {
+    "id": "FC-D5-047",
+    "domain": 5,
+    "subtopic": "Data Governance",
+    "front": "Data Owner vs Data Custodian — who decides classification and who implements technical controls?",
+    "back": "Data Owner (usually senior business leader) decides classification and access rules; Data Custodian (IT/ops) implements backups, encryption, and permissions (ไทย: Owner กำหนดระดับชั้น/สิทธิ์ · Custodian ดูแลระบบและสำรองข้อมูล)"
   }
 ]

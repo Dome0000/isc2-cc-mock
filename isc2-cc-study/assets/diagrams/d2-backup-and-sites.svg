@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 510" role="img" aria-labelledby="d2-b-title d2-b-desc" font-family="var(--font-sans)">
+  <title id="d2-b-title">เปรียบเทียบการสำรองข้อมูล 3 แบบ (Full, Incremental, Differential) และสเปกตรัมไซต์สำรอง Hot, Warm, Cold</title>
+  <desc id="d2-b-desc">ครึ่งบนแสดงตารางการสำรองข้อมูลวันอาทิตย์ถึงพฤหัสบดีและจำนวนชุดที่ต้องใช้กู้คืนหากระบบล่มคืนวันพฤหัสบดี ครึ่งล่างแสดงเปรียบเทียบ Cold Site, Warm Site และ Hot Site ตามต้นทุนและความเร็ว RTO พร้อมโมเดล Cloud DR</desc>
+
+  <defs>
+    <marker id="d2-b-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diag-accent-2)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="502" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <!-- Section 1: Mon-Thu Backup Restore Trace -->
+  <text x="440" y="32" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--diag-text)">1) เส้นทางกู้คืน Backup: สมมติระบบล่มคืนวันพฤหัสบดี (กรอบหนา = ชุดที่ต้องใช้กู้คืน)</text>
+
+  <rect x="20" y="44" width="840" height="224" rx="12" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <text x="92" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-muted)">ประเภท Backup</text>
+  <text x="218" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-muted)">อาทิตย์</text>
+  <text x="314" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-muted)">จันทร์</text>
+  <text x="410" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-muted)">อังคาร</text>
+  <text x="506" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-muted)">พุธ</text>
+  <text x="602" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">พฤหัสฯ ⚡ล่ม</text>
+  <text x="756" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-muted)">กู้คืน / พื้นที่</text>
+
+  <line x1="32" y1="78" x2="848" y2="78" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+
+  <!-- Row 1: Full Backup -->
+  <text x="92" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-1)">Full</text>
+  <text x="92" y="128" text-anchor="middle" font-size="10" fill="var(--diag-muted)">สำรองทั้งหมดทุกวัน</text>
+
+  <rect x="178" y="90" width="80" height="42" rx="7" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="218" y="115" text-anchor="middle" font-size="11" fill="var(--diag-muted)">FULL</text>
+
+  <rect x="274" y="90" width="80" height="42" rx="7" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="314" y="115" text-anchor="middle" font-size="11" fill="var(--diag-muted)">FULL</text>
+
+  <rect x="370" y="90" width="80" height="42" rx="7" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="410" y="115" text-anchor="middle" font-size="11" fill="var(--diag-muted)">FULL</text>
+
+  <rect x="466" y="90" width="80" height="42" rx="7" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="506" y="115" text-anchor="middle" font-size="11" fill="var(--diag-muted)">FULL</text>
+
+  <rect x="562" y="90" width="80" height="42" rx="7" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2.4"/>
+  <text x="602" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-1)">✓ FULL</text>
+
+  <text x="756" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-1)">ใช้ 1 ชุด (กู้เร็วสุด)</text>
+  <text x="756" y="124" text-anchor="middle" font-size="10" fill="var(--diag-muted)">สำรองช้า · กินพื้นที่มากสุด</text>
+
+  <line x1="32" y1="142" x2="848" y2="142" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+
+  <!-- Row 2: Incremental Backup -->
+  <text x="92" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-2)">Incremental</text>
+  <text x="92" y="190" text-anchor="middle" font-size="10" fill="var(--diag-muted)">เฉพาะที่เปลี่ยนจากเมื่อวาน</text>
+
+  <rect x="178" y="152" width="80" height="42" rx="7" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2.4"/>
+  <text x="218" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-2)">✓ FULL</text>
+
+  <rect x="274" y="152" width="80" height="42" rx="7" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2.4"/>
+  <text x="314" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-2)">✓ Δ จ.</text>
+
+  <rect x="370" y="152" width="80" height="42" rx="7" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2.4"/>
+  <text x="410" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-2)">✓ Δ อ.</text>
+
+  <rect x="466" y="152" width="80" height="42" rx="7" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2.4"/>
+  <text x="506" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-2)">✓ Δ พ.</text>
+
+  <rect x="562" y="152" width="80" height="42" rx="7" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2.4"/>
+  <text x="602" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-2)">✓ Δ พฤ.</text>
+
+  <!-- Sequence arrows between Incremental blocks -->
+  <line x1="258" y1="173" x2="272" y2="173" stroke="var(--diag-accent-2)" stroke-width="1.8" marker-end="url(#d2-b-arr)"/>
+  <line x1="354" y1="173" x2="368" y2="173" stroke="var(--diag-accent-2)" stroke-width="1.8" marker-end="url(#d2-b-arr)"/>
+  <line x1="450" y1="173" x2="464" y2="173" stroke="var(--diag-accent-2)" stroke-width="1.8" marker-end="url(#d2-b-arr)"/>
+  <line x1="546" y1="173" x2="560" y2="173" stroke="var(--diag-accent-2)" stroke-width="1.8" marker-end="url(#d2-b-arr)"/>
+
+  <text x="756" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-4)">ใช้ครบ 5 ชุด (กู้ช้าสุด)</text>
+  <text x="756" y="186" text-anchor="middle" font-size="10" fill="var(--diag-muted)">สำรองเร็วสุด · พื้นที่น้อยสุด</text>
+
+  <line x1="32" y1="204" x2="848" y2="204" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+
+  <!-- Row 3: Differential Backup -->
+  <text x="92" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--diag-accent-3)">Differential</text>
+  <text x="92" y="252" text-anchor="middle" font-size="10" fill="var(--diag-muted)">สะสมตั้งแต่ Full ล่าสุด</text>
+
+  <rect x="178" y="214" width="80" height="42" rx="7" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="2.4"/>
+  <text x="218" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-3)">✓ FULL</text>
+
+  <rect x="274" y="214" width="80" height="42" rx="7" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="314" y="239" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">Δ จ.</text>
+
+  <rect x="370" y="214" width="80" height="42" rx="7" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="410" y="239" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">Δ จ–อ.</text>
+
+  <rect x="466" y="214" width="80" height="42" rx="7" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="506" y="239" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">Δ จ–พ.</text>
+
+  <rect x="562" y="214" width="80" height="42" rx="7" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="2.4"/>
+  <text x="602" y="239" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-accent-3)">✓ Δ จ–พฤ.</text>
+
+  <text x="756" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--diag-accent-3)">ใช้แค่ 2 ชุด (Full + ล่าสุด)</text>
+  <text x="756" y="248" text-anchor="middle" font-size="10" fill="var(--diag-muted)">สมดุลเวลาสำรองและกู้คืน</text>
+
+  <!-- Section 2: Hot / Warm / Cold Site Spectrum -->
+  <text x="440" y="296" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--diag-text)">2) สเปกตรัมไซต์สำรอง &amp; Cloud DR: ต้นทุน ↑ แลกกับความเร็วกู้คืน (RTO ↓)</text>
+
+  <!-- Spectrum Axis Header -->
+  <rect x="20" y="308" width="840" height="24" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="36" y="324" font-size="10.5" font-weight="700" fill="var(--diag-accent-2)">◀ ต้นทุนต่ำ · กู้ช้า (RTO สูง)</text>
+  <text x="440" y="324" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-muted)">เลือกให้เหมาะกับ RTO/RPO จาก BIA</text>
+  <text x="844" y="324" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--diag-accent-4)">ต้นทุนสูงมาก · พร้อมทันที (RTO ≈ 0) ▶</text>
+
+  <!-- Card 1: Cold Site -->
+  <rect x="20" y="342" width="268" height="148" rx="12" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.6"/>
+  <text x="154" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-2)">Cold Site (ไซต์เย็น)</text>
+  <text x="154" y="384" text-anchor="middle" font-size="11" fill="var(--diag-text)">พื้นที่ว่าง + ไฟ + แอร์ + เน็ต (ไม่มีเครื่อง)</text>
+  <line x1="36" y1="395" x2="272" y2="395" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="36" y="414" font-size="11" fill="var(--diag-text)">• RTO: วัน – สัปดาห์</text>
+  <text x="36" y="432" font-size="11" fill="var(--diag-text)">• ต้นทุน: ต่ำที่สุด</text>
+  <text x="36" y="450" font-size="11" fill="var(--diag-text)">• Cloud เทียบเท่า: Backup &amp; Restore</text>
+  <text x="36" y="472" font-size="10" fill="var(--diag-muted)">เหมาะกับระบบไม่วิกฤต / fallback สุดท้าย</text>
+
+  <!-- Card 2: Warm Site -->
+  <rect x="306" y="342" width="268" height="148" rx="12" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.6"/>
+  <text x="440" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-3)">Warm Site (ไซต์อุ่น)</text>
+  <text x="440" y="384" text-anchor="middle" font-size="11" fill="var(--diag-text)">มีอุปกรณ์บางส่วน ต้องโหลดข้อมูลล่าสุดเพิ่ม</text>
+  <line x1="322" y1="395" x2="558" y2="395" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="322" y="414" font-size="11" fill="var(--diag-text)">• RTO: ชั่วโมง – วัน</text>
+  <text x="322" y="432" font-size="11" fill="var(--diag-text)">• ต้นทุน: ปานกลาง (สมดุล)</text>
+  <text x="322" y="450" font-size="11" fill="var(--diag-text)">• Cloud: Pilot Light / Warm Standby</text>
+  <text x="322" y="472" font-size="10" fill="var(--diag-muted)">เหมาะกับระบบธุรกิจทั่วไปที่รอได้บ้าง</text>
+
+  <!-- Card 3: Hot Site -->
+  <rect x="592" y="342" width="268" height="148" rx="12" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.6"/>
+  <text x="726" y="366" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-4)">Hot Site (ไซต์ร้อน)</text>
+  <text x="726" y="384" text-anchor="middle" font-size="11" fill="var(--diag-text)">ฮาร์ดแวร์ครบ + ซิงก์ข้อมูลเกือบเรียลไทม์</text>
+  <line x1="608" y1="395" x2="844" y2="395" stroke="var(--diag-muted-stroke)" stroke-width="1"/>
+  <text x="608" y="414" font-size="11" fill="var(--diag-text)">• RTO: นาที – ชั่วโมง (RPO ≈ 0)</text>
+  <text x="608" y="432" font-size="11" fill="var(--diag-text)">• ต้นทุน: สูงมาก</text>
+  <text x="608" y="450" font-size="11" fill="var(--diag-text)">• Cloud: Multi-Site Active-Active</text>
+  <text x="608" y="472" font-size="10" fill="var(--diag-muted)">เหมาะกับระบบวิกฤต (ธนาคาร / ATM)</text>
+</svg>

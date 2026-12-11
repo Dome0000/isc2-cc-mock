@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { DOMAINS_META } from '../constants/domains';
 import { useAppState } from '../context/AppStateContext';
-import { domainsData, TOTAL_DOMAIN_SECTIONS } from '../lib/data';
+import { domainsMeta, TOTAL_DOMAIN_SECTIONS } from '../lib/data';
 import { SearchModal } from './SearchModal';
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -34,7 +34,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     setMobileMenuOpen(false);
   }, [location.pathname, location.hash]);
 
-  const completedCount = domainsData.reduce(
+  const completedCount = domainsMeta.reduce(
     (sum, d) => sum + d.sections.filter((s) => Boolean(readSections[s.id])).length,
     0,
   );
@@ -113,7 +113,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         )}
         {DOMAINS_META.map((dm) => {
-          const domainObj = domainsData.find((d) => d.id === dm.id);
+          const domainObj = domainsMeta.find((d) => d.id === dm.id);
           const total = domainObj?.sections.length ?? 0;
           const done =
             domainObj?.sections.filter((s) => Boolean(readSections[s.id])).length ?? 0;
@@ -152,11 +152,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
         <NavLink to="/flashcards" className={navLinkClass} title="Flashcards">
           <Layers className="h-4 w-4 shrink-0" />
-          {(!sidebarCollapsed || isMobile) && <span>Flashcards (208)</span>}
+          {(!sidebarCollapsed || isMobile) && <span>Flashcards</span>}
         </NavLink>
         <NavLink to="/glossary" className={navLinkClass} title="Glossary A-Z">
           <BookText className="h-4 w-4 shrink-0" />
-          {(!sidebarCollapsed || isMobile) && <span>Glossary A–Z (156)</span>}
+          {(!sidebarCollapsed || isMobile) && <span>Glossary A–Z</span>}
         </NavLink>
         <NavLink to="/cheatsheet" className={navLinkClass} title="Cheat Sheet">
           <FileText className="h-4 w-4 shrink-0" />

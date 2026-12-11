@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 445" width="760" height="445" role="img" aria-labelledby="d5-cr-title d5-cr-desc" style="font-family:var(--font-sans)">
+  <title id="d5-cr-title">แผนภาพ 4 รูปแบบการใช้กุญแจเข้ารหัส: Symmetric, Asymmetric, Digital Signature และ Hybrid TLS</title>
+  <desc id="d5-cr-desc">แผนภาพ 4 ช่องเปรียบเทียบการไหลของกุญแจ: ช่อง 1 Symmetric ใช้กุญแจลับร่วมดอกเดียว ช่อง 2 Asymmetric Confidentiality เข้ารหัสด้วย Public Key ของผู้รับและถอดด้วย Private Key ของผู้รับ ช่อง 3 Digital Signature ลงนามด้วย Private Key ของผู้ส่งและตรวจด้วย Public Key ของผู้ส่ง ช่อง 4 Hybrid TLS ใช้ Asymmetric แลก Session Key แล้วส่งข้อมูลจริงด้วย Symmetric</desc>
+  <defs>
+    <marker id="d5-cr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-muted)"/>
+    </marker>
+    <marker id="d5-cr-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-accent-2)"/>
+    </marker>
+    <marker id="d5-cr-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-accent-5)"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="437" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+  <text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-text)">4-Panel Cryptography Key-Flow — เลือกใช้กุญแจใครให้ไม่พลาดข้อสอบ</text>
+  <text x="380" y="48" text-anchor="middle" font-size="11" fill="var(--diag-muted)">กฎทอง: “ส่งความลับ → ใช้ Public Key ผู้รับ · เซ็นลายเซ็น → ใช้ Private Key ตัวเอง”</text>
+
+  <!-- PANEL 1: Symmetric -->
+  <rect x="20" y="62" width="352" height="172" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-1)" stroke-width="1.6"/>
+  <rect x="20" y="62" width="352" height="30" rx="12" fill="var(--diag-fill-1)"/>
+  <text x="196" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-1)">1. Symmetric Encryption (AES) — ความลับ + เร็ว</text>
+
+  <g text-anchor="middle">
+    <rect x="34" y="108" width="76" height="40" rx="8" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)"/>
+    <text x="72" y="125" font-size="10.5" font-weight="700" fill="var(--diag-text)">Alice</text>
+    <text x="72" y="140" font-size="9.5" fill="var(--diag-muted)">Plaintext</text>
+
+    <rect x="138" y="108" width="116" height="40" rx="8" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)"/>
+    <text x="196" y="125" font-size="10" font-weight="700" fill="var(--diag-accent-1)">Shared Secret Key</text>
+    <text x="196" y="140" font-size="9.5" fill="var(--diag-text)">ดอกเดียวกันทั้ง 2 ฝั่ง</text>
+
+    <rect x="282" y="108" width="76" height="40" rx="8" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)"/>
+    <text x="320" y="125" font-size="10.5" font-weight="700" fill="var(--diag-text)">Bob</text>
+    <text x="320" y="140" font-size="9.5" fill="var(--diag-muted)">Plaintext</text>
+  </g>
+  <g fill="none" stroke="var(--diag-muted)" stroke-width="1.6" marker-end="url(#d5-cr-arr)">
+    <path d="M110 128H135"/>
+    <path d="M254 128H279"/>
+  </g>
+  <text x="196" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">✓ เร็วมาก (Bulk Data) · ✗ ปัญหาการกระจายคีย์</text>
+  <text x="196" y="190" text-anchor="middle" font-size="10" fill="var(--diag-muted)">สูตรจำนวนคีย์สำหรับ n คน = n(n − 1) / 2 (10 คน = 45 คีย์)</text>
+  <text x="196" y="210" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--diag-accent-1)">ให้คุณสมบัติ: Confidentiality (ไม่ให้ Non-repudiation)</text>
+
+  <!-- PANEL 2: Asymmetric Confidentiality -->
+  <rect x="388" y="62" width="352" height="172" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-2)" stroke-width="1.6"/>
+  <rect x="388" y="62" width="352" height="30" rx="12" fill="var(--diag-fill-2)"/>
+  <text x="564" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-2)">2. Asymmetric Confidentiality — รักษาความลับ</text>
+
+  <g text-anchor="middle">
+    <rect x="402" y="108" width="102" height="44" rx="8" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)"/>
+    <text x="453" y="126" font-size="10" font-weight="700" fill="var(--diag-text)">Alice เข้ารหัสด้วย</text>
+    <text x="453" y="142" font-size="10" font-weight="700" fill="var(--diag-accent-2)">Bob's PUBLIC Key</text>
+
+    <rect x="526" y="114" width="76" height="32" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)"/>
+    <text x="564" y="134" font-size="9.5" font-weight="600" fill="var(--diag-muted)">Ciphertext</text>
+
+    <rect x="624" y="108" width="102" height="44" rx="8" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)"/>
+    <text x="675" y="126" font-size="10" font-weight="700" fill="var(--diag-text)">Bob ถอดรหัสด้วย</text>
+    <text x="675" y="142" font-size="10" font-weight="700" fill="var(--diag-accent-4)">Bob's PRIVATE Key</text>
+  </g>
+  <g fill="none" stroke="var(--diag-accent-2)" stroke-width="1.6" marker-end="url(#d5-cr-arr-b)">
+    <path d="M504 130H523"/>
+    <path d="M602 130H621"/>
+  </g>
+  <text x="564" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">✓ แก้ปัญหาแจกคีย์ · n คนใช้เพียง 2n คีย์ (n คู่)</text>
+  <text x="564" y="192" text-anchor="middle" font-size="10" fill="var(--diag-muted)">อัลกอริทึม: RSA, ECC (ช้า ไม่เหมาะเข้ารหัสไฟล์ใหญ่)</text>
+  <text x="564" y="210" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--diag-accent-2)">ให้คุณสมบัติ: Confidentiality (เฉพาะ Bob ที่เปิดอ่านได้)</text>
+
+  <!-- PANEL 3: Digital Signature -->
+  <rect x="20" y="250" width="352" height="175" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-5)" stroke-width="1.6"/>
+  <rect x="20" y="250" width="352" height="30" rx="12" fill="var(--diag-fill-5)"/>
+  <text x="196" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-5)">3. Digital Signature — พิสูจน์ตัวตน &amp; ห้ามปฏิเสธ</text>
+
+  <g text-anchor="middle">
+    <rect x="34" y="294" width="104" height="46" rx="8" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)"/>
+    <text x="86" y="311" font-size="9.8" font-weight="700" fill="var(--diag-text)">Hash + ลงนามด้วย</text>
+    <text x="86" y="328" font-size="10" font-weight="700" fill="var(--diag-accent-4)">Alice's PRIVATE Key</text>
+
+    <rect x="158" y="300" width="76" height="34" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-stroke)"/>
+    <text x="196" y="315" font-size="9.2" font-weight="600" fill="var(--diag-text)">Msg + Sig</text>
+    <text x="196" y="328" font-size="8.8" fill="var(--diag-muted)">(อ่านได้!)</text>
+
+    <rect x="254" y="294" width="104" height="46" rx="8" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)"/>
+    <text x="306" y="311" font-size="9.8" font-weight="700" fill="var(--diag-text)">Bob ตรวจเทียบด้วย</text>
+    <text x="306" y="328" font-size="10" font-weight="700" fill="var(--diag-accent-5)">Alice's PUBLIC Key</text>
+  </g>
+  <g fill="none" stroke="var(--diag-accent-5)" stroke-width="1.6" marker-end="url(#d5-cr-arr-p)">
+    <path d="M138 317H155"/>
+    <path d="M234 317H251"/>
+  </g>
+  <text x="196" y="362" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-1)">✓ Integrity + Authentication + Non-repudiation</text>
+  <text x="196" y="381" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--diag-accent-4)">⚠ TRAP: ไม่ให้ Confidentiality! (เนื้อหายังไม่ถูกเข้ารหัส)</text>
+  <text x="196" y="400" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">หากต้องการความลับด้วย ต้อง Sign + Encrypt แยกกัน</text>
+
+  <!-- PANEL 4: Hybrid TLS Handshake -->
+  <rect x="388" y="250" width="352" height="175" rx="12" fill="var(--diag-node)" stroke="var(--diag-accent-3)" stroke-width="1.6"/>
+  <rect x="388" y="250" width="352" height="30" rx="12" fill="var(--diag-fill-3)"/>
+  <text x="564" y="270" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-3)">4. Hybrid Encryption (TLS / HTTPS) — ผสานข้อดีทั้ง 2 แบบ</text>
+
+  <g text-anchor="middle">
+    <rect x="404" y="294" width="96" height="46" rx="8" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)"/>
+    <text x="452" y="311" font-size="10" font-weight="700" fill="var(--diag-accent-2)">Step 1: PKI Cert</text>
+    <text x="452" y="328" font-size="9.5" fill="var(--diag-text)">ตรวจ Chain of Trust</text>
+
+    <rect x="518" y="294" width="96" height="46" rx="8" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)"/>
+    <text x="566" y="311" font-size="10" font-weight="700" fill="var(--diag-accent-3)">Step 2: Asymmetric</text>
+    <text x="566" y="328" font-size="9.5" fill="var(--diag-text)">แลก Session Key</text>
+
+    <rect x="632" y="294" width="96" height="46" rx="8" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)"/>
+    <text x="680" y="311" font-size="10" font-weight="700" fill="var(--diag-accent-1)">Step 3: Symmetric</text>
+    <text x="680" y="328" font-size="9.5" fill="var(--diag-text)">คุยด้วย AES ทั้งเซสชัน</text>
+  </g>
+  <g fill="none" stroke="var(--diag-muted)" stroke-width="1.6" marker-end="url(#d5-cr-arr)">
+    <path d="M500 317H515"/>
+    <path d="M614 317H629"/>
+  </g>
+  <text x="564" y="362" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">ได้ทั้งความปลอดภัยตอนแลกคีย์ + ความเร็วตอนส่งข้อมูล</text>
+  <text x="564" y="381" text-anchor="middle" font-size="10" fill="var(--diag-muted)">NIST PQC (2024): FIPS 203 ML-KEM · FIPS 204 ML-DSA · FIPS 205 SLH-DSA</text>
+  <text x="564" y="400" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--diag-accent-3)">ป้องกันภัยควอนตัม Shor's Algorithm &amp; “Harvest Now, Decrypt Later”</text>
+</svg>

@@ -11,7 +11,7 @@ import { useSearchParams } from 'react-router-dom';
 import { DomainBadge } from '../components/DomainBadge';
 import { DOMAINS_META } from '../constants/domains';
 import { useAppState } from '../context/AppStateContext';
-import { flashcardsData } from '../lib/data';
+import { loadFlashcards, type FlashcardItem } from '../lib/data';
 import { cryptoShuffle } from '../utils/exam';
 
 export function FlashcardsPage() {
@@ -21,11 +21,22 @@ export function FlashcardsPage() {
   const initialDomain = Number(searchParams.get('domain')) || 0;
   const targetCardId = searchParams.get('id') || '';
 
+  const [flashcards, setFlashcards] = useState<FlashcardItem[] | null>(null);
   const [domainFilter, setDomainFilter] = useState<number>(initialDomain);
   const [reviewUnsureOnly, setReviewUnsureOnly] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadFlashcards().then((cards) => {
+      if (!cancelled) setFlashcards(cards);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const paramDomain = searchParams.get('domain');
@@ -35,13 +46,14 @@ export function FlashcardsPage() {
   }, [searchParams]);
 
   const deck = useMemo(() => {
-    const filtered = flashcardsData.filter((fc) => {
+    if (!flashcards) return [];
+    const filtered = flashcards.filter((fc) => {
       if (domainFilter > 0 && fc.domain !== domainFilter) return false;
       if (reviewUnsureOnly && flashcardStatus[fc.id] !== 'unsure') return false;
       return true;
     });
     return shuffleSeed > 0 ? cryptoShuffle(filtered) : filtered;
-  }, [domainFilter, reviewUnsureOnly, shuffleSeed, flashcardStatus]);
+  }, [flashcards, domainFilter, reviewUnsureOnly, shuffleSeed, flashcardStatus]);
 
   useEffect(() => {
     setFlipped(false);
@@ -57,8 +69,8 @@ export function FlashcardsPage() {
 
   const currentCard = deck[currentIdx] ?? null;
 
-  const knownCount = flashcardsData.filter((c) => flashcardStatus[c.id] === 'known').length;
-  const unsureCount = flashcardsData.filter((c) => flashcardStatus[c.id] === 'unsure').length;
+  const knownCount = (flashcards ?? []).filter((c) => flashcardStatus[c.id] === 'known').length;
+  const unsureCount = (flashcards ?? []).filter((c) => flashcardStatus[c.id] === 'unsure').length;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -94,6 +106,15 @@ export function FlashcardsPage() {
     }
   };
 
+  if (!flashcards) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4" role="status" aria-label="กำลังโหลด Flashcards">
+        <div className="h-28 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+        <div className="h-72 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Header & Controls */}
@@ -101,7 +122,7 @@ export function FlashcardsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-extrabold text-[var(--text)]">
-              Flashcards ({flashcardsData.length} ใบ)
+              Flashcards ({flashcards.length} ใบ)
             </h1>
             <p className="mt-1 text-sm text-[var(--muted)]">
               คลิกการ์ดหรือกด Space เพื่อพลิกดูคำตอบ · กด ← / → เพื่อเปลี่ยนใบ
@@ -127,7 +148,7 @@ export function FlashcardsPage() {
             }}
             className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--text)]"
           >
-            <option value={0}>ทุกโดเมน ({flashcardsData.length} ใบ)</option>
+            <option value={0}>ทุกโดเมน ({flashcards.length} ใบ)</option>
             {DOMAINS_META.map((d) => (
               <option key={d.id} value={d.id}>
                 D{d.id}: {d.shortName}

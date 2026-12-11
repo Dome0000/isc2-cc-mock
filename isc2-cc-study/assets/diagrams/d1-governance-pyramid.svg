@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-labelledby="d1-gov-title d1-gov-desc" font-family="var(--font-sans)">
+  <title id="d1-gov-title">พีระมิดลำดับชั้นเอกสาร Governance 5 ระดับ (Policy ถึง Guideline)</title>
+  <desc id="d1-gov-desc">แผนภาพลำดับชั้นเอกสารภายในองค์กร 5 ชั้นจากบนลงล่าง ได้แก่ Policy, Standard, Baseline, Procedure ซึ่งเป็นเอกสารบังคับใช้ และ Guideline ซึ่งเป็นคำแนะนำที่ไม่บังคับ พร้อมแถบกรอบภายนอกด้านล่าง</desc>
+
+  <!-- Canvas background -->
+  <rect x="2" y="2" width="876" height="406" rx="16" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+
+  <text x="28" y="32" font-size="14.5" font-weight="700" fill="var(--diag-text)">ลำดับชั้นเอกสารความมั่นคงปลอดภัยภายในองค์กร (Governance Document Hierarchy)</text>
+
+  <!-- Pyramid Tiers (centered at x=310) -->
+  <!-- Tier 1: Policy -->
+  <rect x="170" y="50" width="280" height="50" rx="10" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="2"/>
+  <text x="310" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-5)">1. Policy (นโยบาย) — WHY</text>
+  <text x="310" y="90" text-anchor="middle" font-size="11.5" fill="var(--diag-text)">หลักการระดับสูง อนุมัติโดยผู้บริหาร (เช่น AUP)</text>
+
+  <!-- Tier 2: Standard -->
+  <rect x="130" y="108" width="360" height="50" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="2"/>
+  <text x="310" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-2)">2. Standard (มาตรฐาน) — WHAT</text>
+  <text x="310" y="148" text-anchor="middle" font-size="11.5" fill="var(--diag-text)">ข้อกำหนดเฉพาะที่วัดได้ (เช่น AES-256, รหัสผ่าน ≥ 12 ตัว)</text>
+
+  <!-- Tier 3: Baseline -->
+  <rect x="92" y="166" width="436" height="50" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2"/>
+  <text x="310" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-1)">3. Baseline (ค่าตั้งต้นปลอดภัย) — MINIMUM</text>
+  <text x="310" y="206" text-anchor="middle" font-size="11.5" fill="var(--diag-text)">ระดับการตั้งค่าความปลอดภัยขั้นต่ำของระบบ (เช่น CIS Benchmarks)</text>
+
+  <!-- Tier 4: Procedure -->
+  <rect x="54" y="224" width="512" height="50" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="2"/>
+  <text x="310" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-accent-3)">4. Procedure (ขั้นตอนปฏิบัติ) — HOW</text>
+  <text x="310" y="264" text-anchor="middle" font-size="11.5" fill="var(--diag-text)">คู่มือทำตามทีละขั้น (เช่น ขั้นตอน Onboard/Offboard, แผน IR)</text>
+
+  <!-- Tier 5: Guideline -->
+  <rect x="24" y="284" width="572" height="52" rx="10" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="310" y="306" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-text)">5. Guideline (แนวทางแนะนำ) — ADVICE</text>
+  <text x="310" y="325" text-anchor="middle" font-size="11.5" fill="var(--diag-muted)">ข้อเสนอแนะแนวปฏิบัติที่ดี ยืดหยุ่นตามบริบท (ไม่บังคับ)</text>
+
+  <!-- Right Side Bracket: Mandatory (Tiers 1-4) -->
+  <path d="M 604 56 L 618 56 L 618 270 L 604 270" fill="none" stroke="var(--diag-accent-4)" stroke-width="2.5"/>
+  <line x1="618" y1="163" x2="634" y2="163" stroke="var(--diag-accent-4)" stroke-width="2.5"/>
+
+  <rect x="636" y="100" width="220" height="126" rx="12" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="2"/>
+  <text x="746" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="var(--diag-accent-4)">MANDATORY (บังคับใช้)</text>
+  <text x="746" y="150" text-anchor="middle" font-size="12" fill="var(--diag-text)">Policy · Standard</text>
+  <text x="746" y="168" text-anchor="middle" font-size="12" fill="var(--diag-text)">Baseline · Procedure</text>
+  <text x="746" y="192" text-anchor="middle" font-size="11" fill="var(--diag-muted)">ต้องปฏิบัติตามทุกคนในขอบเขต</text>
+  <text x="746" y="209" text-anchor="middle" font-size="11" fill="var(--diag-muted)">ฝ่าฝืนมีโทษทางวินัย/การตรวจ</text>
+
+  <!-- Right Side Callout: Optional (Tier 5) -->
+  <line x1="604" y1="310" x2="634" y2="310" stroke="var(--diag-accent-1)" stroke-width="2.5"/>
+  <rect x="636" y="280" width="220" height="60" rx="12" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="2"/>
+  <text x="746" y="303" text-anchor="middle" font-size="13" font-weight="800" fill="var(--diag-accent-1)">OPTIONAL (แนะนำ)</text>
+  <text x="746" y="324" text-anchor="middle" font-size="11" fill="var(--diag-text)">จุดสอบ: เอกสารเดียวที่ไม่บังคับ!</text>
+
+  <!-- Bottom External Governance Context Strip -->
+  <rect x="24" y="352" width="832" height="40" rx="10" fill="var(--diag-node)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+  <text x="440" y="376" text-anchor="middle" font-size="12" fill="var(--diag-text)">
+    <tspan font-weight="700" fill="var(--diag-accent-2)">กรอบภายนอกที่ขับเคลื่อนเอกสารภายใน:</tspan>
+    <tspan> Laws/Regulations (PDPA, GDPR) → Industry (PCI DSS) → Frameworks (ISO 27001, NIST CSF 2.0)</tspan>
+  </text>
+</svg>

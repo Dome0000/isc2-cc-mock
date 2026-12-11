@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Domain 4 Networking and Cloud Security Concepts — เนื้อหาเตรียมสอบ ISC2 CC ภาษาไทย อ้างอิง Outline 2026-09-01 หัวข้อ 4.1–4.3 (OSI/TCP-IP, IPv4/IPv6, ports, firewalls, VPN, wireless, ICS/IoT, segmentation, Zero Trust, cloud)">
+<meta name="description" content="Domain 4 Networking and Cloud Security Concepts — เนื้อหาเตรียมสอบ ISC2 CC ภาษาไทย อ้างอิง Outline 2026-09-01 หัวข้อ 4.1–4.3 (OSI/TCP-IP, IPv4/IPv6, ports, firewalls, IDS/IPS, Proxy, NAC, VPN, wireless, ICS/IoT, network attacks, segmentation, Zero Trust, cloud)">
 <title>Domain 4 Networking and Cloud Security Concepts — ISC2 CC Study</title>
 <script>
 try {
@@ -46,11 +46,11 @@ try {
     <h2>Domain 4 · 21.3%</h2>
     <ul>
       <li><a href="#4-1a" aria-current="true">4.1a OSI &amp; TCP/IP + IPv4/IPv6</a></li>
-      <li><a href="#4-1b">4.1b Ports, Protocols &amp; Firewalls</a></li>
+      <li><a href="#4-1b">4.1b Ports, Firewalls &amp; Security Devices</a></li>
       <li><a href="#4-1c">4.1c VPN, Wireless, Embedded &amp; IoT</a></li>
+      <li><a href="#4-1d">4.1d Network Attacks &amp; Malware</a></li>
       <li><a href="#4-2">4.2 Network Security Architecture</a></li>
       <li><a href="#4-3">4.3 Cloud Security</a></li>
-      <li><a href="#4-1d">4.1d Network Attacks &amp; Malware</a></li>
     </ul>
     <div class="domain-progress" data-progress-domain="4">
       <div class="progress-label"><span>ความคืบหน้าโดเมนนี้</span><span class="progress-count">0/6</span></div>
@@ -69,59 +69,58 @@ try {
     </nav>
 
     <h1>Domain 4: Networking and Cloud Security Concepts <span class="badge domain-4">น้ำหนัก 21.3%</span></h1>
- <span class="lead" style="font-size:.85rem">💡 คำศัพท์ที่ขีดเส้นใต้ — hover หรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยาม</span>
-    <p class="lead">โดเมนที่มีน้ำหนักรองลงมา — ครอบคลุมสถาปัตยกรรมเครือข่าย โปรโตคอลและพอร์ต ไฟร์วอลล์ VPN ไร้สาย ระบบฝังตัว/IoT สถาปัตยกรรม Zero Trust และความปลอดภัยคลาวด์ อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
+    <span class="lead" style="font-size:.85rem">💡 คำศัพท์ที่ขีดเส้นใต้ — hover หรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยาม</span>
+    <p class="lead">โดเมนที่มีน้ำหนักอันดับ 2 — ครอบคลุม OSI/TCP-IP, IPv4/IPv6, พอร์ตและอุปกรณ์รักษาความปลอดภัยเครือข่าย, VPN, ไร้สาย, ICS/IoT, การโจมตีเครือข่าย, สถาปัตยกรรม Zero Trust และความปลอดภัยคลาวด์ อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
 
+    <!-- ===================== 4.1a ===================== -->
     <section class="content-block" id="4-1a" data-section-id="4.1a">
-      <h2>4.1 OSI &amp; TCP/IP Models + IPv4/IPv6</h2>
-      <p><strong>Outline:</strong> 4.1 Understand network security — <em>Concepts (OSI model, TCP/IP model, IPv4, IPv6, VPN)</em></p>
+      <h2>4.1a OSI &amp; TCP/IP Models + IPv4/IPv6</h2>
+      <p><strong>Outline:</strong> 4.1 Understand network security — <em>Concepts (OSI model, TCP/IP model, TCP/UDP, IPv4, IPv6, CIDR, VPN)</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
         <li>อธิบาย 7 ชั้นของ OSI model พร้อม PDU (Protocol Data Unit) และอุปกรณ์/โปรโตคอลหลักของแต่ละชั้น</li>
-        <li>แมป TCP/IP 4-layer model กับ OSI model และบอกได้ว่าโปรโตคอลอยู่ชั้นใด</li>
-        <li>เปรียบเทียบ IPv4 กับ IPv6 ในหัวข้อ address length, format, address space และ NAT</li>
-        <li>เข้าใจแนวคิด CIDR/subnetting เบื้องต้น (เช่น /24 = 256 addresses) และ IP สาธารณะ/ส่วนตัว</li>
-        <li>อธิบาย VPN ในฐานะแนวคิด (รายละเอียดเต็มอยู่ในหัวข้อ 4.1c)</li>
+        <li>แมป TCP/IP 4-layer model กับ OSI model และอธิบายลำดับ TCP 3-Way Handshake เทียบกับ UDP</li>
+        <li>เปรียบเทียบ IPv4 กับ IPv6 ในด้าน address length, format, address space, APIPA และ NAT</li>
+        <li>คำนวณ CIDR/subnetting เบื้องต้น (เช่น <code>/24</code> = 256 addresses) และแยก IP สาธารณะ/ส่วนตัว</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — OSI Model</div>
-        OSI (Open Systems Interconnection) model คือกรอบแนวคิด 7 ชั้นที่แบ่งหน้าที่การสื่อสารเครือข่ายออกเป็นชั้น ๆ ตั้งแต่ Physical ถึง Application — ช่วยให้วิศวกรออกแบบ แก้ปัญหา และสื่อสารกันได้เป็นระบบ โดยแต่ละชั้นทำงานกับ PDU ของตัวเองและให้บริการชั้นที่อยู่เหนือขึ้นไป</div>
-      <p style="text-align:center">
-        <svg viewBox="0 0 340 300" width="340" height="300" role="img" aria-label="แผนภาพ OSI 7 ชั้น">
-          <g font-size="12" text-anchor="middle">
-            <rect x="70" y="10"  width="200" height="36" rx="6" fill="var(--brand-soft)" stroke="var(--d1)"/><text x="170" y="33" font-weight="700" fill="var(--text)">7 · Application</text>
-            <rect x="70" y="48"  width="200" height="36" rx="6" fill="var(--surface-2)" stroke="var(--d1)"/><text x="170" y="71" fill="var(--text)">6 · Presentation</text>
-            <rect x="70" y="86"  width="200" height="36" rx="6" fill="var(--surface-2)" stroke="var(--d1)"/><text x="170" y="109" fill="var(--text)">5 · Session</text>
-            <rect x="70" y="124" width="200" height="36" rx="6" fill="var(--surface-2)" stroke="var(--d1)"/><text x="170" y="147" fill="var(--text)">4 · Transport</text>
-            <rect x="70" y="162" width="200" height="36" rx="6" fill="var(--surface-2)" stroke="var(--d1)"/><text x="170" y="185" fill="var(--text)">3 · Network</text>
-            <rect x="70" y="200" width="200" height="36" rx="6" fill="var(--surface-2)" stroke="var(--d1)"/><text x="170" y="223" fill="var(--text)">2 · Data Link</text>
-            <rect x="70" y="238" width="200" height="36" rx="6" fill="var(--surface-2)" stroke="var(--d1)"/><text x="170" y="261" fill="var(--text)">1 · Physical</text>
-            <text x="170" y="295" font-size="11" fill="var(--muted)">Encapsulation: Data → Segments → Packets → Frames → Bits</text>
-          </g>
-        </svg>
-      </p>
+      <div class="callout def"><div class="callout-title">Definition — OSI Model &amp; Encapsulation</div>
+        <button type="button" class="term" data-term="OSI Model">OSI Model</button> (Open Systems Interconnection) คือกรอบแนวคิด 7 ชั้นที่แบ่งหน้าที่การสื่อสารเครือข่ายตั้งแต่ Physical (L1) ถึง Application (L7) แต่ละชั้นทำงานกับ PDU ของตนเองและห่อหุ้มข้อมูล (encapsulation) ด้วย header/trailer เพื่อส่งต่อให้ชั้นถัดไป
+      </div>
 
+      <figure class="diagram-figure" data-diagram="d4-osi-tcp-handshake">
+        <img src="../assets/diagrams/d4-osi-tcp-handshake.svg" alt="แผนภาพเปรียบเทียบ OSI 7 ชั้นกับ TCP/IP 4 ชั้น พร้อม PDU การห่อหุ้มข้อมูล และลำดับ TCP 3-Way Handshake" loading="lazy" />
+        <figcaption><strong>แผนภาพ 4.1a:</strong> ความสัมพันธ์ระหว่าง OSI 7 Layers ↔ TCP/IP 4 Layers, Encapsulation และลำดับ TCP 3-Way Handshake (SYN → SYN-ACK → ACK)</figcaption>
+      </figure>
 
-      <p>เริ่มจากภาพใหญ่ก่อน: จินตนาการว่าคุณส่ง "จดหมายธุรกิจ" ข้ามประเทศ — คุณเขียนเนื้อหา (Application), ใส่ชื่อผู้รับและผู้ส่ง (Transport/IP), ฝากไปรษณีย์ (network infrastructure) และรถบรรทุกวิ่งบนถนน (Physical) แต่ละขั้นมีหน้าที่ชัดเจนและไม่ต้องรู้เรื่องของขั้นอื่นมากนัก — นั่นคือหัวใจของ layered model</p>
+      <div class="callout analogy"><div class="callout-title">Analogy — จดหมายธุรกิจ 7 ชั้น</div>
+        ลองนึกภาพการส่งจดหมายข้ามประเทศเพื่อจำขอบเขตของแต่ละชั้นให้แม่นยำ:
+        <ul>
+          <li><strong>L7 Application:</strong> เนื้อหาจดหมาย · <strong>L6 Presentation:</strong> แปลภาษา/ปิดผนึกซอง · <strong>L5 Session:</strong> ควบคุมรอบการติดต่อสื่อสาร</li>
+          <li><strong>L4 Transport (Port):</strong> เลขห้องและชื่อผู้รับเฉพาะในตึก · <strong>L3 Network (IP):</strong> บ้านเลขที่ตึกและชื่อเมืองปลายทาง</li>
+          <li><strong>L2 Data Link (MAC):</strong> ศูนย์ไปรษณีย์คัดแยกส่งต่อทีละสถานี · <strong>L1 Physical:</strong> รถบรรทุกและถนนที่ขนส่งจริง</li>
+        </ul>
+        ถ้า <strong>IP (L3)</strong> ผิด จดหมายไปผิดตึก แต่ถ้า <strong>Port (L4)</strong> ผิด จดหมายถึงตึกถูกแต่ส่งผิดแผนก — จึงห้ามสลับชั้น L3 กับ L4
+      </div>
 
       <div class="table-wrap">
       <table>
-        <thead><tr><th>OSI Layer</th><th>PDU</th><th>โปรโตคอล / อุปกรณ์หลัก</th></tr></thead>
+        <thead><tr><th>OSI Layer</th><th>PDU</th><th><button type="button" class="term" data-term="Protocol">Protocol</button> / อุปกรณ์หลัก</th></tr></thead>
         <tbody>
           <tr><td><strong>7 Application</strong></td><td>Data</td><td>HTTP, HTTPS, DNS, SMTP, FTP, DHCP — แอปที่ผู้ใช้โต้ตอบด้วย</td></tr>
           <tr><td><strong>6 Presentation</strong></td><td>Data</td><td>TLS/SSL (encryption/format), compression, encoding (ASCII, JPEG) — แปลงรูปแบบข้อมูล</td></tr>
-          <tr><td><strong>5 Session</strong></td><td>Data</td><td>สร้าง/รักษา/ปิด session, RPC, NetBIOS — ควบคุม "บทสนทนา" ระหว่างสองฝั่ง</td></tr>
+          <tr><td><strong>5 Session</strong></td><td>Data</td><td>สร้าง/รักษา/ปิด session, RPC, NetBIOS — ควบคุมบทสนทนาระหว่างสองฝั่ง</td></tr>
           <tr><td><strong>4 Transport</strong></td><td>Segments</td><td>TCP (reliable, connection-oriented), UDP (fast, connectionless), port numbers</td></tr>
-          <tr><td><strong>3 Network</strong></td><td>Packets</td><td>IP, ICMP, IPsec — <strong>routers</strong> ทำงานชั้นนี้ (เลือกเส้นทาง)</td></tr>
-          <tr><td><strong>2 Data Link</strong></td><td>Frames</td><td>Ethernet, Wi-Fi (802.11), ARP, <button type="button" class="term" data-term="VLAN">VLAN</button>, MAC address — <strong>switches</strong> ทำงานชั้นนี้</td></tr>
-          <tr><td><strong>1 Physical</strong></td><td>Bits</td><td>สายทองแดง, fiber, radio waves, hubs, repeaters, connectors — ส่งบิตจริง</td></tr>
+          <tr><td><strong>3 Network</strong></td><td>Packets</td><td>IP, ICMP, IPsec — <strong>routers</strong> ทำงานชั้นนี้ (เลือกเส้นทางข้ามเครือข่ายด้วย IP)</td></tr>
+          <tr><td><strong>2 Data Link</strong></td><td>Frames</td><td>Ethernet, Wi-Fi (802.11), ARP (IP→MAC), <button type="button" class="term" data-term="VLAN">VLAN</button>, MAC address — <strong>switches</strong> ทำงานชั้นนี้</td></tr>
+          <tr><td><strong>1 Physical</strong></td><td>Bits</td><td>สายทองแดง, fiber, คลื่นวิทยุ, hubs, repeaters, connectors — ส่งบิตจริง</td></tr>
         </tbody>
       </table>
       </div>
 
-      <h3>🔗 TCP/IP 4-Layer Model — แมปกับ OSI</h3>
+      <h3>🔗 TCP/IP 4-Layer Model &amp; TCP 3-Way Handshake</h3>
       <div class="table-wrap">
       <table>
         <thead><tr><th>TCP/IP Layer</th><th>เทียบ OSI</th><th>ตัวอย่าง</th></tr></thead>
@@ -133,94 +132,129 @@ try {
         </tbody>
       </table>
       </div>
-      <p>ข้อสอบมักถามว่า "TCP/IP model มีกี่ชั้น" (4) และ "ชั้น Internet ของ TCP/IP เทียบ OSI ชั้นใด" (Network — Layer 3)</p>
+      <p>ก่อนส่งข้อมูลผ่าน TCP ทั้งสองฝั่งต้องตกลงการเชื่อมต่อด้วย <strong>TCP 3-Way Handshake</strong> เพื่อยืนยันความพร้อมและลำดับเลข sequence:</p>
+      <ol>
+        <li><strong>SYN:</strong> Client ส่งสัญญาณขอเปิดการเชื่อมต่อพร้อมหมายเลข Sequence เริ่มต้นไปยัง Server</li>
+        <li><strong>SYN-ACK:</strong> Server ตอบรับ (ACK) พร้อมส่งหมายเลข Sequence ของตนกลับ (เปิดสถานะ half-open)</li>
+        <li><strong>ACK:</strong> Client ส่งคำยืนยันสุดท้าย → การเชื่อมต่อเข้าสู่สถานะ <code>ESTABLISHED</code> พร้อมส่งข้อมูล</li>
+      </ol>
 
-      <h3>🌐 IPv4 vs IPv6</h3>
+      <div class="callout compare"><div class="callout-title">Compare — TCP vs UDP (Layer 4)</div>
+        <div class="compare-grid">
+          <div>
+            <strong>TCP (Transmission Control Protocol)</strong>
+            <ul>
+              <li>Connection-oriented (มี 3-Way Handshake)</li>
+              <li>Reliable: ตรวจลำดับ, ยืนยัน ACK และส่งซ้ำหากตกหล่น</li>
+              <li>Overhead สูงกว่า — เหมาะกับ Web (HTTP/S), SSH, Email, File transfer</li>
+            </ul>
+          </div>
+          <div>
+            <strong>UDP (User Datagram Protocol)</strong>
+            <ul>
+              <li>Connectionless (ไม่มี Handshake — ส่งทันที)</li>
+              <li>Best-effort: ไม่รับประกันการส่งถึงและไม่ส่งซ้ำ</li>
+              <li>เร็วและ latency ต่ำ — เหมาะกับ VoIP, Video streaming, DNS query, DHCP, NTP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>🌐 IPv4 vs IPv6, APIPA และ NAT</h3>
       <div class="table-wrap">
       <table>
         <thead><tr><th>คุณสมบัติ</th><th>IPv4</th><th>IPv6</th></tr></thead>
         <tbody>
-          <tr><td>ความยาว address</td><td>32 bit</td><td>128 bit</td></tr>
+          <tr><td>ความยาว address</td><td>32 bit (4 octets)</td><td>128 bit (8 กลุ่ม hex)</td></tr>
           <tr><td>รูปแบบ</td><td>Dotted decimal — <code>192.168.1.10</code></td><td>Hexadecimal คั่นด้วย <code>:</code> — <code>2001:db8::1</code></td></tr>
-          <tr><td>Address space</td><td>~4.3 พันล้าน (2^32) — หมดแล้ว</td><td>มหาศาล (2^128) — แทบไม่มีวันหมด</td></tr>
-          <tr><td>NAT</td><td>จำเป็น (ขาดแคลน → แชร์ผ่าน NAT)</td><td>ไม่จำเป็น (มี address มากพอ end-to-end)</td></tr>
-          <tr><td>ตัวอย่าง</td><td>10.0.0.5, 172.16.3.9, 192.168.1.1</td><td>fe80::1 (link-local), 2001:4860:4860::8888 (Google DNS)</td></tr>
+          <tr><td>Address space</td><td>~4.3 พันล้าน (2<sup>32</sup>) — ขาดแคลน</td><td>มหาศาล (2<sup>128</sup>) — แทบไม่มีวันหมด</td></tr>
+          <tr><td>NAT &amp; Broadcast</td><td>ต้องใช้ NAT · มี Broadcast</td><td>ไม่ต้องใช้ NAT (end-to-end) · ไม่มี Broadcast (ใช้ Multicast/Anycast)</td></tr>
+          <tr><td>Loopback / Link-Local</td><td><code>127.0.0.1</code> / APIPA <code>169.254.0.0/16</code></td><td><code>::1</code> / Link-local <code>fe80::/10</code></td></tr>
         </tbody>
       </table>
       </div>
-      <p>IP สาธารณะ (public) ใช้บนอินเทอร์เน็ตได้โดยตรง ส่วน IP ส่วนตัว (private) ตาม RFC 1918 คือ <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code> ใช้ใน LAN และต้องผ่าน NAT ออกอินเทอร์เน็ต · Loopback คือ <code>127.0.0.1</code> (ทดสอบเครื่องตัวเอง)</p>
-
-      <h3>📐 Subnetting / CIDR เบื้องต้น</h3>
-      <p>CIDR (Classless Inter-Domain Routing) เขียน prefix ต่อท้าย IP เช่น <code>192.168.1.0/24</code> — ตัวเลข 24 คือจำนวน bit ของ network portion · จำนวน address ทั้งหมด = 2^(32−prefix)</p>
-      <div class="table-wrap">
-      <table>
-        <thead><tr><th>Prefix</th><th>Addresses รวม</th><th>Host ที่ใช้ได้จริง*</th><th>ภาพรวมการใช้งาน</th></tr></thead>
-        <tbody>
-          <tr><td>/8</td><td>16,777,216</td><td>~16.7 ล้าน</td><td>เครือข่ายยักษ์ / ISP-class (เช่น 10.0.0.0/8)</td></tr>
-          <tr><td>/16</td><td>65,536</td><td>65,534</td><td>องค์กรขนาดกลาง (172.16.0.0/12 ครอบคลุม 16 blocks)</td></tr>
-          <tr><td>/24</td><td>256</td><td>254</td><td>ซับเน็ตมาตรฐานในองค์กรทั่วไป</td></tr>
-          <tr><td>/30</td><td>4</td><td>2</td><td>point-to-point link ระหว่างเราเตอร์</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p>* host ที่ใช้ได้จริงหัก network address (บิตโฮสต์เป็น 0 ทั้งหมด) และ broadcast address (1 ทั้งหมด) ออก — ยกเว้น /31, /32 ที่ใช้พิเศษ · <strong>VPN (Virtual Private Network)</strong> คือการสร้าง "อุโมงค์เข้ารหัส" ผ่านเครือข่ายสาธารณะเพื่อส่งข้อมูลส่วนตัวอย่างปลอดภัย — แนวคิดพื้นฐานแค่นี้ก่อน รายละเอียดเต็มอยู่ในหัวข้อ 4.1c</p>
-
-      <div class="callout ex"><div class="callout-title">Example — จดหมาย 7 ขั้นตอน</div>
-        คุณเขียนจดหมาย: เนื้อหา = Application layer · ชื่อ–ที่อยู่ผู้รับบนซอง = Transport/IP · ไปรษณีย์ต้นทางคัดแยก = Data Link/Network · รถบรรทุกวิ่งบนถนน = Physical · ปลายทางเปิดซองอ่าน = ฝั่งรับเปิดไล่ขึ้นมาทีละชั้น · ถ้าที่อยู่ผิด (IP ผิด) จดหมายถึงเมืองผิด — ถ้าห้องผิด (port ผิด) จดหมายถึงตึกแต่ส่งผิดคน — เห็นไหมว่าทำไมต้องแยกชั้น</div>
-
-      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — สลับชั้น TCP/UDP กับ IP</div>
-        TCP และ UDP อยู่ Transport layer (Layer 4, PDU = segment) ส่วน IP อยู่ Network layer (Layer 3, PDU = packet) — ถ้าโจทย์ถาม "โปรโตคอลที่ให้ port number" คำตอบคือ Transport (TCP/UDP) ไม่ใช่ IP</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า IPv6 "แทนที่" IPv4 แล้วทั้งหมด</div>
-        โลกจริงปัจจุบันใช้ dual-stack (IPv4+IPv6 คู่ขนาน) อย่างแพร่หลาย — ข้อสอบมักวัดว่าคุณรู้ address length (32 vs 128 bit), format (dotted decimal vs hex) และ NAT ไม่ใช่ว่าอันไหน "ดีกว่า" แบบอัตวิสัย</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — เข้าใจผิดว่า /24 = "24 เครื่อง"</div>
-        /24 หมายถึง 24 bit ของ network prefix → 2^(32-24) = 256 addresses (ใช้ได้จริง 254 host) · ตัวเลขหลัง / คือจำนวน bit เครือข่าย ไม่ใช่จำนวนเครื่อง</div>
-      <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — ลำดับชั้น OSI จากล่างขึ้นบน</div>
-        <strong>“Please Do Not Throw Sausage Pizza Away”</strong><br>
-        <strong>P</strong>hysical → <strong>D</strong>ata Link → <strong>N</strong>etwork → <strong>T</strong>ransport → <strong>S</strong>ession → <strong>P</strong>resentation → <strong>A</strong>pplication<br>
-        ไทย: <strong>“ฟิสิคัล–ดาต้าลิงก์–เน็ตเวิร์ก–ทรานสปอร์ต–เซสชัน–พรีเซนเทชัน–แอป”</strong> · จำง่ายอีกแบบ: <em>Switched ชั้น 2 (frames) · Routed ชั้น 3 (packets) · TCP/UDP ชั้น 4 (segments)</em><br>
-        IPv4 = 32 bit (4 bytes × 8) · IPv6 = 128 bit (4 × กว้างกว่า) · CIDR: ยิ่งเลข prefix เยอะ ยิ่งเครือข่ายเล็กลง</div>
-
-      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>โจทย์ถามอุปกรณ์ได้ที่: hub/repeater = Layer 1, <strong>switch = Layer 2</strong> (MAC), <strong>router = Layer 3</strong> (IP), firewall ทั่วไป = Layer 3/4 (stateful ตรวจ connection state) — จำให้แม่น ออกสอบบ่อยมาก</li>
-        <li>ถาม <strong>FIRST</strong> กับปัญหาเครือข่ายล่ม → เริ่มจากชั้นล่างสุดก่อนตามแนว troubleshoot แบบ bottom-up (สาย/ไฟ/ลิงก์ → IP config → เส้นทาง → แอป) เว้นแต่โจทย์บอก layer ที่สงสัยชัดเจน</li>
-        <li>ถ้าตัวเลือกระบุ “IPv6 ต้องใช้ NAT” → ผิดทันที (IPv6 ออกแบบมาให้ไม่ต้อง NAT) · “TCP เร็วกว่า UDP” → ผิด (UDP เร็วกว่า แต่ไม่รับประกัน delivery)</li>
-        <li>AI note (outline 2026): AI/ML ถูกใช้ใน network monitoring เพื่อสร้าง behavioral baseline แล้ว flag anomaly (เช่น traffic พุ่งผิดปกติที่ Layer 3/4) — ข้อสอบอาจถามบทบาท AI ในฐานะ detective control ที่เสริม (ไม่ใช่แทนที่) firewall</li>
+        <li><strong>Private IP (RFC 1918):</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code> ใช้ภายใน LAN และออกอินเทอร์เน็ตผ่าน <strong>NAT/PAT</strong> (จำไว้ว่า NAT ไม่ใช่ไฟร์วอลล์)</li>
+        <li><strong>APIPA (<code>169.254.0.0/16</code>):</strong> IP อัตโนมัติที่เครื่อง Windows/OS แจกให้ตัวเองเมื่อติดต่อเซิร์ฟเวอร์ DHCP ไม่ได้ — เครื่องสื่อสารได้เฉพาะในซับเน็ตเดียวกัน ออกอินเทอร์เน็ตไม่ได้</li>
+        <li><strong><button type="button" class="term" data-term="VPN">VPN</button> (แนวคิด):</strong> อุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ (รายละเอียดเชิงลึกอยู่ในหัวข้อ 4.1c)</li>
       </ul>
 
-      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <h3>📐 Subnetting / CIDR เบื้องต้น</h3>
+      <p>CIDR เขียน prefix ต่อท้าย IP เช่น <code>192.168.1.0/24</code> (เทียบเท่า Subnet Mask <code>255.255.255.0</code>) โดยจำนวน address รวม = 2<sup>(32−prefix)</sup></p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Prefix</th><th>Subnet Mask</th><th>Addresses รวม</th><th>Host ที่ใช้ได้จริง*</th><th>การใช้งาน</th></tr></thead>
+        <tbody>
+          <tr><td><code>/8</code></td><td><code>255.0.0.0</code></td><td>16,777,216</td><td>~16.7 ล้าน</td><td>เครือข่ายขนาดยักษ์ / ISP-class (<code>10.0.0.0/8</code>)</td></tr>
+          <tr><td><code>/16</code></td><td><code>255.255.0.0</code></td><td>65,536</td><td>65,534</td><td>องค์กรขนาดกลาง</td></tr>
+          <tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td>256</td><td>254</td><td>ซับเน็ตมาตรฐานในองค์กรทั่วไป</td></tr>
+          <tr><td><code>/30</code></td><td><code>255.255.255.252</code></td><td>4</td><td>2</td><td>Point-to-point link ระหว่าง router</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>* จำนวน host ที่ใช้ได้จริงหัก network address และ broadcast address ออก 2 หมายเลข (ยกเว้น <code>/31</code>, <code>/32</code>)</p>
+
+      <div class="widget-slot" data-widget="osi-explorer"><p class="muted"><strong>Interactive Explorer:</strong> สำรวจ OSI 7 ชั้น ↔ TCP/IP พร้อม PDU, พอร์ต, อุปกรณ์ และการโจมตี (เปิดใช้งานในเวอร์ชันเว็บแอป)</p></div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สลับชั้น TCP/UDP กับ IP</div>
+        TCP และ UDP อยู่ที่ Transport Layer (L4, PDU = Segment) ส่วน IP อยู่ที่ Network Layer (L3, PDU = Packet) — หากโจทย์ถามโปรโตคอลที่จัดการ port number ให้ตอบ Transport (TCP/UDP) ไม่ใช่ IP
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — เห็น IP 169.254.x.x แล้วคิดว่าถูกแฮ็ก</div>
+        <code>169.254.0.0/16</code> คือ <strong>APIPA</strong> เกิดจาก DHCP server ล่มหรือเครื่องรับ IP ไม่สำเร็จ ไม่ใช่อาการถูกโจมตีโดยตรง — ให้ตรวจสอบการเชื่อมต่อ DHCP ก่อน
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — เข้าใจผิดว่า /24 = “24 เครื่อง” หรือ NAT = Firewall</div>
+        <code>/24</code> หมายถึง 24 บิตของ network prefix → 2<sup>8</sup> = 256 addresses (ใช้ได้ 254 hosts) · ส่วน NAT เพียงแปลง IP ส่วนตัวเป็นสาธารณะ ไม่ได้ตรวจสอบหรือกรองภัยคุกคามแทนไฟร์วอลล์
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note (Outline 2026) — Network Behavioral Baseline</div>
+        ระบบ AI/ML ถูกนำมาสร้าง behavioral baseline ของทราฟฟิกในชั้น L3/L4 เพื่อแจ้งเตือน anomaly (เช่น อัตราการส่ง SYN พุ่งผิดปกติหรือการสแกนพอร์ต) — AI ทำหน้าที่เป็น <strong>detective control</strong> เสริมไฟร์วอลล์ ไม่ได้มาแทนการออกแบบเครือข่ายที่ถูกต้อง
+      </div>
+
+      <h3>💡 Mnemonics &amp; Exam tips</h3>
+      <div class="callout takeaway"><div class="callout-title">Remember — ลำดับชั้น OSI จากล่างขึ้นบน</div>
+        <strong>“Please Do Not Throw Sausage Pizza Away”</strong> — <strong>P</strong>hysical → <strong>D</strong>ata Link → <strong>N</strong>etwork → <strong>T</strong>ransport → <strong>S</strong>ession → <strong>P</strong>resentation → <strong>A</strong>pplication<br>
+        จำอุปกรณ์แม่นๆ: <em>L1 Hub · L2 Switch (Frames/MAC) · L3 Router (Packets/IP) · L4 TCP/UDP (Segments/Port)</em>
+      </div>
+      <ul>
+        <li>โจทย์ถามว่าอุปกรณ์ใดทำงานที่ชั้นใด: Hub/Repeater = L1 · <strong>Switch/WAP = L2</strong> (MAC) · <strong>Router = L3</strong> (IP) · Stateful Firewall = L3/L4 · NGFW/WAF/Proxy = L7</li>
+        <li>ถาม <strong>FIRST</strong> กับปัญหาเครือข่ายล่ม → เริ่ม troubleshoot แบบ bottom-up จากชั้นล่างสุด (สาย/ลิงก์ L1 → MAC/VLAN L2 → IP/Route L3 → App L7)</li>
+        <li>เจอโจทย์ “VoIP / Video call เน้นความเร็ว/latency ต่ำ” → ตอบ <strong>UDP</strong> ทันที</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง</h3>
       <div class="quickcheck">
         <details>
           <summary>ข้อ 1. At which OSI layer does a traditional switch primarily operate?</summary>
-          <div class="answer"><strong>เฉลย: Layer 2 (Data Link)</strong> — switch ส่งต่อ frames โดยอ้างอิง MAC address table ของตัวเอง ส่วน router ทำงาน Layer 3 ด้วย IP</div>
+          <div class="answer"><strong>เฉลย: Layer 2 (Data Link)</strong> — switch ส่งต่อ frames โดยอ้างอิง MAC address table ส่วน router ทำงาน Layer 3 ด้วย IP</div>
         </details>
         <details>
-          <summary>ข้อ 2. What is the PDU name at the Transport layer?</summary>
-          <div class="answer"><strong>เฉลย: Segment</strong> — Transport (L4) = segments · Network (L3) = packets · Data Link (L2) = frames · Physical (L1) = bits</div>
+          <summary>ข้อ 2. A workstation cannot reach the Internet and shows IP address 169.254.12.45. What is the MOST likely cause?</summary>
+          <div class="answer"><strong>เฉลย: Failure to obtain an IP address from the DHCP server (APIPA)</strong> — ช่วง 169.254.0.0/16 เป็น APIPA ที่ระบบปฏิบัติการกำหนดเองเมื่อ DHCP ไม่ตอบสนอง</div>
         </details>
         <details>
-          <summary>ข้อ 3. How many total addresses are available in a /24 network?</summary>
-          <div class="answer"><strong>เฉลย: 256</strong> — 2^(32−24) = 2^8 = 256 (ใช้เป็น host ได้ 254 เพราะหัก network address และ broadcast address)</div>
+          <summary>ข้อ 3. Which sequence correctly represents the TCP 3-way handshake?</summary>
+          <div class="answer"><strong>เฉลย: SYN → SYN-ACK → ACK</strong> — ใช้สร้างการเชื่อมต่อแบบ connection-oriented ที่ Layer 4 ก่อนเริ่มส่งข้อมูล</div>
         </details>
         <details>
-          <summary>ข้อ 4. Which statement about IPv6 is correct?</summary>
-          <div class="answer"><strong>เฉลย: IPv6 uses 128-bit addresses and does not require NAT</strong> — IPv6 มี address space 2^128 จึงออกแบบให้ end-to-end ได้โดยไม่ต้องแชร์ address ผ่าน NAT เหมือน IPv4</div>
+          <summary>ข้อ 4. How many total addresses (and usable hosts) are available in a /24 network?</summary>
+          <div class="answer"><strong>เฉลย: 256 total (254 usable hosts)</strong> — 2<sup>(32−24)</sup> = 256 หัก network address และ broadcast address ออก 2 หมายเลข</div>
         </details>
         <details>
-          <summary>ข้อ 5. Which protocol provides connection-oriented, reliable delivery at Layer 4?</summary>
-          <div class="answer"><strong>เฉลย: TCP</strong> — TCP มี handshake (SYN/ACK), ลำดับเลข sequence, และการ retransmit จึง reliable กว่า UDP ที่ส่งอย่างเดียวโดยไม่รับประกัน</div>
+          <summary>ข้อ 5. Which Layer 4 protocol is BEST suited for real-time VoIP where low latency matters more than retransmission?</summary>
+          <div class="answer"><strong>เฉลย: UDP</strong> — ไม่มี handshake และไม่เสียเวลารอ ACK/retransmit จึงมี latency ต่ำกว่า TCP</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":4,"sectionId":"4-1a","keywords":["OSI","TCP/IP","IPv4","IPv6","UDP","Layer 3","Layer 2","CIDR","APIPA","handshake"]}'></div>
+
       <h3>✅ Key takeaways</h3>
       <ul>
-        <li>OSI 7 ชั้น: switch = L2 (frames/MAC) · router = L3 (packets/IP) · TCP/UDP = L4 (segments/port)</li>
-        <li>TCP/IP 4 ชั้น: Application / Transport / Internet / Network Access — Internet เทียบ OSI Layer 3</li>
-        <li>IPv4 = 32 bit dotted decimal ต้องมี NAT · IPv6 = 128 bit hex ไม่ต้อง NAT (dual-stack ใช้คู่ขนานในโลกจริง)</li>
-        <li>CIDR /24 = 256 addresses (254 hosts) — ตัวเลขหลัง / คือ bit เครือข่าย ไม่ใช่จำนวนเครื่อง</li>
-        <li>VPN คืออุโมงค์เข้ารหัสผ่านเครือข่ายสาธารณะ (รายละเอียดใน 4.1c)</li>
+        <li>OSI 7 ชั้น: Switch = L2 (Frames/MAC) · Router = L3 (Packets/IP) · TCP/UDP = L4 (Segments/Port)</li>
+        <li>TCP/IP 4 ชั้น: Application (5–7) / Transport (4) / Internet (3) / Network Access (1–2)</li>
+        <li>TCP 3-Way Handshake = <code>SYN → SYN-ACK → ACK</code> (reliable) · UDP = connectionless/low latency</li>
+        <li>IPv4 = 32-bit + NAT + APIPA (<code>169.254.0.0/16</code>) · IPv6 = 128-bit hex ไม่ต้องใช้ NAT</li>
+        <li>CIDR <code>/24</code> = <code>255.255.255.0</code> = 256 addresses (254 usable hosts)</li>
       </ul>
 
       <div class="done-row">
@@ -228,126 +262,167 @@ try {
         <label for="done-4-1a">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
       </div>
     </section>
+
+    <!-- ===================== 4.1b ===================== -->
     <section class="content-block" id="4-1b" data-section-id="4.1b">
-      <h2>4.1 Ports, Protocols &amp; Firewalls</h2>
-      <p><strong>Outline:</strong> 4.1 Understand network security — <em>Firewalls (e.g., ports, applications)</em></p>
+      <h2>4.1b Ports, Protocols, Firewalls &amp; Security Devices</h2>
+      <p><strong>Outline:</strong> 4.1 Understand network security — <em>Ports &amp; Protocols · Firewalls · IDS/IPS · Proxy · NAC · Bastion/Jump Host</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>จำพอร์ตมาตรฐานที่ใช้บ่อย (FTP, SSH, Telnet, SMTP, DNS, HTTP/S, RDP ฯลฯ) และจับคู่กับโปรโตคอล/แอปพลิเคชัน</li>
-        <li>แยกแยะประเภทไฟร์วอลล์: packet-filtering, stateful inspection, NGFW, WAF, host-based vs network-based</li>
-        <li>อธิบายความสัมพันธ์ระหว่าง "พอร์ต" กับการตัดสินใจอนุญาต/ปฏิเสธ traffic ของไฟร์วอลล์</li>
-        <li>รู้ว่า <button type="button" class="term" data-term="DMZ">DMZ</button> ใช้สำหรับอะไร (ชี้ไปหัวข้อ 4.2) และ AI/UEBA ช่วยวิเคราะห์ traffic อย่างไร</li>
+        <li>จำพอร์ตมาตรฐานและโปรโตคอล TCP/UDP ที่ออกสอบบ่อย พร้อมช่วงพอร์ต (Well-known / Registered / Dynamic)</li>
+        <li>แยกประเภทไฟร์วอลล์ (Stateless, Stateful, NGFW, WAF, Host-based) และอธิบายกฎ <strong>Implicit Deny</strong></li>
+        <li>แยกความต่างระหว่าง <strong>IDS (Passive)</strong> vs <strong>IPS (Inline)</strong>, <strong>Forward vs Reverse Proxy</strong>, <strong>NAC (802.1X)</strong> และ <strong>Bastion/Jump Host</strong></li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — Port และ Firewall</div>
-        <strong>Port (พอร์ต)</strong> คือหมายเลข 16-bit (0–65535) ที่ระบุ "บริการ/แอปพลิเคชัน" ปลายทางของการเชื่อมต่อที่ชั้น Transport — well-known ports (0–1023) สงวนให้บริการมาตรฐาน เช่น 80/443 · <strong>Firewall</strong> คืออุปกรณ์/ซอฟต์แวร์ที่ตรวจและกรอง traffic ตามชุดกฎ (rule/policy) เพื่ออนุญาตหรือปฏิเสธ</div>
+        <button type="button" class="term" data-term="Port">Port</button> คือหมายเลข 16-bit (<code>0–65535</code>) ที่ระบุบริการปลายทางที่ชั้น Transport แบ่งเป็น 3 ช่วง: <strong>Well-known (0–1023)</strong>, <strong>Registered (1024–49151)</strong> และ <strong>Dynamic/Ephemeral (49152–65535)</strong> · <button type="button" class="term" data-term="Firewall">Firewall</button> คืออุปกรณ์/ซอฟต์แวร์ที่กรองทราฟฟิกตามชุดกฎจากบนลงล่าง
+      </div>
 
-      <p>พอร์ตเปรียบเหมือน "เลขห้อง" ของตึก — IP address พาไปถึงตึก (เครื่อง) ส่วน port พาไปถึงห้อง (บริการ) · ไฟร์วอลล์ทำหน้าที่เหมือน รปภ. หน้าตึกที่ตรวจว่า "ใคร พาใบอนุญาตประเภทไหน ไปห้องไหน" ตามกฎที่ตั้งไว้</p>
+      <div class="callout analogy"><div class="callout-title">Analogy — ประตูหน้าตึก vs รปภ. ประจำห้อง</div>
+        IP พาไปถึงตึก ส่วน Port พาไปถึงเลขห้อง · <strong>Network Firewall</strong> คือ รปภ. หน้าตึก ส่วน <strong>Host-based Firewall</strong> คือ รปภ. ประจำทุกห้อง · <strong>NGFW</strong> ตรวจได้ถึงชนิดของกล่องพัสดุ (L7 App) และ <strong>WAF</strong> คือเครื่องเอ็กซ์เรย์เฉพาะเนื้อหา HTTP ของเว็บแอป
+      </div>
 
-      <h3>🔌 Common ports — ตารางพอร์ตที่ต้องจำ</h3>
-      <p>พอร์ตกลุ่มนี้คือหัวใจของข้อสอบ — <strong>จำให้ขึ้นใจอย่างน้อย: 22, 25, 53, 80, 110, 143, 443, 3389, 3306, 161</strong> (ที่เหลือเข้าใจหลักการก็พอ)</p>
+      <h3>🔌 Common Ports — ตารางพอร์ตและโปรโตคอลที่ต้องจำ</h3>
+      <p>ข้อสอบ ISC2 CC มักถามทั้งเลขพอร์ต, ความปลอดภัย (เข้ารหัส vs plaintext) และโปรโตคอล TCP/UDP — ให้จำกลุ่มที่ระบุ <strong>ต้องจำ</strong> ให้ขึ้นใจ:</p>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>Port</th><th>Protocol / Service</th><th>หน้าที่</th><th>จำ</th></tr></thead>
+        <thead><tr><th>Port</th><th>TCP/UDP</th><th>Protocol / Service</th><th>หน้าที่และความปลอดภัย</th><th>ระดับ</th></tr></thead>
         <tbody>
-          <tr><td><strong>20/21</strong></td><td>FTP (20=data, 21=control)</td><td>โอนไฟล์ (plaintext)</td><td>ต้องจำ</td></tr>
-          <tr><td><strong>22</strong></td><td>SSH / SFTP / SCP</td><td>remote login เข้ารหัส</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>23</strong></td><td>Telnet</td><td>remote login <em>ไม่เข้ารหัส</em> — ห้ามใช้</td><td>ต้องจำ</td></tr>
-          <tr><td><strong>25</strong></td><td>SMTP</td><td>ส่งเมลระหว่างเซิร์ฟเวอร์</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>53</strong></td><td>DNS</td><td>แปลงชื่อโดเมน ↔ IP</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>67/68</strong></td><td>DHCP</td><td>แจก IP อัตโนมัติ (67=server, 68=client)</td><td>ควรรู้</td></tr>
-          <tr><td><strong>80</strong></td><td>HTTP</td><td>เว็บ (plaintext)</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>110</strong></td><td>POP3</td><td>ดึงเมล (plaintext, ลบทิ้งจากเซิร์ฟเวอร์)</td><td>ควรรู้</td></tr>
-          <tr><td><strong>123</strong></td><td>NTP</td><td>ซิงค์เวลา — สำคัญต่อ log/forensics</td><td>ควรรู้</td></tr>
-          <tr><td><strong>143</strong></td><td>IMAP</td><td>อ่านเมล (sync หลายอุปกรณ์)</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>161</strong></td><td>SNMP</td><td>จัดการ/มอนิเตอร์อุปกรณ์เครือข่าย</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>389</strong></td><td>LDAP</td><td>ไดเรกทอรี (plaintext)</td><td>ควรรู้</td></tr>
-          <tr><td><strong>443</strong></td><td>HTTPS</td><td>เว็บเข้ารหัส TLS</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>445</strong></td><td>SMB</td><td>แชร์ไฟล์ Windows — เป้าหมาย ransomware</td><td>ต้องจำ</td></tr>
-          <tr><td><strong>587</strong></td><td>SMTP submission</td><td>ส่งเมลจาก client (พร้อม auth/TLS)</td><td>ควรรู้</td></tr>
-          <tr><td><strong>636</strong></td><td>LDAPS</td><td>LDAP ผ่าน TLS</td><td>ควรรู้</td></tr>
-          <tr><td><strong>993</strong></td><td>IMAPS</td><td>IMAP ผ่าน TLS</td><td>ควรรู้</td></tr>
-          <tr><td><strong>3306</strong></td><td>MySQL</td><td>ฐานข้อมูล MySQL/MariaDB</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>3389</strong></td><td>RDP</td><td>Remote Desktop — ห้าม public เด็ดขาด</td><td><strong>ต้องจำ</strong></td></tr>
-          <tr><td><strong>5432</strong></td><td>PostgreSQL</td><td>ฐานข้อมูล PostgreSQL</td><td>ควรรู้</td></tr>
-          <tr><td><strong>8080</strong></td><td>HTTP alternate</td><td>เว็บ/พร็อกซีอื่นที่ไม่ใช่ 80</td><td>ควรรู้</td></tr>
+          <tr><td><strong>20/21</strong></td><td>TCP</td><td>FTP (20=data, 21=control)</td><td>โอนไฟล์แบบ <em>plaintext</em> (ควรใช้ SFTP แทน)</td><td>ต้องจำ</td></tr>
+          <tr><td><strong>22</strong></td><td>TCP</td><td>SSH / SFTP / SCP</td><td>Remote shell &amp; โอนไฟล์แบบเข้ารหัส</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>23</strong></td><td>TCP</td><td>Telnet</td><td>Remote login <em>ไม่เข้ารหัส</em> — ห้ามใช้</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>25</strong></td><td>TCP</td><td>SMTP</td><td>ส่งเมลระหว่างเซิร์ฟเวอร์ (client ใช้ 587)</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>53</strong></td><td>UDP/TCP</td><td>DNS</td><td>แปลงชื่อโดเมน ↔ IP (UDP=query, TCP=zone transfer)</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>67/68</strong></td><td>UDP</td><td>DHCP</td><td>แจก IP อัตโนมัติ (67=server, 68=client)</td><td>ควรรู้</td></tr>
+          <tr><td><strong>69</strong></td><td>UDP</td><td>TFTP</td><td>โอนไฟล์อย่างง่าย (ไม่มี auth/encryption)</td><td>ควรรู้</td></tr>
+          <tr><td><strong>80</strong></td><td>TCP</td><td>HTTP</td><td>เว็บแบบ <em>plaintext</em></td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>88</strong></td><td>TCP/UDP</td><td>Kerberos</td><td>พิสูจน์ตัวตนแบบ ticket ใน Active Directory</td><td>ควรรู้</td></tr>
+          <tr><td><strong>110</strong></td><td>TCP</td><td>POP3</td><td>ดึงเมล (plaintext; POP3S = 995)</td><td>ควรรู้</td></tr>
+          <tr><td><strong>123</strong></td><td>UDP</td><td><button type="button" class="term" data-term="NTP">NTP</button></td><td>ซิงค์เวลา — สำคัญมากต่อ log และ forensics</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>143</strong></td><td>TCP</td><td>IMAP</td><td>ซิงค์เมลหลายอุปกรณ์ (IMAPS = 993)</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>161/162</strong></td><td>UDP</td><td>SNMP / SNMP Trap</td><td>มอนิเตอร์อุปกรณ์เครือข่าย (161=poll, 162=trap alert)</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>389/636</strong></td><td>TCP</td><td>LDAP / LDAPS</td><td>ไดเรกทอรี (389=plaintext, 636=ผ่าน TLS)</td><td>ควรรู้</td></tr>
+          <tr><td><strong>443</strong></td><td>TCP</td><td><button type="button" class="term" data-term="HTTPS">HTTPS</button></td><td>เว็บเข้ารหัสด้วย <button type="button" class="term" data-term="TLS">TLS</button></td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>445</strong></td><td>TCP</td><td>SMB</td><td>แชร์ไฟล์ Windows — เป้าหมายหลักของ ransomware</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>514</strong></td><td>UDP</td><td>Syslog</td><td>ส่ง log จากอุปกรณ์เครือข่ายไปยังเซิร์ฟเวอร์รวม log</td><td>ควรรู้</td></tr>
+          <tr><td><strong>587</strong></td><td>TCP</td><td>SMTP Submission</td><td>ส่งเมลจาก client (พร้อม auth/TLS)</td><td>ควรรู้</td></tr>
+          <tr><td><strong>3306 / 5432</strong></td><td>TCP</td><td>MySQL / PostgreSQL</td><td>ฐานข้อมูล (ห้ามเปิดสู่สาธารณะ)</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>3389</strong></td><td>TCP</td><td>RDP</td><td>Remote Desktop — ต้องผ่าน VPN/Jump Host เท่านั้น</td><td><strong>ต้องจำ</strong></td></tr>
+          <tr><td><strong>— (L3)</strong></td><td>ICMP</td><td>ICMP (ไม่มีพอร์ต)</td><td>ใช้ใน <code>ping</code> และ <code>traceroute</code> ตรวจสอบการเชื่อมต่อ</td><td>ควรรู้</td></tr>
         </tbody>
       </table>
       </div>
-      <p>หลักจำ: ตัว "S" ต่อท้าย = Secure (เข้ารหัส) — HTTP→HTTPS, IMAP→IMAPS, LDAP→LDAPS · SMTP submission = 587 (ส่งจาก client) ต่างจาก SMTP ระหว่างเซิร์ฟเวอร์ = 25</p>
+      <p>หลักจำ: ตัว “S” ต่อท้าย = Secure (เข้ารหัส) เช่น <code>80→443</code>, <code>143→993</code>, <code>389→636</code>, <code>110→995</code></p>
 
-      <h3>🛡️ ประเภทของ Firewall</h3>
+      <h3>🛡️ ประเภทของ Firewall และกฎ Implicit Deny</h3>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>ประเภท</th><th>ทำงานอย่างไร</th><th>จุดเด่น/ข้อจำกัด</th></tr></thead>
+        <thead><tr><th>ประเภท</th><th>หลักการทำงาน</th><th>จุดเด่น / ข้อจำกัด</th></tr></thead>
         <tbody>
-          <tr><td>Packet-filtering (stateless)</td><td>กรองราย packet ตาม IP/port/protocol — ไม่จำบริบทการเชื่อมต่อ</td><td>เร็วมาก แต่ไม่รู้ว่า packet นั้นเป็นส่วนของ connection ที่อนุญาตหรือไม่</td></tr>
-          <tr><td>Stateful inspection</td><td>จำ state table ของทุก connection (SYN→ESTABLISHED→…) ตรวจทั้ง packet ใหม่และ return traffic</td><td>ปลอดภัยกว่า stateless — มาตรฐานไฟร์วอลล์ปัจจุบัน</td></tr>
-          <tr><td>NGFW (Next-Generation Firewall)</td><td>stateful + application awareness (รู้ว่าคือแอปอะไร ไม่ใช่แค่ port), รวม IPS, URL filtering, identity-based rules</td><td>ช้ากว่าเล็กน้อย แต่ละเอียดที่สุด — มองเห็น L7</td></tr>
-          <tr><td>WAF (Web Application Firewall)</td><td>ปกป้องเว็บแอปโดยเฉพาะ ที่ L7 HTTP — ดัก SQLi, XSS, CSRF</td><td>ไม่ใช่ตัวแทน network firewall — เสริมกันคนละมุม</td></tr>
-          <tr><td>Host-based vs Network-based</td><td>host-based = ซอฟต์แวร์บนแต่ละเครื่อง (เช่น Windows Firewall, iptables บน server) · network-based = อุปกรณ์กลางทางระหว่างโซน</td><td>ใช้ร่วมกันแบบ defense in depth — host-based ดักภัยใน LAN ที่หลุดจาก network firewall</td></tr>
+          <tr><td>Packet-filtering (Stateless)</td><td>กรองทีละ packet ตาม IP/port/protocol โดยไม่จำบริบท</td><td>เร็วมาก แต่ไม่รู้ว่า return packet เป็นของ connection ที่อนุญาตหรือไม่</td></tr>
+          <tr><td>Stateful Inspection</td><td>จำ state table ของทุก connection (<code>SYN→ESTABLISHED</code>)</td><td>อนุญาต return traffic อัตโนมัติ ปลอดภัยกว่า stateless — มาตรฐานหลัก</td></tr>
+          <tr><td>NGFW</td><td>Stateful + Application awareness (L7) + IPS + URL/Identity rules</td><td>เห็นถึงชนิดแอปและผู้ใช้จริง แม้รันบนพอร์ต 443</td></tr>
+          <tr><td><button type="button" class="term" data-term="WAF">WAF</button></td><td>กรอง HTTP/HTTPS payload ที่ L7 (SQLi, XSS, CSRF)</td><td>ปกป้องเว็บแอปโดยเฉพาะ — ใช้เสริม ไม่แทน network firewall</td></tr>
+          <tr><td>Host-based vs Network-based</td><td>Host-based รันบนแต่ละเครื่อง · Network-based คั่นระหว่างโซน</td><td>ใช้คู่กันแบบ Defense in Depth เพื่อดักภัยที่วิ่งภายใน LAN</td></tr>
         </tbody>
       </table>
       </div>
-      <p><strong>DMZ (Demilitarized Zone)</strong> = โซนกันชนสำหรับบริการสาธารณะ (web/mail/DNS) คั่นระหว่างอินเทอร์เน็ตกับ LAN ภายใน — รายละเอียดเต็มอยู่ในหัวข้อ 4.2</p>
-      <div class="callout ex"><div class="callout-title">Example — ประตูหน้าตึก vs รปภ. ส่วนตัว</div>
-        Network firewall คือรปภ. หน้าตึก (ตรวจทุกคนเข้ารอบบริเวณ) ส่วน host-based firewall คือรปภ. ประจำห้องทุกห้อง (ตรวจแม้แต่คนในตึก) · NGFW เหมือนรปภ. ที่รู้ด้วยว่า "คนนี้ถือกล่องพัสดุ (แอป) ประเภทไหน" ไม่ใช่แค่ "เข้าประตูไหน" · WAF คือเอ็กซ์เรย์เฉพาะฝั่งเว็บแอป — ดักของต้องห้ามในเนื้อข้อมูล HTTP</div>
-      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — Telnet (23) กับ SSH (22) สลับกัน</div>
-        Telnet ส่งทุกอย่างเป็น plaintext (รหัสผ่านเห็นได้บนสาย) — ห้ามใช้ในระบบจริง · SSH คือ remote shell ที่เข้ารหัส · ข้อสอบถาม "โปรโตคอลที่ควรใช้แทน Telnet" คำตอบคือ SSH (22) เสมอ</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า WAF แทน network firewall ได้</div>
-        WAF ปกป้องเฉพาะ traffic ฝั่งเว็บแอป (L7 HTTP เช่น SQLi/XSS) — มันไม่กรอง port อื่น ไม่แทน stateful firewall และไม่กัน traffic ที่ไม่ใช่ HTTP ต้องใช้คู่กันแบบ defense in depth</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — เปิด 3389 (RDP) สู่สาธารณะ</div>
-        RDP ที่เปิดตรงสู่อินเทอร์เน็ตคือเส้นทางเข้ายอดนิยมของ ransomware — ต้องผ่าน VPN + MFA หรือ jump host เสมอ ข้อสอบมักยกสถานการณ์ "remote work เร่งด่วน" แล้วถามวิธีที่ปลอดภัยที่สุด</div>
+      <p><strong>กฎทองของ Firewall (Top-Down + Implicit Deny):</strong> ไฟร์วอลล์ตรวจกฎจากบนลงล่าง หยุดทันทีที่เจอกฎแรกที่ตรงเงื่อนไข และหากไม่ตรงกฎใดเลยจะถูกปฏิเสธอัตโนมัติด้วย <strong>Implicit Deny (Deny All)</strong> ที่บรรทัดสุดท้าย</p>
 
-      <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — กลุ่มพอร์ตที่จำเป็น</div>
-        <strong>เว็บ:</strong> 80 HTTP · 443 HTTPS · 8080 alt &nbsp;|&nbsp; <strong>เมล:</strong> 25 SMTP · 587 submission · 110 POP3 · 143 IMAP · 993 IMAPS &nbsp;|&nbsp; <strong>รีโมต:</strong> 22 SSH · 23 Telnet (ห้าม) · 3389 RDP<br>
-        <strong>โครงสร้างพื้นฐาน:</strong> 53 DNS · 67/68 DHCP · 123 NTP · 161 SNMP &nbsp;|&nbsp; <strong>ฐานข้อมูล:</strong> 3306 MySQL · 5432 PostgreSQL<br>
-        ไทย: <strong>“เว็บ–เมล–รีโมต–ฐาน–โครงสร้าง”</strong> — จำเป็นกลุ่มไม่ใช่จำตัวเลขลอย ๆ · และกฎทอง: <em>“S = Secure”</em> (443/993/636 คือเวอร์ชันเข้ารหัสของ 80/143/389)</div>
+      <h3>🛰️ Network Security Devices: IDS/IPS, Proxy, NAC และ Bastion Host</h3>
+      <p>นอกจากไฟร์วอลล์แล้ว ข้อสอบ Domain 4 วัดความเข้าใจอุปกรณ์ป้องกันและตรวจจับอีก 4 ประเภทหลัก (ดูภาพรวมการจำแนก Detective vs Preventive เพิ่มเติมที่ <a href="domain1.html#1-4">Domain 1 §1.4</a>):</p>
 
-      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <figure class="diagram-figure" data-diagram="d4-ids-ips-topology">
+        <img src="../assets/diagrams/d4-ids-ips-topology.svg" alt="แผนภาพตำแหน่งวางอุปกรณ์ความปลอดภัยเครือข่าย: Reverse Proxy/WAF, Inline IPS, Passive IDS/SIEM และ NAC 802.1X" loading="lazy" />
+        <figcaption><strong>แผนภาพ 4.1b:</strong> ตำแหน่งการวางอุปกรณ์เครือข่าย — IPS (Inline/Block) vs IDS (Passive TAP/Alert → SIEM), Reverse Proxy/WAF และ NAC (802.1X)</figcaption>
+      </figure>
+
+      <div class="callout compare"><div class="callout-title">Compare — IDS vs IPS (กับดักสอบยอดฮิต)</div>
+        <div class="compare-grid">
+          <div>
+            <strong><button type="button" class="term" data-term="IDS">IDS</button> (Intrusion Detection System)</strong>
+            <ul>
+              <li>วางแบบ <strong>Passive / Out-of-band</strong> (รับสำเนาทราฟฟิกจาก SPAN/TAP)</li>
+              <li><strong>Detective Control:</strong> ตรวจจับและแจ้งเตือนไปยัง <button type="button" class="term" data-term="SIEM">SIEM</button> เท่านั้น <em>ไม่สามารถบล็อกได้</em></li>
+              <li>ไม่เพิ่ม latency และไม่ทำให้เครือข่ายล่มหากอุปกรณ์เสีย</li>
+            </ul>
+          </div>
+          <div>
+            <strong><button type="button" class="term" data-term="IPS">IPS</button> (Intrusion Prevention System)</strong>
+            <ul>
+              <li>วางแบบ <strong>Inline</strong> (ทราฟฟิกทุก packet ไหลผ่านตัวอุปกรณ์โดยตรง)</li>
+              <li><strong>Preventive Control:</strong> ตรวจจับและ <em>บล็อก/ตัดการเชื่อมต่อ</em> อัตโนมัติทันที</li>
+              <li>เสี่ยงเกิด <strong>False Positive</strong> (บล็อกงานจริง) และอาจเป็นจุดคอขวดหากตั้งค่าไม่ดี</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <ul>
-        <li>ถาม <strong>BEST/FIRST</strong> เรื่องการต่อ RDP/รีโมต → เลือก “วางไว้ใน VPN + MFA” หรือ “jump host + least privilege” ไม่ใช่ “เปิดพอร์ตชั่วคราว” หรือ “จำกัดด้วย IP เฉย ๆ”</li>
-        <li>ถ้าโจทย์บอกว่าเว็บแอปโดน SQLi ทั้งที่มี network firewall → คำตอบที่ถูกคือ WAF (หรือ input validation) ไม่ใช่ "เพิ่มกฎ block port 80/443"</li>
-        <li>stateful vs stateless: ถ้าโจทย์พูดถึง "จดจำ established connection / return traffic อัตโนมัติ" → stateful inspection · ถ้าพูดถึง "ตรวจทีละ packet ไม่จำบริบท" → packet-filtering</li>
-        <li>AI note (outline 2026): NGFW/SIEM รุ่นใหม่ใช้ AI/ML วิเคราะห์ traffic แบบ behavioral + <strong>UEBA (User and Entity Behavior Analytics)</strong> เพื่อ flag พฤติกรรมเบี่ยงเบน (เช่นบัญชี service ดาวน์โหลดข้อมูลปริมาณผิดปกติตอนตี 3) — ข้อสอบอาจถามว่า AI ช่วยลดอะไร (false positive เมื่อ tuning ดี) ไม่ใช่มาแทน firewall</li>
-        <li>Life safety: ถ้าโจทย์พ่วงสถานการณ์ฉุกเฉิน (เช่น ICU/โรงงาน) เข้ากับการวาง firewall rule — อย่าบล็อก traffic ที่จำเป็นต่อความปลอดภัยชีวิต แม้จะดูเสี่ยงด้าน security</li>
+        <li><strong><button type="button" class="term" data-term="Proxy Server">Proxy Server</button> (Forward vs Reverse):</strong> <strong>Forward Proxy</strong> อยู่หน้าผู้ใช้ภายในเพื่อกรองเว็บขาออก ซ่อน IP พนักงาน และทำ cache · <strong>Reverse Proxy</strong> อยู่หน้าเซิร์ฟเวอร์องค์กรเพื่อรับทราฟฟิกขาเข้า ทำ TLS offloading, load balancing และซ่อนโครงสร้างเซิร์ฟเวอร์จริง</li>
+        <li><strong>NAC (Network Access Control):</strong> ตรวจสอบตัวตน (เช่น <strong>802.1X / RADIUS</strong>) และสุขภาพอุปกรณ์ (posture assessment: แพตช์/EDR) ก่อนอนุญาตเข้า LAN — หากไม่ผ่านเกณฑ์จะส่งไป <strong>Quarantine VLAN</strong> เพื่อแก้ไขก่อน</li>
+        <li><strong>Bastion / Jump Host:</strong> เซิร์ฟเวอร์ทางผ่านเพียงจุดเดียวที่ hardened เข้มงวดพร้อม MFA สำหรับให้ผู้ดูแลระบบต่อรีโมต (SSH/RDP) เข้าจัดการระบบภายใน แทนการเปิดพอร์ตตรงจากอินเทอร์เน็ต · ส่วน <button type="button" class="term" data-term="DMZ">DMZ</button> ดูรายละเอียดเต็มในหัวข้อ 4.2</li>
       </ul>
 
-      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สลับ Telnet (23) กับ SSH (22) หรือคิดว่า WAF แทน Firewall ได้</div>
+        Telnet (23) ส่งรหัสผ่านเป็น plaintext ห้ามใช้จริง ต้องแทนด้วย SSH (22) เสมอ · WAF กรองเฉพาะ L7 HTTP (SQLi/XSS) ไม่แทน stateful network firewall
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — ตอบ IDS เมื่อโจทย์ต้องการ “บล็อกอัตโนมัติแบบ Inline”</div>
+        IDS เป็น passive detective control แจ้งเตือนได้อย่างเดียว — หากโจทย์ระบุว่าต้องการ <strong>drop/block</strong> ทราฟฟิกโจมตีแบบ real-time คำตอบคือ <strong>IPS</strong> (inline)
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — เปิด RDP (3389) สู่สาธารณะโดยตรง</div>
+        RDP ที่เปิด public คือประตูหลักของ ransomware — วิธีที่ปลอดภัยที่สุดคือวางหลัง VPN + MFA หรือเข้าผ่าน <strong>Jump Host / Bastion Host</strong>
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note (Outline 2026) — UEBA และ Anomaly-Based Detection</div>
+        NGFW, IPS และ SIEM รุ่นใหม่ผสาน AI/ML และ <strong>UEBA (User and Entity Behavior Analytics)</strong> เพื่อตรวจจับความผิดปกติเชิงพฤติกรรม (anomaly-based) เสริมจาก signature-based — ช่วยลด false positive เมื่อผ่านการ tuning ที่ดี แต่ไม่ได้แทนที่การตั้งกฎ firewall/Implicit Deny
+      </div>
+
+      <h3>💡 Mnemonics &amp; Exam tips</h3>
+      <div class="callout takeaway"><div class="callout-title">Remember — กลุ่มพอร์ต + อุปกรณ์ 4 สหาย</div>
+        <strong>เว็บ:</strong> 80/443 · <strong>เมล:</strong> 25/587 SMTP, 110 POP3, 143/993 IMAP · <strong>รีโมต:</strong> 22 SSH, 23 Telnet (ห้าม), 3389 RDP · <strong>โครงสร้าง:</strong> 53 DNS, 67/68 DHCP, 123 NTP, 161/162 SNMP, 514 Syslog<br>
+        <strong>IDS = Alert (Passive) · IPS = Block (Inline) · NAC = ตรวจก่อนเข้า LAN · Jump Host = ประตูแอดมิน</strong>
+      </div>
+      <ul>
+        <li>โจทย์ถาม “ซิงค์เวลาเพื่อเทียบ log” → <strong>NTP (123 UDP)</strong> · “อุปกรณ์ไม่ผ่านแพตช์ถูกย้ายไป VLAN กักกัน” → <strong>NAC</strong></li>
+        <li><strong>Life safety first:</strong> หากโจทย์พ่วงระบบรักษาชีวิต (เช่น ICU/โรงงาน) อย่าบล็อกทราฟฟิกที่จำเป็นต่อความปลอดภัยชีวิต</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง</h3>
       <div class="quickcheck">
         <details>
-          <summary>ข้อ 1. Which port is used by HTTPS?</summary>
-          <div class="answer"><strong>เฉลย: 443</strong> — 80 = HTTP (plaintext) ส่วน 443 = HTTPS (TLS) · 8080 คือ alternative HTTP port ที่ไม่ใช่มาตรฐาน</div>
+          <summary>ข้อ 1. Which security appliance sits inline to actively detect AND block malicious network traffic?</summary>
+          <div class="answer"><strong>เฉลย: IPS (Intrusion Prevention System)</strong> — วาง inline เป็น preventive control บล็อกได้ทันที ต่างจาก IDS ที่วาง passive และแจ้งเตือนอย่างเดียว</div>
         </details>
         <details>
-          <summary>ข้อ 2. An organization needs encrypted remote command-line access for admins. Which protocol/port should be used?</summary>
-          <div class="answer"><strong>เฉลย: SSH (22)</strong> — SSH เข้ารหัสทั้ง session และรหัสผ่าน ต่างจาก Telnet (23) ที่ plaintext ทั้งหมด ข้อสอบมักจับคู่ 22↔SSH, 23↔Telnet</div>
+          <summary>ข้อ 2. A BYOD laptop with outdated antivirus connects to an office switch port and is automatically routed to a remediation VLAN. Which control performed this?</summary>
+          <div class="answer"><strong>เฉลย: NAC (Network Access Control)</strong> — ตรวจยืนยันตัวตน (802.1X) และ posture assessment ก่อนปล่อยเข้า Corporate VLAN หรือส่งไป Quarantine VLAN</div>
         </details>
         <details>
-          <summary>ข้อ 3. Which firewall type keeps a state table of connections and inspects return traffic automatically?</summary>
-          <div class="answer"><strong>เฉลย: Stateful inspection firewall</strong> — จดจำ state ของ connection (SYN → ESTABLISHED) จึงรู้ว่า return packet เป็นของ connection ที่อนุญาต ส่วน packet-filtering (stateless) ตรวจทีละ packet โดยไม่อ้างอิงบริบท</div>
+          <summary>ข้อ 3. A firewall evaluates all rules from top to bottom and finds no match. What happens to the packet by default?</summary>
+          <div class="answer"><strong>เฉลย: It is dropped/denied (Implicit Deny)</strong> — กฎ Implicit Deny ท้ายตารางปฏิเสธทราฟฟิกทุกชนิดที่ไม่ได้อนุญาตไว้อย่างชัดเจน</div>
         </details>
         <details>
-          <summary>ข้อ 4. A web application is vulnerable to SQL injection despite a network firewall. Which control BEST addresses this?</summary>
-          <div class="answer"><strong>เฉลย: WAF (Web Application Firewall)</strong> — WAF ตรวจ HTTP payload ที่ชั้นแอปพลิเคชัน ดัก SQLi/XSS ได้ ซึ่ง network/stateful firewall ที่กรองแค่ IP/port/protocol มองไม่เห็นเนื้อแบบนั้น</div>
+          <summary>ข้อ 4. A web application is vulnerable to SQL injection despite a stateful network firewall. Which control BEST addresses this?</summary>
+          <div class="answer"><strong>เฉลย: WAF (Web Application Firewall)</strong> — ตรวจ HTTP payload ที่ Layer 7 ดัก SQLi/XSS ซึ่ง stateful firewall มองไม่เห็น</div>
         </details>
         <details>
-          <summary>ข้อ 5. Which port should NEVER be exposed directly to the Internet for remote desktop access?</summary>
-          <div class="answer"><strong>เฉลย: 3389 (RDP)</strong> — ต้องไว้หลัง VPN + MFA หรือ jump host เสมอ เพราะ RDP เปิดสาธารณะคือช่องทางที่ ransomware นิยมโจมตีมากที่สุด</div>
+          <summary>ข้อ 5. Which protocol/port should replace Telnet (23) for encrypted remote administration?</summary>
+          <div class="answer"><strong>เฉลย: SSH (TCP 22)</strong> — เข้ารหัสทั้งการพิสูจน์ตัวตนและคำสั่งตลอด session</div>
         </details>
       </div>
+
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":4,"sectionId":"4-1b","keywords":["port","firewall","stateful","WAF","IPS","IDS","proxy","NAC","HTTPS","SSH","RDP"]}'></div>
 
       <h3>✅ Key takeaways</h3>
       <ul>
-        <li>จำพอร์ตหลัก: 22 SSH · 25 SMTP · 53 DNS · 80/443 web · 143 IMAP · 161 SNMP · 3306 MySQL · 3389 RDP — ตัว S ต่อท้าย = Secure/เข้ารหัส</li>
-        <li>ไฟร์วอลล์: packet-filtering (stateless) &lt; stateful (state table) &lt; NGFW (app-awareness + IPS) — WAF เสริมฝั่งเว็บแอป ใช้คู่กัน ไม่แทนกัน</li>
-        <li>DMZ = โซนกันชนบริการสาธารณะ (รายละเอียดใน 4.2) · RDP/3389 ห้าม public</li>
-        <li>AI/UEBA ช่วยวิเคราะห์ traffic แบบ behavioral เพื่อ flag anomaly — เสริม firewall ไม่ใช่แทนที่</li>
-        <li>ชีวิตและความปลอดภัยของคนมาก่อนกฎ security เสมอเมื่อโจทย์พ่วงสถานการณ์ฉุกเฉิน</li>
+        <li>พอร์ตหลักต้องจำ: 22 SSH, 25 SMTP, 53 DNS (UDP/TCP), 80/443 HTTP/S, 123 NTP (UDP), 161/162 SNMP, 445 SMB, 3389 RDP</li>
+        <li>Firewall: Stateless &lt; Stateful (state table) &lt; NGFW (L7) + WAF เสริมเว็บแอป — ทุกกฎจบด้วย <strong>Implicit Deny</strong></li>
+        <li>IDS = Passive/Alert (Detective) · IPS = Inline/Block (Preventive) · Proxy = Forward (ขาออก) vs Reverse (ขาเข้า)</li>
+        <li>NAC ตรวจตัวตน 802.1X + posture ก่อนเข้า LAN · Bastion/Jump Host ใช้เป็นจุดเข้าถึงรีโมตที่ hardened ของแอดมิน</li>
       </ul>
 
       <div class="done-row">
@@ -355,119 +430,156 @@ try {
         <label for="done-4-1b">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
       </div>
     </section>
+
+    <!-- ===================== 4.1c ===================== -->
     <section class="content-block" id="4-1c" data-section-id="4.1c">
-      <h2>4.1 VPN, Wireless, Embedded (ICS) &amp; IoT</h2>
-      <p><strong>Outline:</strong> 4.1 Understand network security — <em>VPN · Wireless (Wi-Fi, Bluetooth) · Embedded systems (ICS), IoT</em></p>
+      <h2>4.1c VPN, Wireless, Embedded (ICS) &amp; IoT</h2>
+      <p><strong>Outline:</strong> 4.1 Understand network security — <em>VPN · Wireless (Wi-Fi, Bluetooth) · Embedded systems (ICS/SCADA), IoT</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>แยกแยะ VPN แบบ remote-access vs site-to-site และ IPsec vs TLS/SSL VPN ในเชิงแนวคิด</li>
-        <li>อธิบายกลไก tunneling/encryption ของ VPN และความหมายของ split tunnel vs full tunnel</li>
-        <li>เปรียบเทียบมาตรฐาน Wi-Fi security (WEP/WPA2/WPA3-SAE) และระบุภัยจาก rogue AP / evil twin / open Wi-Fi</li>
-        <li>อธิบายความเสี่ยงของ Bluetooth (Bluejacking/Bluesnarfing) และวิธีลดความเสี่ยง</li>
-        <li>เข้าใจว่าทำไม Embedded/ICS/SCADA และ IoT จึงต้องการแนวทางความปลอดภัยเฉพาะ (segmentation, uptime priority, default credentials)</li>
+        <li>แยกแยะ Remote-access vs Site-to-site VPN, IPsec vs TLS VPN และ Split tunnel vs Full tunnel</li>
+        <li>เปรียบเทียบมาตรฐาน Wi-Fi (WEP/WPA2/WPA3-SAE) รวมถึง <strong>Personal (PSK) vs Enterprise (802.1X/RADIUS)</strong></li>
+        <li>ระบุภัยจาก Rogue AP, Evil Twin, Open Wi-Fi และภัย Bluetooth (Bluejacking, Bluesnarfing, Bluebugging)</li>
+        <li>อธิบายหลักการรักษาความปลอดภัยของ <strong>ICS/SCADA</strong> (Availability &amp; Life Safety) และ <strong>IoT</strong></li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — VPN Tunneling</div>
-        VPN (Virtual Private Network) สร้าง "อุโมงค์เข้ารหัส" (encrypted tunnel) บนเครือข่ายสาธารณะ ข้อมูลจะถูกห่อหุ้ม (encapsulation) และเข้ารหัสก่อนส่ง ทำให้ผู้ที่ดักฟังบนเส้นทางเห็นเพียงข้อมูลที่อ่านไม่ได้ — ทั้งความลับและความถูกต้องของข้อมูลได้รับการคุ้มครองระหว่างทาง</div>
+        VPN (Virtual Private Network) สร้าง “อุโมงค์เข้ารหัส” (encrypted tunnel) บนเครือข่ายสาธารณะ โดยห่อหุ้มและเข้ารหัสข้อมูลระหว่างต้นทางกับ VPN gateway เพื่อคุ้มครองทั้งความลับ (confidentiality) และความถูกต้อง (integrity) ระหว่างทาง
+      </div>
 
-      <h3>🔐 VPN — ประเภทและโปรโตคอล</h3>
+      <h3>🔐 VPN — ประเภท โปรโตคอล และ Split vs Full Tunnel</h3>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>ประเภท</th><th>ใช้สำหรับ</th><th>โปรโตคอลที่นิยม</th></tr></thead>
+        <thead><tr><th>ประเภท / โปรโตคอล</th><th>การใช้งาน / ชั้นที่ทำงาน</th><th>จุดเด่น</th></tr></thead>
         <tbody>
-          <tr><td>Remote-access VPN</td><td>พนักงานแต่ละคนต่อเข้าองค์กรจากที่ทำงาน/บ้าน/Wi-Fi สาธารณะ</td><td>TLS/SSL VPN (ผ่านเบราว์เซอร์หรือ client), IKEv2/IPsec</td></tr>
-          <tr><td>Site-to-site VPN</td><td>เชื่อมเครือข่ายทั้งสาขา (HQ ↔ branch) ผ่านอินเทอร์เน็ตแทนสายเช่า</td><td>IPsec (site-to-site คลาสสิก)</td></tr>
+          <tr><td>Remote-access VPN</td><td>พนักงานรายบุคคลต่อเข้าองค์กรจากบ้านหรือ Wi-Fi สาธารณะ</td><td>นิยมใช้ TLS/SSL VPN (พอร์ต 443) หรือ IKEv2/IPsec</td></tr>
+          <tr><td>Site-to-site VPN</td><td>เชื่อมเครือข่ายทั้งสาขา (HQ ↔ Branch) ผ่านอินเทอร์เน็ต</td><td>นิยมใช้ <button type="button" class="term" data-term="IPsec">IPsec</button> ทำงานที่ <strong>Network Layer (L3)</strong> (AH = auth, ESP = encryption)</td></tr>
+          <tr><td>Split Tunnel vs Full Tunnel</td><td>Split = ส่งเฉพาะทราฟฟิกองค์กรผ่าน VPN · Full = ทุกทราฟฟิกวิ่งผ่าน VPN</td><td><strong>Full tunnel ปลอดภัยกว่า</strong> (คุม/มอนิเตอร์ได้หมด) แต่ใช้แบนด์วิดท์สูงกว่า</td></tr>
         </tbody>
       </table>
       </div>
+
+      <h3>📶 Wi-Fi Security &amp; Wireless Threats</h3>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>โปรโตคอล</th><th>ชั้นที่ทำงาน</th><th>ลักษณะ</th></tr></thead>
+        <thead><tr><th>มาตรฐาน</th><th>สถานะ</th><th>เหตุผลสำคัญ</th></tr></thead>
         <tbody>
-          <tr><td>IPsec</td><td>Network layer (L3)</td><td>เข้ารหัสทั้ง IP packet — ใช้กับ site-to-site และ remote-access ระดับ OS · มี AH (integrity/auth) และ ESP (encryption) — ข้อสอบมักถามแค่ว่าทำงาน L3</td></tr>
-          <tr><td>TLS/SSL VPN</td><td>Application/Transport (เหนือ L4)</td><td>ใช้ TLS สร้างอุโมงค์ — remote-access นิยม เพราะผ่าน HTTPS/443 ได้ ไม่ต้องติดตั้งตั้งแต่ kernel</td></tr>
+          <tr><td>WEP</td><td><strong>แตกหัก — ห้ามใช้</strong></td><td>ใช้ RC4 + IV สั้น ถูกถอดรหัสได้ภายในไม่กี่นาที</td></tr>
+          <tr><td>WPA</td><td>เลิกใช้</td><td>TKIP แก้ขัดชั่วคราว ไม่แข็งแรงพอสำหรับยุคปัจจุบัน</td></tr>
+          <tr><td>WPA2 (AES-CCMP)</td><td>ขั้นต่ำที่ยอมรับได้</td><td>ปลอดภัยเมื่อตั้ง passphrase ยาวและแพตช์ช่องโหว่ KRACK</td></tr>
+          <tr><td>WPA3-SAE</td><td><strong>ดีที่สุดในปัจจุบัน</strong></td><td>SAE (Simultaneous Authentication of Equals) ต้าน offline dictionary attack + forward secrecy</td></tr>
         </tbody>
       </table>
       </div>
-      <p><strong>Split tunnel</strong> = เฉพาะ traffic ไปองค์กรผ่าน VPN ที่เหลือออกอินเทอร์เน็ตตรง (เบาแต่รั่วข้อมูลคนละเส้นทาง) · <strong>Full tunnel</strong> = ทุก traffic วิ่งผ่าน VPN องค์กร (ควบคุม/มอนิเตอร์ได้ทั้งหมด แต่โหลดสูง) — ข้อสอบอาจถามว่าแบบใดปลอดภัยกว่า (full tunnel) หรือแบบใดใช้งานทั่วไป (split)</p>
 
-      <h3>📶 Wi-Fi Security</h3>
-      <div class="table-wrap">
-      <table>
-        <thead><tr><th>มาตรฐาน</th><th>สถานะ</th><th>เหตุผล</th></tr></thead>
-        <tbody>
-          <tr><td>WEP</td><td><strong>แตกหัก — ห้ามใช้</strong></td><td>ใช้ RC4 + key สั้น ถูกถอดได้ภายในไม่กี่นาที</td></tr>
-          <tr><td>WPA</td><td>เลิกใช้</td><td>TKIP แก้ได้ชั่วคราว ไม่แข็งแรงพอ</td></tr>
-          <tr><td>WPA2 (AES-CCMP)</td><td>ยังใช้ได้ (ขั้นต่ำปัจจุบัน)</td><td>มีช่องโหว่ KRACK แต่ patch ได้ — ต้องตั้ง passphrase ยาว</td></tr>
-          <tr><td>WPA3-SAE</td><td>ดีที่สุดในปัจจุบัน</td><td>SAE (Simultaneous Authentication of Equals) ต้าน offline dictionary attack + forward secrecy ต่อครั้ง</td></tr>
-        </tbody>
-      </table>
+      <div class="callout compare"><div class="callout-title">Compare — WPA2/WPA3 Personal vs Enterprise</div>
+        <div class="compare-grid">
+          <div>
+            <strong>Personal (PSK / SAE)</strong>
+            <ul>
+              <li>ทุกคนใช้รหัสผ่านร่วมกันตัวเดียว (Pre-Shared Key)</li>
+              <li>ตั้งค่าง่าย — เหมาะกับบ้านและออฟฟิศขนาดเล็ก</li>
+              <li>พนักงานลาออกต้องเปลี่ยนรหัสใหม่ทุกเครื่อง</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Enterprise (802.1X / RADIUS / EAP)</strong>
+            <ul>
+              <li>พิสูจน์ตัวตนรายบุคคลด้วย username/password หรือ certificate</li>
+              <li>รองรับการเพิกถอนสิทธิ์รายคนทันทีและผูกกับไดเรกทอรีองค์กร</li>
+              <li><strong>คำตอบที่ถูกที่สุด</strong> สำหรับโจทย์ Wi-Fi ระดับองค์กร</li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <p>ภัยสำคัญของไร้สาย: <strong>Rogue AP</strong> = access point ปลอมที่แฝงในองค์กรโดยไม่ได้รับอนุญาต (พนักงานเสียบ router ส่วนตัว) · <strong>Evil twin</strong> = AP ปลอมชื่อเดียวกับ Wi-Fi จริง (เช่น "Airport-Free-WiFi") ดัก traffic เหยื่อ · <strong>Open Wi-Fi</strong> = ใครก็ดักฟังได้ (sniffing) เพราะไม่มี encryption · MAC filtering ไม่ใช่ security จริงจัง (MAC spoof ได้ง่าย)</p>
 
-      <h3>🔵 Bluetooth</h3>
-      <p>Bluetooth ใช้ pairing เพื่อผูกอุปกรณ์ — ความเสี่ยง: <strong>Bluejacking</strong> = ส่งข้อความ/นามบัตรไม่พึงประสงค์เข้าเครื่องเหยื่อ (รบกวน แต่ไม่ขโมยข้อมูล) · <strong>Bluesnarfing</strong> = <em>ขโมยข้อมูล</em> (contact, ไฟล์, ข้อความ) ผ่านช่องโหว่ pairing/implementation · ลดความเสี่ยง: ปิด discoverable mode, ใช้ pairing แบบ authenticated ไม่ใช่ "Just Works", อัปเดต firmware, ปิด Bluetooth เมื่อไม่ใช้ · ในที่สาธารณะมองว่า Bluetooth เป็น attack surface เสมอ</p>
-
-      <h3>🏭 Embedded Systems / ICS / SCADA และ IoT</h3>
-      <p><strong>ICS (Industrial Control System) / SCADA</strong> = ระบบควบคุมโรงงาน ไฟฟ้า ประปา น้ำมัน — ลักษณะเฉพาะ: ออกแบบเน้น <strong>uptime/availability เหนือ confidentiality</strong> (ห้ามหยุดกระบวนการ), ใช้โปรโตคอลดั้งเดิม (Modbus, DNP3) ที่ไม่มี authentication, ไม่ค่อย patch เพราะ downtime แพง, อายุการใช้งานหลายสิบปี, และถ้าโดนโจมตีมีผลต่อ <strong>ความปลอดภัยของชีวิต (life safety)</strong> จริง — ต้องแยก segment จาก IT network เด็ดขาด (Purdue model: ชั้น field → control → operations → IT — แต่ละชั้นมีไฟร์วอลล์คั่น) และทดสอบ patch ในห้อง lab ก่อนเสมอ</p>
-      <p><strong>IoT (Internet of Things)</strong> = อุปกรณ์อัจฉริยะจำนวนมาก (กล้อง IP, หลอดไฟ, sensor) — ปัญหาหลัก: <strong>default credentials</strong> (admin/admin), patch ยากหรือผู้ผลิตไม่ปล่อย patch, ทรัพยากรจำกัดรัน agent หนักไม่ได้, ถูกมัดรวมเป็น <strong>botnet</strong> (เช่น Mirai) โจมตี <button type="button" class="term" data-term="DDoS">DDoS</button> — มาตรการ: เปลี่ยนรหัสผ่านทันที, แยก VLAN, จำกัด traffic ออกอินเทอร์เน็ต, inventory ให้ครบ</p>
-      <div class="callout ex"><div class="callout-title">Example — ป้อมปราการโรงงาน</div>
-        โรงงานน้ำประปา: IT network (อีเมล ออฟฟิศ) กับ OT/SCADA network (ควบคุมปั๊มน้ำ) ถ้าถูกเชื่อมตรงกัน ransomware จากอีเมลฟิชชิ่งอาจไหลไปสั่งปั๊มน้ำหยุด — ชีวิตคนตกอยู่ในอันตราย ทำให้องค์กรวางไฟร์วอลล์คั่นสองฝั่ง + data diode/one-way transfer + เฝ้าดู 24/7 — security ที่นี่ไม่ใช่แค่ข้อมูล แต่คือชีวิตจริง</div>
-      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — คิดว่า VPN ทำให้ anonymity เต็มรูปแบบ</div>
-        VPN เข้ารหัส "ระหว่างเครื่องกับ VPN gateway" เท่านั้น — ผู้ให้บริการ VPN มองเห็น traffic, endpoint ปลายทางยังเห็น IP ของ VPN server และตัวเครื่องคุณยังถูกจัดการด้วย policy องค์กร ข้อสอบถาม "VPN ป้องกันอะไร" คำตอบคือ confidentiality/integrity ระหว่างทาง ไม่ใช่ "ล่องหนจากทุกคน"</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — Bluetooth: Bluejacking vs Bluesnarfing สลับกัน</div>
-        Bluejacking = ส่งข้อความรบกวน (ไม่ขโมยข้อมูล) · Bluesnarfing = <em>ขโมยข้อมูล</em>ผ่าน Bluetooth · จำ: "jack = ยัด (ข้อความ) เข้า, snarf = สูบ (ข้อมูล) ออก"</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — มอง ICS/IoT เหมือน IT ทั่วไป</div>
-        ICS ห้ามหยุดเพื่อ patch ตามใจชอบ (กระทบ safety) — ต้องวางแผน maintenance window + ทดสอบใน lab ก่อน · IoT ห้ามใช้ default password เด็ดขาด · ทั้งสองประเภทต้องอยู่คนละ segment จาก IT เสมอ</div>
-
-      <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — จำง่ายทั้ง VPN/Wi-Fi</div>
-        <strong>VPN:</strong> "Remote–Site" — Remote คนเดียวเข้า · Site ทั้งสาขาเข้า<br>
-        <strong>Wi-Fi:</strong> <strong>WEP แตก → WPA → WPA2 → WPA3 (ดีสุด)</strong> — "เลขยิ่งมาก ยิ่งปลอดภัย" (WPA3-SAE ต้าน dictionary attack)<br>
-        <strong>Bluetooth:</strong> <strong>Jack = ยัด, Snarf = สูบ</strong> · <strong>ICS:</strong> "Availability มาก่อน Confidentiality เสมอ" และ <strong>ชีวิตคนมาก่อนทุกอย่าง</strong></div>
-
-      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>ถาม <strong>BEST/FIRST</strong> กับ ICS/SCADA → เลือกคำตอบที่ไม่ทำให้กระบวนการหยุดโดยไม่มีการวางแผน (safety first, test in lab, maintenance window) ห้ามตอบ "patch เดี๋ยวนี้เลย"</li>
-        <li>ถ้าโจทย์เล่าว่าพนักงานต่อ Wi-Fi สาธารณะ → ควรใช้ remote-access VPN + HTTPS เสมอ · "Evil twin" ปรากฏในโจทย์คู่กับ Wi-Fi ฟรีตามคาเฟ่/สนามบิน</li>
-        <li>ชีวิตและความปลอดภัย (life safety) ชนะ security control ทุกข้อ — โรงงานไฟฟ้า/โรงพยาบาล/โรงงานเคมี ให้เลือกทางที่ไม่กระทบการทำงานของระบบรักษาชีวิต</li>
-        <li>AI note (outline 2026): AI-driven wireless anomaly detection ใช้ ML สร้าง RF/traffic baseline แล้ว flag rogue AP ที่ปลอม SSID หรือ client ที่ roam ผิดปกติ — ข้อสอบอาจถามว่า AI เหมาะกับงาน "ตรวจหาความเบี่ยงเบนปริมาณมาก" ที่คนดูไม่ไหว ไม่ใช่แทนที่การออกแบบ network ที่ถูกต้อง</li>
+        <li><strong>Rogue AP:</strong> Access Point แปลกปลอมที่ถูกเสียบแฝงในเครือข่ายองค์กรโดยไม่ได้รับอนุญาต</li>
+        <li><strong>Evil Twin:</strong> AP ปลอมที่ตั้งชื่อ SSID เหมือน Wi-Fi จริง (เช่น Wi-Fi คาเฟ่/สนามบิน) เพื่อลวงเหยื่อมาดักฟังทราฟฟิก</li>
+        <li><strong>Open Wi-Fi &amp; Weak Controls:</strong> Wi-Fi เปิดโล่งไม่มีการเข้ารหัสเสี่ยง sniffing · <strong>MAC filtering และ SSID hiding</strong> ไม่ใช่มาตรการความปลอดภัยที่แท้จริงเพราะปลอมแปลง/ดักจับได้ง่าย</li>
       </ul>
 
-      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <h3>🔵 Bluetooth Security</h3>
+      <ul>
+        <li><strong>Bluejacking:</strong> ส่งข้อความ/นามบัตรรบกวนเข้าเครื่องเหยื่อ (<em>ไม่ขโมยข้อมูล</em>)</li>
+        <li><strong>Bluesnarfing:</strong> <em>ขโมยข้อมูล</em> (รายชื่อ ไฟล์ ข้อความ) ผ่านช่องโหว่การเชื่อมต่อ Bluetooth</li>
+        <li><strong>Bluebugging:</strong> ร้ายแรงที่สุด — <em>เข้ายึดควบคุมเครื่องเหยื่อจากระยะไกล</em> (โทรออก/ดักฟัง/รันคำสั่ง)</li>
+        <li><strong>วิธีลดความเสี่ยง:</strong> ปิด discoverable mode, หลีกเลี่ยงการจับคู่แบบ “Just Works”, อัปเดต firmware และปิดเมื่อไม่ใช้งาน</li>
+      </ul>
+
+      <h3>🏭 Embedded Systems (<button type="button" class="term" data-term="ICS/SCADA">ICS/SCADA</button>) และ <button type="button" class="term" data-term="IoT">IoT</button></h3>
+      <p>ระบบ <strong>ICS/SCADA</strong> (โรงงาน ไฟฟ้า ประปา น้ำมัน) มีบริบทด้านความปลอดภัยต่างจากระบบ IT ทั่วไปอย่างชัดเจน:</p>
+      <ul>
+        <li><strong>Availability &amp; Life Safety มาก่อน Confidentiality:</strong> การหยุดระบบกะทันหันอาจกระทบความปลอดภัยของชีวิตจริง จึงห้ามสั่ง patch ทันที — ต้องทดสอบในห้อง lab และรอ maintenance window เสมอ</li>
+        <li><strong>ข้อจำกัดระบบดั้งเดิม:</strong> อายุการใช้งาน 10–20 ปี มักใช้โปรโตคอลเก่า (Modbus, DNP3) ที่ไม่มี authentication</li>
+        <li><strong>การแยกโซนเข้มงวด (Purdue Model):</strong> แยกเครือข่าย OT ออกจาก IT เด็ดขาดด้วยไฟร์วอลล์, DMZ, Air Gap หรือ <strong>Data Diode</strong> (ส่งข้อมูลทางเดียว)</li>
+      </ul>
+      <p><strong>IoT (Internet of Things):</strong> อุปกรณ์สมาร์ตจำนวนมาก (กล้อง IP, เซนเซอร์) มักมี <strong>default credentials</strong>, แพตช์ยาก และเสี่ยงถูกยึดเป็น <strong>botnet</strong> โจมตี <button type="button" class="term" data-term="DDoS">DDoS</button> — มาตรการหลักคือเปลี่ยนรหัสผ่านทันที แยก VLAN จำกัดทราฟฟิกขาออก และทำ inventory ให้ครบ</p>
+
+      <div class="callout scenario"><div class="callout-title">Scenario — ป้อมปราการโรงงานน้ำประปา</div>
+        หากเครือข่าย IT ออฟฟิศเชื่อมตรงกับ OT/SCADA ควบคุมปั๊มน้ำ ransomware จากอีเมลฟิชชิ่งอาจลามไปสั่งหยุดระบบจ่ายน้ำจนกระทบชีวิตประชาชน องค์กรจึงต้องคั่นสองฝั่งด้วยไฟร์วอลล์ + data diode และเฝ้าระวังตลอด 24/7
+      </div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout trap"><div class="callout-title">Trap 1 — คิดว่า VPN ทำให้ “ล่องหน” สมบูรณ์แบบ</div>
+        VPN เข้ารหัสระหว่างเครื่องกับ VPN gateway เท่านั้น — ผู้ให้บริการ VPN ยังมองเห็นทราฟฟิก และเครื่องคุณยังอยู่ภายใต้ policy องค์กร VPN แก้เรื่อง confidentiality/integrity ระหว่างทาง ไม่ใช่ anonymity เต็มรูปแบบ
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — สลับ Bluejacking vs Bluesnarfing vs Bluebugging</div>
+        จำสูตรสั้น: <strong>Jack = ยัดข้อความ</strong> · <strong>Snarf = สูบข้อมูล</strong> · <strong>Bug = ฝังตัวยึดควบคุมเครื่อง</strong>
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — สั่ง Patch ระบบ ICS ทันทีเหมือนเครื่อง IT</div>
+        ใน ICS/SCADA ห้ามตอบ “patch เดี๋ยวนี้เลย” — ต้องยึด <strong>safety first → test in lab → maintenance window + rollback plan</strong>
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note (Outline 2026) — Wireless &amp; OT Anomaly Detection</div>
+        AI/ML ช่วยสร้าง baseline ของคลื่น RF และทราฟฟิก OT/IoT เพื่อตรวจหา Rogue AP, Evil Twin หรืออุปกรณ์ IoT ที่เริ่มส่งทราฟฟิกผิดปกติ (เช่น สัญญาณ botnet) โดยไม่รบกวนกระบวนการทำงานจริงของระบบ ICS
+      </div>
+
+      <h3>💡 Mnemonics &amp; Exam tips</h3>
+      <div class="callout takeaway"><div class="callout-title">Remember — สูตรลัด 4.1c</div>
+        <strong>VPN:</strong> Remote = คนเดียว (TLS) · Site-to-Site = สาขา (IPsec L3) · Full Tunnel ปลอดภัยกว่า Split<br>
+        <strong>Wi-Fi:</strong> WEP แตก → WPA → WPA2 → <strong>WPA3-SAE</strong> · องค์กรใช้ <strong>Enterprise (802.1X/RADIUS)</strong><br>
+        <strong>ICS:</strong> Availability + Life Safety มาก่อนเสมอ · <strong>Bluetooth:</strong> Jack (ยัด) · Snarf (สูบ) · Bug (คุม)
+      </div>
+      <ul>
+        <li>โจทย์ “พนักงานต่อ Wi-Fi สาธารณะตามคาเฟ่/สนามบิน” → ระวัง <strong>Evil Twin</strong> และป้องกันด้วย Remote-access VPN + HTTPS</li>
+        <li>โจทย์ “องค์กรต้องการ Wi-Fi ที่เพิกถอนสิทธิ์พนักงานลาออกรายคนได้” → <strong>WPA2/WPA3-Enterprise (802.1X/RADIUS)</strong></li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง</h3>
       <div class="quickcheck">
         <details>
           <summary>ข้อ 1. A company needs to connect its headquarters and three branch offices over the Internet with encrypted links. Which VPN type is MOST appropriate?</summary>
-          <div class="answer"><strong>เฉลย: Site-to-site VPN (IPsec)</strong> — เป็นการเชื่อมเครือข่ายทั้งไซต์เข้าด้วยกันแบบถาวร ต่างจาก remote-access ที่เป็นอุโมงค์ของผู้ใช้รายบุคคล</div>
+          <div class="answer"><strong>เฉลย: Site-to-site VPN (IPsec)</strong> — เชื่อมเครือข่ายระหว่างไซต์ถาวรที่ Layer 3 ต่างจาก remote-access ที่ใช้สำหรับผู้ใช้รายบุคคล</div>
         </details>
         <details>
-          <summary>ข้อ 2. Which wireless security protocol is considered BROKEN and must not be used?</summary>
-          <div class="answer"><strong>เฉลย: WEP</strong> — ใช้ RC4 + key ขนาดเล็ก ถูกถอดได้ในไม่กี่นาที · ปัจจุบันอย่างน้อย WPA2 และดีที่สุดคือ WPA3-SAE</div>
+          <summary>ข้อ 2. Which wireless mode should an enterprise deploy so each employee authenticates with unique credentials via RADIUS?</summary>
+          <div class="answer"><strong>เฉลย: WPA2/WPA3-Enterprise (802.1X)</strong> — หลีกเลี่ยงการใช้รหัสผ่านร่วม (PSK) และสามารถยกเลิกสิทธิ์รายบุคคลได้ทันที</div>
         </details>
         <details>
-          <summary>ข้อ 3. An attacker sets up a fake access point with the same SSID as a legitimate coffee-shop Wi-Fi to intercept victim traffic. What is this called?</summary>
-          <div class="answer"><strong>เฉลย: Evil twin attack</strong> — AP ปลอมชื่อ SSID จริง ดักข้อมูลเหยื่อ · ต่างจาก rogue AP ที่เป็น AP แปลกปลอมแฝงในองค์กรโดยไม่ได้รับอนุญาต</div>
+          <summary>ข้อ 3. An attacker sets up a fake access point with the same SSID as a coffee-shop Wi-Fi to intercept traffic. What is this called?</summary>
+          <div class="answer"><strong>เฉลย: Evil twin attack</strong> — AP ปลอมชื่อ SSID จริงเพื่อดักทราฟฟิกเหยื่อ ต่างจาก Rogue AP ที่แอบเสียบในเครือข่ายองค์กร</div>
         </details>
         <details>
           <summary>ข้อ 4. What is the PRIMARY concern when applying a security patch to an ICS/SCADA environment?</summary>
-          <div class="answer"><strong>เฉลย: Uptime and safety of the physical process</strong> — ICS เน้น availability/life safety ห้ามหยุดตามอำเภอใจ → ต้อง test ใน lab, วาง maintenance window, มี rollback plan ก่อน patch เสมอ (ไม่ใช่ patch ทันทีเหมือน IT ทั่วไป)</div>
+          <div class="answer"><strong>เฉลย: Uptime and life safety of the physical process</strong> — ต้องทดสอบใน lab และวาง maintenance window พร้อมแผน rollback เสมอ</div>
         </details>
         <details>
-          <summary>ข้อ 5. Which Bluetooth attack involves STEALING data (contacts, files) from a victim's device?</summary>
-          <div class="answer"><strong>เฉลย: Bluesnarfing</strong> — "snarf = สูบข้อมูลออก" · ส่วน Bluejacking คือการส่งข้อความรบกวนที่ไม่ได้ขโมยข้อมูล</div>
+          <summary>ข้อ 5. Which Bluetooth attack steals contacts and files from a victim's device?</summary>
+          <div class="answer"><strong>เฉลย: Bluesnarfing</strong> — “Snarf = สูบข้อมูล” ส่วน Bluejacking คือส่งข้อความรบกวน และ Bluebugging คือยึดควบคุมเครื่อง</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":4,"sectionId":"4-1c","keywords":["VPN","IPsec","WPA3","Wi-Fi","Evil twin","Bluetooth","ICS","SCADA","IoT","wireless"]}'></div>
+
       <h3>✅ Key takeaways</h3>
       <ul>
-        <li>VPN = encrypted tunnel: remote-access (ผู้ใช้รายคน, นิยม TLS/SSL) vs site-to-site (สาขาเชื่อมสาขา, นิยม IPsec ที่ L3)</li>
-        <li>Wi-Fi: WEP แตกแล้ว — ใช้ WPA2 เป็นอย่างน้อย, WPA3-SAE ดีสุด (ต้าน offline dictionary attack) · Open Wi-Fi = ดักฟังได้ · Evil twin = AP ปลอม SSID</li>
-        <li>Bluetooth: Bluejacking = ยัดข้อความ · Bluesnarfing = สูบข้อมูล</li>
-        <li>ICS/SCADA: availability + life safety มาก่อน confidentiality — segment จาก IT, patch ผ่าน lab/window เสมอ</li>
-        <li>IoT: เปลี่ยน default credentials, แยก VLAN, เฝ้า botnet — AI ช่วยตรวจ anomaly แต่ไม่แทนการออกแบบที่ถูก</li>
+        <li>VPN: Remote-access (ผู้ใช้รายคน) vs Site-to-site (IPsec L3) · Full tunnel ปลอดภัยกว่า Split tunnel</li>
+        <li>Wi-Fi: เลิกใช้ WEP/WPA → ใช้ WPA2 เป็นอย่างน้อย, WPA3-SAE ดีสุด · องค์กรใช้ Enterprise (802.1X/RADIUS)</li>
+        <li>Bluetooth: Bluejacking (ส่งข้อความ) · Bluesnarfing (ขโมยข้อมูล) · Bluebugging (ยึดควบคุม)</li>
+        <li>ICS/SCADA เน้น Availability + Life Safety แยก OT/IT ตาม Purdue Model · IoT เปลี่ยน default password + แยก VLAN</li>
       </ul>
 
       <div class="done-row">
@@ -475,111 +587,275 @@ try {
         <label for="done-4-1c">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
       </div>
     </section>
-    <section class="content-block" id="4-2" data-section-id="4.2">
-      <h2>4.2 Network Security Architecture — Segmentation, Defense in Depth &amp; Zero Trust</h2>
-      <p><strong>Outline:</strong> 4.2 Understand network security architecture — <em>Network segmentation (Firewall zones, VLAN, micro-segmentation) · Defense in Depth · Zero Trust (ZT)</em></p>
+
+    <!-- ===================== 4.1d ===================== -->
+    <section class="content-block" id="4-1d" data-section-id="4.1d">
+      <h2>4.1d Network Attacks &amp; Malware</h2>
+      <p><strong>Outline:</strong> 4.1 Understand network security — <em>Network security threats, Malware, IOC &amp; Zero-day</em> · เชื่อมโยงกับ <a href="domain2.html#2-3">Domain 2 §2.3 (Social Engineering)</a></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>อธิบายแนวคิด network segmentation 3 ระดับ: firewall zones/DMZ, VLAN และ micro-segmentation</li>
-        <li>เลือกใช้ DMZ วางบริการสาธารณะ (web/mail/DNS) และระบุว่าฐานข้อมูลจริงควรอยู่โซนใด</li>
-        <li>อธิบาย Defense in Depth (layered controls) ด้วยอุปมานปราสาท/คูน้ำ</li>
-        <li>อธิบายหลัก Zero Trust ตาม NIST SP 800-207: verify explicitly, least privilege, assume breach</li>
-        <li>ระบุ benefit ของ segmentation (ลด blast radius, จำกัด compliance scope, ต้าน lateral movement)</li>
+        <li>จำแนก malware ตามพฤติกรรม: virus, worm, trojan, ransomware, spyware, rootkit, logic bomb และ fileless</li>
+        <li>แยกการโจมตีแบบ <strong>Passive vs Active</strong> รวมถึง On-Path (MitM), SYN Flood, ARP Spoofing, MAC Flooding, Session Hijacking, Replay และ Side-Channel</li>
+        <li>อธิบาย Indicators of Compromise (IOC), Zero-day และเลือกมาตรการป้องกันให้ตรงกับ CIA impact</li>
+      </ul>
+
+      <h3>📖 คำอธิบายแนวคิด</h3>
+      <div class="callout def"><div class="callout-title">Definition — Malware และ Network Attack</div>
+        <strong>Malware</strong> คือซอฟต์แวร์ประสงค์ร้ายที่ออกแบบมาเพื่อทำลาย ขโมย หรือยึดควบคุมระบบโดยไม่ได้รับอนุญาต · <strong>Network Attack</strong> คือเทคนิคที่ใช้ช่องโหว่ของโปรโตคอลหรือเครือข่ายเพื่อดักฟัง แก้ไข ปลอมแปลง หรือทำให้บริการล่ม
+      </div>
+
+      <div class="callout compare"><div class="callout-title">Compare — Passive Attacks vs Active Attacks</div>
+        <div class="compare-grid">
+          <div>
+            <strong>Passive Attacks (แอบดักฟัง — ไม่แก้ไขข้อมูล)</strong>
+            <ul>
+              <li>ตัวอย่าง: Packet Sniffing, Eavesdropping, Traffic Analysis</li>
+              <li>กระทบ <strong>Confidentiality</strong> เป็นหลัก ตรวจจับยากเพราะไม่ทิ้งร่องรอยการเปลี่ยนข้อมูล</li>
+              <li>ป้องกันด้วยการเข้ารหัส (TLS, IPsec, VPN)</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Active Attacks (แทรกแซง/แก้ไข/ทำลาย)</strong>
+            <ul>
+              <li>ตัวอย่าง: On-Path (MitM), ARP Spoofing, Replay, SYN Flood, DDoS, Session Hijacking</li>
+              <li>กระทบ <strong>Integrity</strong> และ/หรือ <strong>Availability</strong> โดยตรง</li>
+              <li>ป้องกันด้วย MFA, Nonce/Timestamp, DAI, DNSSEC, Rate limiting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>🦠 Malware — เปรียบเทียบตามพฤติกรรม</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>ประเภท</th><th>ลักษณะเด่น (จับจุดออกสอบ)</th><th>ตัวอย่าง</th></tr></thead>
+        <tbody>
+          <tr><td>Virus</td><td>แนบไฟล์ host ต้องรอผู้ใช้เปิดรันจึงแพร่</td><td>แนบมากับไฟล์ macro / โปรแกรมเถื่อน</td></tr>
+          <tr><td>Worm</td><td>แพร่กระจายข้ามเครือข่ายได้เองอัตโนมัติ ไม่ต้องรอคนรัน</td><td>WannaCry, Conficker</td></tr>
+          <tr><td>Trojan</td><td>ปลอมตัวเป็นโปรแกรมปกติแต่แฝงโค้ดร้าย</td><td>RAT ซ่อนในแอปฟรีปลอม</td></tr>
+          <tr><td><button type="button" class="term" data-term="Ransomware">Ransomware</button></td><td>เข้ารหัสไฟล์เพื่อเรียกค่าไถ่ (กระทบ Availability)</td><td>ล็อกไฟล์ทั้งองค์กร + ขู่ปล่อยข้อมูล</td></tr>
+          <tr><td><button type="button" class="term" data-term="Spyware">Spyware</button> / Adware</td><td>แอบเก็บข้อมูลผู้ใช้ / แสดงโฆษณารบกวน</td><td>Keylogger ดักรหัสผ่าน</td></tr>
+          <tr><td>Rootkit</td><td>ซ่อนตัวลึกระดับ kernel/OS เพื่อหลบ Antivirus</td><td>แก้ boot sector / kernel driver</td></tr>
+          <tr><td>Logic Bomb</td><td>ฝังโค้ดรอเงื่อนไข trigger (เวลา/เหตุการณ์) จึงทำงาน</td><td>ลบฐานข้อมูลเมื่อชื่อพนักงานถูกลบออก</td></tr>
+          <tr><td>Fileless</td><td>ทำงานใน RAM ด้วยเครื่องมือระบบ ไม่ทิ้งไฟล์บนดิสก์</td><td>PowerShell / WMI living-off-the-land</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>⚔️ Network Attacks ที่ออกสอบบ่อย</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Attack</th><th>กลไกการโจมตี &amp; CIA Impact</th><th>การป้องกันหลัก</th></tr></thead>
+        <tbody>
+          <tr><td>DoS / DDoS &amp; <strong>SYN Flood</strong></td><td>ถล่มทรัพยากรจนล่ม (SYN Flood ส่ง SYN ค้าง half-open ใน 3-way handshake; หลายเครื่อง = Botnet DDoS) → <strong>Availability</strong></td><td>DDoS scrubbing, CDN, rate limiting, SYN cookies</td></tr>
+          <tr><td><strong>On-Path</strong> (<button type="button" class="term" data-term="MitM">MitM</button>)</td><td>แทรกกลางเส้นทางเพื่อดักอ่านหรือแก้ไขข้อมูลระหว่างสองฝั่ง → <strong>Confidentiality / Integrity</strong></td><td>TLS, certificate validation, mTLS, VPN</td></tr>
+          <tr><td>ARP Spoofing</td><td>ส่ง ARP reply ปลอมผูก IP เกตเวย์กับ MAC ผู้โจมตีเพื่อดัก traffic ใน LAN</td><td>Dynamic ARP Inspection (DAI), port security</td></tr>
+          <tr><td><strong>MAC Flooding</strong></td><td>ส่ง MAC ปลอมจำนวนมากจน CAM table ของ switch เต็มและเปิดโหมดส่งออกทุกพอร์ต (fail-open แบบ hub)</td><td>Switch port security (จำกัดจำนวน MAC ต่อพอร์ต)</td></tr>
+          <tr><td>DNS Poisoning / Spoofing</td><td>ปลอมแปลงข้อมูล DNS cache เพื่อพาเหยื่อไปเว็บไซต์ปลอม</td><td>DNSSEC, DoH / DoT</td></tr>
+          <tr><td><button type="button" class="term" data-term="Replay Attack">Replay Attack</button></td><td>ดักจับ token/credential ที่ถูกต้องแล้วส่งซ้ำเพื่อสวมสิทธิ์</td><td><strong>Timestamps, Nonce</strong> (ตัวเลขใช้ครั้งเดียว), one-time tokens</td></tr>
+          <tr><td><strong>Session Hijacking</strong></td><td>ขโมย Session ID/Cookie หลังเหยื่อล็อกอินแล้วเพื่อเข้าสวมรอยแทน</td><td>HTTPS/TLS, HttpOnly &amp; Secure cookie flags, session timeout</td></tr>
+          <tr><td><strong>Side-Channel Attack</strong></td><td>วิเคราะห์ข้อมูลรั่วไหลทางอ้อม เช่น เวลาประมวลผล พลังงาน คลื่นแม่เหล็ก เพื่อเดาข้อมูลลับ/คีย์</td><td>Constant-time crypto, physical shielding (TEMPEST), noise injection</td></tr>
+          <tr><td>Sniffing &amp; Spoofing</td><td>Sniffing = ดักฟัง traffic ใน LAN · Spoofing = ปลอม IP/Email/MAC</td><td>Encryption (TLS/VPN), SPF/DKIM/DMARC, egress filtering</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="callout scenario"><div class="callout-title">Scenario — ห่วงโซ่แรนซัมแวร์ผ่านอีเมล</div>
+        พนักงานเปิดไฟล์แนบ “invoice.pdf.exe” → Trojan ดาวน์โหลด Ransomware → เข้ารหัสไฟล์ทั้งแผนก → เรียกค่าไถ่ · เหตุการณ์นี้เป็นห่วงโซ่ 3 ขั้น: <strong>Social Engineering → Malware → Availability Impact</strong> — ป้องกันด้วยอบรม (2.3) + EDR + กั้นไฟล์แนบ + Offline/Immutable Backup
+      </div>
+
+      <h3>🔍 Indicators of Compromise (IOC) และ Zero-day</h3>
+      <p><strong>Indicators of Compromise (IOC)</strong> เปรียบเสมือน “หลักฐานในที่เกิดเหตุ” ที่บ่งชี้ว่าระบบอาจถูกบุกรุกแล้ว เช่น ค่า hash ของ malware, IP/โดเมนของเครื่องสั่งการ (C2), ปริมาณ traffic ขาออกผิดปกติ หรือ process แปลกปลอม — SIEM ใช้ IOC ในการแจ้งเตือนและสืบสวน</p>
+      <p><button type="button" class="term" data-term="Zero-day">Zero-day</button> คือช่องโหว่ที่ถูกใช้โจมตีก่อนผู้ผลิตจะมีแพตช์แก้ไข (ผู้ป้องกันมีเวลาเตรียมตัว “0 วัน”) จึงอาศัย Antivirus แบบ signature อย่างเดียวไม่ได้ ต้องใช้ Defense in Depth (Segmentation, EDR/behavior-based detection และ Least Privilege)</p>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สลับ Worm กับ Virus</div>
+        <strong>Virus</strong> ต้องอาศัยคนเปิดรันไฟล์ ส่วน <strong>Worm</strong> แพร่กระจายข้ามเครือข่ายผ่านช่องโหว่ได้เองโดยไม่ต้องมีคนคลิก — ข้อสอบออกเรื่องนี้แทบทุกชุด
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — คิดว่า DDoS คือ Data Breach</div>
+        DDoS และ SYN Flood กระทบ <strong>Availability</strong> เป็นหลัก ไม่ได้แปลว่าข้อมูลถูกขโมย (Confidentiality) โดยตรง เว้นแต่ผู้โจมตีใช้ DDoS เป็นตัวเบี่ยงเบนความสนใจ
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — จำคำว่า On-Path ไม่ได้ (คุ้นแต่ MitM)</div>
+        ข้อสอบ ISC2 รุ่นใหม่ใช้คำว่า <strong>On-Path Attack</strong> ควบคู่หรือแทน Man-in-the-Middle (MitM) — ความหมายเหมือนกันคือผู้โจมตีแทรกกลางเส้นทางสื่อสาร
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note (Outline 2026) — Polymorphic Malware &amp; Behavior Detection</div>
+        ผู้โจมตีใช้ AI สร้างฟิชชิ่งที่แนบเนียนและปรับโค้ด malware ให้เปลี่ยนรูปหลบ signature เก่า (polymorphic) ได้รวดเร็ว — ฝั่งป้องกันจึงต้องใช้ <strong>behavior/anomaly-based detection</strong> (EDR/SIEM) ควบคู่กับ offline/immutable backup
+      </div>
+
+      <h3>💡 Mnemonics &amp; Exam tips</h3>
+      <div class="callout takeaway"><div class="callout-title">Remember — แยกพฤติกรรม Malware &amp; Attack</div>
+        <strong>V</strong>irus = ต้อง<em>รัน</em> · <strong>W</strong>orm = <em>ไต่เอง</em> · <strong>T</strong>rojan = <em>แกล้งดี</em> · <strong>R</strong>ansomware = <em>เรียกค่าไถ่</em> · <strong>R</strong>ootkit = <em>ซ่อนระดับรูท</em><br>
+        <strong>Replay → แก้ด้วย Nonce/Timestamp</strong> · <strong>MAC Flooding → แก้ด้วย Port Security</strong> · <strong>Ransomware BEST recovery → Offline/Immutable Backup</strong>
+      </div>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง</h3>
+      <div class="quickcheck">
+        <details>
+          <summary>ข้อ 1. Malware spread across the network without any user interaction by exploiting a service vulnerability. What type is it?</summary>
+          <div class="answer"><strong>เฉลย: Worm</strong> — แพร่ตัวเองผ่านเครือข่าย/ช่องโหว่โดยอัตโนมัติ ต่างจาก virus ที่ต้องอาศัยการรันจากผู้ใช้</div>
+        </details>
+        <details>
+          <summary>ข้อ 2. An attacker floods a switch with thousands of fake MAC addresses until it forwards all traffic to every port. What attack is this?</summary>
+          <div class="answer"><strong>เฉลย: MAC Flooding</strong> — ทำให้ CAM table เต็มจน switch ทำงานเหมือน hub แก้ด้วย Switch Port Security</div>
+        </details>
+        <details>
+          <summary>ข้อ 3. An attacker captures a valid authentication token and re-sends it later to gain access. What attack is this, and how is it mitigated?</summary>
+          <div class="answer"><strong>เฉลย: Replay attack — mitigated with timestamps, nonces, or one-time tokens</strong> — ป้องกันการนำข้อความเดิมกลับมาส่งซ้ำ</div>
+        </details>
+        <details>
+          <summary>ข้อ 4. An attacker measures power consumption and timing differences of a cryptographic chip to extract a secret key. What type of attack is this?</summary>
+          <div class="answer"><strong>เฉลย: Side-channel attack</strong> — อาศัยข้อมูลทางอ้อมจากลักษณะทางกายภาพ/เวลาของการประมวลผล ไม่ได้เจาะอัลกอริทึมโดยตรง</div>
+        </details>
+      </div>
+
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":4,"sectionId":"4-1d","keywords":["SYN","ARP","DDoS","MitM","On-path","Replay","Worm","Ransomware","MAC","IOC"]}'></div>
+
+      <h3>✅ Key takeaways</h3>
+      <ul>
+        <li>Passive attacks (Sniffing) กระทบ Confidentiality · Active attacks (On-Path, Replay, SYN Flood, MAC Flooding) กระทบ Integrity/Availability</li>
+        <li>Malware จำแนกตามพฤติกรรม: Virus (ต้องรัน) vs Worm (ไต่เอง) vs Trojan (ปลอมตัว) vs Ransomware (เข้ารหัสเรียกค่าไถ่)</li>
+        <li>Side-channel วิเคราะห์เวลา/พลังงาน/คลื่นแม่เหล็ก · Replay ป้องกันด้วย Nonce/Timestamp</li>
+        <li>IOC = ร่องรอยดิจิทัลใช้ตรวจจับใน SIEM · Zero-day รับมือด้วย Defense in Depth และ behavior-based detection</li>
+      </ul>
+
+      <div class="done-row">
+        <input type="checkbox" id="done-4-1d" class="section-done-toggle" data-section-id="4.1d">
+        <label for="done-4-1d">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
+      </div>
+    </section>
+
+    <!-- ===================== 4.2 ===================== -->
+    <section class="content-block" id="4-2" data-section-id="4.2">
+      <h2>4.2 Network Security Architecture — Segmentation, Defense in Depth &amp; Zero Trust</h2>
+      <p><strong>Outline:</strong> 4.2 Understand network security architecture — <em>Network segmentation (Firewall zones/DMZ, VLAN, micro-segmentation) · Defense in Depth · Zero Trust (ZT)</em></p>
+
+      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
+      <ul>
+        <li>เปรียบเทียบการแบ่งส่วนเครือข่าย: Firewall Zones/DMZ, VLAN และ Micro-segmentation พร้อมประโยชน์ด้านการหยุด lateral movement</li>
+        <li>ระบุโซนที่ถูกต้องสำหรับบริการสาธารณะ (DMZ) เทียบกับฐานข้อมูลสำคัญ (Internal zone)</li>
+        <li>อธิบาย <strong>Defense in Depth 5 ชั้น</strong> และหลักการ <strong>Zero Trust (NIST SP 800-207)</strong> ทั้ง 3 ประการ</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — Network Segmentation</div>
-        Network segmentation (การแบ่งส่วนเครือข่าย) คือการแยกเครือข่ายออกเป็นโซน/ส่วนย่อยโดยมีการควบคุมการผ่านข้ามส่วน (controlled access) ระหว่างกัน — เพื่อจำกัดว่าใครเข้าถึงอะไร และ "บังคับหยุด" ผู้โจมตีที่ทะลุเข้ามาในส่วนหนึ่งไม่ให้เดินลึกไปส่วนอื่น (lateral movement)</div>
-
-      <h3>🧱 3 ระดับของ Segmentation</h3>
-      <div class="table-wrap">
-      <table>
-        <thead><tr><th>ระดับ</th><th>กลไก</th><th>ใช้เมื่อ</th></tr></thead>
-        <tbody>
-          <tr><td>Firewall zones</td><td>ไฟร์วอลล์แบ่งโซน: outside (อินเทอร์เน็ต) → DMZ (บริการสาธารณะ) → inside (LAN ภายใน) — กฎผ่านโซนต้องอนุญาตชัดเจน</td><td>โครงสร้างพื้นฐานทุกองค์กร</td></tr>
-          <tr><td>DMZ (Demilitarized Zone)</td><td>โซนกันชนสำหรับ web server, mail relay, public DNS — บริการเหล่านี้อยู่ระหว่างสองไฟร์วอลล์ ถูกเจาะได้แต่ไปต่อ LAN ไม่ได้</td><td>บริการที่ต้องเปิดสู่อินเทอร์เน็ต — ห้ามวาง DB จริงใน DMZ</td></tr>
-          <tr><td>VLAN</td><td>แบ่ง broadcast domain ที่ Layer 2 แบบ logical บน switch เดียวกัน (เช่น VLAN 10 = แอดมิน, VLAN 20 = เซลส์, VLAN 30 = IoT) โดยไม่ต้องเดินสายใหม่</td><td>แยกกลุ่มผู้ใช้/แผนก/ประเภทอุปกรณ์ใน LAN</td></tr>
-          <tr><td>Micro-segmentation</td><td>กฎความปลอดภัยระดับ workload (per VM / per container / per app) — แม้ host เดียวกัน 2 แอปก็คุยข้ามกันไม่ได้ถ้าไม่ได้รับอนุญาต</td><td>ดาต้าเซ็นเตอร์/คลาวด์ยุคใหม่, เสริม Zero Trust</td></tr>
-        </tbody>
-      </table>
+        <button type="button" class="term" data-term="Network Segmentation">Network Segmentation</button> คือการแบ่งเครือข่ายออกเป็นโซนย่อยพร้อมควบคุมการผ่านข้ามโซนอย่างเข้มงวด เพื่อลดวงความเสียหาย (blast radius) และหยุดผู้โจมตีไม่ให้ขยับข้ามระบบภายใน (lateral movement)
       </div>
-      <p><strong>ประโยชน์:</strong> ลด blast radius (วงความเสียหาย) · ยับยั้ง lateral movement · ย่อ compliance scope (เช่น PCI DSS คุมเฉพาะ segment ที่แตะข้อมูลบัตร) · แยก traffic ตามความอ่อนไหว · ตรวจจับ anomaly ง่ายขึ้นเพราะ traffic ข้ามโซนถูก log ทั้งหมด</p>
 
-      <h3>🏰 Defense in Depth — การป้องกันหลายชั้น</h3>
-      <p>อุปมาปราสาทยุคกลาง: <strong>คูน้ำ</strong> (perimeter: firewall/WAF/DDoS protection) → <strong>กำแพงสูง</strong> (network segmentation/IDS) → <strong>ประตูหนา + ยาม</strong> (host hardening/EDR/endpoint firewall) → <strong>หอคอยกลาง</strong> (application security/least privilege/MFA) → <strong>ห้องทองคำ</strong> (data encryption/DLP) — ผู้โจมตีต้องผ่านทุกชั้น และถ้าชั้นหนึ่งพัง ชั้นที่เหลือยังทำงานอยู่ ตัวอย่างชั้นที่ใช้: physical (badge/lock) → network → host → application → data — <strong>ไม่มี control เดียวที่ครอบคลุมทุกอย่าง</strong> นี่คือหัวใจของ Defense in Depth</p>
+      <figure class="diagram-figure illustration-figure">
+        <img src="../assets/images/d4-enterprise-network.webp" alt="ภาพประกอบสถาปัตยกรรมเครือข่ายองค์กรแบบแบ่งโซน DMZ ไฟร์วอลล์ และ VLAN" loading="lazy" />
+        <figcaption><strong>ภาพประกอบ 4.2:</strong> สถาปัตยกรรมเครือข่ายองค์กรแบบแบ่งโซน (Internet → NGFW/WAF → DMZ → Internal VLANs → Encrypted Core)</figcaption>
+      </figure>
 
-      <h3>🚫 Zero Trust — "Never trust, always verify"</h3>
-      <div class="callout def"><div class="callout-title">NIST SP 800-207 — 3 หลักการ (tenets)</div>
-        <strong>1. Verify explicitly</strong> — ยืนยันตัวตน/อุปกรณ์/context ทุกครั้งด้วยข้อมูลเท่าที่มี (MFA, device health, location) · <strong>2. Least privilege</strong> — ให้สิทธิ์น้อยที่สุดเท่าที่จำเป็น แบบ just-in-time/just-enough-access · <strong>3. Assume breach</strong> — ออกแบบเหมือนผู้บุกรุกอยู่ในระบบแล้ว: micro-segment, เข้ารหัส, ตรวจจับ/ตอบสนองอย่างต่อเนื่อง (continuous verification)</div>
-      <p>Zero Trust ไม่ยอมรับ "implicit trust" จากเครือข่ายภายใน — อยู่ใน LAN ไม่ได้แปลว่าปลอดภัยอีกต่อไป ทุก request ถูก verify เหมือนมาจากอินเทอร์เน็ต · เทคโนโลยีที่สนับสนุน: <strong>mTLS</strong> (mutual TLS — ทั้งสองฝั่งพิสูจน์ตัวตนกันด้วย certificate), <strong>identity-aware proxy</strong> (proxy ตัดสิน based on identity+device+context ไม่ใช่แค่ network location), micro-segmentation · ข้อสอบมักถาม "ZT ต่างจาก perimeter แบบเดิมอย่างไร" → แบบเดิมเชื่อ network location, ZT เชื่อ identity + continuous verification</p>
+      <h3>🧱 เปรียบเทียบ DMZ vs VLAN vs Micro-segmentation</h3>
+      <div class="callout compare"><div class="callout-title">Compare — 3 ระดับของ Network Segmentation</div>
+        <div class="compare-grid">
+          <div>
+            <strong>DMZ / Firewall Zones (L3)</strong>
+            <ul>
+              <li>โซนกันชนคั่นระหว่าง Internet กับ LAN ภายใน (แบบ 3-legged หรือ dual-firewall)</li>
+              <li>วางบริการสาธารณะ: Web, Mail Relay, Public DNS</li>
+              <li><strong>ห้ามวางฐานข้อมูลจริง (DB) ใน DMZ</strong></li>
+            </ul>
+          </div>
+          <div>
+            <strong>VLAN (Layer 2 Logical)</strong>
+            <ul>
+              <li>แบ่ง broadcast domain บน switch เดียวกันโดยไม่ต้องเดินสายใหม่</li>
+              <li>เช่น VLAN 10 Admin, VLAN 20 Staff, VLAN 30 IoT/Guest</li>
+              <li>สื่อสารข้าม VLAN ต้องผ่าน L3 Router/Firewall</li>
+            </ul>
+          </div>
+          <div>
+            <strong><button type="button" class="term" data-term="Micro-segmentation">Micro-segmentation</button> (Workload)</strong>
+            <ul>
+              <li>กำหนดนโยบายละเอียดระดับ VM / Container / แอป (คุม East-West traffic)</li>
+              <li>แม้เครื่องอยู่โฮสต์เดียวกันก็คุยกันไม่ได้หากไม่ได้รับอนุญาต</li>
+              <li>แกนสำคัญของดาต้าเซ็นเตอร์ยุคใหม่และ Zero Trust</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-      <div class="callout ex"><div class="callout-title">Example — ปราสาทหลายชั้น vs ปราสาทฟองสบู่</div>
-        องค์กร A (perimeter เดิม): ไฟร์วอลล์ชั้นเดียว ข้างในทุกเครื่องคุยกันได้หมด — พอ laptop เซลส์โดนฟิชชิ่ง ผู้โจมตีกระโดดไปเซิร์ฟเวอร์เงินเดือนภายใน 2 ชม. · องค์กร B (Zero Trust): เซลส์เข้าอีเมลได้ แต่เข้าเซิร์ฟเวอร์เงินเดือนต้องผ่าน identity proxy + MFA + device ตรงตามนโยบาย — laptop ถูกบุกรุกก็ยังไปต่อไม่ได้ นี่คือความต่างของ "มีกำแพง" กับ "ยืนยันทุกก้าว"</div>
-
-      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — คิดว่า Zero Trust = ไม่ต้องมีไฟร์วอลล์</div>
-        Zero Trust เสริม perimeter ไม่ใช่แทนที่ — ไฟร์วอลล์/segmentation ยังสำคัญ แต่ไม่ใช่ด่านเดียวที่เชื่อถือได้ ข้อสอบมักถาม “หลักการของ ZT” ไม่ใช่ “เลิกใช้ perimeter”</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — DMZ กับ VLAN เป็นคนละเรื่อง</div>
-        DMZ คือโซนแยกด้วยไฟร์วอลล์ (Layer 3 policy) สำหรับบริการ public · VLAN คือการแบ่ง broadcast domain แบบ logical ที่ Layer 2 ภายใน LAN เดียวกัน — ใช้คู่กันได้แต่คนละจุดประสงค์</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — <button type="button" class="term" data-term="Micro-segmentation">Micro-segmentation</button> ไม่ได้แก้ปัญหาทุกอย่าง</div>
-        ถ้า policy ผิด ผู้โจมตีก็ยังผ่านไปได้ — ต้องมี identity verification และ monitoring ประกอบ จึงจะเป็น Zero Trust จริง ไม่ใช่แค่แบ่งโซน</div>
-
-      
-      <p style="text-align:center">
-        <svg viewBox="0 0 340 140" width="340" height="140" role="img" aria-label="แผนภาพ Defense in Depth — ชั้นการป้องกันซ้อนกัน">
-          <rect x="10" y="20" width="320" height="24" rx="6" fill="var(--brand-soft)" stroke="var(--d1)"/>
-          <text x="170" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Physical · locks, guards, fences</text>
-          <rect x="30" y="52" width="280" height="24" rx="6" fill="var(--surface-2)" stroke="var(--d2)"/>
-          <text x="170" y="68" text-anchor="middle" font-size="12" fill="var(--text)">Network · firewalls, segmentation, IDS/IPS</text>
-          <rect x="50" y="84" width="240" height="24" rx="6" fill="var(--surface-2)" stroke="var(--d3)"/>
-          <text x="170" y="100" text-anchor="middle" font-size="12" fill="var(--text)">Host · hardening, EDR, patching</text>
-          <rect x="70" y="116" width="200" height="20" rx="6" fill="var(--warn-bg)" stroke="var(--d5)"/>
-          <text x="170" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">App · input validation, WAF, MFA</text>
-        </svg>
-      </p>
-<div class="callout tip"><div class="callout-title">Tip — ZT ไม่ใช่ “ตัด VPN ทิ้ง”</div>
-Zero Trust คือ “Never trust, always verify” — ยืนยันตัวตนและอุปกรณ์ทุกครั้งที่เข้าถึงทรัพยากร แม้จะอยู่�-network เดียวกัน · VPN ยังใช้ได้ในฐานะ transport หนึ่ง แต่ต้องอยู่ร่วมกับ identity-aware proxy / device posture check · ถ้าโจทย์ให้คำว่า “implicit trust” หรือ “วางใจอินเตอร์เน็ตเท่านั้น” คือตัวเลือกผิดของ ZT</div>
-      <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — ZT 3 หลักการ</div>
-        <strong>V</strong>erify explicitly · <strong>L</strong>east privilege · <strong>A</strong>ssume breach → <em>“Verify–Least–Assume”</em><br>
-        ไทย: <strong>“ยืนยัน–น้อยสุด–ถือว่ารั่ว”</strong></div>
-
-      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>โจทย์ segmentation มักถาม “ควรวาง X ในโซนไหน” → บริการ public อยู่ DMZ · ฐานข้อมูลอยู่ inside เท่านั้น ห้าม DMZ</li>
-        <li>ถ้าโจทย์พูดถึง lateral movement → คำตอบเกี่ยวกับ segmentation / micro-segmentation / Zero Trust</li>
-        <li>คำว่า “MOST appropriate first step” ในงาน segmentation → มักตอบ “identify critical assets/data classification ก่อน” ไม่ใช่ “ซื้ออุปกรณ์ใหม่”</li>
-        <li>Zero Trust ≠ ไม่มี perimeter — perimeter ยังอยู่ แต่ไม่มีความไว้วางใจจากตำแหน่งเครือข่าย</li>
+        <li><strong>ประโยชน์หลักของ Segmentation:</strong> ลด blast radius · หยุด lateral movement · ย่อขอบเขต compliance (เช่น PCI DSS คุมเฉพาะโซนบัตรเครดิต) · ตรวจจับ anomaly ข้ามโซนได้ชัดเจนขึ้น</li>
+        <li><strong>Air Gap:</strong> การแยกเครือข่ายทางกายภาพโดยไม่เชื่อมกับเครือข่ายภายนอกเลย ใช้กับระบบความลับสูงหรือระบบควบคุม ICS วิกฤต</li>
       </ul>
 
-      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <h3>🏰 <button type="button" class="term" data-term="Defense in Depth">Defense in Depth</button> — การป้องกันหลายชั้น (Canonical 5 Layers)</h3>
+      <p><strong>ไม่มี Control เดียวที่ป้องกันได้ 100%</strong> — Defense in Depth คือการวางมาตรการป้องกันซ้อนกันหลายชั้น เพื่อชะลอและสกัดผู้โจมตีหากชั้นนอกถูกเจาะ เปรียบเสมือนปราสาทที่มีทั้งคูน้ำ กำแพง ประตู ยาม และห้องนิรภัย</p>
+
+      <figure class="diagram-figure" data-diagram="d4-defense-in-depth">
+        <img src="../assets/diagrams/d4-defense-in-depth.svg" alt="แผนภาพ Defense in Depth 5 ชั้นซ้อนกันตั้งแต่ Physical/Perimeter ถึง Data Core พร้อมหลักการ Zero Trust" loading="lazy" />
+        <figcaption><strong>แผนภาพ 4.2:</strong> สถาปัตยกรรม Defense in Depth 5 ชั้น (Physical/Perimeter → Network → Endpoint/Host → Application/Identity → Data Core) ควบคู่กับ Zero Trust</figcaption>
+      </figure>
+
+      <h3>🚫 <button type="button" class="term" data-term="Zero Trust">Zero Trust</button> — “Never trust, always verify”</h3>
+      <div class="callout def"><div class="callout-title">NIST SP 800-207 — 3 หลักการหลัก (Tenets)</div>
+        <strong>1. Verify explicitly:</strong> ยืนยันตัวตน (<button type="button" class="term" data-term="MFA">MFA</button>), สุขภาพอุปกรณ์ และ context ทุกครั้ง · <strong>2. Least privilege:</strong> ให้สิทธิ์น้อยที่สุดแบบ Just-in-Time / Just-Enough · <strong>3. Assume breach:</strong> ออกแบบเสมือนผู้บุกรุกอยู่ในระบบแล้ว (micro-segmentation, เข้ารหัส, ตรวจจับต่อเนื่อง)
+      </div>
+      <ul>
+        <li><strong>ยกเลิก Implicit Trust:</strong> การอยู่ใน LAN ภายในไม่ได้แปลว่าปลอดภัย — ทุกคำขอถูกตรวจสอบเสมือนมาจากอินเทอร์เน็ต</li>
+        <li><strong>เทคโนโลยีสนับสนุน:</strong> <strong>mTLS</strong> (ทั้งสองฝั่งยืนยันตัวตนด้วย certificate), <strong>Identity-Aware Proxy</strong> (ตัดสินสิทธิ์จากตัวตน+อุปกรณ์ ไม่ใช่แค่ IP) และ Micro-segmentation</li>
+      </ul>
+
+      <div class="callout scenario"><div class="callout-title">Scenario — ปราสาทฟองสบู่ vs Zero Trust</div>
+        <strong>องค์กร A (Flat LAN เดิม):</strong> มีไฟร์วอลล์หน้าบ้านชั้นเดียว พอแล็ปท็อปฝ่ายขายโดนฟิชชิ่ง ผู้โจมตีวิ่งข้ามไปเซิร์ฟเวอร์เงินเดือนใน 2 ชม. · <strong>องค์กร B (Zero Trust):</strong> เข้าเซิร์ฟเวอร์เงินเดือนต้องผ่าน identity proxy + MFA + ตรวจสถานะเครื่อง แล็ปท็อปฝ่ายขายที่ถูกยึดจึงไปต่อไม่ได้
+      </div>
+
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout trap"><div class="callout-title">Trap 1 — คิดว่า Zero Trust = เลิกใช้ Firewall หรือ VPN</div>
+        Zero Trust เสริม perimeter ไม่ได้แทนที่ — ไฟร์วอลล์และ VPN ยังคงมีบทบาท แต่ไม่ใช้ “ตำแหน่งเครือข่าย” เป็นเหตุผลในการไว้วางใจโดยอัตโนมัติ
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — สลับ DMZ กับ VLAN</div>
+        DMZ คือโซนแยกด้วยไฟร์วอลล์ (L3 policy) สำหรับบริการ public · VLAN คือการแบ่ง broadcast domain แบบ logical ที่ Layer 2 ภายใน LAN เดียวกัน
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — Micro-segmentation อย่างเดียว = Zero Trust</div>
+        หากขาดการยืนยันตัวตน (identity verification) และการเฝ้าระวังต่อเนื่อง การแบ่งโซนอย่างเดียวอาจยังปล่อยให้ผู้โจมตีผ่านกฎที่ตั้งกว้างเกินไปได้
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note &amp; Tip (Outline 2026) — Zero Trust &amp; AI Isolation</div>
+        Zero Trust ยึดหลัก “Never trust, always verify” แม้จะอยู่ในเครือข่ายภายใน (LAN/intranet) เดียวกัน · หากโจทย์ให้คำว่า “implicit trust” หรือ “เชื่อถือเครือข่ายภายใน (intranet) โดยอัตโนมัติ” ให้ตัดทิ้งทันที · ตาม Outline 2026 ควรแยก <strong>AI training/dev environment</strong> เป็น segment เฉพาะเพื่อป้องกันข้อมูลรั่วไหลข้ามโซน
+      </div>
+
+      <h3>💡 Mnemonics &amp; Exam tips</h3>
+      <div class="callout takeaway"><div class="callout-title">Remember — Zero Trust 3 หลักการ</div>
+        <strong>V</strong>erify explicitly · <strong>L</strong>east privilege · <strong>A</strong>ssume breach → <em>“ยืนยัน–น้อยสุด–ถือว่ารั่ว”</em>
+      </div>
+      <ul>
+        <li>โจทย์ถาม “ควรวาง Web server กับ Database ไว้โซนไหน” → Public Web อยู่ <strong>DMZ</strong> · Database อยู่ <strong>Internal zone</strong> เท่านั้น</li>
+        <li>ถาม “MOST appropriate first step” ก่อนทำ segmentation → <strong>ระบุสินทรัพย์สำคัญและจำแนกประเภทข้อมูล (data classification)</strong> ก่อนซื้ออุปกรณ์</li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง</h3>
       <div class="quickcheck">
         <details>
-          <summary>ข้อ 1. An attacker compromises a public web server in the DMZ. What best prevents the attacker from pivoting to internal database servers?</summary>
-          <div class="answer"><strong>เฉลย: Network segmentation with strict firewall rules between DMZ and internal zone</strong> — โซนที่แยกด้วยไฟร์วอลล์และกฎ allow แบบจำกัด (เฉพาะ port/ip ที่จำเป็น) ตัดเส้นทาง lateral movement ไปยัง LAN ภายใน</div>
+          <summary>ข้อ 1. An attacker compromises a public web server in the DMZ. What best prevents pivoting to internal database servers?</summary>
+          <div class="answer"><strong>เฉลย: Network segmentation with strict firewall rules between the DMZ and internal zone</strong> — จำกัดเฉพาะพอร์ต/IP ที่จำเป็นเพื่อตัดเส้นทาง lateral movement</div>
         </details>
         <details>
           <summary>ข้อ 2. Which statement BEST describes Zero Trust architecture?</summary>
-          <div class="answer"><strong>เฉลย: No implicit trust based on network location; every access request is verified regardless of origin</strong> — verify explicitly + least privilege + assume breach ตาม NIST SP 800-207</div>
+          <div class="answer"><strong>เฉลย: No implicit trust based on network location; every access request is explicitly verified</strong> — ตาม NIST SP 800-207 (Verify explicitly, Least privilege, Assume breach)</div>
         </details>
         <details>
-          <summary>ข้อ 3. A company wants to isolate voice, data, and IoT devices on the same physical switches without separate cabling. Which technology should it use?</summary>
-          <div class="answer"><strong>เฉลย: VLANs</strong> — แบ่ง broadcast domain แบบ logical ที่ Layer 2 บน switch เดียวกัน แยกทราฟฟิกโดยไม่ต้องเดินสายใหม่</div>
+          <summary>ข้อ 3. A company wants to isolate voice, staff data, and IoT devices on the same physical switches without new cabling. Which technology fits BEST?</summary>
+          <div class="answer"><strong>เฉลย: VLANs</strong> — แบ่ง broadcast domain แบบ logical ที่ Layer 2 บน switch เดียวกัน</div>
         </details>
         <details>
           <summary>ข้อ 4. What is the PRIMARY purpose of micro-segmentation?</summary>
-          <div class="answer"><strong>เฉลย: To enforce security policy at the workload level (per VM/container/app), limiting communication even between co-located workloads</strong> — ควบคุมระดับ fine-grained เสริม Zero Trust</div>
+          <div class="answer"><strong>เฉลย: Enforce fine-grained security policies at the workload level (VM/container/app)</strong> — ควบคุม East-West traffic แม้ระหว่าง workload บนโฮสต์เดียวกัน</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":4,"sectionId":"4-2","keywords":["DMZ","VLAN","Zero Trust","micro-segmentation","Defense in Depth","lateral movement","segmentation"]}'></div>
+
       <h3>✅ Key takeaways</h3>
       <ul>
-        <li>Segmentation ลด blast radius: zones/DMZ (L3) → VLAN (L2) → micro-segmentation (workload)</li>
-        <li>Defense in Depth = หลายชั้น ไม่มี control ใดตัวเดียวครอบคลุมทุกอย่าง</li>
-        <li>Zero Trust = verify explicitly + least privilege + assume breach (NIST SP 800-207)</li>
-        <li>Public services อยู่ DMZ · Database อยู่ inside เท่านั้น</li>
-        <li>AI ควรถูกแยก segmentation เช่นกัน (AI dev environment) ตาม outline 2026</li>
+        <li>Segmentation 3 ระดับ: DMZ/Firewall zones (L3) → VLAN (L2) → Micro-segmentation (Workload / East-West)</li>
+        <li>Defense in Depth 5 ชั้น: Physical/Perimeter → Network → Endpoint/Host → Application/Identity → Data Core</li>
+        <li>Zero Trust (NIST SP 800-207) = Verify explicitly + Least privilege + Assume breach (ไม่มี implicit trust)</li>
+        <li>บริการสาธารณะอยู่ DMZ · ฐานข้อมูลจริงอยู่โซนภายในเท่านั้น · แยก segment สำหรับระบบ AI ด้วย</li>
       </ul>
 
       <div class="done-row">
@@ -588,263 +864,161 @@ Zero Trust คือ “Never trust, always verify” — ยืนยันต�
       </div>
     </section>
 
+    <!-- ===================== 4.3 ===================== -->
     <section class="content-block" id="4-3" data-section-id="4.3">
       <h2>4.3 Cloud Security — Characteristics, Models &amp; Shared Responsibility</h2>
-      <p><strong>Outline:</strong> 4.3 Understand cloud security — <em>Characteristics · Service models · Deployment models · Shared security model</em></p>
+      <p><strong>Outline:</strong> 4.3 Understand cloud security — <em>Characteristics · Service models · Deployment models · Shared security model · Cloud controls &amp; risks</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>อธิบาย 5 characteristics ของ cloud (on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service) พร้อมตัวอย่าง</li>
-        <li>จำแนก service models: IaaS / PaaS / SaaS และระบุว่าใครรับผิดชอบอะไรในแต่ละชั้น</li>
-        <li>จำแนก deployment models: public / private / hybrid / community cloud</li>
-        <li>อธิบาย <button type="button" class="term" data-term="Shared Responsibility Model">shared responsibility</button> model และวิเคราะห์ความเสี่ยง misconfiguration</li>
-        <li>ตอบโจทย์ CC ที่ถาม “ใครรับผิดชอบส่วนไหน” ได้ถูกต้อง</li>
+        <li>อธิบาย 5 คุณสมบัติหลักของ Cloud ตาม NIST (self-service, broad access, resource pooling, rapid elasticity, measured service)</li>
+        <li>จำแนก Service Models (<button type="button" class="term" data-term="IaaS">IaaS</button> / <button type="button" class="term" data-term="PaaS">PaaS</button> / <button type="button" class="term" data-term="SaaS">SaaS</button>) และระบุขอบเขต <strong>Shared Responsibility Model</strong> ได้แม่นยำ</li>
+        <li>จำแนก Deployment Models (Public / Private / Hybrid / Community) และอธิบายความเสี่ยงคลาวด์ (Misconfiguration, Shadow IT/AI, VM Escape, Vendor Lock-in) พร้อมเครื่องมือ CASB และ CSPM</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — Cloud computing</div>
-        Cloud computing คือการจัดส่งทรัพยากร computing (servers, storage, database, network, software) แบบ on-demand ผ่านอินเทอร์เน็ต โดยจ่ายตามการใช้จริง และบริหารจัดการโดยผู้ให้บริการ (Cloud Service Provider: CSP) — ต่างจาก on-premises ที่ทุกอย่างอยู่ในองค์กรเอง</div>
+      <div class="callout def"><div class="callout-title">Definition — Cloud Computing</div>
+        Cloud Computing คือการส่งมอบทรัพยากรไอที (servers, storage, database, network, software) แบบ on-demand ผ่านอินเทอร์เน็ต คิดค่าใช้จ่ายตามการใช้งานจริง และบริหารโครงสร้างพื้นฐานโดยผู้ให้บริการคลาวด์ (Cloud Service Provider: CSP)
+      </div>
 
-      <h3>5 คุณสมบัติสำคัญ</h3>
+      <h3>☁️ 5 คุณสมบัติสำคัญของ Cloud (NIST SP 800-145)</h3>
       <div class="table-wrap">
       <table>
         <thead><tr><th>Characteristic</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr></thead>
         <tbody>
-          <tr><td>On-demand self-service</td><td>ขอทรัพยากรได้เองทันที ไม่ต้องรอคนอนุมัติ</td><td>คลิกสร้าง VM ใน portal เอง</td></tr>
-          <tr><td>Broad network access</td><td>เข้าถึงได้จากอุปกรณ์/เครือข่ายใดก็ได้</td><td>แล็ปท็อป/มือถือ/สาขาต่างประเทศ</td></tr>
-          <tr><td>Resource pooling</td><td>CSP ใช้ infrastructure ร่วมหลายลูกค้า (multi-tenant) แยกด้วย virtualization</td><td>physical server หลาย tenants — ต้องจับตาเรื่อง isolation</td></tr>
-          <tr><td>Rapid elasticity</td><td>ขยาย/หดทรัพยากรได้รวดเร็วตามโหลด</td><td>auto-scaling ช่วง campaign 11.11</td></tr>
-          <tr><td>Measured service</td><td>วัดการใช้จริง คิดเงินตามปริมาณที่ใช้</td><td>pay-as-you-go (vCPU-hour, GB, request)</td></tr>
+          <tr><td>On-demand self-service</td><td>จัดสรรทรัพยากรได้เองทันทีไม่ต้องรอเจ้าหน้าที่อนุมัติ</td><td>คลิกสร้าง VM หรือ Storage ในหน้าเว็บ portal</td></tr>
+          <tr><td>Broad network access</td><td>เข้าถึงได้จากอุปกรณ์และเครือข่ายหลากหลายผ่านมาตรฐานกลาง</td><td>ใช้งานได้จากแล็ปท็อป มือถือ หรือสาขาต่างประเทศ</td></tr>
+          <tr><td>Resource pooling</td><td>CSP แชร์โครงสร้างพื้นฐานร่วมหลายลูกค้า (multi-tenant) แยกด้วย virtualization</td><td>หลายองค์กรอยู่บน physical server เดียวกันแต่แยก isolation</td></tr>
+          <tr><td>Rapid elasticity</td><td>ขยายหรือหดทรัพยากรได้รวดเร็วตามปริมาณงาน</td><td>Auto-scaling รองรับแคมเปญ 11.11 แล้วลดคืนเมื่อจบงาน</td></tr>
+          <tr><td>Measured service</td><td>วัดปริมาณการใช้งานจริงและคิดค่าบริการตามจริง</td><td>Pay-as-you-go ตาม vCPU-hour, GB หรือจำนวน API call</td></tr>
         </tbody>
       </table>
       </div>
 
-      <h3>Service models และ Shared Responsibility</h3>
+      <h3>⚖️ Service Models และ <button type="button" class="term" data-term="Shared Responsibility Model">Shared Responsibility Model</button></h3>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>ชั้น</th><th>On-premise</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+        <thead><tr><th>ชั้นความรับผิดชอบ</th><th>On-Premises</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
         <tbody>
-          <tr><td>Data &amp; Access</td><td>คุณ</td><td><strong>คุณ</strong></td><td><strong>คุณ</strong></td><td><strong>คุณ</strong></td></tr>
-          <tr><td>Application</td><td>คุณ</td><td>คุณ</td><td><strong>คุณ</strong> (code ของคุณ)</td><td>ผู้ให้บริการ</td></tr>
-          <tr><td>Runtime / OS / Middleware</td><td>คุณ</td><td>คุณ</td><td>ผู้ให้บริการ</td><td>ผู้ให้บริการ</td></tr>
-          <tr><td>Virtualization / Network / Storage / Power</td><td>คุณ</td><td>ผู้ให้บริการ</td><td>ผู้ให้บริการ</td><td>ผู้ให้บริการ</td></tr>
+          <tr><td>Data &amp; Classification</td><td>ลูกค้า</td><td><strong>ลูกค้า</strong></td><td><strong>ลูกค้า</strong></td><td><strong>ลูกค้า</strong></td></tr>
+          <tr><td>Identity, IAM &amp; Endpoints</td><td>ลูกค้า</td><td><strong>ลูกค้า</strong></td><td><strong>ลูกค้า</strong></td><td><strong>ร่วมกัน</strong> (ลูกค้าคุมสิทธิ์ผู้ใช้)</td></tr>
+          <tr><td>Application &amp; API Code</td><td>ลูกค้า</td><td>ลูกค้า</td><td><strong>ร่วมกัน</strong> (ลูกค้าคุมโค้ด)</td><td>CSP</td></tr>
+          <tr><td>OS, Runtime &amp; Patching</td><td>ลูกค้า</td><td>ลูกค้า</td><td>CSP</td><td>CSP</td></tr>
+          <tr><td>Virtualization &amp; Network</td><td>ลูกค้า</td><td>ร่วมกัน (VPC vs Hypervisor)</td><td>CSP</td><td>CSP</td></tr>
+          <tr><td>Physical Datacenter &amp; Power</td><td>ลูกค้า</td><td>CSP</td><td>CSP</td><td>CSP</td></tr>
         </tbody>
       </table>
       </div>
-      <p><strong>กฎทอง:</strong> “Security OF the cloud” = CSP รับผิดชอบ (กายภาพ/hypervisor/เครือข่าย) · “Security IN the cloud” = ลูกค้ารับผิดชอบ (ข้อมูล/identity/การตั้งค่า access) — <strong>misconfiguration คือสาเหตุหลักของ cloud breach</strong> และความรับผิดชอบไม่เคยหายไปไหน</p>
 
-      <div class="callout ex"><div class="callout-title">Example — ปล่อย bucket สาธารณะ</div>
-        ทีมพัฒนาอัปไฟล์ backup ขึ้น object storage แล้วตั้งสิทธิ์เป็น public read “ชั่วคราว” เพื่อทดสอบ — ข้อมูลลูกค้ารั่วไหล ใครผิด? <strong>ลูกค้า</strong> (configuration อยู่ในความรับผิดชอบของลูกค้า) ไม่ใช่ CSP — ตัวอย่าง shared responsibility ที่ข้อสอบชอบออก</div>
+      <figure class="diagram-figure" data-diagram="d4-cloud-shared-resp">
+        <img src="../assets/diagrams/d4-cloud-shared-resp.svg" alt="เมทริกซ์ความรับผิดชอบร่วมบนคลาวด์ On-Premises, IaaS, PaaS และ SaaS โดยลูกค้าอยู่ด้านบนและ CSP อยู่ด้านล่าง" loading="lazy" />
+        <figcaption><strong>แผนภาพ 4.3:</strong> Cloud Shared Responsibility Matrix — ด้านบนคือความรับผิดชอบของลูกค้า (Security IN the Cloud) ด้านล่างคือผู้ให้บริการ (Security OF the Cloud)</figcaption>
+      </figure>
 
-      <h3>Deployment models</h3>
+      <div class="callout compare"><div class="callout-title">Compare — Security OF the Cloud vs Security IN the Cloud</div>
+        <div class="compare-grid">
+          <div>
+            <strong>Security OF the Cloud (หน้าที่ CSP)</strong>
+            <ul>
+              <li>ความปลอดภัยทางกายภาพของดาต้าเซ็นเตอร์ ไฟฟ้า ระบบหล่อเย็น</li>
+              <li>ฮาร์ดแวร์เซิร์ฟเวอร์ ระบบเครือข่ายหลัก และ Hypervisor</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Security IN the Cloud (หน้าที่ลูกค้า)</strong>
+            <ul>
+              <li>การจัดชั้นความลับข้อมูล (Data Classification) และการเข้ารหัสข้อมูล</li>
+              <li>การจัดการตัวตน/สิทธิ์ (IAM, MFA) และการตั้งค่าสิทธิ์เข้าถึง (Configuration)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget-slot" data-widget="cloud-shared-resp"><p class="muted"><strong>Interactive Matrix:</strong> สลับมุมมองความรับผิดชอบ On-Premises / IaaS / PaaS / SaaS (เปิดใช้งานในเวอร์ชันเว็บแอป)</p></div>
+
+      <div class="callout scenario"><div class="callout-title">Scenario — ปล่อย Storage Bucket เป็น Public</div>
+        ทีมพัฒนาอัปโหลดไฟล์สำรองฐานข้อมูลขึ้น cloud storage แล้วเปิดสิทธิ์ public read “ชั่วคราว” เพื่อทดสอบจนข้อมูลลูกค้ารั่วไหล — <strong>ลูกค้าเป็นผู้รับผิดชอบเต็มๆ</strong> เพราะการตั้งค่าสิทธิ์ (configuration) อยู่ในฝั่ง Security IN the Cloud ไม่ใช่ความผิดของ CSP
+      </div>
+
+      <h3>🏗️ Deployment Models และ Cloud Risks / Controls</h3>
       <div class="table-wrap">
       <table>
-        <thead><tr><th>Model</th><th>เหมาะกับ</th><th>ความท้าทาย</th></tr></thead>
+        <thead><tr><th>Deployment Model</th><th>เหมาะกับกรณีใด</th><th>ข้อควรระวัง</th></tr></thead>
         <tbody>
-          <tr><td>Public cloud</td><td>startup/web app ที่ต้องการ scale เร็ว</td><td>multi-tenant, data residency</td></tr>
-          <tr><td>Private cloud</td><td>ข้อมูลอ่อนไหวสูง (finance/health) ต้องคุมเอง</td><td>แพง บริหารยาก</td></tr>
-          <tr><td>Hybrid cloud</td><td>ผสม — sensitive อยู่ private, burst ไป public</td><td>เชื่อมต่อ/identity ซับซ้อน</td></tr>
-          <tr><td>Community cloud</td><td>แชร์เฉพาะกลุ่มองค์กรที่มีภารกิจเดียวกัน (เช่น หน่วยงานรัฐ)</td><td>governance ร่วม</td></tr>
+          <tr><td>Public Cloud</td><td>องค์กรที่ต้องการ scale เร็ว ต้นทุนเริ่มต้นต่ำ</td><td>Multi-tenancy, data residency, misconfiguration</td></tr>
+          <tr><td>Private Cloud</td><td>ข้อมูลอ่อนไหวสูงหรือข้อบังคับเข้ม (การเงิน/สาธารณสุข)</td><td>ต้นทุนสูง ต้องบริหารจัดการเอง</td></tr>
+          <tr><td>Hybrid Cloud</td><td>เก็บข้อมูลอ่อนไหวไว้ Private/On-prem แล้ว burst งานเว็บไป Public</td><td>การเชื่อมต่อและจัดการ identity ข้ามฝั่งซับซ้อน</td></tr>
+          <tr><td>Community Cloud</td><td>แชร์ร่วมเฉพาะกลุ่มองค์กรที่มีภารกิจ/กฎระเบียบเดียวกัน (เช่น หน่วยงานรัฐ)</td><td>ต้องตกลง governance ร่วมกัน</td></tr>
         </tbody>
       </table>
       </div>
 
-      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — คิดว่า SaaS = หมดความรับผิดชอบ</div>
-        ใน SaaS คุณยังรับผิดชอบ data classification, access management (ใครเปิดบัญชี/ปิดเมื่อลาออก) และการตั้งค่า sharing — ผู้ให้บริการรับผิดชอบแค่ตัวแอปและ infrastructure</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — Resource pooling = insecure</div>
-        multi-tenancy ถูกออกแบบด้วย isolation ที่แข็งแกร่ง — ความเสี่ยงจริงคือ misconfiguration และ insecure API ไม่ใช่ “คนอื่นใช้เครื่องเดียวกัน” โดยตัวมันเอง</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — Cloud ≠ ปลอดภัยอัตโนมัติ</div>
-        CSP ให้เครื่องมือ secure (encryption, logging) แต่ “เปิดใช้ไหม” เป็นหน้าที่ลูกค้า — default ของบริการหลายอย่างคือไม่เปิด ลูกค้าต้อง configure เอง</div>
-
-      
-      <div class="table-wrap"><table><tbody><tr>
-        <td style="text-align:center;min-width:140px">
-          <p><strong>IaaS</strong></p>
-          <svg viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="IaaS — ลูกค้าจัดการ OS ขึ้นไป">
-            <rect x="10" y="45" width="100" height="35" rx="5" fill="var(--brand-soft)" stroke="var(--d1)"/><text x="60" y="66" text-anchor="middle" font-size="10" fill="var(--text)">Customer</text>
-            <rect x="10" y="10" width="100" height="30" rx="5" fill="var(--surface-2)" stroke="var(--muted)"/><text x="60" y="29" text-anchor="middle" font-size="10" fill="var(--muted)">Provider</text>
-          </svg>
-          <p style="font-size:.8rem">คุม OS, runtime, app เอง</p>
-        </td>
-        <td style="text-align:center;min-width:140px">
-          <p><strong>PaaS</strong></p>
-          <svg viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="PaaS — ลูกค้าจัดการแค่แอปและข้อมูล">
-            <rect x="10" y="55" width="100" height="25" rx="5" fill="var(--brand-soft)" stroke="var(--d3)"/><text x="60" y="72" text-anchor="middle" font-size="10" fill="var(--text)">App + Data</text>
-            <rect x="10" y="10" width="100" height="40" rx="5" fill="var(--surface-2)" stroke="var(--muted)"/><text x="60" y="34" text-anchor="middle" font-size="10" fill="var(--muted)">OS + Runtime</text>
-          </svg>
-          <p style="font-size:.8rem">คุมแค่แอปและข้อมูล</p>
-        </td>
-        <td style="text-align:center;min-width:140px">
-          <p><strong>SaaS</strong></p>
-          <svg viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="SaaS — ลูกค้าใช้แอปสำเร็จรูป">
-            <rect x="10" y="65" width="100" height="15" rx="5" fill="var(--brand-soft)" stroke="var(--d5)"/><text x="60" y="76" text-anchor="middle" font-size="10" fill="var(--text)">Config</text>
-            <rect x="10" y="10" width="100" height="50" rx="5" fill="var(--surface-2)" stroke="var(--muted)"/><text x="60" y="40" text-anchor="middle" font-size="10" fill="var(--muted)">Full stack</text>
-          </svg>
-          <p style="font-size:.8rem">ใช้แอปสำเร็จรูป</p>
-        </td>
-      </tr></tbody></table></div>
-      <p style="text-align:center;font-size:.85rem;color:var(--muted)">Shared Responsibility — “ของใครดูแลนั้น” ขึ้นกับ service model: ยิ่งขึ้น cloud มาก provider ยิ่งรับผิดชอบมาก แต่ข้อมูลของคุณยังเป็นของคุณเสมอ</p>
-<div class="callout tip"><div class="callout-title">Tip — Shared responsibility อย่าตอบผิดฝั่ง</div>
-แถบเหลืองของแผนภาพ = ลูกค้า, สีเทา = provider · คำถามแบบ “ใครผิดเมื่อข้อมูลรั่วเพราะ bucket public?” → ลูกค้า (configuration) ไม่ใช่ provider · ยกเว้นโจทย์ระบุชัดว่าเป็น “hypervisor vulnerability” หรือ “physical security ของ datacenter” เท่านั้น</div>
-      <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — 5 characteristics</div>
-        <strong>S</strong>elf-service · <strong>B</strong>road access · <strong>P</strong>ooling · <strong>E</strong>lasticity · <strong>M</strong>easured → <em>“Some Buddy Puts Extra Money”</em><br>
-        ไทย: <strong>“ขอเอง–เข้าจากไหนก็ได้–ใช้ร่วม–ขยายหด–จ่ายตามใช้”</strong></div>
-
-      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
+      <p>ประเด็นความเสี่ยงและเครื่องมือควบคุมบนคลาวด์ที่ควรรู้เพิ่มเติม (เชื่อมโยงด้านสัญญาและการกำกับดูแลกับ <a href="domain2.html#2-1">Domain 2 §2.1 GRC</a>):</p>
       <ul>
-        <li>โจทย์ “ใครรับผิดชอบ X ใน IaaS/PaaS/SaaS” → ตอบตามตาราง — data และ access เป็นของลูกค้าเสมอ</li>
-        <li>ระวังคำว่า “MOST common cause of cloud breach” → misconfiguration</li>
-        <li>AI note (outline 2026): shared responsibility ครอบคลุม AI workloads ด้วย — ข้อมูลที่ป้อนเข้า public AI ก็เป็นความรับผิดชอบขององค์กร</li>
-        <li>rapid elasticity ≠ unlimited ฟรี — จ่ายตามจริงและอาจถูก throttle</li>
+        <li><strong>CASB (Cloud Access Security Broker):</strong> ตัวกลางบังคับใช้นโยบายความปลอดภัย (DLP, visibility, access control) ระหว่างผู้ใช้กับบริการคลาวด์ ช่วยตรวจจับ <strong><button type="button" class="term" data-term="Shadow IT">Shadow IT</button></strong> และ <strong><button type="button" class="term" data-term="Shadow AI">Shadow AI</button></strong> (พนักงานแอบนำข้อมูลองค์กรไปใช้กับแอป SaaS/AI นอกการอนุมัติ)</li>
+        <li><strong>CSPM (Cloud Security Posture Management):</strong> เครื่องมือสแกนและแจ้งเตือน <strong>Misconfiguration</strong> บนคลาวด์อัตโนมัติ (เช่น bucket เปิด public, security group เปิดพอร์ต 0.0.0.0/0)</li>
+        <li><strong>VM Escape:</strong> ความเสี่ยงในสภาพแวดล้อม multi-tenant ที่ผู้โจมตีเจาะทะลุ VM ออกไปควบคุม Hypervisor หรือ VM ของลูกค้ารายอื่น (การแพตช์ Hypervisor เป็นหน้าที่ CSP)</li>
+        <li><strong>SLA &amp; Vendor Lock-in:</strong> ก่อนย้ายขึ้นคลาวด์ต้องตรวจสอบ <strong>SLA</strong> (uptime, RPO/RTO, สิทธิ์การตรวจ audit/data residency) และวางแผนลด <strong>Vendor Lock-in</strong> (ความยากในการย้ายข้อมูล/แอปออกจาก CSP รายเดิม)</li>
       </ul>
 
-      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
+      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
+      <div class="callout trap"><div class="callout-title">Trap 1 — คิดว่าใช้ SaaS แล้วหมดความรับผิดชอบ</div>
+        แม้ใช้ SaaS ลูกค้ายังต้องรับผิดชอบ <strong>ข้อมูล (Data)</strong>, <strong>การเปิด/ปิดบัญชีผู้ใช้ (IAM)</strong> และการตั้งค่าการแชร์ — ความรับผิดชอบด้านข้อมูลไม่เคยโอนให้ CSP
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — เหมาว่า Resource Pooling ไม่ปลอดภัยในตัวมันเอง</div>
+        Multi-tenancy มีการแยก isolation แข็งแรงในระดับ hypervisor — สาเหตุอันดับ 1 ของ cloud breach ในโลกจริงคือ <strong>Misconfiguration</strong> โดยฝั่งลูกค้า ไม่ใช่การอยู่ร่วมเซิร์ฟเวอร์
+      </div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — คิดว่า Cloud ปลอดภัยมาตั้งแต่เปิดใช้งาน (Secure by Default)</div>
+        CSP จัดหาเครื่องมือ (encryption, logging, MFA) ให้ แต่ลูกค้าต้องเปิดใช้งานและตั้งค่าเอง — เครื่องมือ CSPM ช่วยตรวจช่องโหว่การตั้งค่าเหล่านี้ได้
+      </div>
+
+      <div class="callout tip"><div class="callout-title">AI Note (Outline 2026) — Shared Responsibility &amp; Shadow AI</div>
+        Shared Responsibility ครอบคลุมถึง AI workloads ด้วย — ข้อมูลความลับที่พนักงานป้อนเข้า Public AI (<strong>Shadow AI</strong>) ถือเป็นความรับผิดชอบขององค์กร ต้องคุมด้วยนโยบาย AUP, CASB และ DLP
+      </div>
+
+      <h3>💡 Mnemonics &amp; Exam tips</h3>
+      <div class="callout takeaway"><div class="callout-title">Remember — 5 Cloud Characteristics</div>
+        <strong>S</strong>elf-service · <strong>B</strong>road access · <strong>P</strong>ooling · <strong>E</strong>lasticity · <strong>M</strong>easured → <em>“Some Buddy Puts Extra Money”</em><br>
+        ไทย: <strong>“ขอเอง–เข้าจากไหนก็ได้–ใช้ร่วม–ขยายหด–จ่ายตามใช้”</strong>
+      </div>
+      <ul>
+        <li>โจทย์ “MOST common cause of cloud breach” → ตอบ <strong>Misconfiguration</strong> เสมอ</li>
+        <li>โจทย์ “ต้องการมองเห็นและควบคุมการใช้แอป SaaS/AI ที่ไม่ได้รับอนุญาต” → <strong>CASB</strong> · “ตรวจ bucket public อัตโนมัติ” → <strong>CSPM</strong></li>
+      </ul>
+
+      <h3>⚡ Quick check — ทดสอบตัวเอง</h3>
       <div class="quickcheck">
         <details>
-          <summary>ข้อ 1. A company uses a SaaS email service. Who is responsible for managing user access rights (who can log in)?</summary>
-          <div class="answer"><strong>เฉลย: The customer</strong> — identity/access management และข้อมูลเป็นความรับผิดชอบของลูกค้าเสมอในทุก service model (SaaS รวมถึง)</div>
+          <summary>ข้อ 1. A company uses a SaaS email service. Who is responsible for managing user access rights and data classification?</summary>
+          <div class="answer"><strong>เฉลย: The customer</strong> — Data และ Identity/Access Management เป็นความรับผิดชอบของลูกค้าเสมอในทุก service model รวมถึง SaaS</div>
         </details>
         <details>
-          <summary>ข้อ 2. Which characteristic allows resources to scale up quickly during a flash sale and scale down afterward?</summary>
-          <div class="answer"><strong>เฉลย: Rapid elasticity</strong> — ขยาย/หดตัวตามโหลดแบบอัตโนมัติ จ่ายตามจริง</div>
+          <summary>ข้อ 2. Which tool enforces security policies and detects unauthorized Shadow IT / Shadow AI SaaS usage?</summary>
+          <div class="answer"><strong>เฉลย: CASB (Cloud Access Security Broker)</strong> — ทำหน้าที่เป็นจุดควบคุมและสร้าง visibility ระหว่างผู้ใช้กับบริการคลาวด์</div>
         </details>
         <details>
-          <summary>ข้อ 3. A firm wants to keep its patient database on-premises but burst web traffic to the cloud during peak hours. Which deployment model fits BEST?</summary>
-          <div class="answer"><strong>เฉลย: Hybrid cloud</strong> — ข้อมูลอ่อนไหวอยู่ private/on-prem ส่วน public-facing ใช้ public cloud เพื่อ scale</div>
+          <summary>ข้อ 3. A firm keeps its patient database on-premises but bursts web traffic to the public cloud during peak hours. Which deployment model is this?</summary>
+          <div class="answer"><strong>เฉลย: Hybrid cloud</strong> — ผสมผสาน Private/On-prem สำหรับข้อมูลอ่อนไหวกับ Public cloud เพื่อความยืดหยุ่นในการขยายตัว</div>
         </details>
         <details>
           <summary>ข้อ 4. What is the MOST common cause of cloud data breaches?</summary>
-          <div class="answer"><strong>เฉลย: Misconfiguration (e.g., publicly exposed storage, overly broad access rules)</strong> — ไม่ใช่การ hack hypervisor ของ CSP โดยตรง</div>
+          <div class="answer"><strong>เฉลย: Customer misconfiguration</strong> — เช่น การเปิด storage bucket เป็นสาธารณะหรือตั้งสิทธิ์ IAM กว้างเกินจำเป็น (ตรวจจับด้วย CSPM)</div>
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":4,"sectionId":"4-3","keywords":["IaaS","PaaS","SaaS","Shared Responsibility","Hybrid","elasticity","cloud","misconfiguration","CASB"]}'></div>
+
       <h3>✅ Key takeaways</h3>
       <ul>
-        <li>5 characteristics: self-service · broad access · pooling · elasticity · measured</li>
-        <li>ยิ่งไปทาง SaaS CSP ยิ่งดูแลมาก — แต่ data &amp; access เป็นของลูกค้าเสมอ</li>
-        <li>Misconfiguration คือศัตรูหมายเลขหนึ่งของ cloud security</li>
-        <li>Deployment: public/private/hybrid/community — hybrid ผสม compliance กับ scale</li>
-        <li>Shared responsibility ครอบคลุม AI workloads ด้วย (outline 2026)</li>
+        <li>5 characteristics: On-demand self-service · Broad network access · Resource pooling · Rapid elasticity · Measured service</li>
+        <li>ยิ่งไปทาง SaaS ผู้ให้บริการยิ่งดูแลมาก — แต่ <strong>Data &amp; Access เป็นของลูกค้าเสมอ</strong> (Security IN vs OF the Cloud)</li>
+        <li>Misconfiguration คือสาเหตุอันดับ 1 ของ cloud breach — เสริมด้วย <strong>CSPM</strong> (ตรวจการตั้งค่า) และ <strong>CASB</strong> (คุม Shadow IT/AI)</li>
+        <li>คำนึงถึง VM Escape, SLA (data residency/audit rights) และ Vendor Lock-in ในทุกการตัดสินใจขึ้นคลาวด์</li>
       </ul>
 
       <div class="done-row">
         <input type="checkbox" id="done-4-3" class="section-done-toggle" data-section-id="4.3">
         <label for="done-4-3">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
-      </div>
-    </section>
-
-    <section class="content-block" id="4-1d" data-section-id="4.1d">
-      <h2>4.1 Network Attacks &amp; Malware (map ใต้ 4.1)</h2>
-      <p><strong>Outline:</strong> 4.1 Understand network security — network security threats · เชื่อมโยงกับ Domain 2.3 (social engineering)</p>
-
-      <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
-      <ul>
-        <li>จำแนก malware ตามพฤติกรรม: virus, worm, trojan, ransomware, spyware, rootkit, logic bomb, fileless</li>
-        <li>จำแนก network attacks: DoS/DDoS, MitM, ARP spoofing, DNS poisoning, replay, sniffing</li>
-        <li>อธิบาย Indicators of Compromise (IOC) และ Zero-day</li>
-        <li>เลือกมาตรการป้องกัน/ลดผลกระทบให้ตรงกับประเภทการโจมตี</li>
-        <li>เชื่อมโยงภัยคุกคาม AI-powered กับ outline 2026</li>
-      </ul>
-
-      <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — Malware และ Attack</div>
-        <strong>Malware</strong> = ซอฟต์แวร์ที่ออกแบบมาเพื่อทำลาย/ขโมย/ควบคุมระบบโดยไม่ได้รับอนุญาต · <strong>Attack</strong> = วิธีการ/เทคนิคที่ใช้เข้าถึงหรือทำลายระบบและข้อมูล</div>
-
-      <h3>Malware — เปรียบเทียบตามพฤติกรรม</h3>
-      <div class="table-wrap">
-      <table>
-        <thead><tr><th>ประเภท</th><th>ลักษณะเด่น</th><th>ตัวอย่าง</th></tr></thead>
-        <tbody>
-          <tr><td>Virus</td><td>แนบไฟล์/โปรแกรม ต้องมีการรันโดยผู้ใช้จึงแพร่</td><td>แนบมากับ crack/เอกสาร macro</td></tr>
-          <tr><td>Worm</td><td>แพร่ตัวเองผ่านเครือข่ายเอง ไม่ต้องรอผู้ใช้</td><td>WannaCry, Conficker</td></tr>
-          <tr><td>Trojan</td><td>แกล้งเป็นของดี แฝง payload</td><td>RAT ซ่อนในโปรแกรมปลอม</td></tr>
-          <tr><td>Ransomware</td><td>เข้ารหัสข้อมูลเรียกค่าไถ่</td><td>เข้ารหัสไฟล์ + คุกคามเผยแพร่</td></tr>
-          <tr><td>Spyware / Adware</td><td>แอบสอดแนม/แสดงโฆษณา</td><td>keylogger ขโมยรหัสผ่าน</td></tr>
-          <tr><td>Rootkit</td><td>ซ่อนตัวลึกในระบบ หลบ antivirus</td><td>แก้ kernel/boot sector</td></tr>
-          <tr><td>Logic bomb</td><td>รอเงื่อนไข trigger จึงระเบิด</td><td>พนักงานลาออก → ลบข้อมูล</td></tr>
-          <tr><td>Fileless</td><td>อยู่ใน RAM/ใช้เครื่องมือระบบ ไม่ทิ้งไฟล์</td><td>PowerShell/WMI ของ Windows</td></tr>
-        </tbody>
-      </table>
-      </div>
-
-      <h3>Network attacks</h3>
-      <div class="table-wrap">
-      <table>
-        <thead><tr><th>Attack</th><th>หลักการ</th><th>การป้องกัน</th></tr></thead>
-        <tbody>
-          <tr><td>DoS / DDoS</td><td>ถล่มทรัพยากรจนบริการล่ม (หลายเครื่อง = DDoS)</td><td>DDoS scrubbing, CDN, rate limiting</td></tr>
-          <tr><td>Man-in-the-Middle (MitM)</td><td>แทรกกลางถอดรหัสขโมย/แก้ไขข้อความ</td><td>TLS, certificate validation, VPN</td></tr>
-          <tr><td>ARP spoofing</td><td>ปลอม MAC เพื่อดัก trafik ใน LAN</td><td>port security, dynamic ARP inspection</td></tr>
-          <tr><td>DNS poisoning / spoofing</td><td>แก้ DNS answer พาไปเว็บปลอม</td><td>DNSSEC, DoH/DoT</td></tr>
-          <tr><td>Replay attack</td><td>บันทึก credential/message ที่ถูกต้องแล้วส่งซ้ำ</td><td>timestamps, nonce, one-time tokens</td></tr>
-          <tr><td>Sniffing</td><td>ดักฟัง trafik ใน LAN</td><td>เข้ารหัส (TLS/VPN), segmentation</td></tr>
-          <tr><td>Spoofing / impersonation</td><td>ปลอม IP/email/MAC เพื่อหลอกลวง</td><td>SPF/DKIM/DMARC, egress filtering</td></tr>
-        </tbody>
-      </table>
-      </div>
-
-      <div class="callout ex"><div class="callout-title">Example — แรนซัมแวร์ผ่านอีเมล</div>
-        พนักงานเปิดไฟล์แนบ “invoice.pdf.exe” → trojan ดาวน์โหลด ransomware → เข้ารหัสไฟล์ทั้งแผนก → เรียกค่าไถ่ · ห่วงโซ่ 3 ขั้น: <strong>social engineering → malware → impact</strong> — มาตรการ: อบรม (2.3) + EDR + กั้นไฟล์แนบ + offline backup</div>
-
-      <h3>IOC และ Zero-day</h3>
-      <p><strong>Indicators of Compromise (IOC)</strong> = ร่องรอยที่บ่งชี้ว่าถูกละเมิด เช่น hash ของไฟล์ malware ที่รู้จัก, IP/โดเมน C2, ปริมาณ trafik ผิดปกติ, process แปลกในเครื่อง — SIEM (ดู Domain 5.2) ใช้ IOC ตรวจจับเหตุ · <strong>Zero-day</strong> = ช่องโหว่ที่ถูกใช้โจมตีก่อนมีแพตช์ ป้องกันยากที่สุด ต้องใช้ defense-in-depth (segmentation, EDR, least privilege, patch เร็ว)</p>
-
-      <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — Worm ≠ Virus</div>
-        Virus ต้องมีการรันโดยผู้ใช้ ส่วน Worm แพร่ตัวเองอัตโนมัติผ่านเครือข่าย/ช่องโหว่ — ข้อสอบถามความต่างนี้บ่อยมาก</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — DDoS ≠ Data breach</div>
-        DDoS กระทบ Availability เพียงอย่างเดียว ไม่เกี่ยวกับ Confidentiality/Integrity โดยตรง — อย่าสับสนกับการขโมยข้อมูล</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — Zero-day ≠ ป้องกันไม่ได้เด็ดขาด</div>
-        ป้องกันด้วย behavior-based detection, segmentation, least privilege, patch เร็ว — ลดผลกระทบได้อยู่</div>
-
-      <div class="callout tip"><div class="callout-title">Tip — แยก malware ให้ถูก</div>
-ไวรัสต้องมี host และ spread เมื่อผู้ใช้รันไฟล์ · �WORMS แพร่ต่อเองได้ทันทีโดยไม่ต้องมี host · Trojan ดูเหมือนซอฟต์แวร์ดี แต่พอรันแล้วขโมย/ทำลาย · Ransomware เข้ารหัสไฟล์แล้วเรียกค่าไถ่ — จำ 4 ตัวนี้ให้ตรงกันก่อนเถียง “ตัวไหนแพร่เร็วสุด / ตัวไหนต้องมีคนรัน”</div>
-      <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — ประเภท malware ย่อ</div>
-        <strong>V</strong>irus = ต้อง <em>รัน</em> · <strong>W</strong>orm = <em>ไต่เอง</em> · <strong>T</strong>rojan = <em>แกล้งดี</em> · <strong>R</strong>ansomware = <em>เรียกค่าไถ่</em> · <strong>R</strong>ootkit = <em>ลึกระดับรูท</em></div>
-
-      <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
-      <ul>
-        <li>โจทย์ scenario → จับ “พฤติกรรม” ไม่ใช่ชื่อ: แพร่เอง = worm · ต้องให้ผู้ใช้เปิด = virus · แกล้งของดี = trojan</li>
-        <li>AI note (outline 2026): AI ช่วยเขียน phishing/malware ที่หลบ signature ได้ (polymorphic) — จึงต้องใช้ anomaly/behavior-based detection ประกอบ</li>
-        <li>คำว่า “BEST protection against ransomware loss” → offline/immutable backup (Domain 2.2) ไม่ใช่ antivirus</li>
-        <li>Life safety มาก่อนเสมอ — ถ้าโจทย์มีชีวิตคนเป็นเดิมพัน เลือกความปลอดภัยของคนก่อน</li>
-      </ul>
-
-      <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
-      <div class="quickcheck">
-        <details>
-          <summary>ข้อ 1. Malware spread across the network without any user interaction by exploiting a service vulnerability. What type is it?</summary>
-          <div class="answer"><strong>เฉลย: Worm</strong> — แพร่ตัวเองผ่านเครือข่าย/ช่องโหว่โดยอัตโนมัติ ต่างจาก virus ที่ต้องอาศัยการรันจากผู้ใช้</div>
-        </details>
-        <details>
-          <summary>ข้อ 2. Users report that their files are encrypted and a ransom note appeared. Which principle is MOST directly affected?</summary>
-          <div class="answer"><strong>เฉลย: Availability</strong> — ข้อมูลยังอยู่แต่เข้าใช้ไม่ได้ ความพร้อมใช้งานถูกละเมิดเป็นหลัก</div>
-        </details>
-        <details>
-          <summary>ข้อ 3. An attacker captures a valid authentication ticket and re-sends it later to gain access. What type of attack is this?</summary>
-          <div class="answer"><strong>เฉลย: Replay attack</strong> — บันทึกและเล่นซ้ำ valid message; แก้ด้วย timestamps/nonce/one-time tokens</div>
-        </details>
-        <details>
-          <summary>ข้อ 4. What is an Indicator of Compromise (IOC)?</summary>
-          <div class="answer"><strong>เฉลย: Evidence that a system may have been breached — e.g., known-bad file hashes, malicious IPs/domains, unusual traffic patterns</strong> — ใช้เป็น input ของ SIEM ในการตรวจจับ (Domain 5.2)</div>
-        </details>
-      </div>
-
-      <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Malware จำแนกตามพฤติกรรม: ต้องรัน (virus) vs ไต่เอง (worm) vs แกล้งดี (trojan)</li>
-        <li>DDoS = Availability · MitM = Confidentiality/Integrity · Replay = การเล่นซ้ำ credential</li>
-        <li>IOC = ร่องรอยดิจิทัลที่บ่งชี้การบุกรุก — ใช้ตรวจจับและพิสูจน์หลักฐาน</li>
-        <li>Zero-day ป้องกันด้วย defense-in-depth และ patch เร็ว</li>
-        <li>AI-assisted attacks หลบ signature เก่า — ต้องใช้ anomaly-based detection</li>
-      </ul>
-
-      <div class="done-row">
-        <input type="checkbox" id="done-4-1d" class="section-done-toggle" data-section-id="4.1d">
-        <label for="done-4-1d">อ่านจบแล้ว (บันทึกอัตโนมัติ)</label>
       </div>
     </section>
 

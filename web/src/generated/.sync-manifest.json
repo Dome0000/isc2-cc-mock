@@ -1,0 +1,14 @@
+{
+  "source_sha256": "3af9b9209a557cac717a8949a558db03de23d57a6c749c31ff82e410623cfef1",
+  "domains": 5,
+  "sections": 27,
+  "images": [
+    "d1-physical-perimeter.webp",
+    "d2-social-engineering-scene.webp",
+    "d4-enterprise-network.webp",
+    "d5-soc-ir-command.webp"
+  ],
+  "glossary_count": 183,
+  "flashcard_count": 230,
+  "question_count": 400
+}

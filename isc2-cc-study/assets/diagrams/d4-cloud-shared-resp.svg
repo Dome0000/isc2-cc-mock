@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-labelledby="d4-cloud-title d4-cloud-desc" font-family="var(--font-sans)">
+  <title id="d4-cloud-title">Cloud Shared Responsibility Matrix — On-Premises, IaaS, PaaS และ SaaS</title>
+  <desc id="d4-cloud-desc">ตารางเมทริกซ์ความรับผิดชอบร่วม 4 โมเดล (On-Premises, IaaS, PaaS, SaaS) คูณ 6 ชั้น โดยความรับผิดชอบของลูกค้า (Customer) อยู่ด้านบน ความรับผิดชอบร่วม (Shared) อยู่ตรงกลาง และผู้ให้บริการคลาวด์ (CSP) อยู่ด้านล่าง</desc>
+
+  <rect x="2" y="2" width="756" height="406" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-text)">Cloud Shared Responsibility Matrix (Customer on TOP · CSP on BOTTOM)</text>
+
+  <!-- Legend -->
+  <rect x="92" y="40" width="14" height="14" rx="3" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="112" y="51" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer (Security IN the Cloud)</text>
+
+  <rect x="314" y="40" width="14" height="14" rx="3" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="334" y="51" font-size="10.5" font-weight="700" fill="var(--diag-text)">Shared Control</text>
+
+  <rect x="446" y="40" width="14" height="14" rx="3" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)" stroke-width="1.2"/>
+  <text x="466" y="51" font-size="10.5" font-weight="700" fill="var(--diag-muted)">CSP (Security OF the Cloud)</text>
+
+  <!-- Column Headers -->
+  <text x="118" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diag-muted)">Responsibility Layer</text>
+  <text x="286" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-text)">On-Premises</text>
+  <text x="418" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-1)">IaaS</text>
+  <text x="550" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-3)">PaaS</text>
+  <text x="682" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-2)">SaaS</text>
+
+  <!-- Row 1: Data & Classification -->
+  <rect x="20" y="86" width="196" height="38" rx="6" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)"/>
+  <text x="30" y="109" font-size="11" font-weight="700" fill="var(--diag-text)">1. Data &amp; Classification</text>
+  <rect x="226" y="86" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="286" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="358" y="86" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="418" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="490" y="86" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="550" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="622" y="86" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="682" y="109" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+
+  <!-- Row 2: Identity, IAM & Endpoints -->
+  <rect x="20" y="130" width="196" height="38" rx="6" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)"/>
+  <text x="30" y="153" font-size="11" font-weight="700" fill="var(--diag-text)">2. Identity, Access &amp; Endpoints</text>
+  <rect x="226" y="130" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="286" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="358" y="130" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="418" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="490" y="130" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="550" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="622" y="130" width="120" height="38" rx="6" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="682" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diag-text)">Shared</text>
+  <text x="682" y="161" text-anchor="middle" font-size="9" fill="var(--diag-muted)">(Customer owns IAM)</text>
+
+  <!-- Row 3: Applications & Config -->
+  <rect x="20" y="174" width="196" height="38" rx="6" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)"/>
+  <text x="30" y="197" font-size="11" font-weight="700" fill="var(--diag-text)">3. Applications &amp; API Code</text>
+  <rect x="226" y="174" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="286" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="358" y="174" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="418" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="490" y="174" width="120" height="38" rx="6" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="550" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diag-text)">Shared</text>
+  <text x="550" y="205" text-anchor="middle" font-size="9" fill="var(--diag-muted)">(Code vs Platform)</text>
+  <rect x="622" y="174" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="682" y="197" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+
+  <!-- Row 4: OS, Runtime & Patching -->
+  <rect x="20" y="218" width="196" height="38" rx="6" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)"/>
+  <text x="30" y="241" font-size="11" font-weight="700" fill="var(--diag-text)">4. OS, Runtime &amp; Patching</text>
+  <rect x="226" y="218" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="286" y="241" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="358" y="218" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="418" y="241" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="490" y="218" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="550" y="241" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+  <rect x="622" y="218" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="682" y="241" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+
+  <!-- Row 5: Virtualization & Network -->
+  <rect x="20" y="262" width="196" height="38" rx="6" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)"/>
+  <text x="30" y="285" font-size="11" font-weight="700" fill="var(--diag-text)">5. Virtualization &amp; Network</text>
+  <rect x="226" y="262" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="286" y="285" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="358" y="262" width="120" height="38" rx="6" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="418" y="279" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diag-text)">Shared</text>
+  <text x="418" y="293" text-anchor="middle" font-size="9" fill="var(--diag-muted)">(VPC Rules vs Hypervisor)</text>
+  <rect x="490" y="262" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="550" y="285" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+  <rect x="622" y="262" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="682" y="285" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+
+  <!-- Row 6: Physical Datacenter -->
+  <rect x="20" y="306" width="196" height="38" rx="6" fill="var(--diag-node)" stroke="var(--diag-muted-stroke)"/>
+  <text x="30" y="329" font-size="11" font-weight="700" fill="var(--diag-text)">6. Physical Datacenter &amp; Power</text>
+  <rect x="226" y="306" width="120" height="38" rx="6" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.2"/>
+  <text x="286" y="329" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-text)">Customer</text>
+  <rect x="358" y="306" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="418" y="329" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+  <rect x="490" y="306" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="550" y="329" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+  <rect x="622" y="306" width="120" height="38" rx="6" fill="var(--diag-node-alt)" stroke="var(--diag-muted-stroke)"/>
+  <text x="682" y="329" text-anchor="middle" font-size="10.5" fill="var(--diag-muted)">CSP</text>
+
+  <!-- Bottom Exam Golden Rule -->
+  <rect x="20" y="356" width="722" height="40" rx="8" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.2"/>
+  <text x="381" y="373" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-5)">กฎทองข้อสอบ: Data &amp; Access เป็นของลูกค้า (Customer) เสมอทุกโมเดล — Misconfiguration คือสาเหตุอันดับ 1 ของ Cloud Breach</text>
+  <text x="381" y="388" text-anchor="middle" font-size="9.5" fill="var(--diag-muted)">CSP รับผิดชอบเฉพาะ Security OF the Cloud (กายภาพ, ฮาร์ดแวร์, Hypervisor) · ลูกค้ารับผิดชอบ Security IN the Cloud</text>
+</svg>

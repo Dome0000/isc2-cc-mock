@@ -34,10 +34,10 @@
     '2.1': 2, '2.2bc': 2, '2.2dr': 2, '2.3': 2, '2.4': 2,
     '3.1': 3, '3.2a': 3, '3.2b': 3,
     '4.1a': 4, '4.1b': 4, '4.1c': 4, '4.2': 4, '4.3': 4, '4.1d': 4,
-    '5.1a': 5, '5.1b': 5, '5.2a': 5, '5.2b': 5, '5.3': 5, '5.45.5': 5
+    '5.1a': 5, '5.1b': 5, '5.2a': 5, '5.2b': 5, '5.3': 5, '5.4': 5, '5.5': 5
   };
-  var DOMAIN_COUNTS = { 1: 6, 2: 5, 3: 3, 4: 6, 5: 6 };
-  var TOTAL_SECTIONS = Object.keys(SECTIONS).length; // 26
+  var DOMAIN_COUNTS = { 1: 6, 2: 5, 3: 3, 4: 6, 5: 7 };
+  var TOTAL_SECTIONS = Object.keys(SECTIONS).length; // 27
 
   function doneKey(id) { return P + 'progress.' + id; }
   function isDone(id) { return storage.get(doneKey(id)) === '1'; }

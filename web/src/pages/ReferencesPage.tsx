@@ -1,14 +1,36 @@
 import { FileDown, ShieldAlert } from 'lucide-react';
-import { referencesData } from '../lib/data';
+import { useEffect, useState } from 'react';
+import { loadReferences, type ReferencesContent } from '../lib/data';
 
 export function ReferencesPage() {
+  const [references, setReferences] = useState<ReferencesContent | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadReferences().then((data) => {
+      if (!cancelled) setReferences(data);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!references) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4" role="status" aria-label="กำลังโหลดแหล่งอ้างอิง">
+        <div className="h-32 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+        <div className="h-64 w-full animate-pulse rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-xs">
         <h1 className="text-2xl font-extrabold text-[var(--text)]">
-          {referencesData.title}
+          {references.title}
         </h1>
-        <p className="mt-1.5 text-sm text-[var(--muted)]">{referencesData.lead}</p>
+        <p className="mt-1.5 text-sm text-[var(--muted)]">{references.lead}</p>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/70 p-4">
           <div>
@@ -34,7 +56,7 @@ export function ReferencesPage() {
       <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-7 shadow-xs">
         <div
           className="academy-prose"
-          dangerouslySetInnerHTML={{ __html: referencesData.html }}
+          dangerouslySetInnerHTML={{ __html: references.html }}
         />
       </div>
 

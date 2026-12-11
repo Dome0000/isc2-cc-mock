@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-labelledby="d5-cm-title d5-cm-desc" style="font-family:var(--font-sans)">
+  <title id="d5-cm-title">กระบวนการ Change Management ตั้งแต่ RFC ถึง CAB, Deploy, Rollback และ Emergency Change</title>
+  <desc id="d5-cm-desc">แผนภาพลำดับขั้นตอน Change Management 6 ขั้น: 1 RFC (Request for Change), 2 Impact &amp; Risk Analysis, 3 Test in Staging, 4 CAB/CCB Approval, 5 Deploy in Maintenance Window, 6 Verify &amp; Document พร้อมเส้นทาง Rollback Plan เมื่อมีปัญหา และช่องทาง Emergency Change ที่ต้องมีเอกสารและ Retroactive Review</desc>
+  <defs>
+    <marker id="d5-cm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-muted)"/>
+    </marker>
+    <marker id="d5-cm-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L10 5L0 9z" fill="var(--diag-accent-4)"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="752" height="312" rx="14" fill="var(--diag-bg)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+  <text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--diag-text)">Change Management Workflow — ควบคุมการเปลี่ยนแปลงระบบอย่างปลอดภัย</text>
+  <text x="380" y="48" text-anchor="middle" font-size="11" fill="var(--diag-muted)">ป้องกัน Outage, Configuration Drift และช่องโหว่จากการแก้ไขที่ไม่ได้รับอนุมัติ</text>
+
+  <!-- Main 6 Steps -->
+  <g text-anchor="middle">
+    <!-- 1. RFC -->
+    <rect x="20" y="68" width="104" height="72" rx="10" fill="var(--diag-fill-2)" stroke="var(--diag-accent-2)" stroke-width="1.5"/>
+    <text x="72" y="89" font-size="11.5" font-weight="700" fill="var(--diag-text)">1. RFC</text>
+    <text x="72" y="106" font-size="9.5" fill="var(--diag-muted)">Request for</text>
+    <text x="72" y="119" font-size="9.5" fill="var(--diag-muted)">Change</text>
+    <text x="72" y="133" font-size="9" font-weight="600" fill="var(--diag-accent-2)">ระบุขอบเขต/เหตุผล</text>
+
+    <!-- 2. Impact -->
+    <rect x="142" y="68" width="104" height="72" rx="10" fill="var(--diag-node)" stroke="var(--diag-stroke)" stroke-width="1.5"/>
+    <text x="194" y="89" font-size="11.5" font-weight="700" fill="var(--diag-text)">2. Assess</text>
+    <text x="194" y="106" font-size="9.5" fill="var(--diag-muted)">Security Impact</text>
+    <text x="194" y="119" font-size="9.5" fill="var(--diag-muted)">&amp; Risk Analysis</text>
+    <text x="194" y="133" font-size="9" font-weight="600" fill="var(--diag-muted)">ร่าง Rollback Plan</text>
+
+    <!-- 3. Test -->
+    <rect x="264" y="68" width="104" height="72" rx="10" fill="var(--diag-fill-5)" stroke="var(--diag-accent-5)" stroke-width="1.5"/>
+    <text x="316" y="89" font-size="11.5" font-weight="700" fill="var(--diag-text)">3. Test</text>
+    <text x="316" y="106" font-size="9.5" fill="var(--diag-muted)">ทดสอบใน</text>
+    <text x="316" y="119" font-size="9.5" fill="var(--diag-muted)">Staging / UAT</text>
+    <text x="316" y="133" font-size="9" font-weight="600" fill="var(--diag-accent-5)">เช็กผลข้างเคียง</text>
+
+    <!-- 4. CAB / CCB -->
+    <rect x="386" y="68" width="108" height="72" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.7"/>
+    <text x="440" y="89" font-size="11.5" font-weight="700" fill="var(--diag-text)">4. CAB / CCB</text>
+    <text x="440" y="106" font-size="9.5" fill="var(--diag-muted)">Change Advisory</text>
+    <text x="440" y="119" font-size="9.5" fill="var(--diag-muted)">Board อนุมัติ</text>
+    <text x="440" y="133" font-size="9" font-weight="700" fill="var(--diag-accent-3)">SoD: คนขอ ≠ ผู้อนุมัติ</text>
+
+    <!-- 5. Deploy -->
+    <rect x="512" y="68" width="106" height="72" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.6"/>
+    <text x="565" y="89" font-size="11.5" font-weight="700" fill="var(--diag-text)">5. Deploy</text>
+    <text x="565" y="106" font-size="9.5" fill="var(--diag-muted)">ติดตั้งใน</text>
+    <text x="565" y="119" font-size="9.5" fill="var(--diag-muted)">Maint. Window</text>
+    <text x="565" y="133" font-size="9" font-weight="600" fill="var(--diag-accent-1)">หลีกเลี่ยงช่วงพีค</text>
+
+    <!-- 6. Verify & Doc -->
+    <rect x="636" y="68" width="104" height="72" rx="10" fill="var(--diag-fill-1)" stroke="var(--diag-accent-1)" stroke-width="1.6"/>
+    <text x="688" y="89" font-size="11.5" font-weight="700" fill="var(--diag-text)">6. Verify</text>
+    <text x="688" y="106" font-size="9.5" fill="var(--diag-muted)">ตรวจผล + อัปเดต</text>
+    <text x="688" y="119" font-size="9.5" fill="var(--diag-muted)">Baseline &amp; Doc</text>
+    <text x="688" y="133" font-size="9" font-weight="600" fill="var(--diag-accent-1)">ปิด Ticket สมบูรณ์</text>
+  </g>
+
+  <!-- Main Arrows -->
+  <g fill="none" stroke="var(--diag-muted)" stroke-width="1.7" marker-end="url(#d5-cm-arr)">
+    <path d="M124 104H139"/>
+    <path d="M246 104H261"/>
+    <path d="M368 104H383"/>
+    <path d="M494 104H509"/>
+    <path d="M618 104H633"/>
+  </g>
+
+  <!-- Rollback Path from Deploy -->
+  <path d="M565 140V182H316V143" fill="none" stroke="var(--diag-accent-4)" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#d5-cm-arr-r)"/>
+  <rect x="372" y="168" width="150" height="26" rx="13" fill="var(--diag-fill-4)" stroke="var(--diag-accent-4)" stroke-width="1.2"/>
+  <text x="447" y="185" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--diag-accent-4)">หากผิดพลาด → Rollback ทันที</text>
+
+  <!-- Emergency Change Lane -->
+  <rect x="20" y="216" width="720" height="84" rx="10" fill="var(--diag-fill-3)" stroke="var(--diag-accent-3)" stroke-width="1.5"/>
+  <text x="380" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="var(--diag-accent-3)">⚡ Emergency Change (เช่น Zero-day Patch ที่กำลังถูกโจมตีจริง)</text>
+  <text x="380" y="259" text-anchor="middle" font-size="10.8" fill="var(--diag-text)">เร่งขั้นตอนอนุมัติได้ (Emergency CAB / Verbal Approval) เพื่อลดความเสียหายเร่งด่วน</text>
+  <text x="380" y="279" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diag-accent-4)">⚠ TRAP ข้อสอบ: ห้ามข้าม Control! ต้องมี Documentation, Rollback Plan และ Retroactive Review ภายหลังเสมอ</text>
+</svg>

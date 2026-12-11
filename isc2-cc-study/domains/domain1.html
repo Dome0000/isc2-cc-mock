@@ -69,78 +69,87 @@ try {
     </nav>
 
     <h1>Domain 1: Security Principles <span class="badge domain-1">น้ำหนัก 24%</span></h1>
- <span class="lead" style="font-size:.85rem">💡 คำศัพท์ที่ขีดเส้นใต้ — hover หรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยาม</span>
-    <p class="lead">โดเมนที่มีน้ำหนักมากที่สุดในข้อสอบ CC — ครอบคลุมแนวคิดพื้นฐานของ cybersecurity การจัดการความเสี่ยง การกำกับดูแล การควบคุม และจรรยาบรรณวิชาชีพ อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
+    <p class="lead">โดเมนที่มีน้ำหนักมากที่สุดในข้อสอบ CC — ครอบคลุมแนวคิดพื้นฐานของ cybersecurity การจัดการความเสี่ยง การกำกับดูแล มาตรการควบคุม และจรรยาบรรณวิชาชีพ อ้างอิง Outline v01/2026 (Effective 2026-09-01)</p>
+    <p class="muted">💡 คำศัพท์ที่ขีดเส้นใต้ — คลิกหรือโฟกัสด้วยคีย์บอร์ดเพื่อดูนิยามจาก Glossary</p>
 
     <section class="content-block" id="1-1a" data-section-id="1.1a">
-      <h2>1.1a <button type="button" class="term" data-term="CIA Triad">CIA Triad</button> (Confidentiality · Integrity · Availability)</h2>
+      <h2>1.1a CIA Triad (Confidentiality · Integrity · Availability)</h2>
       <p><strong>Outline:</strong> 1.1 Understand cybersecurity concepts — <em>Confidentiality, Integrity, Availability</em></p>
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>อธิบายความหมายของ Confidentiality, Integrity และ Availability พร้อมยกตัวอย่างมาตรการที่ใช้จริงในองค์กร</li>
-        <li>จับคู่สถานการณ์จริง (โรงพยาบาล ธนาคาร อีคอมเมิร์ซ) ว่าแต่ละสถานการณ์กำลังปกป้องหลักการใด</li>
-        <li>วิเคราะห์เหตุการณ์ที่ละเมิดหลักการเหล่านี้ และเลือกมาตรการควบคุมที่เหมาะสมที่สุด</li>
-        <li>ตอบโจทย์ CC ที่ถามว่า “สถานการณ์นี้ uphold/protect หลักการใด” ได้ถูกต้อง</li>
+        <li>อธิบายความหมายของ Confidentiality, Integrity และ Availability พร้อมคู่ตรงข้าม (DAD Triad) และมาตรการที่ใช้จริง</li>
+        <li>เชื่อมโยงหลัก CIA เข้ากับสถานะข้อมูลทั้ง 3 แบบ (Data at Rest, Data in Transit, Data in Use)</li>
+        <li>วิเคราะห์เหตุการณ์ที่ละเมิดหลักการเหล่านี้ และแยกวัตถุประสงค์หลักของมาตรการควบคุมได้อย่างแม่นยำ</li>
+        <li>ตอบโจทย์ CC ที่ถามว่า “สถานการณ์นี้ uphold / protect / threaten หลักการใด” ได้ถูกต้อง</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — CIA Triad</div>
-        CIA Triad คือกรอบแนวคิด 3 ประการพื้นฐานของ information security ได้แก่ <strong>Confidentiality (การรักษาความลับ)</strong> — ข้อมูลต้องเข้าถึงได้เฉพาะผู้ที่ได้รับอนุญาต · <strong>Integrity (ความถูกต้องครบถ้วนของข้อมูล)</strong> — ข้อมูลต้องถูกต้อง ไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต · <strong>Availability (ความพร้อมใช้งาน)</strong> — ระบบและข้อมูลต้องพร้อมใช้เมื่อผู้มีสิทธิ์ต้องการ</div>
-      <div class="table-wrap"><table><tbody><tr><td style="text-align:center">
-        <svg viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="แผนภาพ CIA Triad — วงกลมสามวง: Confidentiality, Integrity, Availability">
-          <circle cx="110" cy="80" r="62" fill="var(--brand-soft)" stroke="var(--d1)" stroke-width="3"/>
-          <circle cx="210" cy="80" r="62" fill="var(--surface-2)" stroke="var(--d2)" stroke-width="3" opacity="0.85"/>
-          <circle cx="160" cy="160" r="62" fill="var(--warn-bg)" stroke="var(--d5)" stroke-width="3" opacity="0.85"/>
-          <text x="110" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Confidentiality</text>
-          <text x="110" y="94" text-anchor="middle" font-size="11" fill="var(--muted)">การรักษาความลับ</text>
-          <text x="210" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Integrity</text>
-          <text x="210" y="94" text-anchor="middle" font-size="11" fill="var(--muted)">ความถูกต้อง</text>
-          <text x="160" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Availability</text>
-          <text x="160" y="174" text-anchor="middle" font-size="11" fill="var(--muted)">ความพร้อมใช้งาน</text>
-        </svg>
-      </td></tr></tbody></table></div>
+        <button type="button" class="term" data-term="CIA Triad">CIA Triad</button> คือกรอบแนวคิด 3 ประการพื้นฐานของ information security ได้แก่ <strong><button type="button" class="term" data-term="Confidentiality">Confidentiality</button> (การรักษาความลับ)</strong> — เข้าถึงได้เฉพาะผู้มีสิทธิ์ · <strong><button type="button" class="term" data-term="Integrity">Integrity</button> (ความถูกต้องครบถ้วน)</strong> — ข้อมูลไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต · <strong><button type="button" class="term" data-term="Availability">Availability</button> (ความพร้อมใช้งาน)</strong> — ระบบพร้อมใช้เมื่อผู้มีสิทธิ์ต้องการ</div>
 
+      <figure class="diagram-figure" data-diagram="d1-cia-vs-dad">
+        <img src="../assets/diagrams/d1-cia-vs-dad.svg" alt="แผนภาพเปรียบเทียบ CIA Triad กับภัยคุกคามตรงข้าม DAD Triad และสถานะข้อมูลทั้ง 3 แบบ" loading="lazy" />
+        <figcaption><strong>รูปที่ 1.1:</strong> CIA Triad (เป้าหมายการปกป้อง) vs DAD Triad (ภัยคุกคามตรงข้าม: Disclosure, Alteration, Destruction) และสถานะข้อมูล 3 แบบ</figcaption>
+      </figure>
 
-      <p>เริ่มจากภาพใหญ่ก่อน: ลองนึกถึงเอกสารสำคัญในตู้เอกสารเหล็กของบริษัท — ตู้ที่ล็อกให้เฉพาะคนที่มีกุญแจเข้าได้คือ <strong>Confidentiality</strong>, เอกสารที่พิมพ์มือและไม่มีรอยขีดฆ่าแก้ไขคือ <strong>Integrity</strong>, และตู้ที่ใครจะเปิดเมื่อไหร่ก็ได้ในเวลาทำการคือ <strong>Availability</strong> สามอย่างนี้ต้องสมดุลกันเสมอ — ถ้ารัดเน้นความลับจนคนที่มีสิทธิ์เข้าใช้ไม่ได้เลย ระบบก็ไร้ประโยชน์</p>
+      <div class="callout analogy"><div class="callout-title">Analogy — ตู้เอกสารเหล็กของบริษัท</div>
+        ตู้ที่ล็อกให้เฉพาะคนที่มีกุญแจเปิดได้คือ <strong>Confidentiality</strong> · เอกสารต้นฉบับที่ถูกต้องครบถ้วนไม่มีรอยแก้ไขโดยไม่ได้รับอนุญาตคือ <strong>Integrity</strong> · และตู้ที่ผู้มีสิทธิ์เปิดใช้งานได้ทุกเมื่อที่ต้องการในเวลาทำการคือ <strong>Availability</strong> ทั้งสามด้านต้องสมดุลกัน — หากเข้มงวดเรื่องความลับจนผู้มีสิทธิ์เข้าใช้งานไม่ได้เลย ระบบก็ไร้ประโยชน์</div>
+
+      <h4>สถานะข้อมูล 3 แบบ (Data States)</h4>
+      <p>ข้อสอบ CC มักผูกหลัก CIA เข้ากับสถานะของข้อมูล (ศึกษาเชิงลึกต่อที่ <a href="domain5.html#5-1a">Domain 5 §5.1a</a>):</p>
+      <ul>
+        <li><strong>Data at Rest (ข้อมูลที่จัดเก็บ):</strong> ไฟล์บนฮาร์ดดิสก์ ฐานข้อมูล หรือไฟล์ <button type="button" class="term" data-term="Backup">Backup</button> — ปกป้องความลับด้วย <button type="button" class="term" data-term="Encryption">Encryption</button> (เช่น AES-256) และ <button type="button" class="term" data-term="Data Classification">Data Classification</button></li>
+        <li><strong>Data in Transit (ข้อมูลระหว่างส่งผ่าน):</strong> ข้อมูลที่วิ่งผ่านเครือข่าย/อินเทอร์เน็ต — ปกป้องการดักฟังและ <button type="button" class="term" data-term="MitM">MitM</button> ด้วย TLS/HTTPS และ VPN</li>
+        <li><strong>Data in Use (ข้อมูลขณะประมวลผล):</strong> ข้อมูลใน RAM หรือหน้าจอแอปพลิเคชัน — ปกป้องด้วย Access Control, Data Masking และการล็อกหน้าจอ</li>
+      </ul>
 
       <div class="table-wrap">
       <table>
-        <thead><tr><th>หลักการ</th><th>คำถามที่ตอบ</th><th>มาตรการตัวอย่าง</th><th>ภัยคุกคามที่ละเมิด</th></tr></thead>
+        <thead><tr><th>หลักการ (CIA)</th><th>คู่ตรงข้าม (DAD)</th><th>คำถามที่ตอบ</th><th>มาตรการตัวอย่าง</th><th>ภัยคุกคามที่ละเมิด</th></tr></thead>
         <tbody>
-          <tr><td><strong>Confidentiality</strong><br>(การรักษาความลับ)</td><td>“ใครเห็นได้บ้าง?”</td><td>Encryption, access control, data classification, steganography</td><td>Data breach, eavesdropping, สูญหายของ laptop, social engineering</td></tr>
-          <tr><td><strong>Integrity</strong><br>(ความถูกต้องของข้อมูล)</td><td>“ข้อมูลถูกแก้ไขไหม?”</td><td>Hashing (SHA-256), digital signature, checksum, version control</td><td>Malware แก้ไขไฟล์, MitM แก้ไขข้อความ, บันทึกผิดพลาดโดยไม่ตั้งใจ</td></tr>
-          <tr><td><strong>Availability</strong><br>(ความพร้อมใช้งาน)</td><td>“ใช้งานได้เมื่อต้องการไหม?”</td><td>Redundancy, load balancing, backup, DDoS protection, failover</td><td>DDoS, hardware failure, แรนซัมแวร์เข้ารหัสข้อมูล, ภัยพิบัติ</td></tr>
+          <tr><td><strong>Confidentiality</strong><br>(การรักษาความลับ)</td><td><strong>D</strong>isclosure</td><td>“ใครเห็นได้บ้าง?”</td><td>Encryption, access control, data classification, steganography</td><td>Data breach, eavesdropping, แล็ปท็อปสูญหาย, social engineering</td></tr>
+          <tr><td><strong>Integrity</strong><br>(ความถูกต้องของข้อมูล)</td><td><strong>A</strong>lteration</td><td>“ข้อมูลถูกแก้ไขไหม?”</td><td><button type="button" class="term" data-term="Hashing">Hashing</button> (SHA-256), <button type="button" class="term" data-term="Digital Signature">Digital Signature</button>, checksum, version control</td><td>Malware แก้ไขไฟล์, MitM แก้ไขข้อความ, บันทึกผิดพลาดโดยไม่ตั้งใจ</td></tr>
+          <tr><td><strong>Availability</strong><br>(ความพร้อมใช้งาน)</td><td><strong>D</strong>estruction</td><td>“ใช้งานได้เมื่อต้องการไหม?”</td><td><button type="button" class="term" data-term="Redundancy">Redundancy</button>, load balancing, backup, DDoS protection, failover</td><td><button type="button" class="term" data-term="DDoS">DDoS</button>, hardware failure, <button type="button" class="term" data-term="Ransomware">Ransomware</button>, ภัยพิบัติ</td></tr>
         </tbody>
       </table>
       </div>
 
-      <h3>🏥 ตัวอย่างในชีวิตจริง</h3>
-      <div class="callout ex"><div class="callout-title">Example — โรงพยาบาล</div>
-        เวชระเบียนผู้ป่วยมีมาตรการคุมดังนี้: หมอและพยาบาลประจำคนไข้เท่านั้นที่เปิดดูได้ (<strong>Confidentiality</strong>) · มี checksum ทุกคืนเพื่อยืนยันว่าข้อมูลไม่ถูกแก้ไข (<strong>Integrity</strong>) · ระบบสำรองฉุกเฉินพร้อมให้บริการหากเซิร์ฟเวอร์หลักล่ม (<strong>Availability</strong>) — ถ้าถามว่า “การที่คนไข้นอนไม่ถึงเวชระเบียนของตัวเอง” ละเมิดหลักการใด? คำตอบคือ Confidentiality ไม่ใช่ Availability (คนปกติไม่มีสิทธิ์เข้าถึงโดย default)</div>
+      <div class="callout compare"><div class="callout-title">Compare — Encryption vs Hashing</div>
+        <div class="compare-grid">
+          <div><strong>Encryption (การเข้ารหัส):</strong> แปลงข้อมูลให้อ่านไม่ได้และ<em>ถอดรหัสกลับได้ด้วยกุญแจ</em> — เป้าหมายหลักคือ <strong>Confidentiality</strong> (เช่น เข้ารหัสไฟล์ backup at rest)</div>
+          <div><strong>Hashing (การแฮช):</strong> แปลงข้อมูลเป็นค่าคงที่<em>ทางเดียว (ถอดกลับไม่ได้)</em> — เป้าหมายหลักคือ <strong>Integrity</strong> (ตรวจว่าไฟล์ถูกแก้ไขหรือไม่ด้วย SHA-256 checksum)</div>
+        </div>
+      </div>
 
-      <div class="callout ex"><div class="callout-title">Example — ร้านค้าออนไลน์</div>
+      <h3>🏥 ตัวอย่างในชีวิตจริง</h3>
+      <div class="callout scenario"><div class="callout-title">Scenario — โรงพยาบาล</div>
+        เวชระเบียนผู้ป่วยมีมาตรการคุมดังนี้: หมอและพยาบาลประจำคนไข้เท่านั้นที่เปิดดูได้ (<strong>Confidentiality</strong>) · มี checksum ทุกคืนเพื่อยืนยันว่าข้อมูลไม่ถูกแก้ไข (<strong>Integrity</strong>) · ระบบสำรองฉุกเฉินพร้อมให้บริการหากเซิร์ฟเวอร์หลักล่ม (<strong>Availability</strong>) — ระวังจุดหลอกในข้อสอบ: หากบุคคลภายนอกที่ไม่มีสิทธิ์แอบเปิดดูเวชระเบียนถือว่าละเมิด <strong>Confidentiality</strong> · หากระบบล่มจนแพทย์หรือผู้มีสิทธิ์เปิดดูเวชระเบียนไม่ได้ถือว่าละเมิด <strong>Availability</strong> · แต่การที่ระบบบล็อกบุคคลทั่วไปที่ไม่มีสิทธิ์ไม่ให้เข้าถึงเวชระเบียนนั้น ไม่ใช่การละเมิด Availability แต่เป็นการ<strong>ปกป้อง Confidentiality</strong></div>
+
+      <div class="callout scenario"><div class="callout-title">Scenario — ร้านค้าออนไลน์</div>
         ระบบแสดงราคาสินค้าไม่ตรงกับที่จ่ายเงิน (price ≠ charged amount) → ละเมิด <strong>Integrity</strong> · เว็บเข้าไม่ได้ช่วงโปรโมชั่น → ละเมิด <strong>Availability</strong> · ข้อมูลบัตรเครดิตลูกค้ารั่ว → ละเมิด <strong>Confidentiality</strong> — จำแนกให้ชัดว่า “ปัญหาอะไร เกิดกับหลักการอะไร” คือทักษะที่ข้อสอบ CC ใช้มากที่สุด</div>
 
+      <div class="callout tip"><div class="callout-title">AI note — Deepfake กับ Integrity ใน Outline 2026</div>
+        Generative AI สามารถสร้างข้อมูลปลอม (deepfake วิดีโอ/เสียง, synthetic text) ที่กระทบ <strong>Integrity</strong> ของข้อมูลข่าวสารและทำให้การพิสูจน์ <strong>non-repudiation</strong> ยากขึ้น — เป็นแนวคำถามใหม่ใน Outline 2026 ที่เน้นการยืนยันแหล่งที่มาและความแท้ของเนื้อหา</div>
+
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — สับสนว่า Availability หมายถึง “มีอินเตอร์เน็ต”</div>
-        Availability ไม่ได้พูดถึงการเชื่อมต่ออย่างเดียว แต่รวมถึงการที่ระบบ/ข้อมูล/บริการ “พร้อมใช้โดยผู้มีสิทธิ์” — เช่น ไฟดับไม่มี UPS, แรนซัมแวร์ทำให้ไฟล์เปิดไม่ได้ ล้วนเป็นปัญหา Availability</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า encryption = confidentiality เสมอ</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สับสนว่า Availability หมายถึง “มีอินเทอร์เน็ต”</div>
+        Availability ไม่ได้พูดถึงการเชื่อมต่ออย่างเดียว แต่รวมถึงการที่ระบบ/ข้อมูล/บริการ “พร้อมใช้โดยผู้มีสิทธิ์” — เช่น ไฟดับไม่มี UPS, ransomware เข้ารหัสจนเปิดไฟล์ไม่ได้ ล้วนเป็นปัญหา Availability</div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — คิดว่า encryption = confidentiality เสมอ</div>
         Encryption ยังช่วย Integrity และ non-repudiation ได้ด้วย (เช่น authenticated encryption, digital signature) — ข้อสอบถามเชิง “วัตถุประสงค์หลัก” ของมาตรการเสมอ ต้องอ่านโจทย์ให้ครบ</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — มาตรการหนึ่งอาจปกป้องหลายหลักการ</div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — มาตรการหนึ่งอาจปกป้องหลายหลักการ</div>
         Backup ช่วย Availability เป็นหลัก แต่ถ้า backup ถูกเข้ารหัสไว้ก็ช่วย Confidentiality ด้วย — หลักคิดคือตอบ “จุดประสงค์หลักที่โดยตรงที่สุด” (directly upheld) ตามคำในโจทย์</div>
 
       <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — “CIA”</div>
-        <strong>C</strong>onfidentiality = <em>“See?”</em> ใครเห็น — <strong>I</strong>ntegrity = <em>“Is it intact?”</em> ถูกต้องไหม — <strong>A</strong>vailability = <em>“Access?”</em> เข้าใช้ได้ไหม<br>
-        ไทย: <strong>“ลับ–แท้–ถึง”</strong> — ลับได้เฉพาะคน, แท้ไม่ถูกแก้, ถึงได้เมื่อต้องใช้</div>
+      <div class="callout remember"><div class="callout-title">Remember — “CIA vs DAD”</div>
+        <strong>C</strong>onfidentiality = <em>“See?”</em> ใครเห็น · <strong>I</strong>ntegrity = <em>“Is it intact?”</em> ถูกต้องไหม · <strong>A</strong>vailability = <em>“Access?”</em> ผู้มีสิทธิ์เข้าใช้ได้ไหม<br>
+        ไทย: <strong>“ลับ–แท้–ถึง”</strong> (ตรงข้ามกับ DAD: รั่ว–แก้–พัง)</div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
         <li>คำถามรูปแบบนี้จะถามว่ามาตรการ/เหตุการณ์ “directly upholds / primarily protects / primarily threatens” หลักการใด — ให้เลือกคำตอบที่ตรงที่สุด ไม่ใช่คำตอบที่ “เกี่ยวข้อง” ลอย ๆ</li>
         <li>ระวังคำว่า <strong>FIRST / BEST / MOST</strong> — ถ้าโจทย์ถามว่า “ขั้นตอนแรกที่ควรทำ” ให้คิดถึงการรักษาความปลอดภัยของชีวิต (life safety) และการลดความเสียหายก่อนเสมอ</li>
         <li>ถ้าตัวเลือกพูดถึง encryption อยู่ ให้วิเคราะห์จาก “หลักการที่ได้รับผลโดยตรง” ของโจทย์ ไม่ใช่เลือกตามชื่อเทคโนโลยี</li>
-        <li>AI note (outline 2026): AI สามารถสร้างข้อมูลปลอม (deepfake, synthetic text) ที่กระทบ <em>Integrity</em> และทำให้พิสูจน์ <em>non-repudiation</em> ยากขึ้น — เป็นแนวคำถามใหม่ที่อาจปรากฏในข้อสอบ</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
@@ -167,14 +176,19 @@ try {
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":1,"sectionId":"1-1a","keywords":["CIA","Confidentiality","Integrity","Availability","encrypt","checksum","DDoS"]}'>
+        <p class="muted"><strong>Inline Micro-Check:</strong> ฝึกทำโจทย์จำลอง 4 ตัวเลือกสำหรับหัวข้อ CIA Triad ในเวอร์ชันเว็บแอป</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>CIA = Confidentiality (ลับ) · Integrity (ถูกต้อง) · Availability (พร้อมใช้) — ฐานรากของทุกหลักสูตร security</li>
-        <li>โจทย์ถาม “โดยตรงที่สุด” เสมอ อย่าเลือกจากเทคโนโลยีที่จำได้ ให้วิเคราะห์จากผลกระทบต่อผู้ใช้/ข้อมูล</li>
-        <li>มาตรการเดียวช่วยได้หลายหลักการ แต่ตอบตาม “วัตถุประสงค์หลัก” ของโจทย์</li>
-        <li>AI ทำให้ Integrity/non-repudiation ซับซ้อนขึ้น เป็นแนวคำถามใหม่ของ outline 2026</li>
-        <li>3 หลักการนี้เป็นร่มของเกือบทุกหัวข้อในโดเมน 1–5 ทั้งหมด</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">สรุปสั้นก่อนสอบ — 1.1a CIA Triad</div>
+        <ul>
+          <li>CIA = Confidentiality (ลับ) · Integrity (ถูกต้อง) · Availability (พร้อมใช้) — คู่ตรงข้ามคือ DAD (Disclosure · Alteration · Destruction)</li>
+          <li>คุ้มครองครบ 3 สถานะข้อมูล: at Rest, in Transit และ in Use</li>
+          <li>โจทย์ถาม “โดยตรงที่สุด” เสมอ — วิเคราะห์ผลกระทบต่อข้อมูล/ผู้ใช้ ไม่ใช่เลือกตามชื่อเทคโนโลยี</li>
+          <li>AI ทำให้ Integrity และ non-repudiation ซับซ้อนขึ้น เป็นแนวคำถามใหม่ของ Outline 2026</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-1-1a" class="section-done-toggle" data-section-id="1.1a">
@@ -188,69 +202,104 @@ try {
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>อธิบายความต่างระหว่าง Authentication, Authorization และ Accounting พร้อมยกตัวอย่างโปรโตคอลและระบบที่ใช้จริง</li>
-        <li>บอกได้ว่ากลไกใดป้องกันการปฏิเสธความรับผิด (non-repudiation) และเพราะเหตุใด hashing เพียงอย่างเดียวไม่เพียงพอ</li>
-        <li>แยกแยะ PII / PHI / PCI data และอธิบาย privacy กับ confidentiality ว่าต่างกันอย่างไร</li>
-        <li>อธิบายหลัก data minimization, consent และ role ของ regulation อย่าง <button type="button" class="term" data-term="GDPR">GDPR</button> กับ PDPA ในภาพรวม</li>
+        <li>อธิบายลำดับ IAAA (Identification → Authentication → Authorization → Accounting) พร้อมเทียบ RADIUS กับ TACACS+</li>
+        <li>อธิบายกลไก Non-repudiation และเหตุผลที่ Hashing หรือ Symmetric Encryption เพียงอย่างเดียวไม่เพียงพอ</li>
+        <li>แยกแยะ PII / PHI / PCI data รวมถึง Anonymization vs Pseudonymization และ Privacy vs Confidentiality</li>
+        <li>อธิบายหลัก data minimization, consent และบทบาทของกฎหมายอย่าง GDPR กับ PDPA ในภาพรวม</li>
         <li>วิเคราะห์ผลกระทบของ AI (deepfake, AI-generated content) ต่อ non-repudiation และ privacy</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — AAA</div>
-        AAA คือกรอบการควบคุมการเข้าถึง 3 ชั้น: <strong>Authentication (การพิสูจน์ตัวตน)</strong> — คุณคือใคร? · <strong>Authorization (การอนุญาต)</strong> — คุณเข้าถึงอะไรได้บ้าง? · <strong>Accounting (การบันทึก)</strong> — คุณทำอะไรไปแล้วบ้าง? ทั้งสามทำงานต่อเนื่องกันเสมอ: พิสูจน์ตัว → ตัดสินสิทธิ์ → เก็บบันทึก</div>
+      <div class="callout def"><div class="callout-title">Definition — IAAA / AAA</div>
+        ก่อนเข้าสู่ <button type="button" class="term" data-term="AAA">AAA</button> ระบบเริ่มจาก <strong>Identification (การระบุตัวตน)</strong> — อ้างว่าคุณคือใคร (เช่น username) จากนั้นจึงเข้าสู่ 3 ชั้นของ AAA: <strong><button type="button" class="term" data-term="Authentication">Authentication</button> (การพิสูจน์ตัวตน)</strong> — พิสูจน์ว่าเป็นตัวจริงไหม · <strong><button type="button" class="term" data-term="Authorization">Authorization</button> (การอนุญาต)</strong> — ทำอะไรได้บ้าง · <strong>Accounting (การบันทึก)</strong> — ทำอะไรไปแล้วบ้าง (ศึกษาการจัดการ IAM เชิงลึกต่อที่ <a href="domain3.html#3-2b">Domain 3 §3.2b</a>)</div>
 
-      <p>เริ่มจากภาพรวมก่อน: AAA เหมือนขั้นตอนของนักบินเข้าอาคารสนามบิน — ยื่นบัตรพนักงานและ scan ใบหน้า (Authentication), ประตูยอมให้เข้าเฉพาะชั้นที่ได้รับอนุญาต (Authorization), ระบบบันทึกเวลาเข้า–ออกทุกครั้ง (Accounting) ถ้าขั้นตอนใดขั้นตอนหนึ่งพัง ความน่าเชื่อถือของทั้งระบบก็พังตามไปด้วย — ตัวอย่างโปรโตคอลที่พบบ่อยคือ <strong>RADIUS</strong> (นิยมใช้กับ Wi-Fi/VPN ขององค์กร, เข้ารหัสเฉพาะรหัสผ่านใน packet) และ <strong>TACACS+</strong> (นิยมใช้จัดการอุปกรณ์เครือข่ายแบบ device administration, เข้ารหัส payload ทั้งหมด) ส่วน Accounting มักปรากฏในรูป <strong>audit logs / syslog</strong> ที่บันทึกว่าใครทำอะไรเมื่อไหร่จากไหน</p>
+      <div class="callout analogy"><div class="callout-title">Analogy — นักบินเข้าอาคารสนามบิน</div>
+        นักบินแจ้งชื่อและยื่นบัตรพนักงาน (<strong>Identification</strong>) → สแกนใบหน้าเทียบข้อมูล (<strong>Authentication</strong>) → ประตูอนุญาตให้เข้าเฉพาะโซนห้องควบคุมที่มีสิทธิ์ (<strong>Authorization</strong>) → ระบบบันทึกเวลาเข้า–ออกทุกครั้ง (<strong>Accounting</strong>) หากขั้นใดขั้นหนึ่งขาดหาย ความน่าเชื่อถือของทั้งระบบก็ลดลงทันที</div>
+
+      <h4>โปรโตคอล AAA ที่ออกสอบบ่อย</h4>
+      <ul>
+        <li><strong>RADIUS:</strong> ทำงานบน UDP นิยมใช้กับ Wi-Fi / VPN ขององค์กร เข้ารหัส<em>เฉพาะรหัสผ่าน</em>ในแพ็กเก็ต และรวมขั้นตอน Authentication + Authorization เข้าด้วยกัน</li>
+        <li><strong>TACACS+:</strong> ทำงานบน TCP นิยมใช้บริหารจัดการอุปกรณ์เครือข่าย (device administration) เข้ารหัส<em>payload ทั้งหมด</em> และแยก A / A / A อิสระเป็นรายคำสั่ง</li>
+        <li><strong>Accounting Logs:</strong> มักส่งไปรวมศูนย์ใน <strong>audit logs / syslog / <button type="button" class="term" data-term="SIEM">SIEM</button></strong> เพื่อตรวจสอบย้อนหลังว่าใครทำอะไรเมื่อไรจากที่ไหน</li>
+      </ul>
 
       <div class="table-wrap">
       <table>
         <thead><tr><th>องค์ประกอบ</th><th>คำถามที่ตอบ</th><th>กลไก/ตัวอย่าง</th></tr></thead>
         <tbody>
-          <tr><td><strong>Authentication</strong><br>(การพิสูจน์ตัวตน)</td><td>“คุณคือใคร?”</td><td>Password, MFA, biometrics, ใบรับรองดิจิทัล (certificate), SSO</td></tr>
-          <tr><td><strong>Authorization</strong><br>(การอนุญาต)</td><td>“คุณทำอะไรได้บ้าง?”</td><td>RBAC/ABAC, ACL, least privilege, permission sets</td></tr>
-          <tr><td><strong>Accounting</strong><br>(การบันทึก/ตรวจสอบย้อนหลัง)</td><td>“คุณทำอะไรไปแล้ว?”</td><td>Audit logs, SIEM, session recording, RADIUS/TACACS+ accounting</td></tr>
+          <tr><td><strong>Identification</strong><br>(การระบุตัวตน)</td><td>“คุณอ้างว่าชื่ออะไร?”</td><td>Username, Employee ID, Email address</td></tr>
+          <tr><td><strong>Authentication</strong><br>(การพิสูจน์ตัวตน)</td><td>“พิสูจน์ได้ไหมว่าเป็นคุณจริง?”</td><td>Password, <button type="button" class="term" data-term="MFA">MFA</button>, biometrics, certificate, <button type="button" class="term" data-term="SSO">SSO</button></td></tr>
+          <tr><td><strong>Authorization</strong><br>(การอนุญาต)</td><td>“คุณทำอะไรได้บ้าง?”</td><td><button type="button" class="term" data-term="RBAC">RBAC</button>/<button type="button" class="term" data-term="ABAC">ABAC</button>, ACL, <button type="button" class="term" data-term="Least Privilege">Least Privilege</button>, permission sets</td></tr>
+          <tr><td><strong>Accounting</strong><br>(การบันทึก/ตรวจสอบ)</td><td>“คุณทำอะไรไปแล้ว?”</td><td>Audit logs, SIEM, session recording, RADIUS/TACACS+ accounting</td></tr>
         </tbody>
       </table>
       </div>
 
-      <div class="callout ex"><div class="callout-title">Example — ธนาคารและใบโอนเงิน</div>
-        ผู้จัดการสาขาอนุมัติโอนเงิน 5 ล้านบาท — ธนาคารต้องพิสูจน์ได้ภายหลังว่า “เขาอนุมัติจริง” นี่คือ <strong>Non-repudiation (การไม่สามารถปฏิเสธความรับผิดได้)</strong> กลไกหลักคือ <strong>digital signature (ลายเซ็นดิจิทัล)</strong> — ระบบ hash เนื้อหาเอกสารแล้วเข้ารหัส hash ด้วย private key ของผู้เซ็น; ใครก็ตามตรวจสอบด้วย public key ได้ว่า (1) เนื้อหาไม่ถูกแก้หลังเซ็น (Integrity) และ (2) ผู้เซ็นคือเจ้าของกุญแจจริง จึงปฏิเสธในภายหลังไม่ได้ เสริมด้วย <strong>audit trail (เส้นทางการตรวจสอบย้อนหลัง)</strong> และ <strong>chain of custody (การบันทึกลำดับการครอบครองหลักฐาน)</strong> ในงาน forensics ที่ทำให้หลักฐานดิจิทัลยอมรับได้ในชั้นศาล — จำไว้ว่า hashing อย่างเดียวพิสูจน์ได้แค่ “ข้อมูลเปลี่ยนหรือไม่” แต่ไม่พิสูจน์ว่า “ใครเป็นคนทำ” จึงไม่ใช่ non-repudiation ด้วยตัวมันเอง</div>
+      <div class="callout compare"><div class="callout-title">Compare — Authentication vs Authorization</div>
+        <div class="compare-grid">
+          <div><strong>Authentication (พิสูจน์ตัวตน):</strong> เกิดก่อนเสมอ — ตรวจสอบว่าคุณคือเจ้าของบัญชีตัวจริง (เช่น กรอกรหัสผ่าน + OTP ผ่านแล้ว = จบขั้น Authentication)</div>
+          <div><strong>Authorization (อนุญาตสิทธิ์):</strong> เกิดหลังล็อกอินผ่าน — ตัดสินว่าคุณเปิดไฟล์หรือรันคำสั่งนั้นได้หรือไม่ (เช่น ล็อกอินผ่านแต่โดนขึ้น <em>Access Denied</em> = ปัญหา Authorization)</div>
+        </div>
+      </div>
 
-      <div class="callout def"><div class="callout-title">Privacy — ข้อมูลส่วนบุคคลไม่ใช่แค่ “ความลับ”</div>
-        <strong>Privacy (ความเป็นส่วนตัว)</strong> คือสิทธิของบุคคลในการควบคุมข้อมูลของตนเอง — ต่างจาก <strong>Confidentiality</strong> ที่เน้น “ป้องกันไม่ให้คนไม่มีสิทธิ์เห็น” ข้อมูลส่วนบุคคลที่พบบ่อย ได้แก่ <strong>PII</strong> (Personally Identifiable Information — ชื่อ เลขบัตรประชาชน ที่อยู่ เบอร์โทร), <strong>PHI</strong> (Protected Health Information — ประวัติการรักษา) และ <strong>PCI / cardholder data</strong> (ข้อมูลบัตรเครดิต) หลักสำคัญของ privacy คือ <strong>data minimization (เก็บเท่าที่จำเป็น)</strong>, <strong>consent (ความยินยอม)</strong> และ <strong>purpose limitation (ใช้ตามวัตถุประสงค์ที่แจ้งไว้)</strong> ตัวอย่าง regulation ที่พูดถึงเรื่องนี้ในภาพรวม เช่น GDPR (สหภาพยุโรป) และ PDPA (ประเทศไทย) — เป็นตัวอย่างเพื่อเข้าใจหลักการ ไม่ใช่คำแนะนำทางกฎหมาย และอย่าท่องจำตัวเลขบทลงโทษ เพราะ outline ถามเชิงหลักการ ไม่ถามมาตราเฉพาะ</div>
+      <h4>Non-repudiation (การไม่สามารถปฏิเสธความรับผิดได้)</h4>
+      <p><button type="button" class="term" data-term="Non-repudiation">Non-repudiation</button> คือหลักประกันว่าผู้ส่งหรือผู้ทำธุรกรรมไม่สามารถปฏิเสธในภายหลังได้ว่าไม่ได้ทำ กลไกหลักคือ <strong>Digital Signature</strong> (ระบบแฮชเอกสารแล้วลงนามด้วย <em>private key</em> ของผู้เซ็น; ใครก็ใช้ <em>public key</em> ตรวจได้ทั้ง Integrity และตัวตนผู้เซ็น — ดูโครงสร้างกุญแจต่อที่ <a href="domain5.html#5-1b">Domain 5 §5.1b</a>)</p>
+      <ul>
+        <li><strong>ทำไม Hashing อย่างเดียวไม่พอ?</strong> เพราะใครก็คำนวณ hash ได้ พิสูจน์ได้แค่ข้อมูลไม่เปลี่ยน (Integrity) แต่ไม่ผูกตัวตนผู้ทำ</li>
+        <li><strong>ทำไม Symmetric Encryption (เช่น AES) ไม่พอ?</strong> เพราะผู้ส่งและผู้รับถือ<em>กุญแจลับเดียวกัน</em> ทั้งสองฝ่ายจึงสร้างข้อความนั้นได้เองและอ้างได้ว่าอีกฝ่ายปลอมขึ้น</li>
+        <li><strong>หลักฐานเสริมในงานสืบสวน:</strong> ใช้ร่วมกับ <strong>Audit Trail</strong> และ <strong><button type="button" class="term" data-term="Chain of Custody">Chain of Custody</button></strong> เพื่อให้หลักฐานดิจิทัลยอมรับได้ในชั้นศาล</li>
+      </ul>
+
+      <div class="callout scenario"><div class="callout-title">Scenario — ธนาคารและใบอนุมัติโอนเงิน 5 ล้านบาท</div>
+        ผู้จัดการสาขาอนุมัติโอนเงิน 5 ล้านบาท — หากภายหลังผู้จัดการอ้างว่าไม่ได้เป็นคนกดอนุมัติ ธนาคารต้องพิสูจน์ได้ด้วย <strong>Digital Signature</strong> ที่สร้างจาก private key เฉพาะตัวของผู้จัดการร่วมกับบันทึก <strong>Audit Trail</strong> ที่แก้ไขไม่ได้</div>
+
+      <h4>Privacy และประเภทข้อมูลส่วนบุคคล</h4>
+      <p><strong><button type="button" class="term" data-term="Privacy">Privacy</button> (ความเป็นส่วนตัว)</strong> คือสิทธิของเจ้าของข้อมูลในการควบคุมว่าองค์กรจะเก็บ ใช้ หรือเปิดเผยข้อมูลของตนอย่างไร หลักสำคัญ ได้แก่ <strong>Data Minimization</strong> (เก็บเท่าที่จำเป็น), <strong>Consent</strong> (ความยินยอม) และ <strong>Purpose Limitation</strong> (ใช้ตามวัตถุประสงค์ที่แจ้งไว้)</p>
+      <ul>
+        <li><strong>Anonymization vs Pseudonymization:</strong> <em>Anonymization</em> คือการลบตัวบ่งชี้จนย้อนกลับไประบุตัวบุคคลไม่ได้อีกเลย ส่วน <em>Pseudonymization</em> คือการแทนด้วยรหัสแฝงที่ยังย้อนกลับได้หากมีตารางจับคู่แยกไว้</li>
+        <li><strong>กรอบกฎหมายภาพรวม:</strong> ตัวอย่างเช่น <button type="button" class="term" data-term="GDPR">GDPR</button> (สหภาพยุโรป) และ <button type="button" class="term" data-term="PDPA">PDPA</button> (ไทย) ซึ่งกำหนดบทบาท <em>Data Controller</em> (ผู้กำหนดวัตถุประสงค์) และ <em>Data Processor</em> (ผู้ประมวลผลตามคำสั่ง) — ข้อสอบถามเชิงหลักการ ไม่ถามเลขมาตราหรือค่าปรับ</li>
+      </ul>
+
+      <div class="callout compare"><div class="callout-title">Compare — Confidentiality vs Privacy</div>
+        <div class="compare-grid">
+          <div><strong>Confidentiality (ความลับ):</strong> มาตรการป้องกันไม่ให้<em>ผู้ไม่มีสิทธิ์</em>เห็นข้อมูล (เน้นด้านเทคนิค/การควบคุม เช่น เข้ารหัสและ ACL)</div>
+          <div><strong>Privacy (ความเป็นส่วนตัว):</strong> <em>สิทธิของบุคคล</em>เหนือข้อมูลส่วนบุคคลของตน (ด้านกฎหมาย/ความยินยอม — ข้อมูลที่เข้ารหัสดีอาจยังละเมิด Privacy ได้ถ้าเก็บเกินจำเป็นหรือนำไปขายต่อโดยไม่ขอ consent)</div>
+        </div>
+      </div>
 
       <div class="table-wrap">
       <table>
         <thead><tr><th>ประเภทข้อมูล</th><th>ความหมาย</th><th>ตัวอย่าง</th><th>กรอบดูแล (ตัวอย่าง)</th></tr></thead>
         <tbody>
-          <tr><td><strong>PII</strong></td><td>ข้อมูลระบุตัวบุคคลได้</td><td>ชื่อ-นามสกุล เลขบัตรประชาชน ที่อยู่ อีเมล</td><td>PDPA / GDPR</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="PII">PII</button></strong></td><td>ข้อมูลระบุตัวบุคคลได้</td><td>ชื่อ-นามสกุล เลขบัตรประชาชน ที่อยู่ อีเมล</td><td>PDPA / GDPR</td></tr>
           <tr><td><strong>PHI</strong></td><td>ข้อมูลสุขภาพที่ระบุตัวได้</td><td>เวชระเบียน ผลตรวจ ประวัติการรักษา</td><td>HIPAA (สหรัฐฯ) โดยทั่วไป</td></tr>
-          <tr><td><strong>PCI / Cardholder data</strong></td><td>ข้อมูลบัตรชำระเงิน</td><td>หมายเลขบัตร CVV วันหมดอายุ</td><td>PCI-DSS (มาตรฐานอุตสาหกรรม ไม่ใช่กฎหมาย)</td></tr>
+          <tr><td><strong>PCI / Cardholder data</strong></td><td>ข้อมูลบัตรชำระเงิน</td><td>หมายเลขบัตร CVV วันหมดอายุ</td><td>PCI DSS (มาตรฐานอุตสาหกรรม ไม่ใช่กฎหมาย)</td></tr>
         </tbody>
       </table>
       </div>
 
-      <div class="callout tip"><div class="callout-title">AI note — เมื่อ AI ทำให้ของเดิมพิสูจน์ยากขึ้น</div>
-        Deepfake (วิดีโอ/เสียงปลอม) และเนื้อหาที่ AI สร้าง (AI-generated content) ทำให้การพิสูจน์ตัวตนและความแท้ของหลักฐานยากขึ้น — แนวทางที่เริ่มถูกพูดถึงคือการยืนยันที่มาของเนื้อหา (content provenance) เช่น watermarking ของเนื้อหา AI และการตรวจสอบลายเซ็นดิจิทัลของเอกสารต้นฉบับ ข้อสอบ CC ยุค 2026 อาจถามว่า “ทำไม non-repudiation จึงยากขึ้นในยุค AI” — คำตอบเชิงหลักการคือ ความน่าเชื่อถือของหลักฐานตัวตน (identity evidence) และความแท้ของเนื้อหาลดลง</div>
+      <div class="callout tip"><div class="callout-title">AI note — เมื่อ AI ทำให้การพิสูจน์ตัวตนและหลักฐานยากขึ้น</div>
+        Deepfake (วิดีโอ/เสียงปลอม) และเนื้อหาที่ AI สร้าง (AI-generated content) ทำให้ความน่าเชื่อถือของหลักฐานตัวตนลดลง — แนวทางที่เริ่มถูกนำมาใช้คือการยืนยันที่มาของเนื้อหา (content provenance) เช่น watermarking และการตรวจลายเซ็นดิจิทัลของเอกสารต้นฉบับ ข้อสอบ CC ยุค 2026 มักถามเชิงหลักการว่าเหตุใด non-repudiation จึงท้าทายขึ้นในยุค AI</div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — สลับ Authentication กับ Authorization</div>
-        “ล็อกอินผ่านแล้วแต่เปิดไฟล์บางไฟล์ไม่ได้” คือปัญหา Authorization ไม่ใช่ Authentication — โจทย์ CC ชอบถามสถานการณ์แบบนี้; Authentication จบที่ “พิสูจน์ตัวได้” ส่วน Authorization คือ “ได้รับสิทธิ์ทำอะไร”</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่า hash ให้ non-repudiation</div>
-        Hash ให้แค่ Integrity (รู้ว่าข้อมูลเปลี่ยนไหม) แต่ใครก็ hash ได้ — non-repudiation ต้องมี asymmetric cryptography เข้ามา (digital signature) หรือ audit trail ที่เชื่อถือได้ ร่วมกันจึงปฏิเสธไม่ได้</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — นึกว่า Privacy กับ Confidentiality คือคำเดียวกัน</div>
-        Confidentiality คือมาตรการป้องกันการเปิดเผยโดยไม่ได้รับอนุญาต (ด้านเทคนิค/การควบคุม) ส่วน Privacy คือสิทธิของบุคคลเหนือข้อมูลของตน (ด้านกฎหมาย/จริยธรรม/ความยินยอม) — ข้อมูลอาจ “confidential” ดี แต่ยังละเมิด privacy ได้ ถ้าเก็บเกินจำเป็นหรือใช้ผิดวัตถุประสงค์</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สลับ Identification, Authentication กับ Authorization</div>
+        พิมพ์ username = Identification · ยืนยันรหัสผ่าน/MFA = Authentication · “ล็อกอินผ่านแล้วแต่เปิดไฟล์บางไฟล์ไม่ได้” = ปัญหา Authorization ไม่ใช่ Authentication</div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — คิดว่า Hash หรือ Symmetric AES ให้ Non-repudiation</div>
+        Hash ให้แค่ Integrity ส่วน Symmetric AES ใช้กุญแจร่วมกันจึงอ้างได้ว่าอีกฝ่ายทำ — Non-repudiation ต้องใช้ asymmetric cryptography (digital signature) ร่วมกับ audit trail ที่เชื่อถือได้</div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — นึกว่า Privacy กับ Confidentiality คือคำเดียวกัน</div>
+        Confidentiality คือการกันคนไม่มีสิทธิ์เห็น ส่วน Privacy คือสิทธิของเจ้าของข้อมูล — หากองค์กรเก็บข้อมูลเกินจำเป็นหรือใช้ผิดวัตถุประสงค์ แม้จะเข้ารหัสแน่นหนา ก็ถือว่าละเมิด Privacy</div>
 
       <h3>💡 Mnemonics</h3>
       <div class="callout remember"><div class="callout-title">Remember — AAA = “I am · I may · I did”</div>
-        <strong>A</strong>uthentication = <em>“I am…”</em> ฉันคือใคร — <strong>A</strong>uthorization = <em>“I may…”</em> ฉันทำอะไรได้ — <strong>A</strong>ccounting = <em>“I did…”</em> ฉันทำอะไรไปแล้ว<br>
+        <strong>A</strong>uthentication = <em>“I am…”</em> ฉันคือใคร · <strong>A</strong>uthorization = <em>“I may…”</em> ฉันทำอะไรได้ · <strong>A</strong>ccounting = <em>“I did…”</em> ฉันทำอะไรไปแล้ว<br>
         ไทย: <strong>“ยืนยัน–อนุญาต–บันทึก”</strong> · Non-repudiation จำว่า <strong>“เซ็นแล้วหนีไม่พ้น”</strong> (digital signature = หลักฐานที่ปฏิเสธไม่ได้)</div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>โจทย์ non-repudiation เกือบทั้งหมดชี้ไปที่ <strong>digital signature</strong> — ถ้าตัวเลือกมี digital signature กับ hashing ให้อย่าเลือก hashing เพราะ hash ไม่ผูกตัวตนผู้ทำ</li>
+        <li>โจทย์ non-repudiation เกือบทั้งหมดชี้ไปที่ <strong>digital signature</strong> — หากตัวเลือกมี digital signature กับ hashing ให้ตัด hashing ทิ้งทันทีเพราะ hash ไม่ผูกตัวตนผู้ทำ</li>
         <li>โจทย์ AAA: ถาม “พิสูจน์ว่าเป็นใคร” → Authentication; ถาม “ทำอะไรได้บ้าง/RBAC/least privilege” → Authorization; ถาม “ตรวจย้อนหลัง/logs” → Accounting</li>
-        <li>โจทย์ privacy: มองหาคำว่า data minimization, consent, purpose limitation, anonymization — คำตอบที่ “เก็บทุกอย่างเผื่ออนาคต” ผิดเสมอ</li>
-        <li>ใช้หลัก <strong>BEST/FIRST/MOST</strong>: ถ้าถาม “วิธีที่ดีที่สุดในการป้องกันการปฏิเสธธุรกรรม” คำตอบคือลายเซ็นดิจิทัลร่วมกับ audit trail ไม่ใช่ password ที่แข็งแรง — และถ้า AI ทำให้หลักฐานปลอมได้ ให้ตอบด้วยหลัก “ยืนยันที่มา/integrity ของหลักฐาน” ก่อนเลือกเทคโนโลยี</li>
+        <li>โจทย์ privacy: มองหาคำว่า data minimization, consent, purpose limitation, anonymization — ตัวเลือกที่ให้ “เก็บข้อมูลทุกอย่างไว้เผื่ออนาคต” ผิดเสมอ</li>
+        <li>ใช้หลัก <strong>BEST/FIRST/MOST</strong>: วิธีที่ดีที่สุดในการป้องกันการปฏิเสธธุรกรรมคือลายเซ็นดิจิทัลร่วมกับ audit trail ไม่ใช่รหัสผ่านที่แข็งแรงเพียงอย่างเดียว</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
@@ -277,14 +326,19 @@ try {
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":1,"sectionId":"1-1b","keywords":["AAA","Authentication","Authorization","Accounting","Non-repudiation","Privacy","PII","GDPR","PDPA","RADIUS","TACACS"]}'>
+        <p class="muted"><strong>Inline Micro-Check:</strong> ฝึกทำโจทย์จำลอง 4 ตัวเลือกสำหรับหัวข้อ AAA, Non-repudiation &amp; Privacy ในเวอร์ชันเว็บแอป</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>AAA ทำงานเป็นลำดับ: Authentication (พิสูจน์) → Authorization (อนุญาต) → Accounting (บันทึก) — ถามอันไหนตอบให้ตรงขั้นตอน</li>
-        <li>Non-repudiation ต้องอาศัย digital signature (asymmetric) + audit trail — hashing ให้แค่ Integrity</li>
-        <li>Privacy = สิทธิเหนือข้อมูลส่วนบุคคล; Confidentiality = การคุมการเปิดเผย — คนละมิติแต่เสริมกัน</li>
-        <li>PII / PHI / cardholder data คือกลุ่มข้อมูลหลักที่ข้อสอบหยิบมาถาม พร้อม minimization และ consent</li>
-        <li>AI (deepfake, AI-generated content) ทำให้การพิสูจน์ตัวตนและความแท้ของหลักฐานยากขึ้น — ยืนยันที่มาของเนื้อหาเสมอ</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">สรุปสั้นก่อนสอบ — 1.1b AAA, Non-repudiation &amp; Privacy</div>
+        <ul>
+          <li>IAAA ทำงานเป็นลำดับ: Identification → Authentication (พิสูจน์) → Authorization (อนุญาต) → Accounting (บันทึก)</li>
+          <li>Non-repudiation ต้องอาศัย digital signature (asymmetric) + audit trail — hashing และ symmetric AES ไม่เพียงพอ</li>
+          <li>Privacy = สิทธิเหนือข้อมูลส่วนบุคคล · Confidentiality = การคุมการเปิดเผย — คนละมิติแต่เสริมกัน</li>
+          <li>PII / PHI / cardholder data คือกลุ่มข้อมูลหลัก พร้อมหลัก data minimization, consent และ anonymization</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-1-1b" class="section-done-toggle" data-section-id="1.1b">
@@ -299,30 +353,38 @@ try {
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
         <li>เดินตาม risk management lifecycle (identify → assess/analyze → treat/respond → monitor/review) ได้เป็นลำดับ</li>
-        <li>จำคำศัพท์ threat, vulnerability, likelihood, impact, risk และอธิบาย risk = likelihood × impact ได้</li>
-        <li>สร้าง qualitative matrix แบบง่ายและอธิบาย SLE / ALE = SLE × ARO ได้ในระดับแนวคิด</li>
-        <li>เลือก risk treatment ที่เหมาะสม (avoid / transfer / mitigate / accept) จากสถานการณ์สมมติ</li>
-        <li>แยกแยะ inherent vs residual risk และ risk appetite vs risk tolerance พร้อมอธิบายบทบาทของ KRI</li>
+        <li>แยกคำศัพท์ asset, threat, vulnerability, exploit, likelihood, impact และอธิบาย risk = likelihood × impact ได้</li>
+        <li>เทียบ Qualitative vs Quantitative risk analysis และคำนวณตัวอย่าง SLE / ALE = SLE × ARO ได้</li>
+        <li>เลือก risk treatment ที่เหมาะสม (avoid / transfer / mitigate / accept) จากสถานการณ์จริงและ cost-benefit</li>
+        <li>แยก inherent vs residual risk, risk appetite vs risk tolerance และบทบาทของ Risk Register กับ KRI</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — Risk management</div>
-        Risk management (การจัดการความเสี่ยง) คือกระบวนการต่อเนื่องในการระบุ วิเคราะห์ ตัดสินใจจัดการ และติดตามความเสี่ยงที่กระทบเป้าหมายขององค์กร — ไม่ใช่โครงการครั้งเดียวจบ แต่เป็นวงจรที่วนซ้ำตลอดชีวิตของระบบและข้อมูล</div>
-      <p style="text-align:center">
-        <svg viewBox="0 0 320 110" width="320" height="110" role="img" aria-label="สูตรความเสี่ยง Risk = Likelihood × Impact">
-          <rect x="20" y="35" width="80" height="40" rx="8" fill="var(--brand-soft)" stroke="var(--d1)" stroke-width="2"/>
-          <text x="60" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Likelihood</text>
-          <text x="160" y="60" text-anchor="middle" font-size="20" font-weight="700" fill="var(--muted)">×</text>
-          <rect x="220" y="35" width="80" height="40" rx="8" fill="var(--warn-bg)" stroke="var(--d5)" stroke-width="2"/>
-          <text x="260" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Impact</text>
-          <text x="160" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="var(--brand)">= Risk</text>
-        </svg>
-      </p>
+      <div class="callout def"><div class="callout-title">Definition — Risk Management</div>
+        <button type="button" class="term" data-term="Risk Management Lifecycle">Risk Management</button> (การจัดการความเสี่ยง) คือกระบวนการต่อเนื่องในการระบุ วิเคราะห์ ตัดสินใจจัดการ และติดตามความเสี่ยงที่กระทบเป้าหมายองค์กร — ไม่ใช่โครงการครั้งเดียวจบ แต่เป็นวงจรที่วนซ้ำตลอดอายุของระบบและข้อมูล</div>
 
+      <figure class="diagram-figure" data-diagram="d1-risk-lifecycle">
+        <img src="../assets/diagrams/d1-risk-lifecycle.svg" alt="วงจร Risk Management Lifecycle 4 ขั้นตอน และแผนภูมิแท่ง Inherent Risk ลดลงด้วย Controls เหลือ Residual Risk เทียบกับ Risk Appetite" loading="lazy" />
+        <figcaption><strong>รูปที่ 1.2:</strong> วงจร Risk Management Lifecycle 4 ขั้นตอน และความสัมพันธ์ระหว่าง Inherent Risk, Security Controls, Residual Risk และ Risk Appetite</figcaption>
+      </figure>
 
-      <p>ภาพรวมแบบขับรถ: <strong>threat (ภัยคุกคาม)</strong> คือฝนตกถนนลื่น, <strong>vulnerability (ช่องโหว่)</strong> คือยางรถสึก, <strong>likelihood (โอกาสเกิด)</strong> คือโอกาสลื่นไถล, <strong>impact (ผลกระทบ)</strong> คือความเสียหายถ้าชน และ <strong>risk</strong> คือผลรวมของ “มีโอกาสเกิด” คูณ “หนักแค่ไหน” — ลดได้ทั้งที่ตัวโอกาส (ขับช้าลง = ลด likelihood) และที่ผลกระทบ (คาดเข็มขัด = ลด impact)</p>
+      <div class="callout analogy"><div class="callout-title">Analogy — ขับรถในวันฝนตก</div>
+        <strong>Asset</strong> คือตัวรถและผู้โดยสาร · <strong><button type="button" class="term" data-term="Threat">Threat</button> (ภัยคุกคาม)</strong> คือฝนตกถนนลื่น · <strong><button type="button" class="term" data-term="Vulnerability">Vulnerability</button> (ช่องโหว่)</strong> คือยางรถสึก · <strong>Exploit</strong> คือการลื่นไถลจริงเมื่อฝนเจอถนนกับยางสึก · และ <strong>Risk = Likelihood × Impact</strong> — ลดได้ทั้งโอกาสเกิด (ขับช้าลง) และผลกระทบ (คาดเข็มขัด)</div>
 
-      <p>ลำดับงานจริงในองค์กรคือ <strong>1) Identify</strong> — ระบุ asset, threat, vulnerability (เช่น ทำ asset inventory + threat modeling) → <strong>2) Assess/Analyze</strong> — ประเมิน likelihood และ impact แบบ qualitative (ต่ำ/กลาง/สูง) หรือ quantitative (ตัวเลขเงิน) → <strong>3) Treat/Respond</strong> — เลือกมาตรการจัดการ → <strong>4) Monitor/Review</strong> — ติดตามต่อเนื่อง (continuous monitoring) เพราะ risk เปลี่ยนตลอด แล้ววนกลับไปขั้น 1</p>
+      <h4>ขั้นตอนของ Risk Management Lifecycle</h4>
+      <ol>
+        <li><strong>Identify (ระบุ):</strong> จัดทำ Asset Inventory, ระบุ Threat และ Vulnerability (เช่น <button type="button" class="term" data-term="Threat Modeling">Threat Modeling</button>) แล้วบันทึกไว้ใน <strong><button type="button" class="term" data-term="Risk Register">Risk Register</button></strong> (ทะเบียนความเสี่ยงกลางที่ระบุเจ้าของและสถานะ)</li>
+        <li><strong>Assess / Analyze (ประเมิน):</strong> ประเมิน Likelihood × Impact แบบ <button type="button" class="term" data-term="Qualitative Risk">Qualitative Risk</button> (ต่ำ/กลาง/สูง) หรือ <button type="button" class="term" data-term="Quantitative Risk">Quantitative Risk</button> (ตัวเลขทางการเงิน)</li>
+        <li><strong>Treat / Respond (จัดการ):</strong> เลือกมาตรการ 4 ทาง (Avoid / Transfer / Mitigate / Accept) โดยคำนึงถึงความคุ้มค่า (cost-benefit)</li>
+        <li><strong>Monitor / Review (ติดตาม):</strong> ติดตามต่อเนื่อง (continuous monitoring) ผ่าน KRI และทบทวนเมื่อระบบหรือภัยคุกคามเปลี่ยน แล้ววนกลับขั้นที่ 1</li>
+      </ol>
+
+      <div class="callout compare"><div class="callout-title">Compare — Qualitative vs Quantitative Risk Analysis</div>
+        <div class="compare-grid">
+          <div><strong>Qualitative (เชิงคุณภาพ):</strong> ใช้ระดับ <em>ต่ำ / กลาง / สูง</em> จากความเห็นผู้เชี่ยวชาญ — ทำได้เร็ว ไม่ต้องใช้ข้อมูลสถิติลึก แต่มีความเป็นอัตวิสัย (subjective) สูงกว่า</div>
+          <div><strong>Quantitative (เชิงปริมาณ):</strong> คำนวณเป็น<em>มูลค่าเงิน</em>ด้วยสูตร SLE / ALE — เป็นรูปธรรม (objective) เหมาะเทียบ cost-benefit แต่ใช้เวลาและข้อมูลต้นทุนมาก</div>
+        </div>
+      </div>
 
       <div class="table-wrap">
       <table>
@@ -335,7 +397,10 @@ try {
       </table>
       </div>
 
-      <p>แบบ quantitative ใช้ตัวเลข: <strong>SLE (Single Loss Expectancy) = AV (Asset Value) × EF (Exposure Factor)</strong> และ <strong>ALE (Annualized Loss Expectancy) = SLE × ARO (Annualized Rate of Occurrence)</strong> — ถ้า ALE ต่ำกว่าค่าใช้จ่ายของมาตรการป้องกัน องค์กรมักพิจารณาไม่ลงทุน (หรือ accept/transfer) แทน — ข้อสอบ CC ไม่ได้ให้คำนวณซับซ้อน แต่ถามความเข้าใจว่าตัวแปรแต่ละตัวแทนอะไร</p>
+      <h4>สูตรเชิงปริมาณ (SLE &amp; ALE) พร้อมตัวอย่างตัวเลข</h4>
+      <p>สูตรมาตรฐานที่ต้องเข้าใจตัวแปร: <strong>SLE (Single Loss Expectancy) = AV (Asset Value) × EF (Exposure Factor)</strong> และ <strong><button type="button" class="term" data-term="ALE">ALE</button> (Annualized Loss Expectancy) = SLE × <button type="button" class="term" data-term="ARO">ARO</button> (Annualized Rate of Occurrence)</strong></p>
+      <div class="callout scenario"><div class="callout-title">Worked Example — คำนวณความคุ้มค่าของมาตรการ</div>
+        เซิร์ฟเวอร์มีมูลค่า <code>AV = 1,000,000 บาท</code> หากถูกโจมตีจะเสียหาย <code>EF = 30%</code> → <code>SLE = 300,000 บาท/ครั้ง</code> · โอกาสเกิดเฉลี่ย 2 ปีครั้ง (<code>ARO = 0.5</code>) → <strong><code>ALE = 300,000 × 0.5 = 150,000 บาท/ปี</code></strong> · หากค่ามาตรการป้องกันอยู่ที่ 200,000 บาท/ปี (แพงกว่า ALE) องค์กรไม่ควรลงทุนมาตรการนี้ แต่ควรมองหาทางลดต้นทุน หรือพิจารณา Transfer/Accept แทน</div>
 
       <div class="table-wrap">
       <table>
@@ -344,26 +409,37 @@ try {
           <tr><td><strong>Avoid</strong> (หลีกเลี่ยง)</td><td>หยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง</td><td>เลิกให้บริการเก่าที่ไม่มีแพตช์, ไม่เก็บข้อมูลที่ไม่จำเป็น</td></tr>
           <tr><td><strong>Transfer / Share</strong> (โอน/แบ่ง)</td><td>ผลักภาระความเสียหายทางการเงินให้ผู้อื่น</td><td>ซื้อ cyber insurance, outsource งานเสี่ยงให้ผู้เชี่ยวชาญ</td></tr>
           <tr><td><strong>Mitigate / Reduce</strong> (ลด)</td><td>ลด likelihood หรือ impact ด้วยมาตรการควบคุม</td><td>patch, firewall, backup, awareness training</td></tr>
-          <tr><td><strong>Accept</strong> (ยอมรับ)</td><td>รับความเสี่ยงไว้เมื่อคุ้มค่ากว่าการจัดการ</td><td>รับความเสี่ยงของระบบ legacy มูลค่าต่ำหลังประเมินแล้ว</td></tr>
+          <tr><td><strong>Accept</strong> (ยอมรับ)</td><td>รับความเสี่ยงไว้เมื่อคุ้มค่ากว่าการจัดการ</td><td>รับความเสี่ยงของระบบ legacy มูลค่าต่ำหลังประเมินและอนุมัติแล้ว</td></tr>
         </tbody>
       </table>
       </div>
 
-      <p>ศัพท์คู่ที่ข้อสอบชอบหลอก: <strong>Inherent risk (ความเสี่ยงเดิมก่อนมาตรการ)</strong> คือระดับความเสี่ยงก่อนมีการควบคุม ส่วน <strong>Residual risk (ความเสี่ยงคงเหลือหลังมาตรการ)</strong> คือสิ่งที่เหลืออยู่หลังควบคุมแล้ว — องค์กรยอมรับได้เพียง residual risk เท่านั้น; <strong><button type="button" class="term" data-term="Risk Appetite">Risk appetite</button> (ความอยากรับความเสี่ยง)</strong> คือระดับความเสี่ยงโดยรวมที่ผู้บริหารยอมรับเชิงกลยุทธ์ ส่วน <strong><button type="button" class="term" data-term="Risk Tolerance">Risk tolerance</button> (ความทนต่อความเสี่ยง)</strong> คือขอบเขตที่ยอมรับได้ของความเสี่ยงแต่ละรายการ — appetite กว้างกว่า tolerance; <strong>KRI (Key Risk Indicator — ตัวชี้วัดความเสี่ยงหลัก)</strong> คือสัญญาณเตือนล่วงหน้า เช่น “% เซิร์ฟเวอร์วิกฤตที่ยังไม่ได้ patch” หรือ “จำนวนครั้งที่พยายาม login ล้มเหลว” ซึ่งต่างจาก KPI ที่วัดผลงาน</p>
+      <div class="widget-slot" data-widget="risk-matrix-sim">
+        <p class="muted"><strong>Interactive Simulator:</strong> Risk Matrix (Likelihood × Impact) และเครื่องคิดเลข SLE/ALE (เปิดใช้งานในเวอร์ชันเว็บแอป)</p>
+      </div>
 
-      <div class="callout ex"><div class="callout-title">Example — อีคอมเมิร์ซช่วงโปรโมชั่น</div>
-        คืนก่อน Flash Sale ทีมประเมิน: threat = DDoS, vulnerability = เว็บไม่มี capacity headroom, likelihood = สูง, impact = รายได้หาย + ชื่อเสียงเสีย → เลือก mitigate (เพิ่ม CDN/WAF + ขยายเซิร์ฟเวอร์) + transfer (ประกัน cyber) + accept ส่วนที่เหลือ (residual) หลังวิเคราะห์ cost/benefit — ไม่มีทาง “กำจัด risk เป็นศูนย์” ได้ การจัดการคือการทำให้เหลือในระดับที่ยอมรับได้</div>
+      <h4>ศัพท์คู่ที่ข้อสอบชอบหลอก</h4>
+      <div class="callout compare"><div class="callout-title">Compare — Inherent vs Residual Risk &amp; Appetite vs Tolerance</div>
+        <div class="compare-grid">
+          <div><strong><button type="button" class="term" data-term="Inherent Risk">Inherent Risk</button> vs <button type="button" class="term" data-term="Residual Risk">Residual Risk</button>:</strong> Inherent คือความเสี่ยงตั้งต้น<em>ก่อน</em>มีมาตรการ ส่วน Residual คือความเสี่ยงคงเหลือ<em>หลัง</em>ติดตั้งมาตรการแล้ว — องค์กรยอมรับได้เฉพาะ Residual Risk เท่านั้น</div>
+          <div><strong><button type="button" class="term" data-term="Risk Appetite">Risk Appetite</button> vs <button type="button" class="term" data-term="Risk Tolerance">Risk Tolerance</button>:</strong> Appetite (ระดับความเสี่ยงที่องค์กรยอมรับได้ในภาพรวม) เป็นกรอบเชิงกลยุทธ์ที่กว้างกว่า Tolerance (ขอบเขตเบี่ยงเบนที่ยอมรับได้ของแต่ละรายการ)</div>
+        </div>
+      </div>
+      <p><strong><button type="button" class="term" data-term="KRI">KRI</button> (Key Risk Indicator)</strong> คือสัญญาณเตือนล่วงหน้าเมื่อความเสี่ยงกำลังเพิ่ม เช่น “% เซิร์ฟเวอร์วิกฤตที่ค้างแพตช์” หรือ “จำนวน login ล้มเหลวผิดปกติ” — ต่างจาก <strong><button type="button" class="term" data-term="KPI">KPI</button></strong> ที่ใช้วัดประสิทธิภาพผลงาน</p>
 
-      <div class="callout tip"><div class="callout-title">AI note — AI-assisted risk scoring และ model risk</div>
-        AI ใช้ช่วยจัดลำดับความเสี่ยง (risk scoring) และหา anomaly ได้เร็วกว่าคน แต่ตัวโมเดลเองมีความเสี่ยงของตัวมัน: ข้อมูลสอนไม่ครบ → bias, โมเดลคร่าวเมื่อสภาพแวดล้อมเปลี่ยน (model drift), และความเชื่อใจคะแนนเกินเหตุ องค์กรจึงต้องทำ model risk management — ทบทวนโมเดล ตรวจสอบ bias และให้คนตัดสินใจขั้นสุดท้ายเสมอ AI เป็นเครื่องมือช่วยประเมิน ไม่ใช่ผู้ตัดสินใจแทนผู้บริหาร</div>
+      <div class="callout scenario"><div class="callout-title">Scenario — อีคอมเมิร์ซช่วง Flash Sale</div>
+        คืนก่อน Flash Sale ทีมประเมิน: threat = DDoS, vulnerability = เว็บไม่มี capacity headroom, likelihood = สูง, impact = รายได้หาย + ชื่อเสียงเสีย → เลือก <strong>mitigate</strong> (เพิ่ม CDN/WAF + ขยายเซิร์ฟเวอร์) + <strong>transfer</strong> (ประกัน cyber) + <strong>accept</strong> ส่วนที่เหลือ (residual) หลังวิเคราะห์ cost-benefit — ไม่มีทางกำจัด risk เป็นศูนย์ได้ การจัดการคือลดให้เหลือในระดับที่ยอมรับได้</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — AI-assisted risk scoring และ Model Risk</div>
+        AI ช่วยจัดลำดับความเสี่ยง (risk scoring) และหา anomaly ได้เร็วกว่าคน แต่ตัวโมเดลเองมีความเสี่ยงของตัวมัน: ข้อมูลฝึกสอนไม่ครบ → bias, โมเดลเสื่อมความแม่นยำเมื่อสภาพแวดล้อมเปลี่ยน (<button type="button" class="term" data-term="Model Drift">Model Drift</button>), และความเชื่อใจคะแนนอัตโนมัติเกินเหตุ องค์กรจึงต้องทำ model risk management — ทบทวนโมเดล ตรวจสอบ bias และให้มนุษย์ตัดสินใจขั้นสุดท้ายเสมอ</div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — “โอน risk” แล้วคิดว่าหมดความรับผิดชอบ</div>
-        Transfer (เช่น ซื้อประกัน) โอนภาระค่าเสียหายทางการเงิน แต่ความรับผิดชอบในการป้องกันยังอยู่กับองค์กรเสมอ — ประกันไม่หยุดเหตุการณ์ และผู้สอบชอบถามว่าใครยังรับผิดชอบอยู่</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — สับสน inherent กับ residual</div>
-        คำถาม “ระดับความเสี่ยงหลังจากติดตั้ง firewall แล้ว” = residual risk ไม่ใช่ inherent; จำง่าย ๆ: inherent = ก่อนยา, residual = หลังยาแล้วเหลืออาการเท่าไหร่</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — คิดว่า “Accept” คือไม่ทำอะไรเลย</div>
-        Risk acceptance ที่ถูกต้องต้องผ่านการประเมิน บันทึกเป็นลายลักษณ์อักษร และอนุมัติโดยผู้มีอำนาจระดับเหมาะสม — ไม่ใช่การมองข้าม (ignore) และไม่ใช่ “ไม่รู้ก็เลยไม่ทำ”</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — “โอน risk” แล้วคิดว่าหมดความรับผิดชอบ</div>
+        Transfer (เช่น ซื้อประกัน) โอนภาระค่าเสียหายทางการเงิน แต่ความรับผิดชอบในการป้องกันยังอยู่กับองค์กรเสมอ — ประกันไม่หยุดเหตุการณ์ และข้อสอบชอบถามว่าใครยังรับผิดชอบอยู่</div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — สับสน Inherent กับ Residual</div>
+        คำถาม “ระดับความเสี่ยงหลังจากติดตั้ง firewall แล้ว” = residual risk ไม่ใช่ inherent; จำง่าย ๆ: inherent = ก่อนกินยา, residual = หลังกินยาแล้วเหลืออาการเท่าไร</div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — คิดว่า “Accept” คือไม่ทำอะไรเลย</div>
+        Risk acceptance ที่ถูกต้องต้องผ่านการประเมิน บันทึกเป็นลายลักษณ์อักษรใน Risk Register และอนุมัติโดยผู้มีอำนาจระดับเหมาะสม — ไม่ใช่การมองข้าม (ignore)</div>
 
       <h3>💡 Mnemonics</h3>
       <div class="callout remember"><div class="callout-title">Remember — 4 ทางเลือกของการจัดการ risk: “A-T-M-A”</div>
@@ -374,8 +450,8 @@ try {
       <ul>
         <li>คำถาม “ขั้นตอนแรก” ของ risk management มักตอบว่า <strong>identify risks / create an inventory of assets</strong> — ก่อนวิเคราะห์หรือเลือกมาตรการใด ๆ</li>
         <li>เมื่อโจทย์ถาม qualitative vs quantitative: ถ้าไม่มีตัวเลขเงิน/สถิติในโจทย์ ให้ตอบ qualitative; ถ้ามี AV, EF, ARO ให้ตอบ quantitative ด้วยสูตร</li>
-        <li>ใช้หลัก <strong>BEST</strong> (รวม cost-effectiveness): เปรียบเทียบ cost ของมาตรการกับ <strong>ALE</strong> — ถ้า ALE ต่ำกว่า cost การป้องกัน มักตอบ accept/transfer; ช่องโหว่ที่ patch ได้ควร <strong>patch (mitigate)</strong> ก่อนเสมอ ไม่ใช่ซื้อประกันหรือยอมรับ และถ้าพูดถึง AI risk score ให้จำไว้ว่าคนเป็นผู้ตัดสินใจขั้นสุดท้าย</li>
-        <li>Life safety มาก่อนเสมอ: ถ้า risk กระทบชีวิต (เช่น ระบบไฟของโรงพยาบาล) การตัดสินใจต้อง prioritize ความปลอดภัยก่อนผลประโยชน์ทางธุรกิจ</li>
+        <li>ใช้หลัก <strong>BEST</strong> (รวม cost-effectiveness): เทียบ cost ของมาตรการกับ <strong>ALE</strong> — ช่องโหว่ที่ patch ได้ควร <strong>patch (mitigate)</strong> ก่อนเสมอ และถ้าใช้ AI risk score คนต้องเป็นผู้ตัดสินใจขั้นสุดท้าย</li>
+        <li>Life safety มาก่อนเสมอ: ถ้า risk กระทบชีวิต (เช่น ระบบไฟของโรงพยาบาล) การตัดสินใจต้องให้ความสำคัญกับความปลอดภัยชีวิตก่อนผลประโยชน์ธุรกิจ</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
@@ -402,14 +478,19 @@ try {
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":1,"sectionId":"1-2","keywords":["risk","ALE","SLE","ARO","residual","inherent","appetite","tolerance","mitigate","transfer","KRI"]}'>
+        <p class="muted"><strong>Inline Micro-Check:</strong> ฝึกทำโจทย์จำลอง 4 ตัวเลือกสำหรับหัวข้อ Risk Management ในเวอร์ชันเว็บแอป</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Risk management เป็นวงจรต่อเนื่อง: Identify → Assess → Treat → Monitor — ไม่จบในครั้งเดียว</li>
-        <li>Risk = Likelihood × Impact; quantitative: ALE = SLE × ARO (SLE = AV × EF)</li>
-        <li>Treatment 4 ทาง: Avoid / Transfer / Mitigate / Accept — เลือกตามบริบทและ cost/benefit</li>
-        <li>Residual risk = สิ่งที่เหลือหลังมาตรการ; appetite = ระดับโดยรวมที่ผู้บริหารรับ, tolerance = ขอบเขตต่อรายการ</li>
-        <li>AI ช่วย risk scoring แต่โมเดลมีความเสี่ยงของตัวเอง — คนต้องตัดสินใจขั้นสุดท้ายเสมอ</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">สรุปสั้นก่อนสอบ — 1.2 Risk Management</div>
+        <ul>
+          <li>Risk management เป็นวงจรต่อเนื่อง: Identify → Assess → Treat → Monitor และบันทึกใน Risk Register</li>
+          <li>Risk = Likelihood × Impact · Quantitative: SLE = AV × EF และ ALE = SLE × ARO</li>
+          <li>Treatment 4 ทาง: Avoid / Transfer / Mitigate / Accept — เลือกตามบริบทและ cost-benefit</li>
+          <li>Residual risk = สิ่งที่เหลือหลังมาตรการ · Appetite = ภาพรวมที่องค์กรยอมรับ · Tolerance = ขอบเขตต่อรายการ</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-1-2" class="section-done-toggle" data-section-id="1.2">
@@ -423,72 +504,94 @@ try {
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>อธิบายบทบาทของ regulations/laws เทียบกับ frameworks/guidelines ในการกำกับดูแลความปลอดภัยขององค์กร</li>
-        <li>เรียงลำดับชั้นเอกสาร: policy → standard → procedure → guideline และยกตัวอย่างเอกสารจริงแต่ละชั้นได้</li>
-        <li>บอกได้ว่า ISO/IEC 27001, NIST CSF และ CIS Controls/Benchmarks ต่างกันอย่างไรในฐานะที่องค์กรนำมาใช้</li>
-        <li>อธิบายบทบาทของ board, C-suite, CISO และแนวคิด <button type="button" class="term" data-term="Due Diligence">due diligence</button> ในการกำกับดูแล</li>
-        <li>เข้าใจบทบาทของ audit และ attestation รวมถึงแนวโน้มการกำกับดูแล AI (model risk) ในระดับโลก</li>
+        <li>แยกความต่างระหว่าง regulations/laws, industry standards และ voluntary frameworks ในการกำกับดูแลองค์กร</li>
+        <li>เรียงลำดับชั้นเอกสาร 5 ระดับ: policy → standard → baseline → procedure → guideline พร้อมระบุชั้นที่บังคับ/ไม่บังคับ</li>
+        <li>บอกได้ว่า ISO/IEC 27001, NIST CSF 2.0 และ CIS Controls/Benchmarks ต่างกันอย่างไร</li>
+        <li>อธิบายบทบาทของ Board, C-suite, CISO, Data Owner vs Data Custodian และแนวคิด due diligence</li>
+        <li>เข้าใจบทบาทของ audit, attestation และแนวโน้ม AI governance (model risk, Shadow AI)</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — Governance (การกำกับดูแล)</div>
-        Governance คือระบบ โครงสร้าง และกระบวนการที่องค์กรใช้กำหนดทิศทาง ตัดสินใจ และตรวจสอบว่างานด้านความมั่นคงปลอดภัยสอดคล้องกับเป้าหมายธุรกิจและข้อบังคับที่เกี่ยวข้อง — ต่างจาก “management” ที่เน้นลงมือทำ: governance ตอบคำถาม “องค์กรควรไปทางไหนและใครรับผิดชอบ” ส่วน management ตอบ “ทำอย่างไรให้ถึงเป้า”</div>
+        Governance (ส่วนแรกของ <button type="button" class="term" data-term="GRC">GRC</button>) คือระบบ โครงสร้าง และกระบวนการที่องค์กรใช้กำหนดทิศทาง ตัดสินใจ และตรวจสอบว่างานด้านความมั่นคงปลอดภัยสอดคล้องกับเป้าหมายธุรกิจและข้อบังคับ — Governance ตอบว่า “ควรไปทางไหนและใครรับผิดชอบ” ส่วน Management ตอบว่า “ลงมือทำอย่างไร”</div>
 
-      <p>มองภาพรวมเป็นวงแหวนซ้อนกัน: วงนอกสุดคือ <strong>laws &amp; regulations (กฎหมายและกฎระเบียบ)</strong> ที่องค์กรหลีกเลี่ยงไม่ได้ เช่น กฎหมายคุ้มครองข้อมูลส่วนบุคคลอย่าง GDPR (สหภาพยุโรป) และ PDPA (ประเทศไทย) หรือกฎเฉพาะภาค เช่น HIPAA (ข้อมูลสุขภาพของสหรัฐฯ) — ส่วน PCI-DSS เป็น <strong>มาตรฐานอุตสาหกรรม (industry standard)</strong> ที่ผู้ให้บริการบัตรกำหนด ไม่ใช่กฎหมาย แต่ผูกมัดในทางปฏิบัติเมื่อรับบัตรเครดิต ถัดมาคือ <strong>frameworks และ guidelines</strong> ที่องค์กร “เลือกใช้” เพื่อตั้ง baseline เช่น <strong>ISO/IEC 27001</strong> (มาตรฐานสากลของระบบจัดการความมั่นคงปลอดภัยสารสนเทศ — ISMS ซึ่งองค์กรขอรับรองได้), <strong>NIST CSF</strong> (กรอบการทำงานที่แบ่งเป็นฟังก์ชัน เช่น Identify, Protect, Detect, Respond, Recover — เวอร์ชัน 2.0 เพิ่ม Govern เข้ามา) และ <strong>CIS Controls / CIS Benchmarks</strong> (รายการมาตรการจัดลำดับความสำคัญและค่าตั้งต้นที่ปลอดภัยสำหรับระบบ/ซอฟต์แวร์ — เช่น benchmark การตั้งค่า Windows, Linux, cloud)</p>
+      <h4>กรอบการกำกับดูแลจากภายนอกสู่ภายใน (3 ชั้น)</h4>
+      <ul>
+        <li><strong>ชั้นที่ 1 — Laws &amp; Regulations (บังคับตามกฎหมาย):</strong> หลีกเลี่ยงไม่ได้หากอยู่ในเขตอำนาจ เช่น <strong>GDPR</strong> (สหภาพยุโรป), <strong>PDPA</strong> (ไทย), และ <strong>HIPAA</strong> (ข้อมูลสุขภาพสหรัฐฯ)</li>
+        <li><strong>ชั้นที่ 2 — Industry / Contractual Standards (บังคับตามสัญญาธุรกิจ):</strong> เช่น <strong><button type="button" class="term" data-term="PCI DSS">PCI DSS</button></strong> สำหรับผู้รับชำระเงินด้วยบัตรเครดิต — ไม่ใช่กฎหมาย แต่ผูกพันผ่านสัญญากับสถาบันการเงิน</li>
+        <li><strong>ชั้นที่ 3 — Voluntary Frameworks &amp; Benchmarks (เลือกใช้เป็นแนวทาง):</strong> <strong><button type="button" class="term" data-term="ISO 27001">ISO 27001</button></strong> (มาตรฐานสากลระบบ ISMS ที่ขอใบรับรองได้), <strong><button type="button" class="term" data-term="NIST CSF">NIST CSF</button> 2.0</strong> (กรอบ 6 ฟังก์ชัน: <em>Govern</em> + Identify, Protect, Detect, Respond, Recover), และ <strong><button type="button" class="term" data-term="CIS Controls">CIS Controls</button> / CIS Benchmarks</strong> (มาตรการจัดลำดับความสำคัญและค่าตั้งต้นที่ปลอดภัยของระบบ)</li>
+      </ul>
 
-      <p>ชั้นเอกสารภายในองค์กรเรียงจากบนลงล่าง — policy อยู่บนสุดเพราะกำหนด “ทำไม”, standard กำหนดข้อกำหนดบังคับแบบตัวเลข/เฉพาะเจาะจง, procedure คือขั้นตอนลงมือทำ, guideline คือคำแนะนำที่เลือกทำได้:</p>
+      <figure class="diagram-figure" data-diagram="d1-governance-pyramid">
+        <img src="../assets/diagrams/d1-governance-pyramid.svg" alt="พีระมิดลำดับชั้นเอกสาร Governance 5 ระดับตั้งแต่ Policy, Standard, Baseline, Procedure จนถึง Guideline" loading="lazy" />
+        <figcaption><strong>รูปที่ 1.3:</strong> พีระมิดลำดับชั้นเอกสารภายในองค์กร 5 ระดับ — 4 ชั้นบนบังคับใช้ (Mandatory) มีเพียง Guideline ที่เป็นคำแนะนำ (Optional)</figcaption>
+      </figure>
 
       <div class="table-wrap">
       <table>
         <thead><tr><th>ชั้นเอกสาร</th><th>ตอบคำถาม</th><th>บังคับ?</th><th>ตัวอย่าง</th></tr></thead>
         <tbody>
-          <tr><td><strong>Policy</strong></td><td>“ทำไม/เชิงหลักการ” — ความมุ่งหมายระดับสูง</td><td>บังคับ (อนุมัติโดยผู้บริหาร)</td><td>Information Security Policy, Acceptable Use Policy</td></tr>
-          <tr><td><strong>Standard</strong></td><td>“ต้องเป็นอะไร” — ข้อกำหนดเฉพาะแบบวัดได้</td><td>บังคับ</td><td>Password standard (ยาว ≥ 12 ตัว), encryption standard (ใช้ AES-256)</td></tr>
-          <tr><td><strong>Procedure</strong></td><td>“ทำอย่างไร” — ขั้นตอนปฏิบัติทีละขั้น</td><td>บังคับ (ถ้าจัดทำแล้ว)</td><td>ขั้นตอน onboard/offboard ผู้ใช้, ขั้นตอนตอบสนองเหตุการณ์ (IR)</td></tr>
-          <tr><td><strong>Guideline</strong></td><td>“ควรทำอย่างไร” — คำแนะนำแนวปฏิบัติที่ดี</td><td>ไม่บังคับ (แนะนำ)</td><td>แนวทางเลือกใช้ VPN เมื่อทำงานนอกสถานที่, คำแนะนำเบื้องต้น</td></tr>
+          <tr><td><strong>Policy</strong></td><td>“ทำไม/เชิงหลักการ” — ความมุ่งหมายระดับสูง</td><td>บังคับ (อนุมัติโดยผู้บริหาร)</td><td>Information Security Policy, Acceptable Use Policy (AUP)</td></tr>
+          <tr><td><strong>Standard</strong></td><td>“ต้องเป็นอะไร” — ข้อกำหนดเฉพาะแบบวัดได้</td><td>บังคับ</td><td>Password standard (ยาว ≥ 12 ตัว), encryption standard (AES-256)</td></tr>
+          <tr><td><strong>Baseline</strong></td><td>“ขั้นต่ำต้องตั้งค่าอย่างไร” — ค่าความปลอดภัยพื้นฐาน</td><td>บังคับ</td><td>CIS Benchmarks สำหรับตั้งค่า Windows/Linux/Cloud ให้ปลอดภัยขั้นต่ำ</td></tr>
+          <tr><td><strong>Procedure</strong></td><td>“ทำอย่างไร” — ขั้นตอนปฏิบัติทีละขั้น</td><td>บังคับ (เมื่อประกาศใช้)</td><td>ขั้นตอน onboard/offboard ผู้ใช้, ขั้นตอนตอบสนองเหตุการณ์ (IR)</td></tr>
+          <tr><td><strong>Guideline</strong></td><td>“ควรทำอย่างไร” — คำแนะนำแนวปฏิบัติที่ดี</td><td>ไม่บังคับ (แนะนำ)</td><td>แนวทางเลือกใช้ VPN นอกสถานที่, คำแนะนำตั้งรหัสผ่านจำง่าย</td></tr>
         </tbody>
       </table>
+      </div>
+
+      <div class="callout compare"><div class="callout-title">Compare — Policy vs Standard</div>
+        <div class="compare-grid">
+          <div><strong>Policy (นโยบาย = WHY):</strong> กว้าง ระดับสูง เปลี่ยนไม่บ่อย เช่น <em>“ข้อมูลลับทั้งหมดของบริษัทต้องได้รับการเข้ารหัส”</em></div>
+          <div><strong>Standard (มาตรฐาน = WHAT):</strong> เฉพาะเจาะจง วัดผลได้ชัดเจน เช่น <em>“ข้อมูลลับต้องเข้ารหัสด้วย AES-256 และเปลี่ยนรหัสผ่าน admin ทุก 90 วัน”</em></div>
+        </div>
       </div>
 
       <div class="table-wrap">
       <table>
         <thead><tr><th>ประเภท</th><th>ลักษณะ</th><th>ตัวอย่าง</th></tr></thead>
         <tbody>
-          <tr><td><strong>Laws / Regulations</strong></td><td>บังคับตามกฎหมาย ฝ่าฝืนมีโทษ</td><td>GDPR, PDPA, HIPAA (แบบรวมทั่วไป ไม่ลงรายละเอียดมาตรา)</td></tr>
-          <tr><td><strong>Compliance standards</strong></td><td>เงื่อนไขทางธุรกิจ/อุตสาหกรรม</td><td>PCI-DSS (บัตรเครดิต), สัญญากับคู่ค้า</td></tr>
-          <tr><td><strong>Frameworks</strong></td><td>กรอบคิด/โครงสร้างการจัดการ</td><td>ISO/IEC 27001, NIST CSF, CIS Controls</td></tr>
-          <tr><td><strong>Guidelines / Benchmarks</strong></td><td>ค่าตั้งต้น/คำแนะนำเฉพาะทาง</td><td>CIS Benchmarks, best practice ของผู้จำหน่าย</td></tr>
+          <tr><td><strong>Laws / Regulations</strong></td><td>บังคับตามกฎหมาย ฝ่าฝืนมีโทษ</td><td>GDPR, PDPA, HIPAA (ภาพรวมเชิงหลักการ)</td></tr>
+          <tr><td><strong>Compliance standards</strong></td><td>เงื่อนไขทางธุรกิจ/อุตสาหกรรม</td><td>PCI DSS (บัตรเครดิต), สัญญากับคู่ค้า</td></tr>
+          <tr><td><strong>Frameworks</strong></td><td>กรอบคิด/โครงสร้างการจัดการ</td><td>ISO/IEC 27001, NIST CSF 2.0, CIS Controls</td></tr>
+          <tr><td><strong>Baselines / Benchmarks</strong></td><td>ค่าตั้งต้นความปลอดภัยขั้นต่ำเฉพาะระบบ</td><td>CIS Benchmarks, secure configuration baselines</td></tr>
         </tbody>
       </table>
       </div>
 
-      <p>บทบาทการกำกับดูแล: <strong>คณะกรรมการบริษัท (board)</strong> และ <strong>ผู้บริหารระดับสูง (C-suite เช่น CEO/CFO)</strong> ตั้งทิศทาง อนุมัติความเสี่ยงที่ยอมรับได้ และรับผิดชอบต่อผู้ถือหุ้น/สาธารณะ — <strong>CISO</strong> เป็นผู้เชื่อมกลยุทธ์กับงานปฏิบัติ รายงานผลขึ้นบน; governance ยังรวมถึง <strong>due diligence (การตรวจสอบอย่างรอบคอบก่อนตัดสินใจ เช่น ตรวจสอบผู้ขายก่อนเซ็นสัญญา)</strong> และ <strong>due care</strong> ในการรักษามาตรฐานอย่างต่อเนื่อง รวมถึง <strong>audit (การตรวจสอบ)</strong> ทั้งภายในและภายนอก และ <strong>attestation (การรับรองโดยบุคคล/หน่วยงานอิสระ เช่น ใบรับรอง ISO/IEC 27001 หรือรายงาน SOC)</strong> ที่ให้ความเชื่อมั่นกับผู้มีส่วนได้ส่วนเสีย</p>
+      <h4>บทบาทและความรับผิดชอบในการกำกับดูแล</h4>
+      <ul>
+        <li><strong>Board &amp; C-suite (CEO/CFO):</strong> ผู้รับผิดชอบสูงสุด (ultimate accountability) ในการตั้งทิศทาง อนุมัติ risk appetite และกำกับดูแลภาพรวม</li>
+        <li><strong><button type="button" class="term" data-term="CISO">CISO</button>:</strong> เชื่อมกลยุทธ์ความปลอดภัยเข้ากับการปฏิบัติงานจริง และรายงานสถานะความเสี่ยงต่อผู้บริหาร</li>
+        <li><strong>Data Owner vs Data Custodian:</strong> <em>Data Owner</em> (ฝ่ายธุรกิจ/ผู้บริหารข้อมูล) เป็นเจ้าของความเสี่ยงและกำหนดระดับความลับ ส่วน <em>Data Custodian</em> (ฝ่าย IT) เป็นผู้ดูแลระบบ/สิทธิ์/backup ตามคำสั่งของ Owner (ดูเพิ่มที่ <a href="domain5.html#5-1a">Domain 5 §5.1a</a>)</li>
+        <li><strong>Due Diligence, Audit &amp; Attestation:</strong> ทำ <button type="button" class="term" data-term="Due Diligence">Due Diligence</button> ตรวจสอบผู้ขายก่อนเซ็นสัญญา ตรวจประเมินผ่าน <button type="button" class="term" data-term="Audit">Audit</button> และใช้ <strong>Attestation</strong> (เช่น ใบรับรอง ISO 27001 หรือรายงาน SOC) เพื่อสร้างความเชื่อมั่นกับภายนอก</li>
+      </ul>
 
-      <div class="callout ex"><div class="callout-title">Example — บริษัทซื้อซอฟต์แวร์ AI จาก vendor</div>
-        ก่อนเซ็นสัญญา ทีมต้องทำ due diligence: ตรวจสอบความปลอดภัยของ vendor, ที่ตั้งข้อมูล, ใบรับรองที่ vendor ถือครอง และเงื่อนไข incident notification — ไม่ใช่แค่ดูราคาและ demo สวย ๆ สัญญาควรผูกข้อกำหนดด้าน security (audit right, SLA) ไว้ชัดเจน ถ้า vendor มี badge “ISO/IEC 27001 certified” นั่นคือ attestation จากองค์กรอิสระ ซึ่งช่วยลดภาระการตรวจสอบของเรา แต่ไม่แทนที่ความรับผิดชอบของเราในการ monitor ต่อเนื่อง</div>
+      <div class="callout scenario"><div class="callout-title">Scenario — บริษัทซื้อซอฟต์แวร์ AI จาก vendor</div>
+        ก่อนเซ็นสัญญา ทีมต้องทำ due diligence: ตรวจมาตรการความปลอดภัยของ vendor, ที่ตั้งข้อมูล (data sovereignty), ใบรับรอง และเงื่อนไข incident notification สัญญาควรผูก audit right และ SLA ชัดเจน แม้ vendor จะมีใบรับรอง ISO/IEC 27001 (attestation) แต่ไม่ได้แทนที่ความรับผิดชอบขององค์กรในการ monitor ต่อเนื่อง</div>
 
-      <div class="callout tip"><div class="callout-title">AI note — AI governance เป็นเรื่องใหม่ของ governance</div>
-        กรอบกำกับดูแล AI กำลังเกิดขึ้นทั่วโลก เช่น แนวทาง model risk management และกรอบอย่าง NIST AI Risk Management Framework (AI RMF) ที่ช่วยองค์กรประเมินความเสี่ยงของ AI ตลอดวงจรชีวิต — สาระคือ governance ไม่ได้จบที่คนและข้อมูล แต่รวมถึง “โมเดล” ด้วย: ใครเป็นเจ้าของโมเดล ข้อมูลสอนมาจากไหน bias ถูกทดสอบไหม และเมื่อโมเดลผิดใครรับผิดชอบ outline 2026 ฝัง AI ในทุกโดเมน governance จึงเป็นที่แรกที่ AI ปรากฏในโดเมน 1</div>
+      <div class="callout tip"><div class="callout-title">AI note — AI Governance และความเสี่ยงจาก Shadow AI</div>
+        กรอบกำกับดูแล AI เช่น <strong>NIST AI RMF</strong> ขยายขอบเขต governance ไปถึง “โมเดล” — ใครเป็นเจ้าของโมเดล ข้อมูลฝึกสอนมาจากไหน มีการทดสอบ bias หรือไม่ และควบคุม <strong><button type="button" class="term" data-term="Shadow AI">Shadow AI</button></strong> (พนักงานแอบนำเครื่องมือ AI ภายนอกมาใช้กับงานองค์กรโดยไม่ผ่านการอนุมัติ) ด้วยนโยบาย AUP ที่ชัดเจน</div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — สลับ Policy กับ Standard</div>
-        จำคู่คำ: policy = <em>why</em> (หลักการระดับสูง บังคับ), standard = <em>what</em> (ข้อกำหนดเฉพาะเจาะจงที่วัดได้ บังคับ), procedure = <em>how</em> (ขั้นตอน บังคับ), guideline = <em>advice</em> (ไม่บังคับ) — โจทย์ชอบถามว่า “เอกสารใดเป็น optional” คำตอบคือ guideline เท่านั้น</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — นึกว่า PCI-DSS เป็นกฎหมาย</div>
-        PCI-DSS เป็นมาตรฐานของอุตสาหกรรมบัตร (กำหนดโดย PCI Security Standards Council) ไม่ใช่กฎหมาย — ผูกมัดผ่านสัญญากับสถาบันการเงิน; ส่วน GDPR/PDPA เป็นกฎหมายจริง แยกให้ออกระหว่าง “กฎหมายที่บังคับใช้ตามเขตอำนาจศาล” กับ “มาตรฐานที่ยอมรับตามธุรกิจ”</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — คิดว่า audit = monitoring</div>
-        Monitoring คือการเฝ้าดูต่อเนื่อง (รายวัน/เรียลไทม์) ส่วน audit คือการตรวจประเมินเป็นระยะโดยผู้ตรวจสอบอิสระ — องค์กรต้องมีทั้งสองอย่าง และ audit ที่ดีต้องนำไปสู่การแก้ไข (remediation) ไม่ใช่เก็บรายงานไว้เฉย ๆ</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สลับ Policy, Standard, Baseline กับ Guideline</div>
+        จำลำดับ 5 ขั้น: policy (why), standard (what), baseline (minimum), procedure (how) ทั้งสี่บังคับใช้ — โจทย์ชอบถามว่า “เอกสารใดเป็น optional / advisory” คำตอบคือ <strong>guideline</strong> เท่านั้น</div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — นึกว่า PCI DSS เป็นกฎหมาย</div>
+        PCI DSS เป็นมาตรฐานของอุตสาหกรรมบัตร (กำหนดโดย PCI Security Standards Council) ไม่ใช่กฎหมาย ผูกมัดผ่านสัญญากับสถาบันการเงิน ส่วน GDPR/PDPA เป็นกฎหมายจริง</div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — คิดว่า Audit = Monitoring หรือ IT เป็นเจ้าของความเสี่ยง</div>
+        Monitoring คือเฝ้าดูต่อเนื่องรายวัน ส่วน Audit คือตรวจประเมินอิสระเป็นระยะ และเจ้าของความเสี่ยงคือ <strong>Business/Data Owner และ Board</strong> ไม่ใช่ฝ่าย IT หรือ CISO เพียงลำพัง</div>
 
       <h3>💡 Mnemonics</h3>
-      <div class="callout remember"><div class="callout-title">Remember — ชั้นเอกสาร “Why–What–How–Maybe”</div>
-        <strong>P</strong>olicy = <em>Why</em> · <strong>S</strong>tandard = <em>What</em> · <strong>P</strong>rocedure = <em>How</em> · <strong>G</strong>uideline = <em>Maybe</em> (อยากทำค่อยทำ)<br>
-        ไทย: <strong>“นโยบาย–มาตรฐาน–ขั้นตอน–แนวทาง”</strong> เรียงจากบนลงล่าง และ remember ว่า <strong>“บนสุด = ผู้บริหารอนุมัติ, ล่างสุด = เลือกทำได้”</strong></div>
+      <div class="callout remember"><div class="callout-title">Remember — 5 ชั้นเอกสาร “Why–What–Min–How–Advice”</div>
+        <strong>P</strong>olicy (Why) · <strong>S</strong>tandard (What) · <strong>B</strong>aseline (Min) · <strong>P</strong>rocedure (How) · <strong>G</strong>uideline (Advice — ไม่บังคับ)<br>
+        ไทย: <strong>“นโยบาย–มาตรฐาน–ค่าพื้นฐาน–ขั้นตอน–แนวทาง”</strong> (4 บนบังคับ · ล่างสุดแนะนำ)</div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>โจทย์ถามว่า “เอกสารใดบังคับ” → policy/standard/procedure; โจทย์ถาม “เอกสารใดเป็นคำแนะนำ” → guideline เสมอ</li>
-        <li>โจทย์ถาม framework ที่ “certify ได้ / มีองค์กรอิสระรับรอง” → ISO/IEC 27001; โจทย์ถาม framework เชิงฟังก์ชันสำหรับจัดลำดับงาน security → NIST CSF; โจทย์ถามค่าตั้งต้นเฉพาะ product → CIS Benchmarks</li>
-        <li>ใช้หลัก <strong>BEST/FIRST</strong>: การกำหนดทิศทางความเสี่ยงและความรับผิดชอบสูงสุดอยู่ที่ <strong>board / executive leadership</strong> ไม่ใช่ CISO หรือทีมปฏิบัติการเพียงลำพัง</li>
-        <li>life safety ไม่เคยถูกเขียนทับโดย compliance ใด ๆ — ถ้าโจทย์ขัดแย้งกัน ให้เลือกคำตอบที่ปกป้องชีวิตคนและสาธารณะไว้ก่อน</li>
+        <li>โจทย์ถามว่า “เอกสารใดบังคับ” → policy / standard / baseline / procedure; โจทย์ถาม “เอกสารใดเป็นคำแนะนำไม่บังคับ” → <strong>guideline</strong> เสมอ</li>
+        <li>โจทย์ถาม framework ที่ “certify ได้” → <strong>ISO/IEC 27001</strong>; ถามกรอบฟังก์ชันจัดลำดับงาน → <strong>NIST CSF</strong>; ถามค่าตั้งต้นเฉพาะระบบ → <strong>CIS Benchmarks</strong></li>
+        <li>ใช้หลัก <strong>BEST/FIRST</strong>: ความรับผิดชอบสูงสุดด้าน governance และ risk appetite อยู่ที่ <strong>board / executive leadership</strong> เสมอ</li>
+        <li>Life safety ไม่เคยถูกเขียนทับโดย compliance ใด ๆ — หากขัดแย้งกันให้ปกป้องชีวิตคนก่อนเสมอ</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
@@ -502,12 +605,12 @@ try {
           <div class="answer"><strong>เฉลย: B</strong> — ข้อกำหนดเฉพาะเจาะจง วัดได้ และบังคับ = standard; policy จะกว้างกว่านี้ (A), guideline ไม่บังคับ (C), procedure คือขั้นตอนทีละขั้น ไม่ใช่ค่าเกณฑ์ (D)</div>
         </details>
         <details>
-          <summary>Q3. An organization wants a certifiable international standard for its Information Security Management System (ISMS). Which should it choose?<br>A) NIST CSF &nbsp; B) CIS Controls &nbsp; C) ISO/IEC 27001 &nbsp; D) PCI-DSS</summary>
-          <div class="answer"><strong>เฉลย: C</strong> — ISO/IEC 27001 คือมาตรฐานที่ขอรับรอง (certification) ผ่านองค์กรอิสระได้; NIST CSF และ CIS Controls เป็นกรอบ/แนวทางที่ไม่มีการ certify ตัวองค์กรโดยตรง (A, B), PCI-DSS เป็นมาตรฐานเฉพาะวงการบัตรเครดิต (D)</div>
+          <summary>Q3. An organization wants a certifiable international standard for its Information Security Management System (ISMS). Which should it choose?<br>A) NIST CSF &nbsp; B) CIS Controls &nbsp; C) ISO/IEC 27001 &nbsp; D) PCI DSS</summary>
+          <div class="answer"><strong>เฉลย: C</strong> — ISO/IEC 27001 คือมาตรฐานที่ขอรับรอง (certification) ผ่านองค์กรอิสระได้; NIST CSF และ CIS Controls เป็นกรอบ/แนวทางที่ไม่มีการ certify ตัวองค์กรโดยตรง (A, B), PCI DSS เป็นมาตรฐานเฉพาะวงการบัตรเครดิต (D)</div>
         </details>
         <details>
-          <summary>Q4. How should PCI-DSS be BEST characterized?<br>A) A Thai statute with criminal penalties &nbsp; B) An EU regulation &nbsp; C) An international treaty &nbsp; D) An industry standard for protecting cardholder data</summary>
-          <div class="answer"><strong>เฉลย: D</strong> — PCI-DSS กำหนดโดย PCI Security Standards Council (ตัวแทนอุตสาหกรรมบัตร) ผูกมัดผ่านสัญญา/เงื่อนไขรับบัตร ไม่ใช่กฎหมายหรือสนธิสัญญา (A, B, C)</div>
+          <summary>Q4. How should PCI DSS be BEST characterized?<br>A) A Thai statute with criminal penalties &nbsp; B) An EU regulation &nbsp; C) An international treaty &nbsp; D) An industry standard for protecting cardholder data</summary>
+          <div class="answer"><strong>เฉลย: D</strong> — PCI DSS กำหนดโดย PCI Security Standards Council (ตัวแทนอุตสาหกรรมบัตร) ผูกมัดผ่านสัญญา/เงื่อนไขรับบัตร ไม่ใช่กฎหมายหรือสนธิสัญญา (A, B, C)</div>
         </details>
         <details>
           <summary>Q5. Ultimate accountability for setting security direction and risk appetite in an organization rests with:<br>A) The SOC analyst team &nbsp; B) The CISO alone &nbsp; C) The board and executive leadership &nbsp; D) Internal audit</summary>
@@ -515,14 +618,19 @@ try {
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":1,"sectionId":"1-3","keywords":["governance","policy","standard","baseline","procedure","guideline","ISO 27001","NIST","CIS","PCI","board","CISO"]}'>
+        <p class="muted"><strong>Inline Micro-Check:</strong> ฝึกทำโจทย์จำลอง 4 ตัวเลือกสำหรับหัวข้อ Governance Concepts ในเวอร์ชันเว็บแอป</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Laws/regulations บังคับตามเขต; frameworks/guidelines เลือกใช้เพื่อ baseline; ทั้งสองอย่างไม่แทนกัน</li>
-        <li>Hierarchy: Policy (why) &gt; Standard (what) &gt; Procedure (how) &gt; Guideline (advice) — บังคับสามขั้นแรก, guideline ไม่บังคับ</li>
-        <li>ISO/IEC 27001 = มาตรฐาน ISMS ที่ certify ได้; NIST CSF = กรอบฟังก์ชัน; CIS = รายการควบคุมและ benchmark เฉพาะระบบ</li>
-        <li>Board/C-suite รับผิดชอบสูงสุด, CISO เชื่อมกลยุทธ์กับการปฏิบัติ, audit/attestation ให้ความเชื่อมั่นกับภายนอก</li>
-        <li>AI governance (model risk, NIST AI RMF) คือขยาย governance ไปถึง “โมเดล” — ใครรับผิดชอบเมื่อ AI ผิดพลาด</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">สรุปสั้นก่อนสอบ — 1.3 Governance Concepts</div>
+        <ul>
+          <li>Laws/regulations บังคับตามกฎหมาย · PCI DSS บังคับตามสัญญาธุรกิจ · Frameworks เลือกใช้เป็นแนวทาง</li>
+          <li>Hierarchy 5 ชั้น: Policy (why) → Standard (what) → Baseline (min) → Procedure (how) → Guideline (advice / optional)</li>
+          <li>ISO 27001 = ISMS ที่ certify ได้ · NIST CSF 2.0 = กรอบ 6 ฟังก์ชัน (เพิ่ม Govern) · CIS = รายการควบคุมและ benchmark</li>
+          <li>Board/C-suite รับผิดชอบสูงสุด · Data Owner เป็นเจ้าของความเสี่ยง · Data Custodian ดูแลระบบตามคำสั่ง</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-1-3" class="section-done-toggle" data-section-id="1.3">
@@ -536,46 +644,77 @@ try {
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>จัดกลุ่มมาตรการควบคุมเป็น 3 หมวด — Technical (logical), Administrative, Physical — และยกตัวอย่างได้อย่างน้อยหมวดละ 3 รายการ</li>
-        <li>จำแนก functional types ของ controls: preventive, detective, corrective, deterrent, compensating, recovery</li>
-        <li>จับคู่หมวด × หน้าที่ (เช่น firewall = technical/preventive) จากสถานการณ์จริงได้ถูกต้อง</li>
-        <li>อธิบาย defense-in-depth (การป้องกันหลายชั้น) และเหตุผลที่ชั้นเดียวไม่พอ</li>
-        <li>ระบุบทบาทของ AI ในฐานะ technical detective control และข้อจำกัดของมัน</li>
+        <li>จัดกลุ่มมาตรการควบคุมเป็น 3 หมวด — Technical (Logical), Administrative, Physical — และยกตัวอย่างได้อย่างน้อยหมวดละ 3 รายการ</li>
+        <li>จำแนก functional types ทั้ง 6 แบบ: preventive, detective, corrective, deterrent, compensating, recovery</li>
+        <li>อธิบาย Physical Controls ตั้งแต่แนวรั้วจนถึงห้องเซิร์ฟเวอร์ รวมถึง HVAC, Fire Suppression และ Fail-Safe vs Fail-Secure</li>
+        <li>อธิบาย defense-in-depth และบทบาทของ AI ในฐานะ technical detective / corrective control</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
       <div class="callout def"><div class="callout-title">Definition — Controls สองแกน: Category × Function</div>
-        Cybersecurity controls (มาตรการควบคุม) คือสิ่งใดก็ตามที่องค์กรใช้เพื่อลด risk — จำแนกได้สองแกน: <strong>Category (หมวด)</strong> ตาม “nature” ของมาตรการ ได้แก่ Technical/Logical (เทคโนโลยี), Administrative (คนและกระบวนการ), Physical (สถานที่และวัตถุ) และ <strong>Function (หน้าที่)</strong> ตาม “เวลา” ที่มาตรการทำงาน: ก่อนเกิดเหตุ (preventive), ระหว่าง/หลังเกิด (detective), แก้ไข (corrective), ขู่ไม่ให้ทำ (deterrent), ใช้แทนเมื่อทำไม่ได้ (compensating), กู้คืน (recovery)</div>
+        Cybersecurity <button type="button" class="term" data-term="Control">Control</button> (มาตรการควบคุม) คือกลไกใดก็ตามที่ใช้ลดความเสี่ยง จำแนกได้ 2 แกน: <strong>Category (หมวด)</strong> ได้แก่ Technical/Logical, Administrative, Physical และ <strong>Function (หน้าที่)</strong> ได้แก่ Preventive, Detective, Corrective, Deterrent, Compensating, Recovery (หมายเหตุ: ข้อสอบ ISC2 ใช้คำว่า <em>Technical</em> กับ <em>Logical</em> แทนกันได้ และบางตำราแยก <em>Directive</em> สำหรับนโยบาย/ป้ายสั่งการไว้ด้วย)</div>
 
-      <p>ภาพใหญ่ง่าย ๆ: <strong>Technical controls</strong> คือสิ่งที่ “ระบบ” ทำ — firewall, encryption, ACL, IDS/IPS, MFA, EDR; <strong>Administrative controls</strong> คือสิ่งที่ “คนและเอกสาร” กำหนด — policies, การอบรม awareness, background check ก่อนจ้าง, background verification, separation of duties (SoD — แบ่งหน้าที่ไม่ให้คนเดียวคุมทั้งกระบวน), acceptable use policy; <strong>Physical controls</strong> คือสิ่งที่ “จับต้องได้” — กุญแจ, บัตรผ่าน (badge), รั้ว, ยาม, กล้องวงจรปิด, mantrap (ห้องกันคนตามผ่านเข้า)</p>
+      <h4>3 หมวดหลักของ Controls (Category)</h4>
+      <ul>
+        <li><strong>Technical / Logical Controls (เทคโนโลยี):</strong> สิ่งที่ระบบซอฟต์แวร์/ฮาร์ดแวร์ทำ เช่น <button type="button" class="term" data-term="Firewall">Firewall</button>, encryption, ACL, <button type="button" class="term" data-term="IDS">IDS</button>, <button type="button" class="term" data-term="IPS">IPS</button>, MFA, <button type="button" class="term" data-term="Endpoint Detection and Response">EDR</button></li>
+        <li><strong>Administrative Controls (คนและกระบวนการ):</strong> Policies, การอบรม security awareness, background check ก่อนจ้าง, <button type="button" class="term" data-term="Separation of Duties">Separation of Duties</button> (SoD — แบ่งหน้าที่ไม่ให้คนเดียวคุมทั้งกระบวนการ), acceptable use policy</li>
+        <li><strong>Physical Controls (กายภาพและสิ่งแวดล้อม):</strong> เสาเหล็ก (bollards), รั้ว, ไฟส่องสว่าง, กุญแจ, บัตรผ่าน, ประตูกั้นหมุน, ยาม, CCTV, mantrap, กรงเซิร์ฟเวอร์, HVAC และระบบดับเพลิง</li>
+      </ul>
 
       <div class="table-wrap">
       <table>
         <thead><tr><th>หน้าที่ (Function)</th><th>Technical</th><th>Administrative</th><th>Physical</th></tr></thead>
         <tbody>
-          <tr><td><strong>Preventive</strong> (ป้องกันก่อนเกิด)</td><td>Firewall, encryption, ACL, MFA</td><td>Security policy, background check, SoD, awareness training</td><td>Locks, badges, fences, mantrap</td></tr>
-          <tr><td><strong>Detective</strong> (ตรวจจับ)</td><td>IDS/IPS, SIEM, EDR alert, log review</td><td>Audit, access review, reconciliation</td><td>CCTV/cameras, motion sensors, guard patrols</td></tr>
-          <tr><td><strong>Corrective</strong> (แก้ไขหลังพบ)</td><td>Patch, anti-malware cleanup, auto-remediation</td><td>Disciplinary process, policy update หลัง incident</td><td>ซ่อม/เปลี่ยนกุญแจ, ซ่อมแซมรั้ว</td></tr>
-          <tr><td><strong>Deterrent</strong> (ขู่ยับยั้ง)</td><td>Warning banner, ข้อความเตือน "ระบบนี้ถูก monitor"</td><td>บทลงโทษพนักงานที่ฝ่าฝืน, policy ที่ชัดเจน</td><td>ป้ายเตือน, รั้วหนาม, ไฟส่องสว่าง, ยามที่เห็นชัดเจน</td></tr>
-          <tr><td><strong>Compensating</strong> (ใช้แทนเมื่อหลักทำไม่ได้)</td><td>Legacy ไม่มี patch → isolate + monitor เข้ม</td><td>ไม่มีตัวคุม SoD → ให้คนที่สอง review ข้ามทีม</td><td>ประตูพัง → เพิ่มยามเฝ้าชั่วคราว</td></tr>
-          <tr><td><strong>Recovery</strong> (กู้คืนระบบ/ข้อมูล)</td><td>Backup restore, failover, redundancy</td><td>Business continuity plan, IR plan ที่ซ้อมแล้ว</td><td>อาคาร/ศูนย์สำรอง (alternate site)</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Preventive Control">Preventive</button></strong> (ป้องกันก่อนเกิด)</td><td>Firewall, IPS, encryption, ACL, MFA</td><td>Security policy, background check, SoD, awareness training</td><td>Locks, badges, fences, bollards, mantrap</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Detective Control">Detective</button></strong> (ตรวจจับ)</td><td>IDS, SIEM, EDR alert, log review</td><td>Audit, access review, reconciliation</td><td>CCTV/cameras, motion sensors, guard patrols</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Corrective Control">Corrective</button></strong> (แก้ไขหลังพบ)</td><td>Patch, anti-malware cleanup, auto-remediation</td><td>Disciplinary process, policy update หลัง incident</td><td>ซ่อม/เปลี่ยนกุญแจ, ซ่อมแซมรั้ว</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Deterrent Control">Deterrent</button></strong> (ขู่ยับยั้ง)</td><td>Warning banner, ข้อความเตือน "ระบบนี้ถูก monitor"</td><td>บทลงโทษพนักงานที่ฝ่าฝืน, policy ที่ชัดเจน</td><td>ป้ายเตือน, รั้วหนาม, ไฟส่องสว่าง, ยามที่เห็นชัดเจน</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Compensating Control">Compensating</button></strong> (ใช้แทนเมื่อหลักทำไม่ได้)</td><td>Legacy ไม่มี patch → isolate + monitor เข้ม</td><td>ไม่มีตัวคุม SoD → ให้คนที่สอง review ข้ามทีม</td><td>ประตูพัง → เพิ่มยามเฝ้าชั่วคราว</td></tr>
+          <tr><td><strong><button type="button" class="term" data-term="Recovery">Recovery</button></strong> (กู้คืนระบบ/ข้อมูล)</td><td>Backup restore, failover, redundancy</td><td>Business continuity plan, IR plan ที่ซ้อมแล้ว</td><td>อาคาร/ศูนย์สำรอง (alternate site)</td></tr>
         </tbody>
       </table>
       </div>
 
-      <div class="callout ex"><div class="callout-title">Example — ปราสาทและบริษัทเดียวกัน</div>
-        ลองเปรียบเทียบกับปราสาท: คูน้ำรอบปราสาท = <strong>deterrent</strong>, กำแพงและประตูเหล็ก = <strong>preventive</strong>, ยามเดินตรวจและนกพิราบส่งสัญญาณ = <strong>detective</strong>, ช่างซ่อมกำแพงหลังถูกเจาะ = <strong>corrective</strong>, ปราสาทสำรองข้าง ๆ เมื่อปราสาทหลักถูกยึด = <strong>recovery</strong>, และถ้ากำแพงสร้างไม่ได้เพราะงบจำกัด ก็ใช้ “คูน้ำลึกขึ้น + ยามเพิ่ม” แทน = <strong>compensating</strong> — องค์กรที่ดีใช้หลายชั้นซ้อนกัน (defense-in-depth) ไม่พึ่งชั้นใดชั้นหนึ่ง: ถ้า firewall พัง ยังมี segmentation; ถ้า segmentation พัง ยังมี EDR; ถ้า EDR พลาด ยังมี backup — ชั้นนอกถึงชั้นในเรียงกัน เรียกว่า defense-in-depth (การป้องกันหลายชั้น / ความลึกของการป้องกัน)</div>
+      <div class="callout compare"><div class="callout-title">Compare — IDS (Detective) vs IPS (Preventive)</div>
+        <div class="compare-grid">
+          <div><strong>IDS (Intrusion Detection System):</strong> วางแบบรับสำเนาทราฟฟิก (passive) เพื่อตรวจจับและแจ้งเตือนเท่านั้น = <strong>Technical / Detective</strong></div>
+          <div><strong>IPS (Intrusion Prevention System):</strong> วางขวางเส้นทางทราฟฟิก (inline) เพื่อบล็อกการโจมตีอัตโนมัติ = <strong>Technical / Preventive</strong> (ดูสถาปัตยกรรมเครือข่ายต่อที่ <a href="domain4.html#4-1b">Domain 4 §4.1b</a>)</div>
+        </div>
+      </div>
 
-      <div class="callout tip"><div class="callout-title">AI note — AI ในฐานะ controls สองบทบาท</div>
-        AI ทำหน้าที่ <strong>technical detective control</strong> เป็นหลัก — behavioral analytics ใน SIEM/EDR ที่ตรวจจับ anomaly เช่น login ผิดเวลา หรือ pattern การโอนเงินผิดปกติ (ช่วยตรวจในเวลาจริงเร็วกว่าคน) และบางระบบขยับเป็น <strong>technical corrective control</strong> ด้วยการ auto-remediate (เช่น isolate endpoint ทันทีเมื่อพบ ransomware) แต่ต้องระวัง false positive ที่อาจ isolate เครื่องผิดเครื่อง และ AI ยังต้องมี human-in-the-loop ในการตัดสินใจทำลายล้าง (destructive actions) เสมอ</div>
+      <h4>🏛️ Physical Controls เชิงลึก — แนวป้องกันทางกายภาพหลายชั้น</h4>
+      <p>การป้องกันทางกายภาพที่ดีวางซ้อนกันจากรอบนอกเข้าสู่แกนกลาง (Physical Defense-in-Depth) ควบคู่กับความปลอดภัยด้านสิ่งแวดล้อมและชีวิตคน:</p>
+      <ul>
+        <li><strong>รอบนอกอาคาร (Perimeter):</strong> <strong>Bollards</strong> (เสาเหล็กกันรถพุ่งชน), <strong>Fences</strong> (รั้วกันบุกรุก), <strong>Security Lighting</strong> (ไฟส่องสว่างขู่ยับยั้ง/ช่วยกล้อง), และ <strong>CCTV / Guards</strong></li>
+        <li><strong>ทางเข้าและโซนความลับ (Access Points):</strong> <strong>Turnstiles</strong> (ประตูกั้นหมุนที่เข้าได้ทีละคน ช่วยป้องกัน <button type="button" class="term" data-term="Tailgating">Tailgating</button>), <strong>Badge Readers</strong>, <strong>Mantrap</strong> (ห้องประตูสองชั้นที่เปิดทีละบานเท่านั้น), และ <strong>Locked Server Cage</strong> (กรงล็อกแร็คเซิร์ฟเวอร์)</li>
+        <li><strong>สิ่งแวดล้อมและอัคคีภัย (Environmental):</strong> <strong>HVAC</strong> (ควบคุมอุณหภูมิและความชื้น ป้องกันความร้อนสูง/ไฟฟ้าสถิต) และ <strong>Fire Suppression</strong> (ห้องเซิร์ฟเวอร์ใช้ระบบก๊าซสะอาด <em>clean agent</em> แทนน้ำเพื่อไม่ให้อุปกรณ์พังและปลอดภัยต่อคน)</li>
+      </ul>
+
+      <figure class="diagram-figure illustration-figure">
+        <img src="../assets/images/d1-physical-perimeter.webp" alt="ภาพประกอบแนวป้องกันทางกายภาพหลายชั้นตั้งแต่เสาเหล็กจนถึงตู้เซิร์ฟเวอร์" loading="lazy" />
+        <figcaption><strong>ภาพประกอบ 1.4:</strong> แนวป้องกันทางกายภาพหลายชั้น (Bollards → Fence/Lighting/CCTV → Turnstile → Mantrap → Server Cage)</figcaption>
+      </figure>
+
+      <div class="callout compare"><div class="callout-title">Compare — Fail-Safe vs Fail-Secure (จุดหลอก Physical Security)</div>
+        <div class="compare-grid">
+          <div><strong>Fail-Safe (เปิดเมื่อไฟดับ):</strong> ประตูปลดล็อกอัตโนมัติเมื่อไฟดับ/ไฟไหม้ เพื่อให้คนหนีออกได้ — <strong>เน้น Life Safety</strong> (ใช้กับทางหนีไฟและอาคารทั่วไป)</div>
+          <div><strong>Fail-Secure (ล็อกเมื่อไฟดับ):</strong> ประตูล็อกแน่นเมื่อไฟดับเพื่อกันคนบุกรุก — <strong>เน้น Security ของทรัพย์สิน</strong> (เช่น ห้องนิรภัย แต่ต้องมีทางออกฉุกเฉินปลอดภัยเสมอ)</div>
+        </div>
+      </div>
+
+      <div class="callout analogy"><div class="callout-title">Analogy — ปราสาทกับแนวคิด Defense-in-Depth</div>
+        คูน้ำรอบปราสาท = <strong>deterrent</strong> · กำแพงและประตูเหล็ก = <strong>preventive</strong> · ยามเดินตรวจ = <strong>detective</strong> · ช่างซ่อมกำแพงหลังถูกเจาะ = <strong>corrective</strong> · ปราสาทสำรอง = <strong>recovery</strong> · สร้างกำแพงไม่ได้เลยเพิ่มยาม + คูน้ำลึกขึ้น = <strong>compensating</strong> — การวางหลายชั้นซ้อนกันเช่นนี้เรียกว่า <strong><button type="button" class="term" data-term="Defense in Depth">Defense in Depth</button></strong> (หาก firewall พลาด ยังมี <button type="button" class="term" data-term="Network Segmentation">Network Segmentation</button> → EDR → Backup คุ้มครองต่อ)</div>
+
+      <div class="callout tip"><div class="callout-title">AI note — AI ในฐานะ Controls สองบทบาท</div>
+        AI ทำหน้าที่ <strong>technical detective control</strong> เป็นหลักผ่าน behavioral analytics ใน SIEM/EDR เพื่อจับ anomaly แบบเรียลไทม์ และบางระบบทำหน้าที่ <strong>technical corrective control</strong> แบบ auto-remediate (เช่น isolate endpoint ทันทีเมื่อพบ ransomware) แต่ต้องระวัง false positive และคง human-in-the-loop ก่อนดำเนินการที่ส่งผลกระทบรุนแรงเสมอ</div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — กล้องวงจรปิด (CCTV) เป็น control ประเภทไหน?</div>
-        โดยหลักใหญ่กล้องเป็น <strong>detective</strong> (บันทึกให้สืบสวนได้) แต่กล้องที่เห็นชัดเจนก็ทำหน้าที่ <strong>deterrent</strong> ได้ด้วย — โจทย์จะใบ้ด้วยบริบท: “เห็นกล้องแล้วไม่กล้าทำ” = deterrent, “บันทึกภาพไว้ตรวจย้อนหลัง” = detective ให้อ่านโจทย์ว่าถามวัตถุประสงค์ใด</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — “SoD” เป็น Technical control</div>
-        ไม่ใช่ — Separation of Duties เป็น <strong>administrative control</strong> เพราะออกแบบผ่านกระบวนการและบทบาทคน ไม่ใช่เทคโนโลยี; ส่วน “ระบบบังคับสิทธิ์ 2 คนอนุมัติ” เป็น technical enforcement ของ administrative intent — ข้อสอบชอบถามจุดนี้</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — Backup เป็น preventive</div>
-        Backup ไม่ได้หยุดการโจมตี — มันคือ <strong>recovery control</strong> (กู้คืนหลังเหตุ) ส่วนการเข้ารหัส backup เป็น preventive (confidentiality) และ backup ที่ทดสอบ restore เป็นประจำคือ recovery ที่ใช้งานได้จริง อย่าสับสนระหว่าง “มีไฟล์ backup” กับ “กู้คืนได้จริง”</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — กล้องวงจรปิด (CCTV) เป็น Control ประเภทไหน?</div>
+        โดยหลักใหญ่กล้องเป็น <strong>detective</strong> (บันทึกภาพเพื่อสืบสวน) แต่กล้องที่ติดให้เห็นชัดเจนก็ทำหน้าที่ <strong>deterrent</strong> ได้ด้วย — อ่านบริบทโจทย์: “เห็นกล้องแล้วไม่กล้าทำ” = deterrent · “บันทึกไว้ตรวจย้อนหลัง” = detective</div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — คิดว่า SoD เป็น Technical Control</div>
+        ไม่ใช่ — Separation of Duties เป็น <strong>administrative control</strong> เพราะออกแบบผ่านกระบวนการและบทบาทคน ส่วนระบบไอทีที่บังคับสิทธิ์ 2 คนอนุมัติคือ technical enforcement ของนโยบายนั้น</div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — คิดว่า Backup เป็น Preventive</div>
+        Backup ไม่ได้หยุดการโจมตี — มันคือ <strong>recovery control</strong> (กู้คืนหลังเกิดเหตุ) ส่วนการเข้ารหัสไฟล์ backup เป็น preventive เพื่อปกป้อง confidentiality</div>
 
       <h3>💡 Mnemonics</h3>
       <div class="callout remember"><div class="callout-title">Remember — ฟังก์ชัน 6 แบบ: “กัน–จับ–ซ่อม–ขู่–แทน–ฟื้น”</div>
@@ -584,10 +723,10 @@ try {
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>โจทย์ถาม “ป้องกันก่อนเกิด” → preventive; “ตรวจพบระหว่าง/หลัง” → detective; “แก้ไขให้กลับมาปกติ” → corrective/recovery ตามบริบท (corrective = แก้สาเหตุ, recovery = กู้ระบบ/ข้อมูล)</li>
-        <li>โจทย์ถาม “มาตรการหลักทำไม่ได้ ใช้อะไรแทน” → <strong>compensating control</strong> เสมอ เช่น legacy ที่ patch ไม่ได้ → isolate + monitoring</li>
-        <li>หมวด Administrative ครอบคลุมทุกอย่างที่เป็น <em>คน กระบวนการ เอกสาร</em> — policy, training, SoD, background check, vendor management; ถ้าตัวเลือกพูดถึง “นโยบาย/อบรม/ตรวจสอบประวัติ” อย่าเลือก Technical</li>
-        <li>ใช้หลัก <strong>BEST</strong>: คำตอบที่ “หลายชั้นร่วมกัน” มักดีกว่า “ชั้นเดียวที่สมบูรณ์แบบ” — defense-in-depth คือคำตอบมาตรฐานของคำถาม “approach ใดดีที่สุด”; Life safety มาก่อนเสมอ และ output ของ AI detection (false positive) ต้องมี human review ก่อน action ที่ทำลายล้าง</li>
+        <li>โจทย์ถาม “ป้องกันก่อนเกิด” → preventive; “ตรวจพบระหว่าง/หลัง” → detective; “แก้สาเหตุ” → corrective; “กู้ระบบ/ข้อมูลคืน” → recovery</li>
+        <li>โจทย์ถาม “มาตรการหลักทำไม่ได้ ใช้อะไรแทน” → <strong>compensating control</strong> เสมอ (เช่น legacy แพตช์ไม่ได้ → isolate + monitor เข้ม)</li>
+        <li>หมวด Administrative ครอบคลุมทุกอย่างที่เป็น <em>คน กระบวนการ เอกสาร</em> — policy, training, SoD, background check</li>
+        <li>ใช้หลัก <strong>BEST</strong>: แนวทางแบบหลายชั้น (defense-in-depth) ชนะชั้นเดียวเสมอ และ <strong>Life safety</strong> มาก่อนทรัพย์สินและข้อมูลทุกกรณี</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
@@ -614,14 +753,19 @@ try {
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":1,"sectionId":"1-4","keywords":["control","preventive","detective","corrective","deterrent","compensating","recovery","physical","mantrap","bollard","administrative","technical"]}'>
+        <p class="muted"><strong>Inline Micro-Check:</strong> ฝึกทำโจทย์จำลอง 4 ตัวเลือกสำหรับหัวข้อ Cybersecurity Controls ในเวอร์ชันเว็บแอป</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>Controls มี 2 แกน: Category (Technical / Administrative / Physical) × Function (Preventive, Detective, Corrective, Deterrent, Compensating, Recovery)</li>
-        <li>Firewall/encryption/ACL/MFA = Technical; policy/training/SoD/background check = Administrative; locks/badges/fences/CCTV = Physical</li>
-        <li>Compensating = ใช้แทนเมื่อมาตรการหลักทำไม่ได้; อย่าสับสนกับ detective/recovery</li>
-        <li>Defense-in-depth = หลายชั้นซ้อน — คำตอบมาตรฐานของคำถาม “approach ที่ดีที่สุด”</li>
-        <li>AI เป็น technical detective control ที่ต้องมี human oversight — อย่าให้ AI ตัดสินใจทำลายล้างโดยลำพัง</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">สรุปสั้นก่อนสอบ — 1.4 Cybersecurity Controls</div>
+        <ul>
+          <li>Controls มี 2 แกน: Category (Technical/Logical · Administrative · Physical) × Function (Preventive · Detective · Corrective · Deterrent · Compensating · Recovery)</li>
+          <li>จำจุดแยกสำคัญ: IDS = Detective · IPS = Preventive · SoD = Administrative · Backup = Recovery</li>
+          <li>Physical Perimeter: Bollards → Fence/Lighting/CCTV → Turnstile → Mantrap → Server Cage + HVAC/Fire Suppression + Fail-Safe (ชีวิตมาก่อน)</li>
+          <li>Defense-in-Depth = หลายชั้นซ้อน คือคำตอบมาตรฐานของคำถาม “approach ที่ดีที่สุด”</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-1-4" class="section-done-toggle" data-section-id="1.4">
@@ -635,63 +779,77 @@ try {
 
       <h3>🎯 Learning objectives — หลังอ่านจบคุณจะทำได้</h3>
       <ul>
-        <li>ท่อง ISC2 Code of Ethics 4 canons ในแบบของตัวเอง และเรียงลำดับความสำคัญก่อน–หลังได้</li>
-        <li>แยกแยะ <button type="button" class="term" data-term="Due Care">due care</button> กับ due diligence และยกตัวอย่างการปฏิบัติจริงของแต่ละอย่าง</li>
-        <li>ตัดสินสถานการณ์ขัดแย้งทางจริยธรรม (whistleblowing, conflict of interest) ตามหลักการของวิชาชีพ</li>
-        <li>อธิบายว่าการจัดการข้อมูลลับและการรายงานพฤติกรรมที่ไม่เหมาะสมควรทำอย่างไรตามกรอบจริยธรรม</li>
-        <li>เชื่อมโยงจริยธรรมกับการใช้ AI อย่างรับผิดชอบ (bias, misuse, competent service)</li>
+        <li>อธิบาย Preamble และ ISC2 Code of Ethics ทั้ง 4 Canons พร้อมเรียงลำดับความสำคัญก่อน–หลังได้</li>
+        <li>แยกแยะ Due Care กับ Due Diligence และยกตัวอย่างการปฏิบัติจริงของแต่ละอย่างได้ตรงมาตรฐาน ISC2</li>
+        <li>ตัดสินสถานการณ์ขัดแย้งทางจริยธรรม (whistleblowing, conflict of interest) ตามลำดับขั้นตอนที่เหมาะสม</li>
+        <li>อธิบายการจัดการข้อมูลลับ การยื่นเรื่องร้องเรียนอย่างรับผิดชอบ และจริยธรรมการใช้ AI</li>
       </ul>
 
       <h3>📖 คำอธิบายแนวคิด</h3>
-      <div class="callout def"><div class="callout-title">Definition — ISC2 Code of Ethics</div>
-        ISC2 Code of Ethics คือจรรยาบรรณบังคับของสมาชิก ISC2 — เป้าหมายคือสร้างและรักษา “ความเชื่อมั่นของสาธารณะ” ต่อวิชาชีพความปลอดภัยไซเบอร์ ไม่ใช่แค่กฎให้สมาชิกทำงานให้สวยงาม มี 4 canons และ <strong>ลำดับความสำคัญเรียงจาก 1 ไป 4</strong> — เมื่อขัดแย้งกัน ข้อที่มาก่อนชนะเสมอ</div>
+      <div class="callout def"><div class="callout-title">Definition — ISC2 Code of Ethics &amp; Preamble</div>
+        <strong>Preamble (คำปรารภ):</strong> ความปลอดภัยและสวัสดิภาพของสังคม หน้าที่ต่อผู้ว่าจ้าง และหน้าที่ต่อเพื่อนร่วมวิชาชีพ กำหนดให้สมาชิกต้องยึดมั่นและ<em>แสดงให้เห็นอย่างชัดเจน</em>ว่าปฏิบัติตามมาตรฐานจริยธรรมสูงสุด — <strong>การปฏิบัติตาม Code of Ethics อย่างเคร่งครัดเป็นเงื่อนไขในการคงสถานะใบรับรอง ISC2</strong> (หากฝ่าฝืนอาจถูกเพิกถอนผ่านคณะกรรมการจริยธรรม) และมี 4 Canons เรียงลำดับความสำคัญ 1 → 4 เมื่อขัดแย้งกันข้อที่มาก่อนชนะเสมอ</div>
+
+      <figure class="diagram-figure" data-diagram="d1-controls-and-canons">
+        <img src="../assets/diagrams/d1-controls-and-canons.svg" alt="ลำดับความสำคัญของ ISC2 Code of Ethics ทั้ง 4 Canons และขั้นตอนการรายงานเหตุผิดจริยธรรม" loading="lazy" />
+        <figcaption><strong>รูปที่ 1.5:</strong> ลำดับความสำคัญ ISC2 Code of Ethics 4 Canons (Canon 1 ชนะทุกข้อ) และผังลำดับการยกระดับรายงานเหตุผิดจริยธรรม</figcaption>
+      </figure>
 
       <div class="table-wrap">
       <table>
-        <thead><tr><th>Canon (ลำดับความสำคัญ)</th><th>ความหมายในแบบของผม</th><th>ตัวอย่างพฤติกรรม</th></tr></thead>
+        <thead><tr><th>Canon (ลำดับความสำคัญ)</th><th>แก่นสำคัญ (ภาษาเข้าใจง่าย)</th><th>ตัวอย่างพฤติกรรม</th></tr></thead>
         <tbody>
-          <tr><td><strong>1. Protect society, the common good, necessary public trust and confidence, and the infrastructure</strong></td><td>ปกป้องสังคม สาธารณะ ความเชื่อมั่น และโครงสร้างพื้นฐาน — มาก่อนทุกอย่าง</td><td>รายงานช่องโหว่ที่อาจกระทบสาธารณะแทนที่จะปิดบังเพื่อนาย</td></tr>
-          <tr><td><strong>2. Act honorably, honestly, justly, responsibly, and legally</strong></td><td>ทำงานด้วยเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย</td><td>ไม่ปลอมหลักฐาน ไม่รับงานที่ขัดกฎหมาย ไม่โกงรายงาน</td></tr>
-          <tr><td><strong>3. Provide diligent and competent service to principals</strong></td><td>ให้บริการแก่ผู้ว่าจ้าง/องค์กรอย่างมืออาชีพ ขยัน และมีความสามารถ</td><td>ทำงานภายในขอบเขตความสามารถ เรียนรู้อย่างต่อเนื่อง ไม่รับปากเกินจริง</td></tr>
+          <tr><td><strong>1. Protect society, the common good, necessary public trust and confidence, and the infrastructure</strong></td><td>ปกป้องสังคม สาธารณะ ความเชื่อมั่น และโครงสร้างพื้นฐาน — มาก่อนทุกอย่าง</td><td>รายงานช่องโหว่ที่อาจกระทบสาธารณะแทนที่จะปิดบังตามคำสั่งนาย</td></tr>
+          <tr><td><strong>2. Act honorably, honestly, justly, responsibly, and legally</strong></td><td>ทำงานด้วยเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย</td><td>ไม่ปลอมหลักฐาน ไม่รับงานที่ขัดกฎหมาย เปิดเผยผลประโยชน์ทับซ้อน</td></tr>
+          <tr><td><strong>3. Provide diligent and competent service to principals</strong></td><td>ให้บริการแก่ผู้ว่าจ้าง/องค์กรอย่างมืออาชีพ ขยัน และมีความสามารถ</td><td>ทำงานภายในขอบเขตความสามารถ เรียนรู้ต่อเนื่อง ไม่รับปากเกินจริง</td></tr>
           <tr><td><strong>4. Advance and protect the profession</strong></td><td>ยกระดับและปกป้องวิชาชีพ</td><td>Mentor รุ่นน้อง แชร์ความรู้ ไม่ทำให้วิชาชีพเสื่อมเสียชื่อเสียง</td></tr>
         </tbody>
       </table>
       </div>
 
-      <p>จุดสำคัญที่ข้อสอบชอบ: เมื่อ canon ขัดกัน เช่น นายสั่งให้ปิดบังช่องโหว่ที่อาจกระทบลูกค้าหลายราย → canon 1 (ปกป้องสังคม) ชนะ canon 3 (ทำตามนาย) เสมอ — นี่คือแก่นของ ISC2 ที่ไม่เหมือนกรอบจริยธรรมทั่วไป</p>
+      <p>จุดสำคัญที่ข้อสอบชอบออก: เมื่อ canon ขัดกัน เช่น ผู้บริหารสั่งให้ปิดบังช่องโหว่ที่อาจกระทบลูกค้าจำนวนมาก → <strong>Canon 1 (ปกป้องสังคม) ชนะ Canon 3 (บริการผู้ว่าจ้าง) เสมอ</strong> และ ISC2 Code มีน้ำหนักเหนือนโยบายองค์กรที่ขัดต่อจริยธรรม</p>
 
-      <p><strong>Due care (ความระมัดระวังสมกับวิญญูชน)</strong> คือการทำในสิ่งที่ “คนรอบคอบธรรมดาภายใต้สถานการณ์เดียวกันจะทำ” — เช่น ล็อกเกตประตู ติดกลอนหน้าต่าง ก่อนไปงาน 10 วัน ส่วน <strong>Due diligence (การตรวจสอบอย่างต่อเนื่อง)</strong> คือกระบวนการ “เช็คซ้ำเป็นประจำว่าสิ่งที่ทำไว้ยังได้ผล” — เช่น ตรวจสอบใบรับรองของ vendor เปลี่ยนรหัสผ่าน ซ้อมแผนกู้ภัย ทบทวน policy ทุกปี ช่วง due care = “ลงมือทำสิ่งที่ถูก”, due diligence = “พิสูจน์ว่ามันยังถูกอยู่” — สองคำนี้คู่กันและแยกยากที่สุดในหัวข้อนี้ จำสูตร: care = do, diligence = verify ทีละน้อยตลอดเวลา</p>
+      <h4>Due Care vs Due Diligence</h4>
+      <div class="callout compare"><div class="callout-title">Compare — Due Care vs Due Diligence</div>
+        <div class="compare-grid">
+          <div><strong><button type="button" class="term" data-term="Due Care">Due Care</button> (Act Prudently — ลงมือทำอย่างรอบคอบ):</strong> ทำและรักษามาตรฐานในสิ่งที่ “วิญญูชนผู้รอบคอบพึงทำ” — เช่น ล็อกประตูและเปิดระบบเตือนภัยก่อนออกเดินทางไกล 10 วัน, ติดตั้งแพตช์, และบังคับใช้ policy อย่างสม่ำเสมอ</div>
+          <div><strong><button type="button" class="term" data-term="Due Diligence">Due Diligence</button> (Research &amp; Verify — สืบค้นและตรวจสอบต่อเนื่อง):</strong> “ทำการบ้านก่อนตัดสินใจและตรวจซ้ำว่ายังได้ผล” — เช่น ประเมินความเสี่ยง (risk assessment), ตรวจสอบใบรับรอง vendor ก่อนเซ็นสัญญา, ซ้อมแผนกู้ภัย, และทบทวน policy ทุกปี</div>
+        </div>
+      </div>
 
-      <div class="callout ex"><div class="callout-title">Example — เจอ CEO ทุจริตข้อมูลลูกค้า</div>
-        คุณในฐานะ security analyst พบว่า CEO ขายข้อมูลลูกค้าให้ภายนอก (ผิดกฎหมายคุ้มครองข้อมูล) — จุดที่ถูกต้องคือ <strong>รายงานผ่านช่องทางกำกับดูแลภายในก่อน</strong> (ethics hotline, audit committee, board) ไม่ใช่โพสต์สื่อสังคมทันที แต่ถ้าช่องทางภายในปิดตายและภัยต่อสาธารณะชัดเจน การเปิดเผยตามขั้นตอนกฎหมาย (whistleblowing) อาจจำเป็น — ISC2 มองว่า canon 1 (สาธารณะ) มาก่อน canon 3 (นายจ้าง) เสมอ แต่ “วิธีทำ” ต้องผ่านช่องทางที่เหมาะสมก่อนเสมอ การกระทำที่รุนแรงโดยไม่ผ่านช่องทางมักไม่ใช่คำตอบที่ “BEST” ในข้อสอบ</div>
+      <div class="callout scenario"><div class="callout-title">Scenario — เจอ CEO ทุจริตข้อมูลลูกค้า</div>
+        คุณพบว่า CEO ขายข้อมูลลูกค้าให้ภายนอก (ผิดกฎหมายคุ้มครองข้อมูล) — ขั้นแรกที่ถูกต้องคือ <strong>รายงานผ่านช่องทางกำกับดูแลภายในก่อน</strong> (ethics hotline, audit committee, board) ไม่ใช่โพสต์สื่อสังคมทันที แต่หากช่องทางภายในปิดตายและภัยต่อสาธารณะชัดเจน การเปิดเผยตามขั้นตอนกฎหมาย (whistleblowing) อาจจำเป็น — Canon 1 มาก่อน Canon 3 เสมอ แต่วิธีการต้องผ่านช่องทางที่เหมาะสมก่อน</div>
 
-      <div class="callout ex"><div class="callout-title">Example — Conflict of interest กับ vendor</div>
-        คุณแนะนำซอฟต์แวร์ให้ลูกค้า และ vendor เจ้าของซอฟต์แวร์เสนอค่าคอมมิชชั่นให้ — การรับโดยไม่แจ้ง = ผิด canon 2 (honestly, responsibly) ทันที ทางออกคือ <strong>เปิดเผยผลประโยชน์ทับซ้อน (disclose)</strong> ต่อลูกค้าและถอนตัวจากการตัดสินใจ (recuse) ถ้าจำเป็น — การเปิดเผยไม่ใช่ความผิด ความผิดคือการปิดบัง</div>
+      <div class="callout scenario"><div class="callout-title">Scenario — Conflict of Interest กับ Vendor</div>
+        คุณแนะนำซอฟต์แวร์ให้ลูกค้า และ vendor เจ้าของซอฟต์แวร์เสนอค่าคอมมิชชั่นให้ — การรับโดยไม่แจ้งผิด <strong>Canon 2</strong> ทันที ทางออกคือ <strong>เปิดเผยผลประโยชน์ทับซ้อน (disclose)</strong> ต่อลูกค้าและถอนตัวจากการตัดสินใจ (recuse) หากจำเป็น — การเปิดเผยไม่ใช่ความผิด ความผิดคือการปิดบัง</div>
 
-      <p><strong>การจัดการข้อมูลลับ</strong>: ไม่เปิดเผยข้อมูลของลูกค้า/องค์กรให้ผู้ไม่มีสิทธิ์ แม้หลังลาออก; ใช้เฉพาะช่องทางที่ได้รับอนุมัติ; ไม่ใช้ข้อมูลภายในเพื่อประโยชน์ตนเอง — <strong>การรายงาน (reporting)</strong>: พบพฤติกรรมไม่เหมาะสมให้รายงานตามช่องทาง (line manager, ethics hotline, CISO, board/audit committee ตามลำดับความรุนแรง) และเก็บหลักฐานอย่างเป็นมืออาชีพ ไม่กลั่นแกล้งหรือใส่ร้าย</p>
+      <h4>การจัดการข้อมูลลับและการร้องเรียนอย่างมืออาชีพ</h4>
+      <ul>
+        <li><strong>ข้อมูลลับ (Confidentiality):</strong> ไม่เปิดเผยข้อมูลของลูกค้าหรือองค์กรให้ผู้ไม่มีสิทธิ์แม้หลังลาออก ใช้เฉพาะช่องทางที่ได้รับอนุมัติ และไม่นำข้อมูลภายในไปแสวงหาประโยชน์ส่วนตัว</li>
+        <li><strong>การรายงานและร้องเรียน (Reporting):</strong> รายงานตามลำดับช่องทาง (line manager → ethics hotline → CISO → audit committee/board) โดยต้องยึดหลักฐานจาก <strong>personal knowledge / ข้อเท็จจริง</strong> ไม่ใช้ข่าวลือหรือกลั่นแกล้งใส่ร้าย</li>
+      </ul>
 
-      <div class="callout tip"><div class="callout-title">AI note — จริยธรรมกับ AI</div>
-        AI เพิ่มมิติใหม่ให้ canon 2 และ 3: (2) ซื่อสัตย์และรับผิดชอบ — ต้องไม่ใช้ AI สร้างเนื้อหาหลอกลวง ไม่ปลอมตัวเป็นมนุษย์ (deepfake) ไม่ซ่อน bias ของโมเดล; (3) บริการที่มีความสามารถ — ใช้ AI ในงานที่ตัวเองไม่เข้าใจพอ คือการให้บริการที่ไม่ competent; การวางข้อมูลลับของ client ลง public AI tools คือการละเมิดข้อตกลงรักษาความลับ ISC2 คาดหวังสมาชิกให้อยู่ในกรอบ “honest, competent, responsible” เสมอ ไม่ว่าเครื่องมือคืออะไร</div>
+      <div class="callout tip"><div class="callout-title">AI note — จริยธรรมกับ AI (Shadow AI &amp; Hallucination)</div>
+        AI เพิ่มความท้าทายให้ Canon 2 และ 3: ต้องไม่ใช้ AI หลอกลวงหรือซ่อน bias (Canon 2), ต้องตรวจสอบผลลัพธ์จาก AI เสมอเพื่อป้องกัน <button type="button" class="term" data-term="AI Hallucination">AI Hallucination</button> ไม่ส่งงานที่ตัวเองไม่เข้าใจ (Canon 3), และห้ามป้อนข้อมูลลับของลูกค้าลงเครื่องมือสาธารณะ (<button type="button" class="term" data-term="Shadow AI">Shadow AI</button>) ซึ่งเป็นทั้งการละเมิดความลับและขาดความรับผิดชอบต่อผู้ว่าจ้าง</div>
 
       <h3>⚠️ Common traps — จุดที่ผู้สอบมักพลาด</h3>
-      <div class="callout warn"><div class="callout-title">Trap 1 — สลับ due care กับ due diligence</div>
-        “บริษัททำ risk assessment ครั้งเดียวตอนตั้งแผน” = due care (ลงมือทำสิ่งที่ถูก); “บริษัททบทวน risk assessment ทุกปีและแก้ตามผล” = due diligence (ตรวจสอบต่อเนื่อง) — โจทย์มักถามว่า “หลังติดตั้ง control แล้ว ต้องทำอะไรต่อ” คำตอบคือ due diligence ไม่ใช่ due care</div>
-      <div class="callout warn"><div class="callout-title">Trap 2 — คิดว่านายจ้างคือลำดับความสำคัญสูงสุด</div>
-        ISC2 canons เรียงลำดับ: society &gt; honor/legality &gt; principal (นายจ้าง/ลูกค้า) &gt; profession — ถ้าโจทย์บังคับเลือกระหว่าง “ปกป้องลูกค้า/สาธารณะ” กับ “ทำตามคำสั่งนาย” คำตอบคือปกป้องสาธารณะ และรายงานผ่านช่องทางเสมอ</div>
-      <div class="callout warn"><div class="callout-title">Trap 3 — whistleblowing = ไปหา press ทันที</div>
-        คำตอบที่ข้อสอบถามมักเป็น “รายงานตามช่องทางภายในก่อน (supervisor, ethics hotline, board)” — การประกาศต่อสาธารณะเป็นขั้นสุดท้ายเมื่อช่องทางภายในล้มเหลวและมีอันตรายชัดเจน ไม่ใช่ปฏิกิริยาแรก</div>
+      <div class="callout trap"><div class="callout-title">Trap 1 — สลับ Due Care กับ Due Diligence</div>
+        การสืบค้น ประเมินความเสี่ยง (risk assessment) หรือตรวจสอบผู้ขายก่อนตัดสินใจ รวมถึงการทบทวนและทดสอบซ้ำทุกปี = <strong>due diligence</strong> (research &amp; verify); ส่วนการลงมือติดตั้งแพตช์ บังคับใช้ policy และดูแลมาตรการอย่างสมเหตุสมผล = <strong>due care</strong> (act prudently) — โจทย์มักถามว่า “หลังติดตั้ง control แล้ว ต้องทำอะไรต่อเพื่อยืนยันว่ายังได้ผล” คำตอบคือ due diligence ไม่ใช่ due care</div>
+      <div class="callout trap"><div class="callout-title">Trap 2 — คิดว่านายจ้างคือลำดับความสำคัญสูงสุด</div>
+        ISC2 canons เรียงลำดับ: society &gt; honor/legality &gt; principal (นายจ้าง/ลูกค้า) &gt; profession — หากโจทย์บังคับเลือกระหว่าง “ปกป้องลูกค้า/สาธารณะ” กับ “ทำตามคำสั่งนาย” คำตอบคือปกป้องสาธารณะและรายงานผ่านช่องทางเสมอ</div>
+      <div class="callout trap"><div class="callout-title">Trap 3 — คิดว่า Whistleblowing = แจ้งสื่อทันที</div>
+        คำตอบที่ข้อสอบถามมักเป็น “รายงานตามช่องทางภายในก่อน (supervisor, ethics hotline, board)” — การเปิดเผยต่อสาธารณะเป็นขั้นสุดท้ายเมื่อช่องทางภายในล้มเหลวและมีอันตรายชัดเจน</div>
 
       <h3>💡 Mnemonics</h3>
       <div class="callout remember"><div class="callout-title">Remember — 4 Canons: “สังคม–เกียรติ–บริการ–วิชาชีพ”</div>
-        1) <strong>Protect society</strong> สังคมมาก่อน · 2) <strong>Honor/honesty/legality</strong> เกียรติและกฎหมาย · 3) <strong>Diligent &amp; competent service</strong> บริการดีที่สุด · 4) <strong>Advance the profession</strong> ยกระดับวิชาชีพ<br>
-        Due care vs due diligence จำว่า <strong>“Care = ทำ · Diligence = เช็ค”</strong> — do it right แล้ว verify it stays right</div>
+        1) <strong>Protect society</strong> สังคมมาก่อน · 2) <strong>Honor/honesty/legality</strong> เกียรติและกฎหมาย · 3) <strong>Diligent &amp; competent service</strong> บริการมืออาชีพ · 4) <strong>Advance the profession</strong> ยกระดับวิชาชีพ<br>
+        Due care vs due diligence จำว่า <strong>“Care = ทำอย่างรอบคอบ · Diligence = สืบค้นและเช็คต่อเนื่อง”</strong></div>
 
       <h3>📝 Exam tips — วิธีอ่านโจทย์แบบ ISC2</h3>
       <ul>
-        <li>คำถาม “what should you do FIRST” ในสถานการณ์จริยธรรม — ตอบ <strong>รายงานตามช่องทางที่เหมาะสม</strong> ก่อนเสมอ (chain of command / ethics hotline / board) ไม่ใช่ลาออก ไม่ใช่แจ้งตำรวจทันที (ยกเว้นชีวิตคนตกอยู่อันตราย)</li>
-        <li>Life safety และ public interest &gt; employer preference &gt; professional convenience เสมอ — canon 1 ชนะทุกกรณี</li>
-        <li>Conflict of interest: คำตอบที่ถูกคือ <strong>disclose + recuse</strong> ไม่ใช่ “trust me” หรือ “ไม่บอกใคร”</li>
-        <li>ใช้หลัก <strong>BEST/MOST</strong>: การกระทำที่ “โปร่งใส เป็นลายลักษณ์อักษร ผ่านช่องทางทางการ” มักเป็นคำตอบที่ดีที่สุด ไม่ใช่การจัดการแบบเงียบ ๆ</li>
+        <li>คำถาม “what should you do FIRST” ในสถานการณ์จริยธรรม — ตอบ <strong>รายงานตามช่องทางภายในที่เหมาะสม</strong> ก่อนเสมอ (chain of command / ethics hotline / board) ไม่ใช่ลาออกหรือโพสต์โซเชียล (ยกเว้นมีภัยเร่งด่วนต่อชีวิตคน)</li>
+        <li>Life safety และ public interest &gt; employer preference &gt; professional convenience เสมอ — Canon 1 ชนะทุกกรณี</li>
+        <li>Conflict of interest: คำตอบที่ถูกคือ <strong>disclose + recuse</strong> ไม่ใช่เก็บเงียบ</li>
+        <li>ใช้หลัก <strong>BEST/MOST</strong>: การกระทำที่ “โปร่งใส ยึดข้อเท็จจริง เป็นลายลักษณ์อักษร ผ่านช่องทางทางการ” คือคำตอบที่ดีที่สุดเสมอ</li>
       </ul>
 
       <h3>⚡ Quick check — ทดสอบตัวเอง (เฉลยท้ายหัวข้อ)</h3>
@@ -718,14 +876,19 @@ try {
         </details>
       </div>
 
+      <div class="widget-slot" data-widget="inline-check" data-config='{"domain":1,"sectionId":"1-5","keywords":["ethics","canon","due care","due diligence","whistleblowing","conflict of interest","ISC2"]}'>
+        <p class="muted"><strong>Inline Micro-Check:</strong> ฝึกทำโจทย์จำลอง 4 ตัวเลือกสำหรับหัวข้อ ISC2 Code of Ethics ในเวอร์ชันเว็บแอป</p>
+      </div>
+
       <h3>✅ Key takeaways</h3>
-      <ul>
-        <li>ISC2 4 canons เรียงตามลำดับความสำคัญ: Society → Honor/Legality → Principal → Profession</li>
-        <li>Due care = ทำสิ่งที่วิญญูชนพึงทำ; Due diligence = ตรวจสอบซ้ำอย่างต่อเนื่องว่ามันยังได้ผล</li>
-        <li>จริยธรรมสถานการณ์ยาก ๆ แก้ด้วย 2 คำถาม: “ปกป้องสาธารณะไหม” และ “เล่าให้คนอื่นฟังแล้วอธิบายได้ไหม”</li>
-        <li>Conflict of interest → disclose + recuse เสมอ; Whistleblowing → ช่องทางภายในก่อน</li>
-        <li>AI ไม่ยกเว้นจรรยาบรรณ — ข้อมูลลับ การหลอก และการทำงานเกินความสามารถ ล้วนผิด canon 2–3</li>
-      </ul>
+      <div class="callout takeaway"><div class="callout-title">สรุปสั้นก่อนสอบ — 1.5 Professional &amp; Ethical Conduct</div>
+        <ul>
+          <li>Preamble + 4 Canons เป็นเงื่อนไขการถือครองใบรับรอง ISC2 — เรียงลำดับ: Society → Honor/Legality → Principal → Profession</li>
+          <li>Due Care = ลงมือทำสิ่งที่วิญญูชนพึงทำ · Due Diligence = สืบค้น ประเมิน และตรวจสอบต่อเนื่อง</li>
+          <li>Conflict of interest → disclose + recuse เสมอ · Whistleblowing → ช่องทางภายในก่อน โดยยึดข้อเท็จจริง</li>
+          <li>AI ไม่ยกเว้นจรรยาบรรณ — ระวัง Shadow AI, AI Hallucination และห้ามป้อนข้อมูลลับลูกค้าลง public AI</li>
+        </ul>
+      </div>
 
       <div class="done-row">
         <input type="checkbox" id="done-1-5" class="section-done-toggle" data-section-id="1.5">
